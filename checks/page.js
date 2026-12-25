@@ -36,6 +36,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const hasColumn = name => Array.from(get('thead tr').cells).some(cell =>
       cell.textContent.includes(name) && cell.getClientRects().length > 0)
     check(hasColumn('備考') && !hasColumn('熱風'), 'すべての基本列')
+    get('thead th:nth-child(7) .column-filter').click()
+    const choices = Array.from(document.querySelectorAll('#list label'), label => label.textContent)
+    check(choices.every((value, i) => !value.startsWith('未確認') || i === choices.length - 1), '未確認はフィルターの末尾')
+    get('#cancel').click()
     get('button[data-view="fx"]').click()
     check(hasColumn('熱風') && hasColumn('背中'), '4D演出の列')
     get('button[data-view="imax"]').click()

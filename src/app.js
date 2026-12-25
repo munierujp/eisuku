@@ -1548,13 +1548,16 @@ function openPanel (i, name, trigger = buttons.get(i)) {
   (globalThis.matchMedia('(pointer:coarse)').matches ? panel : find).focus({ preventScroll: true })
 }
 for (const [i, name] of fields) {
-  const opts = [...new Set(rows.flatMap(r => choices(r, i)))]
-  if (isEffect(i) && opts.includes('-'))opts.push(...opts.splice(opts.indexOf('-'), 1))
+  const values = new Set(rows.flatMap(r => choices(r, i)))
+  const hasUnknown = values.delete('未確認')
+  if (isEffect(i) && values.delete('-'))values.add('-')
+  const opts = [...values]
   if (i === venueIndex || i === groupIndex)opts.sort((a, b) => a.localeCompare(b, 'ja'))
   if (i === videoIndex) {
     const order = definitions[videoIndex][1].map(([label]) => label).concat('-')
     opts.sort((a, b) => order.indexOf(a) - order.indexOf(b))
   }
+  if (hasUnknown)opts.push('未確認')
   options.set(i, opts); addFilters(i, name)
 }
 $('remove-filter').addEventListener('click', () => { state.delete(current); closePanel(); update() })
