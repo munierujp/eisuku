@@ -38,7 +38,7 @@ npm run build
 npm run preview
 ```
 
-[プレビュー](http://127.0.0.1:3827/) で静的配信時の表示を確認できます。ビルドやマージでサイトが自動公開されることはありません。
+[プレビュー](http://127.0.0.1:3827/) で静的配信時の表示を確認できます。ローカルでのビルドでは公開されません。
 
 | 生成物 | 用途 |
 | --- | --- |
@@ -49,6 +49,18 @@ npm run preview
 | `build/dates.csv` | 項目ごとの掲載内容・確認日・調査日の CSV |
 
 公開用ファイルだけなら `npm run generate`、単体 HTML と CSV だけなら `npm run export` を使います。後者は Node.js の標準モジュールだけで動き、`node build.mjs` でも実行できます。
+
+### GitHub Pages への公開
+
+[公開サイト](https://eisuku.munieru.app/) は独自ドメインのルートで配信します。[公開ワークフロー](.github/workflows/pages.yml) は `munierujp/eisuku` の `main` へのプッシュ、または `main` を選んだ手動実行で動きます。PR の作成・更新では公開しません。
+
+1. `npm ci` と `npm run generate` を実行します。
+2. `node --test checks/site.mjs` で生成したサイトをスマホ幅と PC 幅で検査します。
+3. 検査が通ったら `.output/public/` だけを GitHub Pages に配信します。ソースや CSV、単体 HTML を含む `build/` は配信対象外です。
+
+初回の切り替えでは、リポジトリの Settings → Environments → github-pages でデプロイ元のブランチに `main` を追加します。Settings → Pages の Source は GitHub Actions を選び、独自ドメイン `eisuku.munieru.app` と Enforce HTTPS を維持します。初回公開後に動作を確認し、環境の許可ブランチから `gh-pages` を外します。
+
+再公開する場合は Actions → GitHub Pages に公開 → Run workflow で `main` を選択します。公開内容を戻す場合は、原因の変更を取り消す PR を作成し、検査後に `main` にマージします。切り替え直後に配信自体が失敗した場合は、従来の `gh-pages` ブランチを許可し、Pages の Source を Deploy from a branch、ブランチを `gh-pages`、フォルダーを `/ (root)` に戻します。
 
 ## テスト
 
@@ -116,7 +128,7 @@ Nuxt 移行前の参考値は macOS、Node.js 26.6.0、ヘッドレス Chrome 15
 
 - [app/](app) にページと Vue コンポーネント、[nuxt.config.ts](nuxt.config.ts) に静的生成と画面の共通設定があります。
 - 比較機能は単体 HTML と [テンプレート](src/template.html)、[スタイル](src/style.css)、[操作処理](src/app.js) を共有します。最初に24件を表示し、末尾に近づくと24件ずつ追加します。検索と絞り込みは初めから全件が対象です。
-- [public/](public) にファビコンと共有用画像があります。公開前に [src/metadata.mjs](src/metadata.mjs) の配信先と [nuxt.config.ts](nuxt.config.ts) の `noindex` を確認してください。
+- [public/](public) にファビコンと共有用画像があります。正規 URL と共有画像の URL は [src/metadata.mjs](src/metadata.mjs) の `PUBLIC_BASE` を参照します。
 
 ## 情報提供・訂正
 

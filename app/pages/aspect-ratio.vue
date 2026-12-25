@@ -1,8 +1,19 @@
 <script setup lang="ts">
+import { PUBLIC_BASE } from '../../src/metadata.mjs'
 import { mountRatios } from '../../generated/shared.mjs'
 import ratios from '../../generated/ratios.html?raw'
 
-useHead({ title: 'アスペクト比を図で比較｜えいすく' })
+const title = 'アスペクト比を図で比較｜えいすく'
+const url = new URL('aspect-ratio/', PUBLIC_BASE).href
+useHead({
+  title,
+  link: [{ rel: 'canonical', href: url }],
+  meta: [
+    { property: 'og:url', content: url },
+    { property: 'og:title', content: title },
+    { name: 'twitter:title', content: title },
+  ],
+})
 const selectedFilm = useState<string>('selected-film')
 const applyFilm = useState<string>('apply-film')
 const screenRatio = useState('screen-ratio', () => '2.39')
