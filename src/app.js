@@ -213,7 +213,7 @@ const definitions = {
   7: ['正面のスクリーンを幅 × 高さの順にメートルで表示しています。左右の投影面は含みません。', [
     ['幅 × 高さ', '例えば 16.0×8.6 は幅16.0 m、高さ8.6 mです。作品によって実際に映像が出る範囲は変わります。']
   ]],
-  [sideTypeIndex]: ['側面の素材と投影機による、えいすく独自の分類です。', [
+  [sideTypeIndex]: ['側面の素材と投影機による、スクエラ独自の分類です。', [
     ['旧型', '左右の壁面に映像を投影する従来の方式です。'],
     ['新型', '左右にも正面と同様のスクリーン素材を使い、側面用の投影機も改良した方式です。'],
     ['未確認', '仕様が公表されていないか、資料によって判定が分かれています。']
@@ -1015,7 +1015,7 @@ function openReport (cell, cells, index, isCorrection) {
   const excerpt = status.length > 35 ? status.slice(0, 34) + '…' : status
   const isPartial = isCorrection && isIncomplete(index, value)
   const correctionField = isPartial ? '追加・訂正内容' : '訂正内容'
-  const draft = (isCorrection ? '@munieru_jp えいすくの掲載内容について\n' + place + '\n' + topic + '（掲載中）：' + excerpt + '\n' + correctionField : '@munieru_jp えいすくへの情報提供\n' + place + '\n' + prompt) + '：\n確認時期・参考URL：'
+  const draft = (isCorrection ? '@munieru_jp スクエラの掲載内容について\n' + place + '\n' + topic + '（掲載中）：' + excerpt + '\n' + correctionField : '@munieru_jp スクエラへの情報提供\n' + place + '\n' + prompt) + '：\n確認時期・参考URL：'
   activeCell = cell
   const reportTitle = isCorrection ? '掲載内容の訂正を知らせる' : '情報提供'
   $('reportTitle').textContent = isPartial ? '情報の追加・訂正' : reportTitle

@@ -99,6 +99,8 @@ test('単体 HTML と CSV を劇場データと照合する', t => {
   const preview = read('screenx.html').toString()
   const license = readFileSync(nodePath.join(import.meta.dirname, '../LICENSE'), 'utf8').trim()
   assert.ok(preview.includes(license))
+  assert.match(preview, /<title>スクエラ｜.*PLF.*<\/title>/)
+  assert.match(preview, /<meta property="og:site_name" content="スクエラ">/)
   const entries = loadTheaters(nodePath.join(import.meta.dirname, '../data/theaters'))
   const screens = parseCsv(read('screens.csv').toString())
   assert.deepEqual(screens, entries.map(item => item.row))
@@ -111,7 +113,7 @@ test('公開用 ZIP を展開するとフォルダー構成と内容が一致す
   const dir = mkdtempSync(nodePath.join(tmpdir(), 'eisuku-site-'))
   t.after(() => rmSync(dir, { recursive: true, force: true }))
   mkdirSync(nodePath.join(dir, '_nuxt'))
-  writeFileSync(nodePath.join(dir, 'index.html'), '<title>えいすく</title>')
+  writeFileSync(nodePath.join(dir, 'index.html'), '<title>スクエラ</title>')
   writeFileSync(nodePath.join(dir, '_nuxt', 'app.js'), 'const ok = true')
   const zip = packageSite(dir)
   const end = zip.length - 22

@@ -3,7 +3,7 @@
   "private": true,
   "license": "MIT",
   "type": "module",
-  "description": "えいすく 〜映画館のスクリーン比べてみた〜",
+  "description": "スクエラ 〜映画館のスクリーン比べてみた〜",
   "repository": "github:munierujp/eisuku",
   "engines": {
     "node": "26.x",

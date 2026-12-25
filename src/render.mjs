@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { host } from './data.mjs'
-import { icons, PUBLIC_BASE, tags } from './metadata.mjs'
+import { icons, PUBLIC_BASE, shareImage, tags, title } from './metadata.mjs'
 
 const mapIcon = readFileSync(new URL('map.svg', import.meta.url), 'utf8').trim()
 export const seatIcon = readFileSync(new URL('seat.svg', import.meta.url), 'utf8').trim()
@@ -120,14 +120,14 @@ export function standalonePage (page, asset) {
   const marker = '<!--SITE_METADATA-->'
   assert.equal(page.split(marker).length, 2)
   assert.ok(PUBLIC_BASE.endsWith('/') && host(PUBLIC_BASE))
-  const image = 'eisuku-ogp.png'
-  const pic = asset(image)
+  const pic = asset(shareImage)
   assert.equal(pic.readUInt32BE(16), 1200)
   assert.equal(pic.readUInt32BE(20), 630)
   const head = Object.entries(tags).map(([key, value]) => {
     const attr = key.startsWith('og:') ? 'property' : 'name'
     return `<meta ${attr}="${key}" content="${escapeHtml(value)}">`
   })
+  head.unshift(`<title>${escapeHtml(title)}</title>`)
   for (const [rel, mime, sizes, name] of icons) {
     const href = `data:${mime};base64,${asset(name).toString('base64')}`
     head.push(`<link rel="${rel}" type="${mime}" sizes="${sizes}" href="${href}">`)
