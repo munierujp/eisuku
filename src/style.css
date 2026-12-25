@@ -239,9 +239,9 @@ tbody td:nth-child(n+12):nth-child(-n+27){text-align:center}
 #proof-box{color:inherit;background:white;width:min(460px,94vw);max-height:85dvh;padding:20px;border:1px solid #c1ced8;border-radius:14px;box-shadow:0 14px 54px #0003;overflow-wrap:anywhere}
 #proof-box::backdrop{background:#08121d80}
 #proof-box h3{font-size:14px;margin:14px 0 5px}
-#proof-box #proof-date{font-size:13px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
-#proof-date time{white-space:nowrap;font-variant-numeric:tabular-nums}
-#proof-date small{font-size:12px;flex-basis:100%;color:inherit;opacity:.8}
+#proof-box .field-date{font-size:13px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+.field-date time{white-space:nowrap;font-variant-numeric:tabular-nums}
+.field-date small{font-size:12px;flex-basis:100%;color:inherit;opacity:.8}
 #proof-box #proof-report{display:inline-flex;gap:5px;align-items:center;padding:6px 8px;min-height:34px;font-size:13px;font-weight:650;color:#215c95;border:1px solid #bdd5ee;background:#eaf4ff}
 #proof-box #proof-report:is(:hover,:focus-visible){outline:1px solid currentcolor}
 :root[data-theme="dark"] #proof-box #proof-report{background:#202e3d;color:#b6d6ff;border-color:#415b77}
