@@ -46,7 +46,7 @@ THEME_JS</script>
 <aside id="contribute" aria-labelledby="requestTitle" hidden>
 <div class="request-bar">
 <h2 id="requestTitle"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 8h5l10-5v16L8 14H3a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1ZM8 8v6m-4 0 2 7h4l-2-7m13-5q2 2 0 4"/></svg>情報提供募集中</h2>
-<p>スクリーンの比率・寸法、側面の形状・角度、4Dの演出、音響などの情報をお寄せください。</p>
+<p>スクリーンの比率・寸法、側面の方式・角度、4Dの演出、音響などの情報をお寄せください。</p>
 <div class="request-actions">
 <a id="request-post" href="https://x.com/intent/post?text=%40munieru_jp%20えいすくへの情報提供%0A劇場名・スクリーン番号%EF%BC%9A%0A項目・内容%EF%BC%9A%0A参考URL・確認時期など%EF%BC%9A" target="_blank" rel="noopener noreferrer" aria-label="Xで情報提供（新しいタブで公開投稿の作成画面を開く）">Xで情報提供 <span aria-hidden="true">↗</span></a>
 </div></div>
@@ -143,7 +143,7 @@ THEME_JS</script>
 <div id="quick-filters" hidden><div id="field-filters"></div><div id="fx-filters" hidden></div></div>
 <div id="chips"></div>
 <button id="unknown-ratio" hidden type="button" aria-controls="grid"></button>
-<div id="grid" data-mode="base" role="region" aria-label="スクリーン一覧" tabindex="0"><table><thead><tr><th>グループ</th><th>劇場</th><th>都道府県</th><th>スクリーン</th><th>上映方式</th><th>座席数</th><th>正面スクリーン比率</th><th>正面スクリーンサイズ</th><th>側面スクリーン方式</th><th>側面スクリーン形状</th><th>側面スクリーン角度</th>FXHEAD<th>音響</th><th>映像方式</th><th>備考</th></tr></thead><tbody>ROWSHERE</tbody></table><div id="cards"></div><div id="empty" hidden>該当するスクリーンがありません。条件を変更してください。</div></div>
+<div id="grid" data-mode="base" role="region" aria-label="スクリーン一覧" tabindex="0"><table><thead><tr><th>グループ</th><th>劇場</th><th>都道府県</th><th>スクリーン</th><th>上映方式</th><th>座席数</th><th>正面スクリーン比率</th><th>正面スクリーンサイズ</th><th>側面スクリーン方式</th><th>側面スクリーン角度</th>FXHEAD<th>音響</th><th>映像方式</th><th>備考</th></tr></thead><tbody>ROWSHERE</tbody></table><div id="cards"></div><div id="empty" hidden>該当するスクリーンがありません。条件を変更してください。</div></div>
 </main>
 <section id="panel" tabindex="-1" role="dialog" aria-labelledby="title" hidden>
 <h2 id="title">絞り込み</h2><div id="film-choices" hidden>
@@ -207,9 +207,9 @@ FORMAT_TOTALS
 <p>「ScreenX」ではScreenXとULTRA 4DXの側面スクリーンを比較できます。正面の画型は公式寸法を優先し、判別できない場合は比較資料や鑑賞記を参照します。</p>
 <h4>新型と旧型</h4>
 <p>箕面で発表された素材と投影機の改良を新型の基準にしています。所沢と横浜ブルク13は資料によって判定が分かれるため「未確認」です。</p>
-<h4>形状と角度</h4>
-<p>形状は、側面の投影面を真横から見たときの輪郭です。角度は、劇場を上から見たときに正面と側面のスクリーンが客席側につくる角度の目安です。約90°なら「直角」、客席後方に向かって左右の間隔が広がる場合は「鈍角」、狭まる場合は「鋭角」としています。</p>
-<p>いずれも座席図や場内写真、鑑賞記をもとにした当サイト独自の分類です。写真の遠近感だけで角度は決めず、判別できない場合は「未確認」としています。</p>
+<h4>設置角度</h4>
+<p>劇場を上から見たときに正面と側面のスクリーンが客席側につくる角度の目安です。約90°なら「直角」、客席後方に向かって左右の間隔が広がる場合は「鈍角」、狭まる場合は「鋭角」としています。</p>
+<p>座席図や場内写真、鑑賞記をもとにした当サイト独自の分類です。写真の遠近感だけで角度は決めず、判別できない場合は「未確認」としています。</p>
 </div>
 <h3>4Dの演出と対応状況</h3><div class="help-body">
 <p>「4D」では4DX・ULTRA 4DX・MX4Dを比較できます。</p>
@@ -285,6 +285,12 @@ FORMAT_TOTALS
 <div id="seat-access" hidden></div>
 <p id="proofContext"></p>
 <section id="proofMain"><h3 id="proofHeading">出典</h3><div class="refs" id="proofLinks"></div></section>
+<section id="proof-shape" hidden>
+<h3 id="shape-title"></h3>
+<p id="shape-description"></p>
+<p class="field-date" id="shape-date"></p>
+<div class="refs" id="shape-links"></div>
+</section>
 <details id="proofMore"><summary>この劇場のその他の公式資料</summary><div class="refs" id="moreLinks"></div></details>
 </dialog>
 <script type="application/json" id="groupIcons">GROUP_ICON_DATA</script>

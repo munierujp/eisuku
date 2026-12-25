@@ -3,6 +3,16 @@ const check = (condition, message) => {
   if (!condition) throw new Error(message)
 }
 
+const checkProof = (row, columns) => {
+  row.cells[columns.indexOf('側面スクリーン方式')].querySelector('.proof').click()
+  check(!get('#proof-shape').hidden && get('#shape-links a') && get('#shape-date time'), '側面の方式に形状の調査資料を補足')
+  get('#proof-close').click()
+  row.cells[6].querySelector('.proof').click()
+  check(get('#proof-shape').hidden, '別の項目には側面の形状を表示しない')
+  check(get('#proof-box').open && get('#proofLinks a') && get('#proof-date time'), '出典と日付')
+  get('#proof-close').click()
+}
+
 const checkCounts = () => {
   const total = get('#count')
   const coverage = get('#guide #coverage')
@@ -68,7 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
     get('button[data-view="imax"]').click()
     check(hasColumn('映像方式'), 'IMAXの映像方式')
     get('button[data-view="sx"]').click()
-    check(hasColumn('側面スクリーン形状') && hasColumn('側面スクリーン角度'), '側面の形状と角度')
+    check(hasColumn('側面スクリーン方式') && hasColumn('側面スクリーン角度') && !columns.includes('側面スクリーン形状'), '側面の比較項目は方式と角度のみ')
     query.value = 'USシネマつくば'
     query.dispatchEvent(new Event('input', { bubbles: true }))
     const rows = document.querySelectorAll('tbody tr:not([hidden])')
@@ -76,9 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
     check(get('#count').textContent === '1館・1スクリーン', '劇場検索後の件数')
     const room = rows[0].cells[3].querySelector('.screen-link')
     check(room.querySelector('.room-name').textContent === 'ADMIX' && room.textContent === room.title, '施設案内の表示名と読み上げ用の説明')
-    rows[0].cells[6].querySelector('.proof').click()
-    check(get('#proof-box').open && get('#proofLinks a') && get('#proof-date time'), '出典と日付')
-    get('#proof-close').click()
+    checkProof(rows[0], columns)
     rows[0].cells[5].querySelector('.proof').click()
     get('#proof-report').click()
     check(get('#report-box').open && get('#report-status').textContent.includes('座席数'), '開き直した項目への情報提供')
@@ -86,6 +94,8 @@ document.addEventListener('DOMContentLoaded', () => {
     get('#proof-close').click()
     layout('cards')
     check(document.querySelectorAll('#cards article').length === 1 && get('#cards').textContent.includes('ADMIX'), 'カードへの切り替え')
+    check(get('#cards').querySelectorAll('.card-side').length === 2, '側面のカード項目は2つ')
+    check(!get('#field-filters').textContent.includes('側面スクリーン形状'), 'フィルターから形状を除外')
     check(get('#cards .compat-value').textContent.endsWith('%'), 'カードに作品との相性をパーセントで表示')
     get('#help-button').click()
     check(get('#guide').open && get('#guide').textContent.includes('最終確認日'), 'ヘルプの本文')

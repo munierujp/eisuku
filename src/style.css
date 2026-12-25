@@ -109,13 +109,13 @@ header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
 #fx-filters{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 #fx-filters[hidden]{display:none}
 
-#grid:is([data-mode="base"],[data-mode="fx"],[data-mode="dolby"],[data-mode="imax"]) tr>:nth-child(n+9):nth-child(-n+11),
-#grid:is([data-mode="base"],[data-mode="sx"],[data-mode="dolby"],[data-mode="imax"]) tr>:nth-child(n+12):nth-last-child(n+4),
+#grid:is([data-mode="base"],[data-mode="fx"],[data-mode="dolby"],[data-mode="imax"]) tr>:nth-child(n+9):nth-child(-n+10),
+#grid:is([data-mode="base"],[data-mode="sx"],[data-mode="dolby"],[data-mode="imax"]) tr>:nth-child(n+11):nth-last-child(n+4),
 #grid[data-mode="fx"] tr>:nth-child(8){display:none}
 #grid[data-mode="fx"][data-family="mx"] tr>[data-excluded]{display:none}
 #grid[data-mode="fx"]:is([data-family="mx"],[data-family="cj"]) #cards .card-field.format-excluded{display:none}
-#grid[data-mode="fx"] tr>:nth-child(21){border-left:2px solid var(--rule)}
-#grid tr>:nth-child(n+12):nth-last-child(n+4){text-align:center;padding-inline:7px}
+#grid[data-mode="fx"] tr>:nth-last-child(6){border-left:2px solid var(--rule)}
+#grid tr>:nth-child(n+11):nth-last-child(n+4){text-align:center;padding-inline:7px}
 #grid th:nth-child(2){left:0;z-index:3}
 
 #grid:is([data-mode="base"],[data-mode="sx"],[data-mode="fx"]) tr>:nth-last-child(2),
@@ -213,7 +213,7 @@ span.pref-badge{
 #seat-access{margin:6px 0 12px;padding:8px 12px;border-radius:8px;background:#f1f6f9}
 :root[data-theme="dark"] #seat-access{background:#343434;color:#e6e6e6}
 i.status.symbol{background:transparent;font-size:16px;line-height:1.25;padding:2px 0}
-tbody td:nth-child(n+12):nth-last-child(n+4){text-align:center}
+tbody td:nth-child(n+11):nth-last-child(n+4){text-align:center}
 #grid td:nth-child(2){position:sticky;left:0;background:white;z-index:1}
 
 @media print{#views,#fx-filters{display:none}#grid td:nth-child(2){position:static;background:white!important}}
@@ -388,7 +388,7 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 
 @media print{#compat-info{break-after:avoid}#compare-list{display:none}.compat-item{break-inside:avoid}}
 #grid th:has(.hint-key){padding-block:5px;padding-right:3px}
-#grid th:nth-child(n+12):nth-last-child(n+4){padding-inline:4px}
+#grid th:nth-child(n+11):nth-last-child(n+4){padding-inline:4px}
 .side-diagram svg{width:42px;height:25px;flex:none;color:#657481}
 :root[data-theme="dark"] .side-diagram svg{color:#c0c8d0}
 #theme svg{width:19px;height:19px;fill:none;stroke:currentcolor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
@@ -542,7 +542,7 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 #grid .hint-key svg{display:block;width:17px;height:17px}
 #grid .hint-key:is(:hover,:focus-visible){background:#8197b142;outline:1px solid currentcolor;outline-offset:-2px}
 #grid th .head-term{display:inline-block;vertical-align:middle;white-space:nowrap}
-#grid td:nth-child(10),#grid td:nth-child(11){text-align:left}
+#grid td:nth-child(10){text-align:left}
 #grid[data-mode="fx"] td:nth-child(2){width:14%}
 #grid[data-mode="imax"] td:last-child{min-width:110px}
 #grid[data-mode="dolby"] td:last-child{min-width:138px;width:13%}
@@ -560,7 +560,7 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 #cards a.card-field:hover,#cards a.card-field:focus-visible{background:var(--hover)}
 #cards .compat-item.exact b{margin-left:4px}
 :root #grid th .hint-key{margin-left:1px;background:transparent;color:inherit}
-#grid th:nth-child(n+9):nth-child(-n+11){white-space:nowrap;min-width:8.5em;line-height:1.35}
+#grid th:nth-child(n+9):nth-child(-n+10){white-space:nowrap;min-width:8.5em;line-height:1.35}
 #grid th .head-term .prefix{display:block;font-size:.88em;font-weight:500;opacity:.84}
 #panel .side-diagram svg{width:36px;height:22px}
 #cards .card-side:has(.side-diagram){flex-wrap:wrap}
@@ -659,7 +659,7 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 #grid th.filterable .column-filter{scroll-margin-inline-start:150px}
 #grid tr>:first-child{padding-inline:3px;text-align:center;width:84px;min-width:84px;max-width:84px}
 #grid th:first-child .column-filter{font-size:12px;padding-inline:4px;gap:3px}
-#grid th:nth-child(n+12):nth-last-child(n+4) .column-filter{justify-content:center;gap:4px}
+#grid th:nth-child(n+11):nth-last-child(n+4) .column-filter{justify-content:center;gap:4px}
 #grid th.filterable:nth-child(-n+2) .column-filter{scroll-margin-inline-start:0}
 :root[data-theme="dark"] #grid th .column-filter:not(.is-filtered){background:transparent}
 :root[data-theme="dark"] #grid th .column-filter:not(.is-filtered):is(:hover,:focus-visible,[aria-expanded="true"]){background:#ffffff1b}

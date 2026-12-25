@@ -25,7 +25,7 @@ const labels = {
   notes: '備考',
 }
 const allHeaders = ['グループ', '劇場', '都道府県', ...Object.values(labels)]
-export const headers = allHeaders.filter(name => !commonEffects.has(name))
+export const headers = allHeaders.filter(name => name !== labels.sideShape && !commonEffects.has(name))
 export const csvColumns = ['都道府県', '劇場', '公式サイト', 'グループ', 'スクリーン', '上映方式', '座席数',
   '座席表URL', '座席表出典', ...allHeaders.slice(6)]
 const dateFields = {
@@ -158,7 +158,11 @@ function screenSources (theater, screen) {
  * @param {object} entry - 表示列の番号と掲載値、出典・日付の登録先
  */
 function addEvidence (entry) {
-  const { meta, index, fact, register, stamps, stamp } = entry
+  const { meta, key, index, fact, register, stamps, stamp } = entry
+  if (key === 'sideShape') {
+    meta.shape = { value: fact.value, description: fact.description, citations: fact.sources.map(id => register(id)), stamp }
+    return
+  }
   if (index === -1) {
     // 比較表に出さない演出も出典を検証する。
     for (const id of fact.sources)register(id)
@@ -200,7 +204,7 @@ function collectFacts (screen, row, meta, register) {
     const [kind, dateLabel] = dateFields[dateKey]
     const iso = fact[dateKey]
     row[label] = String(fact.value)
-    addEvidence({ meta, index, fact, register, stamps, stamp: [kind, iso] })
+    addEvidence({ meta, key, index, fact, register, stamps, stamp: [kind, iso] })
     dates.push({
       劇場: row.劇場,
       スクリーン: screen.name.value,

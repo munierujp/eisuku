@@ -90,7 +90,7 @@ export function renderRow (row, meta, stamps, headers) {
   assert.ok(formats.has(row.上映方式), `未登録の上映方式です ${key}`)
   for (const [, url] of meta.refs) host(url)
   const attrs = { refs: meta.refs, dates: JSON.stringify(stamps) }
-  for (const name of ['common', 'citations', 'conflicts', 'descriptions', 'schedule', 'cinefav']) {
+  for (const name of ['common', 'citations', 'conflicts', 'descriptions', 'shape', 'schedule', 'cinefav']) {
     if (!Object.hasOwn(meta, name)) continue
     if (name === 'schedule' || name === 'cinefav') host(meta[name])
     attrs[name] = meta[name]
