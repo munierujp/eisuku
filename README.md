@@ -1,6 +1,16 @@
-# えいすく 〜映画館のスクリーン比べてみた〜
+[![build](https://github.com/munierujp/eisuku/actions/workflows/build.yml/badge.svg)](https://github.com/munierujp/eisuku/actions/workflows/build.yml)
+[![test](https://github.com/munierujp/eisuku/actions/workflows/test.yml/badge.svg)](https://github.com/munierujp/eisuku/actions/workflows/test.yml)
+[![test-e2e](https://github.com/munierujp/eisuku/actions/workflows/test-e2e.yml/badge.svg)](https://github.com/munierujp/eisuku/actions/workflows/test-e2e.yml)
+[![typecheck](https://github.com/munierujp/eisuku/actions/workflows/typecheck.yml/badge.svg)](https://github.com/munierujp/eisuku/actions/workflows/typecheck.yml)
+[![eslint](https://github.com/munierujp/eisuku/actions/workflows/eslint.yml/badge.svg)](https://github.com/munierujp/eisuku/actions/workflows/eslint.yml)
+[![secretlint](https://github.com/munierujp/eisuku/actions/workflows/secretlint.yml/badge.svg)](https://github.com/munierujp/eisuku/actions/workflows/secretlint.yml)
+[![stylelint](https://github.com/munierujp/eisuku/actions/workflows/stylelint.yml/badge.svg)](https://github.com/munierujp/eisuku/actions/workflows/stylelint.yml)
+[![markuplint](https://github.com/munierujp/eisuku/actions/workflows/markuplint.yml/badge.svg)](https://github.com/munierujp/eisuku/actions/workflows/markuplint.yml)
+[![lockfile-lint](https://github.com/munierujp/eisuku/actions/workflows/lockfile-lint.yml/badge.svg)](https://github.com/munierujp/eisuku/actions/workflows/lockfile-lint.yml)
+[![actionlint](https://github.com/munierujp/eisuku/actions/workflows/actionlint.yml/badge.svg)](https://github.com/munierujp/eisuku/actions/workflows/actionlint.yml)
+[![lighthouse](https://github.com/munierujp/eisuku/actions/workflows/lighthouse.yml/badge.svg)](https://github.com/munierujp/eisuku/actions/workflows/lighthouse.yml)
 
-[![build-and-test](https://github.com/munierujp/eisuku/actions/workflows/build-and-test.yml/badge.svg)](https://github.com/munierujp/eisuku/actions/workflows/build-and-test.yml)
+# えいすく 〜映画館のスクリーン比べてみた〜
 
 全国の映画館をスクリーン単位で比較できる静的サイトです。ScreenX、4DX、ULTRA 4DX、MX4D、Dolby Cinema、Dolby Vision+Atmos、IMAXを掲載しています。
 
@@ -58,7 +68,11 @@ npm ci
 npm run check
 ```
 
-`check` はロックファイル、秘密情報、JavaScript、CSS、ビルド後の HTML、設定ファイルの型、単体テスト、ブラウザーテストを順番に確認します。GitHub Actions の [build-and-test](.github/workflows/build-and-test.yml) ではリンターと型検査を[ツール別のワークフロー](.github/workflows)に分けて並列に実行します。actionlint とビルド・テストを含むすべての必須ジョブが成功した場合に、`check` が成功します。
+`check` はロックファイル、秘密情報、JavaScript、CSS、ビルド後の HTML、設定ファイルの型、単体テスト、ブラウザーテストを順番に確認します。
+
+PR では [check](.github/workflows/check.yml) が、7つの検査と[ビルド](.github/workflows/build.yml)、[単体テスト](.github/workflows/test.yml)、[E2E テスト](.github/workflows/test-e2e.yml)を並列に実行します。全10ジョブが成功すると、必須チェック `check` が成功します。
+
+`main` への反映後は各ワークフローが直接実行され、ページ先頭のバッジに結果が表示されます。各ワークフローは個別に手動実行できます。
 
 必要な検査だけを実行する場合は、`npm ci` の後に次のコマンドから選べます。
 

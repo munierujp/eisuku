@@ -1,6 +1,8 @@
 name: lockfile-lint
 
 on:
+  push:
+    branches: [main]
   workflow_call: {}
   workflow_dispatch: {}
 
