@@ -14,19 +14,35 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # main の必須ステータスチェックと同じ名前を維持する。
-  check:
+  actionlint:
+    uses: ./.github/workflows/actionlint.yml
+
+  lockfile-lint:
+    uses: ./.github/workflows/lockfile-lint.yml
+
+  secretlint:
+    uses: ./.github/workflows/secretlint.yml
+
+  eslint:
+    uses: ./.github/workflows/eslint.yml
+
+  stylelint:
+    uses: ./.github/workflows/stylelint.yml
+
+  markuplint:
+    uses: ./.github/workflows/markuplint.yml
+
+  typecheck:
+    uses: ./.github/workflows/typecheck.yml
+
+  test:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Run actionlint
-        uses: docker://rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
-        with:
-          args: -color
       - name: Setup Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -34,21 +50,21 @@ jobs:
           package-manager-cache: false
       - name: Show Node.js, npm and Chrome versions
         run: node --version && npm --version && google-chrome --version
-      - name: Install dependencies
-        run: npm ci
-      - name: Run lockfile-lint
-        run: npm run lint:lockfile
-      - name: Run Secretlint
-        run: npm run lint:secrets
-      - name: Run ESLint
-        run: npm run lint:eslint
-      - name: Run Stylelint
-        run: npm run lint:css
-      - name: Build site and run Markuplint
-        run: npm run lint:html
-      - name: Typecheck ESLint configuration
-        run: npm run typecheck
+      - name: Build site
+        run: npm run build
       - name: Run unit tests
         run: npm test
       - name: Run Chrome end-to-end tests
         run: npm run test:e2e
+
+  # main の必須チェック。失敗・キャンセル・スキップを成功として扱わない。
+  check:
+    if: ${{ always() }}
+    needs: [actionlint, lockfile-lint, secretlint, eslint, stylelint, markuplint, typecheck, test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify all required jobs
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: jq -e 'all(.[]; .result == "success")' <<< "$RESULTS"

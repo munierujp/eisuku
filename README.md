@@ -58,7 +58,7 @@ npm ci
 npm run check
 ```
 
-`check` はロックファイル、秘密情報、JavaScript、CSS、ビルド後の HTML、設定ファイルの型、単体テスト、ブラウザーテストを順番に確認します。GitHub Actions の [build-and-test](.github/workflows/build-and-test.yml) ではこれらを個別のステップに分け、actionlint でワークフローも検査します。必須チェック名は `check` です。
+`check` はロックファイル、秘密情報、JavaScript、CSS、ビルド後の HTML、設定ファイルの型、単体テスト、ブラウザーテストを順番に確認します。GitHub Actions の [build-and-test](.github/workflows/build-and-test.yml) ではリンターと型検査を[ツール別のワークフロー](.github/workflows)に分けて並列に実行します。actionlint とビルド・テストを含むすべての必須ジョブが成功した場合に、`check` が成功します。
 
 必要な検査だけを実行する場合は、`npm ci` の後に次のコマンドから選べます。
 
@@ -81,14 +81,16 @@ npm run test:e2e
 npm run lighthouse
 ```
 
-[計測スクリプト](checks/lighthouse.mjs) がビルド後の `build/site/` をローカル専用の空きポートで一時配信します。スマホと PC で別々に Chrome を起動し、終了時にサーバーを閉じます。`build/lighthouse-mobile.html` と `build/lighthouse-desktop.html` をブラウザーで開いてください。レポートは Git の管理対象外です。
+[Lighthouse CI の設定](.lighthouserc.json) で `build/site/` を一時配信し、モバイルと PC を順に計測します。結果は `build/lighthouse-mobile/report.html` と `build/lighthouse-desktop/report.html` をブラウザーで開いて確認できます。
 
-初回の参考値は macOS、Node.js 26.6.0、ヘッドレス Chrome 159、Lighthouse 13.9.0 のローカル計測です。実行環境によって変動するため、合格点は設けていません。
+[GitHub Actions の lighthouse](.github/workflows/lighthouse.yml) では端末別に計測します。レポートは実行結果の Artifacts から取得できます。スコアは環境により変動するためマージ条件には含めていません。
+
+初回の参考値は macOS、Node.js 26.6.0、ヘッドレス Chrome 159、Lighthouse CI 0.16.1（Lighthouse 13.6.0）のローカル計測です。
 
 | 条件 | パフォーマンス | アクセシビリティ | ベストプラクティス | SEO |
 | --- | ---: | ---: | ---: | ---: |
-| モバイル | 52 | 100 | 100 | 100 |
-| デスクトップ | 81 | 100 | 100 | 100 |
+| モバイル | 61 | 100 | 100 | 100 |
+| デスクトップ | 98 | 100 | 100 | 100 |
 
 ## 掲載内容を更新する
 

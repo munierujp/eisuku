@@ -26,3 +26,6 @@ node_modules/
 # Generated site and local files
 /build/
 .DS_Store
+
+# Lighthouse CI temporary reports
+/.lighthouseci/
