@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
-import { join } from 'node:path'
+import nodePath from 'node:path'
 import { host } from './data.mjs'
 import { formats } from './render.mjs'
 
@@ -32,39 +32,39 @@ const screenKeys = ['facility', 'seatMap', 'schedule', 'cinefav', 'references', 
   ...Object.keys(labels).filter(k => !effects.includes(k))]
 
 function checkKeys (object, allowed) {
-  assert(object && typeof object === 'object' && !Array.isArray(object), 'オブジェクトを指定してください')
-  for (const key of Object.keys(object)) assert(allowed.includes(key), `項目名が不正です ${key}`)
+  assert.ok(object && typeof object === 'object' && !Array.isArray(object), 'オブジェクトを指定してください')
+  for (const key of Object.keys(object)) assert.ok(allowed.includes(key), `項目名が不正です ${key}`)
 }
 
 function validateFact (key, fact) {
   const label = labels[key]
   checkKeys(fact, ['value', 'sources', 'method', 'description', 'conflicting', ...Object.keys(dateFields)])
-  if (key === 'seats') assert(Number.isSafeInteger(fact.value) && fact.value > 0, '座席数は正の整数で指定してください')
-  else assert(typeof fact.value === 'string' && fact.value.trim() && fact.value !== '-', `${label} の値が不正です`)
-  assert(typeof fact.method === 'string' && fact.method.trim(), `${label} の記録の種類がありません`)
-  assert(Array.isArray(fact.sources) && (fact.sources.length || fact.value === '未確認'), `${label} の出典がありません`)
+  if (key === 'seats') assert.ok(Number.isSafeInteger(fact.value) && fact.value > 0, '座席数は正の整数で指定してください')
+  else assert.ok(typeof fact.value === 'string' && fact.value.trim() && fact.value !== '-', `${label} の値が不正です`)
+  assert.ok(typeof fact.method === 'string' && fact.method.trim(), `${label} の記録の種類がありません`)
+  assert.ok(Array.isArray(fact.sources) && (fact.sources.length || fact.value === '未確認'), `${label} の出典がありません`)
   if (fact.conflicting !== undefined) {
-    assert(fact.conflicting === true && fact.value === '未確認' && fact.sources.length >= 2, `${label} の資料相違の指定が不正です`)
+    assert.ok(fact.conflicting === true && fact.value === '未確認' && fact.sources.length >= 2, `${label} の資料相違の指定が不正です`)
   }
-  if (fact.description !== undefined) assert(typeof fact.description === 'string' && fact.description.trim(), label)
-  if (effects.includes(key)) assert(['あり', 'なし', '未確認', '共通', '休止情報'].includes(fact.value), `${label} の演出が不正です`)
+  if (fact.description !== undefined) assert.ok(typeof fact.description === 'string' && fact.description.trim(), label)
+  if (effects.includes(key)) assert.ok(['あり', 'なし', '未確認', '共通', '休止情報'].includes(fact.value), `${label} の演出が不正です`)
   if (side.has(key)) {
     const allowed = { sideType: ['旧型', '新型'], sideShape: ['長方形', '台形', '下辺に傾斜'], sideAngle: ['平行', '外開き'] }
-    assert(fact.value === '未確認' || allowed[key].includes(fact.value), label + ' の値が不正です')
+    assert.ok(fact.value === '未確認' || allowed[key].includes(fact.value), label + ' の値が不正です')
   }
-  if (key === 'ratio') assert(/^(シネスコ|ビスタ（FLAT）|未確認|[1-9]\d*(?:\.\d+)?:1)$/.test(fact.value), '正面スクリーン比率が不正です')
+  if (key === 'ratio') assert.ok(/^(シネスコ|ビスタ（FLAT）|未確認|[1-9]\d*(?:\.\d+)?:1)$/.test(fact.value), '正面スクリーン比率が不正です')
   else if (key === 'size') {
     const dimension = String.raw`\d+(?:\.\d+)?(?:〜\d+(?:\.\d+)?|以上)?`
-    assert(fact.value === '未確認' || new RegExp(`^約?${dimension}×${dimension}$`).test(fact.value), 'サイズは幅×高さで指定してください')
+    assert.ok(fact.value === '未確認' || new RegExp(`^約?${dimension}×${dimension}$`).test(fact.value), 'サイズは幅×高さで指定してください')
   }
   const keys = Object.keys(dateFields).filter(k => Object.hasOwn(fact, k))
   assert.equal(keys.length, 1, `${label} の日付は1つだけ指定してください`)
   const dateKey = keys[0]
   const iso = fact[dateKey]
   const date = new Date(iso)
-  assert(/^\d{4}-\d\d-\d\d$/.test(iso) && Number.isFinite(date.getTime()) &&
+  assert.ok(/^\d{4}-\d\d-\d\d$/.test(iso) && Number.isFinite(date.getTime()) &&
     date.toISOString().slice(0, 10) === iso, `${label} の日付が不正です ${iso}`)
-  assert(dateKey !== 'checkedAt' || !unresolved.has(fact.value), `${label} には調査日か掲載記録日を指定してください`)
+  assert.ok(dateKey !== 'checkedAt' || !unresolved.has(fact.value), `${label} には調査日か掲載記録日を指定してください`)
   return dateKey
 }
 
@@ -75,13 +75,19 @@ function applies (key, format) {
   return true
 }
 
+/**
+ * スクリーンの掲載内容、出典、確認日を検証し、一覧用にまとめる。
+ * @param {object} theater - 劇場のJSONデータ
+ * @param {object} screen - 劇場内のスクリーン1件
+ * @returns {object} 掲載行、出典情報、日付情報
+ */
 export function screenRecord (theater, screen) {
   checkKeys(screen, screenKeys)
   checkKeys(screen.effects ?? {}, effects)
   const format = screen.format?.value
-  assert(formats.has(format), `上映方式が不正です ${format}`)
-  if (format === 'MX4D') assert(Array.isArray(screen.excludedSources) && screen.excludedSources.length > 0, 'MX4Dの非対応演出の出典がありません')
-  else assert(!Object.hasOwn(screen, 'excludedSources'), 'excludedSources はMX4D専用です')
+  assert.ok(formats.has(format), `上映方式が不正です ${format}`)
+  if (format === 'MX4D') assert.ok(Array.isArray(screen.excludedSources) && screen.excludedSources.length > 0, 'MX4Dの非対応演出の出典がありません')
+  else assert.ok(!Object.hasOwn(screen, 'excludedSources'), 'excludedSources はMX4D専用です')
   const row = {
     都道府県: theater.prefecture,
     劇場: theater.name,
@@ -99,7 +105,7 @@ function screenSources (theater, screen) {
   const refs = []
   const indices = new Map()
   function register (id) {
-    assert(typeof id === 'string' && Object.hasOwn(theater.sources, id), `未定義の出典です ${id}`)
+    assert.ok(typeof id === 'string' && Object.hasOwn(theater.sources, id), `未定義の出典です ${id}`)
     if (!indices.has(id)) {
       const item = theater.sources[id]
       refs.push(typeof item === 'string' ? [id, item] : [item.label, item.url])
@@ -108,7 +114,7 @@ function screenSources (theater, screen) {
     return indices.get(id)
   }
   // スクリーン共通の参考資料と、個別項目だけの出典を区別する。
-  assert(Array.isArray(screen.references), 'references に共通の参考資料を指定してください')
+  assert.ok(Array.isArray(screen.references), 'references に共通の参考資料を指定してください')
   for (const id of screen.references) register(id)
   const meta = { facility: screen.facility, eiga: theater.eiga, refs, common: refs.length, citations: {} }
   for (const key of ['schedule', 'cinefav']) if (Object.hasOwn(screen, key)) meta[key] = screen[key]
@@ -133,12 +139,12 @@ function collectFacts (screen, row, meta, register) {
     const fact = effects.includes(key) ? screen.effects?.[key] : screen[key]
     const index = headers.indexOf(label)
     if (!applies(key, format) || (key === 'notes' && (fact === undefined || fact === null))) {
-      assert(fact === undefined || (key === 'notes' && fact === null), `${format} に対象外の項目があります ${label}`)
+      assert.ok(fact === undefined || (key === 'notes' && fact === null), `${format} に対象外の項目があります ${label}`)
       row[label] = fact === null ? '—' : '-'
       if (format === 'MX4D' && mxExcluded.has(key)) meta.citations[index] = screen.excludedSources.map(id => register(id))
       continue
     }
-    assert(fact, `${label} がありません`)
+    assert.ok(fact, `${label} がありません`)
     const dateKey = validateFact(key, fact)
     const [kind, dateLabel] = dateFields[dateKey]
     const iso = fact[dateKey]
@@ -164,15 +170,20 @@ function collectFacts (screen, row, meta, register) {
 
 function validateSources (theater) {
   for (const [name, ref] of Object.entries(theater.sources)) {
-    assert(name.trim(), '出典名が空です')
+    assert.ok(name.trim(), '出典名が空です')
     if (typeof ref !== 'string') {
       checkKeys(ref, ['label', 'url'])
-      assert(ref.label?.trim(), '資料名が空です')
+      assert.ok(ref.label?.trim(), '資料名が空です')
     }
     host(typeof ref === 'string' ? ref : ref.url)
   }
 }
 
+/**
+ * 都道府県ごとの劇場ファイルを検証し、表示順に並べる。
+ * @param {string} root - 劇場ファイルのルートディレクトリ
+ * @returns {object[]} スクリーンごとの掲載データ
+ */
 export function loadTheaters (root) {
   const records = []
   const names = new Set()
@@ -180,23 +191,23 @@ export function loadTheaters (root) {
   const paths = readdirSync(root, { recursive: true }).filter(p => p.endsWith('.json'))
   for (const path of paths) {
     try {
-      const theater = JSON.parse(readFileSync(join(root, path), 'utf8'))
+      const theater = JSON.parse(readFileSync(nodePath.join(root, path), 'utf8'))
       checkKeys(theater, ['$schema', 'name', 'prefecture', 'group', 'url', 'eiga', 'sources', 'screens'])
       assert.equal(theater.$schema, '../../theater.schema.json', 'スキーマの参照先が不正です')
       const id = path.split(/[\\/]/).at(-1).slice(0, -5)
-      assert(!ids.has(id) && /^[a-z0-9-]+$/.test(id), `重複または不正な劇場ID ${id}`)
+      assert.ok(!ids.has(id) && /^[a-z0-9-]+$/.test(id), `重複または不正な劇場ID ${id}`)
       ids.add(id)
-      assert(!names.has(theater.name) && theater.name?.trim(), '劇場名が重複または空です')
+      assert.ok(!names.has(theater.name) && theater.name?.trim(), '劇場名が重複または空です')
       names.add(theater.name)
-      assert(theater.prefecture?.trim() && theater.group?.trim(), '都道府県またはグループが空です')
+      assert.ok(theater.prefecture?.trim() && theater.group?.trim(), '都道府県またはグループが空です')
       host(theater.url)
       host(theater.eiga)
       validateSources(theater)
-      assert(Array.isArray(theater.screens) && theater.screens.length > 0, 'スクリーンがありません')
+      assert.ok(Array.isArray(theater.screens) && theater.screens.length > 0, 'スクリーンがありません')
       const rooms = new Set()
       for (const screen of theater.screens) {
         const entry = screenRecord(theater, screen)
-        assert(!rooms.has(entry.row.スクリーン), `スクリーンが重複しています ${entry.row.スクリーン}`)
+        assert.ok(!rooms.has(entry.row.スクリーン), `スクリーンが重複しています ${entry.row.スクリーン}`)
         rooms.add(entry.row.スクリーン)
         records.push({ ...entry, region: path.slice(0, 2) })
       }

@@ -1,6 +1,10 @@
 import { crc32, deflateRawSync } from 'node:zlib'
 
-// 公開用の小さなファイル一式を ZIP32 にまとめる。更新日時は再現性のため固定する。
+/**
+ * 更新日時を固定し、再現可能なZIP32アーカイブを作成する。
+ * @param {Map<string, Buffer>} files - ファイル名と内容の対応
+ * @returns {Buffer} 公開用ZIP
+ */
 export function siteZip (files) {
   const entries = []
   const directory = []

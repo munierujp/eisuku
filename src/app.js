@@ -4,10 +4,10 @@ const screenPanel = (cls, start, width, content) =>
 const ratioBox = (a, b, color) => '<rect x="' + (14 - a / 2) + '" y="' + (11 - b / 2) + '" width="' + a + '" height="' + b + '" rx=".8" fill="' + color + '"/>'
 function unusedArea (screen, film) { return 1 - Math.min(film / screen, screen / film) }
 function ratioPercent (x) { return (x * 100).toFixed(1).replace(/\.0$/, '') + '%' }
-(() => {
+{
   const el = id => document.getElementById(id)
   const film = el('filmRatio'); const screen = el('screenRatio')
-  const ratios = [[4 / 3, '4:3'], [1.43, '1.43:1　IMAX GT'], [1.66, '1.66:1'], [16 / 9, '16:9'], [1.85, '1.85:1　ビスタ（FLAT）'], [1.9, '1.90:1　IMAX'], [2, '2:1'], [2.08, '2.08:1'], [2.1, '2.10:1'], [2.12, '2.12:1'], [2.13, '2.13:1'], [2.2, '2.20:1'], [2.35, '2.35:1'], [2.39, '2.39:1　シネスコ'], [2.4, '2.40:1'], [2.59, '2.59:1']]
+  const ratios = [[4 / 3, '4:3'], [1.43, '1.43:1\u{3000}IMAX GT'], [1.66, '1.66:1'], [16 / 9, '16:9'], [1.85, '1.85:1\u{3000}ビスタ（FLAT）'], [1.9, '1.90:1\u{3000}IMAX'], [2, '2:1'], [2.08, '2.08:1'], [2.1, '2.10:1'], [2.12, '2.12:1'], [2.13, '2.13:1'], [2.2, '2.20:1'], [2.35, '2.35:1'], [2.39, '2.39:1\u{3000}シネスコ'], [2.4, '2.40:1'], [2.59, '2.59:1']]
   for (const [v, name] of ratios) {
     film.add(new Option(name, v))
     screen.add(new Option(name, v))
@@ -71,8 +71,10 @@ function ratioPercent (x) { return (x * 100).toFixed(1).replace(/\.0$/, '') + '%
     </div><div class="sxLabels"><span>左側面</span><span>正面スクリーン</span><span>右側面</span></div>`
     }
   }
-  film.onchange = screen.onchange = draw; draw()
-})()
+  film.addEventListener('change', draw)
+  screen.addEventListener('change', draw)
+  draw()
+}
 
 const $ = id => document.getElementById(id); const panel = $('panel'); const find = $('find'); const q = $('q')
 const norm = x => x.normalize('NFKC').replaceAll('✅', 'あり').replaceAll('❌', 'なし').toLowerCase().trim()
@@ -168,7 +170,7 @@ function hintKey (i) {
   const b = document.createElement('button'); b.type = 'button'; b.className = 'hintKey'
   b.setAttribute('aria-label', headers[i] + 'の説明'); b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-controls', 'glossary')
   b.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8.3"/><path d="M7.4 7.7a2.63 2.63 0 1 1 4.1 2.25C10.4 10.7 10 11 10 12"/><circle cx="10" cy="14.65" r=".65" fill="currentColor"/></svg>'
-  b.onclick = () => openDefinition(i); return b
+  b.addEventListener('click', () => openDefinition(i)); return b
 }
 function diagramSvg (i, name, d, isCompact = false) {
   const isPlan = i === 10
@@ -183,7 +185,7 @@ function diagramSvg (i, name, d, isCompact = false) {
 function openDefinition (i) {
   hideTip(); closePanel(false)
   const [lead, items, foot] = definitions[i]
-  $('glossTitle').textContent = (isEffect(i) ? '4D演出　' : '') + headers[i]
+  $('glossTitle').textContent = (isEffect(i) ? '4D演出\u{3000}' : '') + headers[i]
   const html = items.map(([name, desc, d]) => {
     const diagram = d ? diagramSvg(i, name, d) : ''
     return '<div class="def' + (d ? ' illustrated' : '') + '"><dt>' + diagram + '<span>' + name + '</span></dt><dd>' + desc + '</dd></div>'
@@ -192,14 +194,14 @@ function openDefinition (i) {
   glossary.showModal(); glossary.scrollTop = 0
 }
 const coverage = $('coverage')
-$('coverageButton').onclick = () => {
+$('coverageButton').addEventListener('click', () => {
   closePanel(false); hideTip(); coverage.showModal(); coverage.scrollTop = 0
-}
+})
 const helpDialog = $('guide')
-$('helpButton').onclick = () => {
+$('helpButton').addEventListener('click', () => {
   closePanel(false); hideTip()
   helpDialog.showModal(); helpDialog.scrollTop = 0
-}
+})
 for (const dialog of [glossary, coverage, helpDialog]) {
   if (!('closedBy' in dialog)) {
     dialog.addEventListener('click', e => {
@@ -208,7 +210,7 @@ for (const dialog of [glossary, coverage, helpDialog]) {
   }
 }
 function brief (i, v) {
-  if (isEffect(i)) return headers[i] + '　' + (['あり', 'なし'].includes(v) ? meanings[v] + '。' : meanings[v] || v) + ' ' + effects[headers[i]]
+  if (isEffect(i)) return headers[i] + '\u{3000}' + (['あり', 'なし'].includes(v) ? meanings[v] + '。' : meanings[v] || v) + ' ' + effects[headers[i]]
   if (v === '未確認') return headers[i] + 'は未確認です。吹き出しから調査内容の確認や情報提供ができます。'
   if (i === audioIndex && v === 'SAION -SR EDITION-') return '109シネマズプレミアム新宿の音響システムです。'
   const def = definitions[i][1].find(([label]) => label === v || label.split('・').includes(v))
@@ -231,8 +233,8 @@ function describe (btn, i, v) {
   }
   btn.dataset.brief = tips.get(msg).id; btn.setAttribute('aria-describedby', btn.dataset.brief)
 }
-let pointing = null; let delay
-function hideTip () { clearTimeout(delay); tip.hidden = true; pointing = null }
+let pointing; let delay
+function hideTip () { clearTimeout(delay); tip.hidden = true; pointing = undefined }
 function scheduleTip (btn, wait = 300) {
   if (pointing === btn && !tip.hidden) { clearTimeout(delay); return }
   hideTip(); pointing = btn
@@ -252,7 +254,7 @@ viewGrid.addEventListener('pointerover', e => { const b = e.target.closest('[dat
 viewGrid.addEventListener('pointerout', e => { if (e.target.closest('[data-brief]'))leaveTip(e) })
 viewGrid.addEventListener('focusin', e => { if (e.target.matches('[data-brief]:focus-visible'))scheduleTip(e.target) })
 viewGrid.addEventListener('focusout', hideTip)
-tip.onpointerenter = () => clearTimeout(delay); tip.onpointerleave = leaveTip
+tip.addEventListener('pointerenter', () => clearTimeout(delay)); tip.addEventListener('pointerleave', leaveTip)
 document.addEventListener('keydown', e => { if (e.key === 'Escape')hideTip() })
 document.addEventListener('scroll', hideTip, { capture: true }); window.addEventListener('resize', hideTip)
 document.addEventListener('pointerdown', hideTip, { capture: true })
@@ -328,7 +330,7 @@ const chainColors = new Map([
   // ロゴ https://www.furec.jp/_asset2019/img/logo.png
   ['フューレック', [['#4c413c', '#abcd03'], '#4c413c', '#ddcfc8']],
 ])
-const groupIcons = GROUP_ICON_DATA
+const groupIcons = JSON.parse($('groupIcons').textContent)
 const groupInks = new Map([
   ['TOHOシネマズ', 'paper'], ['イオンシネマ', 'paper'], ['フューレック', 'paper'],
   ['HUMAXシネマズ', 'humax'], ['MOVIE ON', 'movie'], ['中日本興業', 'nakanihon'],
@@ -347,9 +349,9 @@ function groupIcon (group) {
 function groupButton (group) {
   const btn = document.createElement('button')
   btn.type = 'button'; btn.className = 'groupButton'; btn.dataset.brief = ''; btn.dataset.group = group
-  btn.setAttribute('aria-label', 'グループ名を表示　' + group)
+  btn.setAttribute('aria-label', 'グループ名を表示\u{3000}' + group)
   btn.append(groupIcon(group))
-  btn.onclick = () => scheduleTip(btn, 0)
+  btn.addEventListener('click', () => scheduleTip(btn, 0))
   return btn
 }
 function groupBadge (group) {
@@ -439,7 +441,7 @@ const rows = Array.from(document.querySelectorAll('tbody tr'), el => {
   return { el, cells, text, screenId }
 })
 const proof = $('proofBox')
-$('proofClose').onclick = () => proof.close()
+$('proofClose').addEventListener('click', () => proof.close())
 proof.addEventListener('click', e => {
   const r = proof.getBoundingClientRect()
   if (e.target === proof && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom))proof.close()
@@ -595,13 +597,13 @@ function sourceInfo ([label, href]) {
   else if (label === '音響' && kind === '劇場公式')topic = '施設案内・音響設備'
   else if (label === '公式演出一覧')topic = '公式演出一覧・劇場ごとの違い'
   else if (label === '公式効果表')topic = '公式効果表・4DXの対応演出'
-  if (label.startsWith('公式導入資料　'))topic = label.replace('公式導入資料　イオンエンターテイメント「4DX」導入発表', '公式導入資料・4DX')
-  if (label.startsWith('公式・音響　'))topic = '施設紹介・音響設備'
-  if (label.startsWith('公式寸法・音響　'))topic = '施設案内・スクリーン寸法と音響'
-  if (label.startsWith('公式寸法　'))topic = '施設案内・スクリーン寸法'
-  if (label.startsWith('公式4DX機能　'))topic = '公式4DX機能・対応演出'
-  if (label.startsWith('座席　'))topic = '座席数・施設案内'
-  if (label.startsWith('共通演出案内　'))topic = '共通演出案内・4DX'
+  if (label.startsWith('公式導入資料\u{3000}'))topic = label.replace('公式導入資料\u{3000}イオンエンターテイメント「4DX」導入発表', '公式導入資料・4DX')
+  if (label.startsWith('公式・音響\u{3000}'))topic = '施設紹介・音響設備'
+  if (label.startsWith('公式寸法・音響\u{3000}'))topic = '施設案内・スクリーン寸法と音響'
+  if (label.startsWith('公式寸法\u{3000}'))topic = '施設案内・スクリーン寸法'
+  if (label.startsWith('公式4DX機能\u{3000}'))topic = '公式4DX機能・対応演出'
+  if (label.startsWith('座席\u{3000}'))topic = '座席数・施設案内'
+  if (label.startsWith('共通演出案内\u{3000}'))topic = '共通演出案内・4DX'
   if (label === '座席' && host === 'funtadelei4dx.exblog.jp')topic = '座席・4DX設備の比較'
   if (path.endsWith('.pdf') && !topic.includes('PDF'))topic += '（PDF）'
   return { label, href, host, path, kind, publisher, topic }
@@ -655,21 +657,22 @@ function showProof (r, i) {
   const room = r.cells[3]; const place = r.cells[venueIndex] + ' ／ ' + (/^\d+$/.test(room) ? 'スクリーン' + room : room)
   const cell = r.el.cells[i]
   const isMissing = v === '未確認'
-  const partial = !isMissing && isIncomplete(i, v)
-  const correctionLabel = partial ? '情報を追加・訂正する' : '訂正を知らせる'
+  const isPartial = !isMissing && isIncomplete(i, v)
+  const correctionLabel = isPartial ? '情報を追加・訂正する' : '訂正を知らせる'
   $('proofReportText').textContent = isMissing ? '情報を提供する' : correctionLabel
+  // eslint-disable-next-line unicorn/prefer-add-event-listener -- 開くたびに対象セルが変わるので以前の処理を置き換える。
   $('proofReport').onclick = () => openReport(cell, r.cells, i, !isMissing)
   $('proofPlace').textContent = place
-  $('proofTitle').textContent = col + '　' + v + (i === 7 && v.includes('×') ? ' m' : '')
+  $('proofTitle').textContent = col + '\u{3000}' + v + (i === 7 && v.includes('×') ? ' m' : '')
   showFieldDate(r, i)
   showSeatAccess(r, i)
-  let context = i === 3 ? '座席数　' + r.cells[5] : ''
+  let context = i === 3 ? '座席数\u{3000}' + r.cells[5] : ''
   if (i === 6 && r.cells[7].includes('×')) {
-    context = '正面スクリーンサイズ　' + r.cells[7] + ' m'
+    context = '正面スクリーンサイズ\u{3000}' + r.cells[7] + ' m'
     if (['4DX', 'MX4D'].includes(r.cells[4]) && !r.cells[notesIndex].includes('館内写真'))context += '。掲載寸法の幅と高さから比率を計算しています。'
   }
   if (i === 6 && r.cells[venueIndex].includes('かほく'))context += '。寸法は劇場公式、シネスコの分類は全国比較に基づきます。'
-  if (i === 7)context = '正面スクリーン比率　' + r.cells[6]
+  if (i === 7)context = '正面スクリーン比率\u{3000}' + r.cells[6]
   if (i === videoIndex)context = brief(videoIndex, v)
   if (r.cells[4] === 'IMAX') {
     if (i === 5 && r.cells[venueIndex].includes('ららぽーと安城'))context = '定員260人から車いすスペース2台分を除いています。'
@@ -687,14 +690,14 @@ function showProof (r, i) {
   else if (isSeatEffect(i)) {
     const desc = seatEffects[headers[i]][r.cells[4] === 'MX4D' ? 2 : 1]
     const stateText = ({ なし: 'この館では非対応との報告があります。', 未確認: 'この館の対応を確認できませんでした。', 共通: meanings['共通'] })[v] ?? 'この館での対応を示す資料があります。実際の演出は作品や上映回によって異なります。'
-    context = r.cells[4] + 'の演出　' + desc + ' ' + stateText
+    context = r.cells[4] + 'の演出\u{3000}' + desc + ' ' + stateText
   } else if (r.cells[4] === 'MX4D' && isEffect(i))context = mxNames[headers[i]] + '。' + effects[headers[i]] + ' 実際に使われる演出は作品や設備の状態で変わります。'
   else if (v === '未確認')context = 'この項目は確認できていません。以下はスクリーン全体の参考資料です。'
   const conflicts = JSON.parse(r.el.dataset.conflicts || '[]')
   const conflict = conflicts.includes(i)
   if (conflict)context = '資料によって判定が分かれています。'
   if (i === 4 && r.cells[4] === visionFormat)context = 'Dolby Cinemaでは劇場の設計にもドルビーの仕様があります。Dolby Vision+Atmosでは劇場側が設計したシアターに両技術を導入します。'
-  if (i !== notesIndex && !isSeatEffect(i) && !Object.hasOwn(cell.dataset, 'excluded') && (r.cells[4] !== 'IMAX' || [3, 5].includes(i)) && !(i === 4 && r.cells[4] === visionFormat) && r.cells[notesIndex] !== '—' && r.cells[notesIndex] !== '-')context += (context ? '　' : '') + r.cells[notesIndex]
+  if (i !== notesIndex && !isSeatEffect(i) && !Object.hasOwn(cell.dataset, 'excluded') && (r.cells[4] !== 'IMAX' || [3, 5].includes(i)) && !(i === 4 && r.cells[4] === visionFormat) && r.cells[notesIndex] !== '—' && r.cells[notesIndex] !== '-')context += (context ? '\u{3000}' : '') + r.cells[notesIndex]
   $('proofContext').textContent = context
   const description = JSON.parse(r.el.dataset.descriptions || '{}')[i]
   if (description)$('proofContext').textContent = description
@@ -750,7 +753,7 @@ for (const r of rows) {
     b.setAttribute('aria-label', r.cells[venueIndex] + '（' + r.cells[3] + '）' + headers[i] + 'の' + info + (pending ? '・情報提供' : ''))
     if (value.dataset.brief)b.setAttribute('aria-describedby', value.dataset.brief)
     b.append((pending ? requestIcon : sourceIcon).cloneNode(true))
-    b.onclick = () => showProof(r, i)
+    b.addEventListener('click', () => showProof(r, i))
     fact.append(value, b); cell.append(fact)
   }
 }
@@ -785,8 +788,8 @@ function updateReport () {
   reportPost.removeAttribute('aria-disabled')
 }
 reportDraft.addEventListener('input', updateReport)
-$('reportClose').onclick = () => reportBox.close()
-$('reportCopy').onclick = async () => {
+$('reportClose').addEventListener('click', () => reportBox.close())
+$('reportCopy').addEventListener('click', async () => {
   const cell = activeCell; const text = reportDraft.value
   if (!text.trim()) { reportDraft.focus(); return }
   try {
@@ -797,10 +800,10 @@ $('reportCopy').onclick = async () => {
     reportDraft.select()
     $('reportFeedback').textContent = '選択した投稿文を端末のコピー機能でコピーしてください。'
   }
-}
+})
 function reportDetails (cells, index) {
   const room = /^\d+$/.test(cells[3]) ? 'スクリーン' + cells[3] : cells[3]
-  const place = cells[venueIndex] + '　' + room + (room === cells[4] ? '' : '（' + cells[4] + '）')
+  const place = cells[venueIndex] + '\u{3000}' + room + (room === cells[4] ? '' : '（' + cells[4] + '）')
   const field = index === 5 ? '座席数' : document.querySelector('thead tr').cells[index].textContent
   const topic = isEffect(index) ? cells[4] + 'の演出「' + field + '」' : field
   return { place, topic }
@@ -815,15 +818,15 @@ function openReport (cell, cells, index, correction) {
   else if (index === 7 && value.includes('×')) status += ' m'
   const prompt = index === 7 ? '正面スクリーンサイズ（幅×高さ、m）' : topic
   const excerpt = status.length > 35 ? status.slice(0, 34) + '…' : status
-  const partial = correction && isIncomplete(index, value)
-  const correctionField = partial ? '追加・訂正内容' : '訂正内容'
+  const isPartial = correction && isIncomplete(index, value)
+  const correctionField = isPartial ? '追加・訂正内容' : '訂正内容'
   const draft = (correction ? '@munieru_jp えいすくの掲載内容について\n' + place + '\n' + topic + '（掲載中）：' + excerpt + '\n' + correctionField : '@munieru_jp えいすくへの情報提供\n' + place + '\n' + prompt) + '：\n確認時期・参考URL：'
   activeCell = cell
   const reportTitle = correction ? '掲載内容の訂正を知らせる' : '情報提供'
-  $('reportTitle').textContent = partial ? '情報の追加・訂正' : reportTitle
+  $('reportTitle').textContent = isPartial ? '情報の追加・訂正' : reportTitle
   $('reportPlace').textContent = place
   $('reportStatus').textContent = topic + ' ／ ' + status
-  $('reportHelp').textContent = (correction && !partial ? '正しい内容と、分かれば確認時期や参考URLをご記入ください。' : '分かる範囲で内容や確認時期、参考URLをご記入ください。') + 'Xの投稿画面で公開するまでは投稿されません。'
+  $('reportHelp').textContent = (correction && !isPartial ? '正しい内容と、分かれば確認時期や参考URLをご記入ください。' : '分かる範囲で内容や確認時期、参考URLをご記入ください。') + 'Xの投稿画面で公開するまでは投稿されません。'
   reportDraft.value = draftByCell.get(cell) ?? draft
   updateReport()
   reportBox.showModal(); reportBox.scrollTop = 0
@@ -833,7 +836,7 @@ function openReport (cell, cells, index, correction) {
 const compactScreen = matchMedia('(max-width: 700px)')
 let savedLayout
 try { savedLayout = localStorage.getItem('screenx-layout') } catch {}
-if (!['table', 'cards'].includes(savedLayout))savedLayout = null
+if (!['table', 'cards'].includes(savedLayout))savedLayout = undefined
 function makeCard (r) {
   const card = document.createElement('article')
   function part (parent, tag, className, text) {
@@ -860,7 +863,7 @@ function makeCard (r) {
     const value = part(item, 'span', 'cardValue'); const fact = cell.querySelector('.fact')
     if (fact) {
       const copy = fact.cloneNode(true)
-      copy.querySelector('.proof').onclick = () => showProof(r, i)
+      copy.querySelector('.proof').addEventListener('click', () => showProof(r, i))
       if (i === 7 && r.cells[i].includes('×'))copy.querySelector('.cellValue').textContent = r.cells[i] + ' m'
       value.append(copy)
     } else {
@@ -883,8 +886,9 @@ function makeCard (r) {
   for (const link of roomLinks)room.append(link.cloneNode(true))
   field(meta, 5, '座席数')
   field(card, 6, '正面スクリーン比率')
-  const compat = part(card, 'div', 'compat')
-  compat.innerHTML = r.el.cells[6].querySelector('.compat')?.innerHTML || ''
+  const compat = r.el.cells[6].querySelector('.compat')
+  if (compat) card.append(compat.cloneNode(true))
+  else part(card, 'div', 'compat')
   field(card, 7, '正面スクリーンサイズ')
   if (r.cells[8] !== '-') for (const i of [8, 9, 10])field(card, i, headers[i], 'cardSide')
   field(card, audioIndex, '音響')
@@ -926,16 +930,16 @@ function applyLayout (isInitial = false) {
   else $('cards').replaceChildren()
 }
 for (const b of document.querySelectorAll('#layoutSwitch button')) {
-  b.onclick = () => {
+  b.addEventListener('click', () => {
     savedLayout = b.dataset.layout
     try { localStorage.setItem('screenx-layout', savedLayout) } catch {}
     applyLayout()
-  }
+  })
 }
 compactScreen.addEventListener('change', () => { if (!savedLayout)applyLayout() })
 const state = new Map(); const buttons = new Map(); const options = new Map()
-let current = null; let draft; let panelOptions; let initialDraft
-function button (text, run) { const b = document.createElement('button'); b.textContent = text; b.onclick = run; return b }
+let current; let draft; let panelOptions; let initialDraft
+function button (text, run) { const b = document.createElement('button'); b.textContent = text; b.addEventListener('click', run); return b }
 function choices (r, i) { return i === audioIndex ? r.cells[i].split('／') : [r.cells[i]] }
 function inMode (r) {
   const mode = viewGrid.dataset.mode; const format = r.cells[4]
@@ -949,14 +953,14 @@ function match (r, exclude) {
   return inMode(r) ? r.text.includes(norm(q.value)) && fields.every(([i]) => i === exclude || !state.has(i) || choices(r, i).some(v => state.get(i).has(v))) : false
 }
 const unknownRatio = $('unknownRatio')
-unknownRatio.onclick = () => {
+unknownRatio.addEventListener('click', () => {
   const values = new Set(state.get(6))
   if (values.has('未確認'))values.delete('未確認'); else values.add('未確認')
   if (values.size === options.get(6).length)state.delete(6)
   else state.set(6, values)
   update()
   if (unknownRatio.hidden)($('quickFilters').hidden ? headerButtons : buttons).get(6).focus()
-}
+})
 function updateEffectColumns () {
   const selected = state.get(4)
   const mx = !selected || selected.has('MX4D')
@@ -998,7 +1002,7 @@ function update () {
     const vals = [...set]
     const extra = vals.length > 3 ? ' ほか' + (vals.length - 3) + '件' : ''
     const msg = vals.length > 0 ? vals.slice(0, 3).map(v => effectLabel(i, v)).join('、') + extra : '選択なし'
-    const chip = button(name + '　' + msg + ' ×', () => { state.delete(i); update() }); chip.title = vals.join('、') + ' ／ 条件を解除'; $('chips').append(chip)
+    const chip = button(name + '\u{3000}' + msg + ' ×', () => { state.delete(i); update() }); chip.title = vals.join('、') + ' ／ 条件を解除'; $('chips').append(chip)
   }
 }
 function filterOptions (i) {
@@ -1009,12 +1013,12 @@ function filterOptions (i) {
   return options.get(i).filter(v => available.has(v) || state.get(i)?.has(v))
 }
 const vista = 'ビスタ（FLAT）'; const scopeLabel = 'シネスコ'
-let filmShape = null
+let filmShape
 function screenRatio (v) {
   if (v === vista) return 1.85
   if (v === scopeLabel) return 2.39
   const parts = v.split(':').map(Number)
-  return parts.length === 2 && parts.every(x => Number.isFinite(x) && x > 0) ? parts[0] / parts[1] : null
+  return parts.length === 2 && parts.every(x => Number.isFinite(x) && x > 0) ? parts[0] / parts[1] : undefined
 }
 
 function ratioFigures (value) {
@@ -1049,8 +1053,8 @@ function projectionIcon (f, s, fill) {
   const iw = fill ? Math.max(w, h * f) : Math.min(w, h * f)
   const ih = iw / f
   const scale = Math.min(1, 26 / iw, 20 / ih)
-  const full = ratioBox(w, h, fill ? 'var(--fitBar)' : '#0d1924')
-  const film = ratioBox(iw, ih, fill ? 'var(--fitClip)' : 'var(--fitBar)')
+  const full = ratioBox(w, h, fill ? 'var(--fit-bar)' : '#0d1924')
+  const film = ratioBox(iw, ih, fill ? 'var(--fit-clip)' : 'var(--fit-bar)')
   return '<svg viewBox="0 0 28 22" aria-hidden="true"><g transform="translate(14 11) scale(' + scale + ') translate(-14 -11)">' + (fill ? film + full : full + film) + '</g></svg>'
 }
 function projectionStats (screen, film) {
@@ -1103,14 +1107,14 @@ function updateCompatibility () {
   syncCards()
   viewGrid.scrollTop = 0
 }
-compareFilm.onchange = () => {
+compareFilm.addEventListener('change', () => {
   if (compareFilm.value) {
     $('filmRatio').value = compareFilm.value
-    $('filmRatio').onchange()
+    $('filmRatio').dispatchEvent(new Event('change'))
   }
   updateCompatibility()
-}
-closestFirst.onchange = updateCompatibility
+})
+closestFirst.addEventListener('change', updateCompatibility)
 $('filmRatio').addEventListener('change', () => {
   if (!compareFilm.value || compareFilm.value === $('filmRatio').value) {
     return
@@ -1119,12 +1123,12 @@ $('filmRatio').addEventListener('change', () => {
   compareFilm.value = $('filmRatio').value
   updateCompatibility()
 })
-$('compareList').onclick = () => {
+$('compareList').addEventListener('click', () => {
   compareFilm.value = $('filmRatio').value
   updateCompatibility()
   compareFilm.focus({ preventScroll: true })
   $('resultBar').scrollIntoView({ block: 'start' })
-}
+})
 // 一括選択の候補はビスタ（1.85）とシネスコ（2.39）の2種類。
 function fitsFilm (v, shape) {
   const ratio = screenRatio(v)
@@ -1144,7 +1148,7 @@ function pickFilm (shape) {
   $('ratioHelp').textContent = (shape < 2 ? 'ビスタ作品（1.85:1）' : 'シネスコ作品（2.39:1）') + 'の上映を想定。' + (panelOptions.some(v => v.includes(':')) ? '中間の比率は作品全体を映したときに余白が少ないほうに含めます。' : '') + '選択を調整して「適用」を押してください。'
   render(); $('list').scrollTop = 0; position()
 }
-for (const b of $('filmChoices').querySelectorAll('button'))b.onclick = () => pickFilm(Number(b.dataset.shape))
+for (const b of $('filmChoices').querySelectorAll('button'))b.addEventListener('click', () => pickFilm(Number(b.dataset.shape)))
 function visible () { return panelOptions.filter(x => norm(x).includes(norm(find.value))) }
 function summary () { $('selected').textContent = draft.size + ' / ' + panelOptions.length + ' 選択' }
 function render () {
@@ -1159,7 +1163,7 @@ function render () {
   }
   for (const v of visible()) {
     const l = document.createElement('label'); const box = document.createElement('input'); const num = document.createElement('span')
-    box.type = 'checkbox'; box.checked = draft.has(v); box.onchange = () => { if (box.checked) { draft.add(v) } else { draft.delete(v) } summary() }
+    box.type = 'checkbox'; box.checked = draft.has(v); box.addEventListener('change', () => { if (box.checked) { draft.add(v) } else { draft.delete(v) } summary() })
     num.textContent = (counts.get(v)?.size || 0) + 'スクリーン'; l.append(box, statusLabel(current, v), num)
     if (current === 6 && ratioNote(v)) { const desc = document.createElement('small'); desc.textContent = ratioNote(v); l.append(desc) }
     list.append(l)
@@ -1168,7 +1172,7 @@ function render () {
   $('all').textContent = find.value ? '検索結果を全選択' : '全選択'; $('clear').textContent = find.value ? '検索結果をクリア' : 'クリア'; summary()
 }
 const headerButtons = new Map()
-let panelTrigger = null; let panelAbove = null
+let panelTrigger; let panelAbove
 const funnelIcon = '<svg class="funnel" width="17" height="17" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><path d="M2.4 4h15.2L12 10.6v4.7l-4 1.9v-6.6Z"/></svg>'
 function addFilters (i, name) {
   const toolbar = button(name, () => openPanel(i, name, toolbar))
@@ -1191,14 +1195,14 @@ function addFilters (i, name) {
   }
 }
 function closePanel (shouldRestore = true) {
-  if (current === null) return
+  if (current === undefined) return
   const trigger = panelTrigger
   trigger.setAttribute('aria-expanded', 'false')
-  panel.hidden = true; current = null; panelTrigger = null; panelAbove = null
+  panel.hidden = true; current = undefined; panelTrigger = undefined; panelAbove = undefined
   if (shouldRestore)trigger.focus({ preventScroll: true })
 }
 function position () {
-  if (current === null) return
+  if (current === undefined) return
   const viewport = window.visualViewport; const top = viewport?.offsetTop || 0; const left = viewport?.offsetLeft || 0
   const width = viewport?.width || document.documentElement.clientWidth; const height = viewport?.height || innerHeight
   const r = panelTrigger.getBoundingClientRect()
@@ -1207,7 +1211,7 @@ function position () {
   panel.style.maxHeight = ''
   const maxHeight = Math.min(Number(getComputedStyle(panel).maxHeight.replace(/px$/, '')) || height, height - pad * 2)
   const below = top + height - r.bottom - gap - pad; const above = r.top - top - pad - gap
-  if (panelAbove === null || (panelAbove ? above : below) < Math.min(260, panel.offsetHeight)) {
+  if (panelAbove === undefined || (panelAbove ? above : below) < Math.min(260, panel.offsetHeight)) {
     panelAbove = below < Math.min(maxHeight, panel.offsetHeight) && above > below
   }
   const up = panelAbove
@@ -1226,7 +1230,7 @@ function openPanel (i, name, trigger = buttons.get(i)) {
   current = i; panelTrigger = trigger; trigger.setAttribute('aria-expanded', 'true'); panelOptions = filterOptions(i)
   draft = new Set(panelOptions.filter(v => !state.has(i) || state.get(i).has(v)))
   initialDraft = new Set(draft)
-  filmShape = null
+  filmShape = undefined
   panel.classList.toggle('ratioMenu', i === 6)
   $('filmChoices').hidden = i !== 6
   $('removeFilter').hidden = !state.has(i)
@@ -1244,31 +1248,31 @@ for (const [i, name] of fields) {
   }
   options.set(i, opts); addFilters(i, name)
 }
-$('removeFilter').onclick = () => { state.delete(current); closePanel(); update() }
+$('removeFilter').addEventListener('click', () => { state.delete(current); closePanel(); update() })
 viewGrid.addEventListener('scroll', () => {
-  if (current === null || !panelTrigger.classList.contains('columnFilter')) return
+  if (current === undefined || !panelTrigger.classList.contains('columnFilter')) return
   const r = panelTrigger.getBoundingClientRect(); const box = viewGrid.getBoundingClientRect()
   const start = current > venueIndex ? document.querySelector('thead tr').cells[venueIndex].getBoundingClientRect().right : box.left
   if (r.right <= start || r.left >= box.right)closePanel(false); else position()
 }, { passive: true })
 window.addEventListener('scroll', () => {
-  if (current === null) return
+  if (current === undefined) return
   const r = panelTrigger.getBoundingClientRect()
   if (r.bottom < 0 || r.top > innerHeight)closePanel(false); else position()
 }, { passive: true })
 window.visualViewport?.addEventListener('resize', position)
 window.visualViewport?.addEventListener('scroll', position)
-$('all').onclick = () => { visible().forEach(v => draft.add(v)); render() }
-$('clear').onclick = () => { visible().forEach(v => draft.delete(v)); render() }
-$('apply').onclick = () => {
+$('all').addEventListener('click', () => { visible().forEach(v => draft.add(v)); render() })
+$('clear').addEventListener('click', () => { visible().forEach(v => draft.delete(v)); render() })
+$('apply').addEventListener('click', () => {
   const isChanged = draft.size !== initialDraft.size || [...draft].some(v => !initialDraft.has(v))
   if (isChanged) {
     if (draft.size === panelOptions.length)state.delete(current)
     else state.set(current, draft)
   }
   closePanel(); update()
-}
-$('cancel').onclick = () => closePanel(); $('reset').onclick = () => { closePanel(false); state.clear(); q.value = ''; compareFilm.value = ''; updateCompatibility(); update() }
+})
+$('cancel').addEventListener('click', () => closePanel()); $('reset').addEventListener('click', () => { closePanel(false); state.clear(); q.value = ''; compareFilm.value = ''; updateCompatibility(); update() })
 function setView (mode) {
   closePanel(false); viewGrid.dataset.mode = mode
   $('dolbyHelp').hidden = mode !== 'dolby'
@@ -1284,17 +1288,17 @@ function setView (mode) {
   for (const i of [8, 9, 10])buttons.get(i).hidden = mode !== 'sx'
   viewGrid.scrollLeft = 0; viewGrid.scrollTop = 0; update()
 }
-document.querySelectorAll('[data-view]').forEach(b => { b.onclick = () => setView(b.dataset.view) })
-q.oninput = update; find.oninput = () => { render(); $('list').scrollTop = 0; position() }
+document.querySelectorAll('[data-view]').forEach(b => { b.addEventListener('click', () => setView(b.dataset.view)) })
+q.addEventListener('input', update); find.addEventListener('input', () => { render(); $('list').scrollTop = 0; position() })
 document.addEventListener('keydown', e => {
-  if (current === null || e.key !== 'Escape' || e.isComposing) {
+  if (current === undefined || e.key !== 'Escape' || e.isComposing) {
     return
   }
 
   e.preventDefault(); closePanel()
 })
 panel.addEventListener('focusout', e => {
-  if (current !== null && e.relatedTarget && !panel.contains(e.relatedTarget) && !e.relatedTarget.closest('.filter'))closePanel(false)
+  if (current !== undefined && e.relatedTarget && !panel.contains(e.relatedTarget) && !e.relatedTarget.closest('.filter'))closePanel(false)
 })
 document.addEventListener('click', e => { if (!panel.contains(e.target) && !e.target.closest('.filter'))closePanel(false) })
 window.addEventListener('resize', position); applyLayout(true); setView('base')

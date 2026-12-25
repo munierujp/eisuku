@@ -31,16 +31,16 @@ document.addEventListener('DOMContentLoaded', () => {
     toggle.setAttribute('aria-expanded', 'false')
     if (shouldRestore)toggle.focus({ preventScroll: true })
   }
-  toggle.onclick = () => menu.hidden ? open(items.find(item => item.value === themeState.preference)) : close(true)
-  toggle.onkeydown = e => {
+  toggle.addEventListener('click', () => menu.hidden ? open(items.find(item => item.value === themeState.preference)) : close(true))
+  toggle.addEventListener('keydown', e => {
     if (!(e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
       return
     }
 
     e.preventDefault()
     open(e.key === 'ArrowDown' ? items[0] : items.at(-1))
-  }
-  menu.onkeydown = e => {
+  })
+  menu.addEventListener('keydown', e => {
     const i = items.indexOf(e.target)
     const next = { ArrowDown: (i + 1) % items.length, ArrowUp: (i + items.length - 1) % items.length, Home: 0, End: items.length - 1 }[e.key]
     if (next === undefined) {
@@ -48,15 +48,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     e.preventDefault(); items[next].focus()
-  }
+  })
   for (const item of items) {
-    item.onclick = () => {
+    item.addEventListener('click', () => {
       themeState.preference = item.value
       applyTheme()
       try { localStorage.setItem('screenx-theme', themeState.preference) } catch {}
       sync()
       close(true)
-    }
+    })
   }
   root.addEventListener('keydown', e => {
     if (e.key !== 'Escape' || menu.hidden) {

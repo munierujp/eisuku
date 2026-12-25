@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import nodePath from 'node:path'
 import test from 'node:test'
 import { crc32, inflateRawSync } from 'node:zlib'
 import { loadTheaters, screenRecord, headers } from '../src/theaters.mjs'
@@ -87,15 +87,15 @@ test('非公式の座席表や施設案内を拒否する', () => {
 })
 
 test('公開用 HTML、単体 HTML と ZIP の各ファイルを照合する', t => {
-  const dir = mkdtempSync(join(tmpdir(), 'eisuku-'))
+  const dir = mkdtempSync(nodePath.join(tmpdir(), 'eisuku-'))
   t.after(() => rmSync(dir, { recursive: true, force: true }))
   build(dir)
-  const read = name => readFileSync(join(dir, name))
+  const read = name => readFileSync(nodePath.join(dir, name))
   const site = read('site/index.html').toString()
   const preview = read('screenx.html').toString()
-  const license = readFileSync(join(import.meta.dirname, '../LICENSE'), 'utf8').trim()
-  for (const page of [site, preview]) assert(page.includes(license))
-  const entries = loadTheaters(join(import.meta.dirname, '../data/theaters'))
+  const license = readFileSync(nodePath.join(import.meta.dirname, '../LICENSE'), 'utf8').trim()
+  for (const page of [site, preview]) assert.ok(page.includes(license))
+  const entries = loadTheaters(nodePath.join(import.meta.dirname, '../data/theaters'))
   const screens = parseCsv(read('screens.csv').toString())
   assert.deepEqual(screens, entries.map(item => item.row))
   assert.deepEqual(parseCsv(read('dates.csv').toString()), entries.flatMap(item => item.dates))
@@ -114,13 +114,13 @@ test('公開用 HTML、単体 HTML と ZIP の各ファイルを照合する', t
     assert.equal(zip.readUInt32LE(pos), 0x02014B50)
     const length = zip.readUInt16LE(pos + 28)
     const name = zip.toString('utf8', pos + 46, pos + 46 + length)
-    assert(names.delete(name), name)
+    assert.ok(names.delete(name), name)
     const offset = zip.readUInt32LE(pos + 42)
     assert.equal(zip.readUInt32LE(offset), 0x04034B50)
     const start = offset + 30 + length
     const data = inflateRawSync(zip.subarray(start, start + zip.readUInt32LE(pos + 20)))
     assert.equal(crc32(data), zip.readUInt32LE(pos + 16))
-    assert(data.equals(read('site/' + name)), name)
+    assert.ok(data.equals(read('site/' + name)), name)
     pos += 46 + length
   }
   assert.equal(names.size, 0)

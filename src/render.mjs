@@ -16,11 +16,20 @@ export const formats = new Map([
 
 const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' }
 
+/**
+ * HTMLの本文と引用符付きの属性値に使う特殊文字をエスケープする。
+ * @param {string} text - 表示する文字列
+ * @returns {string} エスケープ済みの文字列
+ */
 export function escapeHtml (text) {
   return text.replaceAll(/[&<>"']/g, c => entities[c])
 }
 
-// 埋め込み JSON の区切りにだけ空白を入れ、既存の HTML と同じ書式を保つ。
+/**
+ * 文字列の中身を保ち、JSONの区切りにだけ空白を入れる。
+ * @param {unknown} value - JSONに変換できる値
+ * @returns {string} HTML用のエスケープ前のJSON
+ */
 export function inlineJson (value) {
   return JSON.stringify(value).replaceAll(/"(?:[^"\\]|\\.)*"|[:,]/g, token =>
     token.length === 1 ? token + ' ' : token)
@@ -50,17 +59,25 @@ function screenLink (row, facility) {
   if (seat) {
     const allowed = new Set([site])
     if (site === 'www.aeoncinema.com') allowed.add('theater.aeoncinema.com')
-    assert(allowed.has(host(seat)) && row.座席表出典 === '劇場公式', `公式座席表を確認してください ${seat}`)
+    assert.ok(allowed.has(host(seat)) && row.座席表出典 === '劇場公式', `公式座席表を確認してください ${seat}`)
     result += link('seatmap', seat, name + 'の座席表を開く（劇場公式・別タブ）', seatIcon)
   }
   return `<span class="roomLinks">${result}</span>`
 }
 
+/**
+ * 施設や出典へのリンクを検証し、スクリーン1件の行を作る。
+ * @param {Record<string, string>} row - 表示する値
+ * @param {object} meta - 参照先と出典
+ * @param {object} stamps - 各セルの日付情報
+ * @param {string[]} headers - 列の順序
+ * @returns {string} 一覧の行のHTML
+ */
 export function renderRow (row, meta, stamps, headers) {
   const key = row.劇場 + ' ' + row.スクリーン
-  assert(/^[1-9]\d*$/.test(row.座席数), `座席数が不正です ${key}`)
+  assert.ok(/^[1-9]\d*$/.test(row.座席数), `座席数が不正です ${key}`)
   assert.equal(host(meta.eiga), 'eiga.com', key)
-  assert(formats.has(row.上映方式), `未登録の上映方式です ${key}`)
+  assert.ok(formats.has(row.上映方式), `未登録の上映方式です ${key}`)
   for (const [, url] of meta.refs) host(url)
   const attrs = { refs: meta.refs, dates: JSON.stringify(stamps) }
   for (const name of ['common', 'citations', 'conflicts', 'descriptions', 'schedule', 'cinefav']) {
@@ -90,11 +107,17 @@ const icons = [
   ['apple-touch-icon', 'image/png', '180x180', 'apple-touch-icon.png'],
 ]
 
+/**
+ * 公開用と単体表示用で画像の参照方法を切り替える。
+ * @param {string} page - データを埋め込んだHTML
+ * @param {(name: string) => Buffer} asset - 素材を読み込む関数
+ * @returns {object} 公開用ファイル一式と単体表示用のHTML
+ */
 export function publishFiles (page, asset) {
-  const title = page.match(/<title>(.*?)<\/title>/)[1]
+  const title = /<title>(.*?)<\/title>/.exec(page)[1]
   const marker = '<!--SITE_METADATA-->'
   assert.equal(page.split(marker).length, 2)
-  assert(PUBLIC_BASE.endsWith('/') && host(PUBLIC_BASE))
+  assert.ok(PUBLIC_BASE.endsWith('/') && host(PUBLIC_BASE))
   const image = 'eisuku-ogp.png'
   const pic = asset('site/' + image)
   assert.equal(pic.readUInt32BE(16), 1200)
@@ -130,7 +153,7 @@ export function publishFiles (page, asset) {
     }
     const result = page.replace(marker, () => head.join('\n'))
     for (const domain of ['www.tripadvisor.jp', 'map.yahoo.co.jp', 'press.moviewalker.jp']) {
-      assert(!result.includes(domain), domain)
+      assert.ok(!result.includes(domain), domain)
     }
     assert.doesNotMatch(result, /\b(?:fetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket)|(?:src|poster|data-src)="https?:\/\/|<link[^>]*rel="(?:preconnect|prefetch|prerender)/i)
     return Buffer.from(result)
