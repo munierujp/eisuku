@@ -1,98 +1,98 @@
 // Each wing pivots around its shared edge with the front screen.
 const screenPanel = (cls, start, width, content) =>
-    `<svg class="${cls}" viewBox="${start} 0 ${width} 200" preserveAspectRatio="none">${content}</svg>`;
-const ratioBox = (a, b, color) => '<rect x="' + (14 - a / 2) + '" y="' + (11 - b / 2) + '" width="' + a + '" height="' + b + '" rx=".8" fill="' + color + '"/>';
-function unusedArea (screen, film) { return 1 - Math.min(film / screen, screen / film); }
-function ratioPercent (x) { return (x * 100).toFixed(1).replace(/\.0$/, '') + '%'; }
+    `<svg class="${cls}" viewBox="${start} 0 ${width} 200" preserveAspectRatio="none">${content}</svg>`
+const ratioBox = (a, b, color) => '<rect x="' + (14 - a / 2) + '" y="' + (11 - b / 2) + '" width="' + a + '" height="' + b + '" rx=".8" fill="' + color + '"/>'
+function unusedArea (screen, film) { return 1 - Math.min(film / screen, screen / film) }
+function ratioPercent (x) { return (x * 100).toFixed(1).replace(/\.0$/, '') + '%' }
 (() => {
-  const el = id => document.getElementById(id);
-  const film = el('filmRatio'); const screen = el('screenRatio');
-  const ratios = [[4 / 3, '4:3'], [1.43, '1.43:1　IMAX GT'], [1.66, '1.66:1'], [16 / 9, '16:9'], [1.85, '1.85:1　ビスタ（FLAT）'], [1.9, '1.90:1　IMAX'], [2, '2:1'], [2.08, '2.08:1'], [2.1, '2.10:1'], [2.12, '2.12:1'], [2.13, '2.13:1'], [2.2, '2.20:1'], [2.35, '2.35:1'], [2.39, '2.39:1　シネスコ'], [2.4, '2.40:1'], [2.59, '2.59:1']];
+  const el = id => document.getElementById(id)
+  const film = el('filmRatio'); const screen = el('screenRatio')
+  const ratios = [[4 / 3, '4:3'], [1.43, '1.43:1　IMAX GT'], [1.66, '1.66:1'], [16 / 9, '16:9'], [1.85, '1.85:1　ビスタ（FLAT）'], [1.9, '1.90:1　IMAX'], [2, '2:1'], [2.08, '2.08:1'], [2.1, '2.10:1'], [2.12, '2.12:1'], [2.13, '2.13:1'], [2.2, '2.20:1'], [2.35, '2.35:1'], [2.39, '2.39:1　シネスコ'], [2.4, '2.40:1'], [2.59, '2.59:1']]
   for (const [v, name] of ratios) {
-    film.add(new Option(name, v));
-    screen.add(new Option(name, v));
+    film.add(new Option(name, v))
+    screen.add(new Option(name, v))
   }
-  film.value = '1.85'; screen.value = '2.39';
-  const original = el('sxOriginal');
+  film.value = '1.85'; screen.value = '2.39'
+  const original = el('sxOriginal')
   function draw () {
-    const f = Number(film.value); const s = Number(screen.value);
-    const pct = ratioPercent;
+    const f = Number(film.value); const s = Number(screen.value)
+    const pct = ratioPercent
     function box (id, w, h) {
-      const style = el(id).style;
-      style.width = w * 100 + '%'; style.height = h * 100 + '%';
+      const style = el(id).style
+      style.width = w * 100 + '%'; style.height = h * 100 + '%'
     }
-    box('originalFilm', Math.min(1, f / 2), Math.min(1, 2 / f));
+    box('originalFilm', Math.min(1, f / 2), Math.min(1, 2 / f))
     // Keep the screen at the same scale in both projections, including overscan.
-    const h = Math.min(1, 2 / Math.max(f, s), f / s); const w = h * s / 2;
-    box('fitScreen', w, h); box('fitFilm', Math.min(1, f / s), Math.min(1, s / f));
-    box('cropFilm', w * Math.max(1, f / s), h * Math.max(1, s / f));
-    box('cropScreen', Math.min(1, s / f), Math.min(1, f / s));
-    const fw = 100 * f; const cw = Math.min(fw, 100 * s); const ch = Math.min(100, 100 * f / s);
-    const mask = `<path class="cutMask" fill="url(#cutStripes)" fill-rule="evenodd" d="M${-fw} 0H${fw}V200H${-fw}Z M${-cw} ${100 - ch}H${cw}V${100 + ch}H${-cw}Z"/>`;
-    const still = (marked) => `<svg class="still" viewBox="${-fw} 0 ${2 * fw} 200"><use href="#sxLandscape"/>${marked && f !== s ? mask : ''}</svg>`;
-    el('originalFilm').innerHTML = el('fitFilm').innerHTML = still(false);
-    el('cropFilm').querySelector('svg')?.remove();
-    el('cropFilm').insertAdjacentHTML('afterbegin', still(true));
-    original.style.aspectRatio = f;
-    original.innerHTML = still(false);
+    const h = Math.min(1, 2 / Math.max(f, s), f / s); const w = h * s / 2
+    box('fitScreen', w, h); box('fitFilm', Math.min(1, f / s), Math.min(1, s / f))
+    box('cropFilm', w * Math.max(1, f / s), h * Math.max(1, s / f))
+    box('cropScreen', Math.min(1, s / f), Math.min(1, f / s))
+    const fw = 100 * f; const cw = Math.min(fw, 100 * s); const ch = Math.min(100, 100 * f / s)
+    const mask = `<path class="cutMask" fill="url(#cutStripes)" fill-rule="evenodd" d="M${-fw} 0H${fw}V200H${-fw}Z M${-cw} ${100 - ch}H${cw}V${100 + ch}H${-cw}Z"/>`
+    const still = (marked) => `<svg class="still" viewBox="${-fw} 0 ${2 * fw} 200"><use href="#sxLandscape"/>${marked && f !== s ? mask : ''}</svg>`
+    el('originalFilm').innerHTML = el('fitFilm').innerHTML = still(false)
+    el('cropFilm').querySelector('svg')?.remove()
+    el('cropFilm').insertAdjacentHTML('afterbegin', still(true))
+    original.style.aspectRatio = f
+    original.innerHTML = still(false)
 
-    const difference = unusedArea(s, f); const half = pct(difference / 2);
-    const metric = (label, value) => `<div><dt>${label}</dt><dd class="${value === 0 ? 'zero' : ''}">${pct(value)}</dd></div>`;
+    const difference = unusedArea(s, f); const half = pct(difference / 2)
+    const metric = (label, value) => `<div><dt>${label}</dt><dd class="${value === 0 ? 'zero' : ''}">${pct(value)}</dd></div>`
     for (const mode of ['Fit', 'Fill']) {
-      const isFill = mode === 'Fill'; const root = el('sx' + mode);
-      const cropAxis = f < s ? '上下' : '左右';
-      const barAxis = f < s ? '左右' : '上下';
-      let detail = '余白・カットなし';
+      const isFill = mode === 'Fill'; const root = el('sx' + mode)
+      const cropAxis = f < s ? '上下' : '左右'
+      const barAxis = f < s ? '左右' : '上下'
+      let detail = '余白・カットなし'
       if (f !== s) {
-        detail = isFill ? cropAxis + 'を各 ' + half + ' カット' : barAxis + 'に各 ' + half + ' の余白';
+        detail = isFill ? cropAxis + 'を各 ' + half + ' カット' : barAxis + 'に各 ' + half + ' の余白'
       }
-      const result = `<dl>${metric('余白率', isFill ? 0 : difference)}${metric('カット率', isFill ? difference : 0)}</dl><div>${detail}</div>`;
-      el(isFill ? 'fillResult' : 'fitResult').innerHTML = result;
-      el('sx' + mode + 'Text').innerHTML = result;
-      const zoom = isFill ? Math.max(1, s / f) : Math.min(1, s / f);
-      const edge = 100 * s; const band = edge * 0.8;
-      const x = Math.min(edge, 100 * f * zoom); const y = Math.min(100, 100 * zoom);
-      const art = (scale = zoom) => '<use href="#sxLandscape" transform="translate(' + 0 + ' ' + (100 - 100 * scale) + ') scale(' + scale + ')"/>';
-      const sideZoom = Math.max(1, zoom); const sideWidth = (300 - fw) * sideZoom;
-      const clip = 'sxClip' + mode;
-      const height = Math.max(300, 200 * s / f);
-      const mx = fw * zoom; const my = 100 * zoom;
+      const result = `<dl>${metric('余白率', isFill ? 0 : difference)}${metric('カット率', isFill ? difference : 0)}</dl><div>${detail}</div>`
+      el(isFill ? 'fillResult' : 'fitResult').innerHTML = result
+      el('sx' + mode + 'Text').innerHTML = result
+      const zoom = isFill ? Math.max(1, s / f) : Math.min(1, s / f)
+      const edge = 100 * s; const band = edge * 0.8
+      const x = Math.min(edge, 100 * f * zoom); const y = Math.min(100, 100 * zoom)
+      const art = (scale = zoom) => '<use href="#sxLandscape" transform="translate(' + 0 + ' ' + (100 - 100 * scale) + ') scale(' + scale + ')"/>'
+      const sideZoom = Math.max(1, zoom); const sideWidth = (300 - fw) * sideZoom
+      const clip = 'sxClip' + mode
+      const height = Math.max(300, 200 * s / f)
+      const mx = fw * zoom; const my = 100 * zoom
       const spill = isFill && f !== s
         ? `<defs><clipPath id="spill">
     <path clip-rule="evenodd" d="M${-mx} ${100 - my}H${mx}V${100 + my}H${-mx}Z M${-edge} 0H${edge}V200H${-edge}Z"/>
     </clipPath></defs><g clip-path="url(#spill)"><rect x="${-mx}" y="${100 - my}" width="${2 * mx}" height="${2 * my}" fill="#10121a"/><g opacity=".47">${art()}</g></g>`
-        : '';
+        : ''
       const front = `<defs><clipPath id="${clip}"><rect x="${-x}" y="${100 - y}" width="${2 * x}" height="${2 * y}"/></clipPath></defs>
-    <g clip-path="url(#${clip})">${art()}</g>${spill}`;
+    <g clip-path="url(#${clip})">${art()}</g>${spill}`
       root.innerHTML = `<div class="sxScene" style="aspect-ratio:${2 * (edge + band)} / ${height};--panel-height:${20000 / height}%">
     ${screenPanel('wing left', -300 * sideZoom, sideWidth, art(sideZoom))}
     ${screenPanel('front', -edge, 2 * edge, front)}
     ${screenPanel('wing right', fw * sideZoom, sideWidth, art(sideZoom))}
-    </div><div class="sxLabels"><span>左側面</span><span>正面スクリーン</span><span>右側面</span></div>`;
+    </div><div class="sxLabels"><span>左側面</span><span>正面スクリーン</span><span>右側面</span></div>`
     }
   }
-  film.onchange = screen.onchange = draw; draw();
-})();
+  film.onchange = screen.onchange = draw; draw()
+})()
 
-const $ = id => document.getElementById(id); const panel = $('panel'); const find = $('find'); const q = $('q');
-const norm = x => x.normalize('NFKC').replaceAll('✅', 'あり').replaceAll('❌', 'なし').toLowerCase().trim();
-const viewGrid = $('grid');
-const headers = Array.from(document.querySelector('thead tr').cells, th => th.textContent);
-const venueIndex = headers.indexOf('劇場'); const prefIndex = headers.indexOf('都道府県');
-const formatIndex = headers.indexOf('上映方式');
-const formatBadges = new Map();
-const groupIndex = headers.indexOf('グループ');
-const notesIndex = headers.indexOf('備考');
-const audioIndex = headers.indexOf('音響'); const videoIndex = headers.indexOf('映像方式');
-const firstEffect = headers.indexOf('雨'); const firstSeat = headers.indexOf('顔への噴射');
-const isEffect = i => i >= firstEffect && i < audioIndex;
-const effectColumns = headers.slice(firstEffect, audioIndex).map((name, k) => [firstEffect + k, name]);
-const fields = [groupIndex, venueIndex, prefIndex, 4, 6, 8, 9, 10, audioIndex, videoIndex].map(i => [i, headers[i]]).concat(effectColumns);
-const is4D = format => ['4DX', 'ULTRA 4DX', 'MX4D'].includes(format);
-const mxNames = { 風: 'ウインド', 煙: 'フォグ', ミスト: 'ウォーターブラスト', フラッシュ: 'ストロボ', 香り: 'セント', 顔への噴射: 'エアーブラスト', 座面: 'シートポッパー', 振動: 'ランブラー', 耳・首元: 'ネックティクラー', 足元: 'レッグティクラー', 背中: 'バックポーカー' };
+const $ = id => document.getElementById(id); const panel = $('panel'); const find = $('find'); const q = $('q')
+const norm = x => x.normalize('NFKC').replaceAll('✅', 'あり').replaceAll('❌', 'なし').toLowerCase().trim()
+const viewGrid = $('grid')
+const headers = Array.from(document.querySelector('thead tr').cells, th => th.textContent)
+const venueIndex = headers.indexOf('劇場'); const prefIndex = headers.indexOf('都道府県')
+const formatIndex = headers.indexOf('上映方式')
+const formatBadges = new Map()
+const groupIndex = headers.indexOf('グループ')
+const notesIndex = headers.indexOf('備考')
+const audioIndex = headers.indexOf('音響'); const videoIndex = headers.indexOf('映像方式')
+const firstEffect = headers.indexOf('雨'); const firstSeat = headers.indexOf('顔への噴射')
+const isEffect = i => i >= firstEffect && i < audioIndex
+const effectColumns = headers.slice(firstEffect, audioIndex).map((name, k) => [firstEffect + k, name])
+const fields = [groupIndex, venueIndex, prefIndex, 4, 6, 8, 9, 10, audioIndex, videoIndex].map(i => [i, headers[i]]).concat(effectColumns)
+const is4D = format => ['4DX', 'ULTRA 4DX', 'MX4D'].includes(format)
+const mxNames = { 風: 'ウインド', 煙: 'フォグ', ミスト: 'ウォーターブラスト', フラッシュ: 'ストロボ', 香り: 'セント', 顔への噴射: 'エアーブラスト', 座面: 'シートポッパー', 振動: 'ランブラー', 耳・首元: 'ネックティクラー', 足元: 'レッグティクラー', 背中: 'バックポーカー' }
 // Keep format exclusions distinct from venue records, even though both filter as なし.
-const isExcludedByFormat = (format, i) => format === 'MX4D' && isEffect(i) && !Object.hasOwn(mxNames, headers[i]);
-const isSeatEffect = i => i >= firstSeat && i < audioIndex;
+const isExcludedByFormat = (format, i) => format === 'MX4D' && isEffect(i) && !Object.hasOwn(mxNames, headers[i])
+const isSeatEffect = i => i >= firstSeat && i < audioIndex
 const seatEffects = {
   顔への噴射: ['顔に向けて空気を吹き付けます。場内のファンによる「風」とは別の演出です。', 'フェイスエアーなどで顔に風を送ります。', 'エアーブラストで顔に突風を送ります。'],
   座面: ['座面からお尻に直接伝わる刺激です。座席全体の上下動は含めません。', 'ボトムシェイカーやボトムティックラーで座面に振動や刺激を伝えます。', 'シートポッパーで下から突き上げる感覚を出します。'],
@@ -100,11 +100,11 @@ const seatEffects = {
   耳・首元: ['頭の横や首の近くに空気を送ります。熱を伴う演出は「熱風」で比較できます。', 'サイドエアー（エアーショット）が頬や耳元をかすめます。', 'ネックティクラーが首元に風を当てます。'],
   足元: ['脚の周りで何かが動いたり、触れたりする感覚です。', 'レッグティックラーが足元に刺激を与えます。', 'レッグティクラーが脚に何かが触れる感覚を作ります。'],
   背中: ['背もたれから背中に直接伝わる刺激です。', 'バックシェイカーによる振動や、バックティックラーなどによる打撃を含みます。', 'バックポーカーが背中をつつきます。']
-};
-const glossary = $('glossary'); const tip = $('briefTip');
+}
+const glossary = $('glossary'); const tip = $('briefTip')
 function screenDiagram (ratio) {
-  const width = 82; const height = width / ratio;
-  return 'M15 ' + (33 - height / 2) + 'h' + width + 'v' + height + 'H15Z';
+  const width = 82; const height = width / ratio
+  return 'M15 ' + (33 - height / 2) + 'h' + width + 'v' + height + 'H15Z'
 }
 const definitions = {
   6: ['正面スクリーンの幅と高さの比率です。IMAXは設備が対応する最大上映比率を示します。長方形は横幅をそろえて形を比較したもので、実際の大きさは「正面スクリーンサイズ」で確認できます。', [
@@ -144,7 +144,7 @@ const definitions = {
     ['SAION・HDCS', '劇場独自の音響システム名です。'],
     ['SR・SRD・SRD-EX・DTS', '施設資料に記載された音声方式です。現在の上映チャンネル数はこの表記だけでは分かりません。']
   ]]
-};
+}
 const effects = {
   ...Object.fromEntries(Object.entries(seatEffects).map(([name, lines]) => [name, lines[0]])),
   雨: '上から水滴が降り、雨に打たれる感覚を再現します。',
@@ -157,115 +157,115 @@ const effects = {
   フラッシュ: '強い光を瞬間的に点滅させ、雷や閃光を表現します。',
   香り: '場面に合わせて香りを放ちます。',
   泡: '客席にシャボン玉を飛ばします。'
-};
-const meanings = { あり: '対応', なし: '非対応', 未確認: 'この館での対応は未確認です。', 休止情報: '休止の報告があり、再開を確認できていません。', 共通: '方式または系列の案内に掲載されていますが、館別の対応は未確認です。' };
+}
+const meanings = { あり: '対応', なし: '非対応', 未確認: 'この館での対応は未確認です。', 休止情報: '休止の報告があり、再開を確認できていません。', 共通: '方式または系列の案内に掲載されていますが、館別の対応は未確認です。' }
 for (let i = firstEffect; i < audioIndex; i++) {
-  const name = headers[i]; const seat = seatEffects[name];
-  const comparison = seat ? [['4DX・ULTRA 4DX', seat[1]], ['MX4D', seat[2]]] : [];
-  definitions[i] = [effects[name], [...comparison, ['✅ あり ／ ❌ なし', '❌ には上映方式自体が対応していない場合も含みます。'], ['共通', meanings['共通']], ['休止情報', meanings['休止情報']], ['未確認', meanings['未確認']]], '演出の有無や強さは作品や設備の稼働状況によって異なります。'];
+  const name = headers[i]; const seat = seatEffects[name]
+  const comparison = seat ? [['4DX・ULTRA 4DX', seat[1]], ['MX4D', seat[2]]] : []
+  definitions[i] = [effects[name], [...comparison, ['✅ あり ／ ❌ なし', '❌ には上映方式自体が対応していない場合も含みます。'], ['共通', meanings['共通']], ['休止情報', meanings['休止情報']], ['未確認', meanings['未確認']]], '演出の有無や強さは作品や設備の稼働状況によって異なります。']
 }
 function hintKey (i) {
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'hintKey';
-  b.setAttribute('aria-label', headers[i] + 'の説明'); b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-controls', 'glossary');
-  b.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8.3"/><path d="M7.4 7.7a2.63 2.63 0 1 1 4.1 2.25C10.4 10.7 10 11 10 12"/><circle cx="10" cy="14.65" r=".65" fill="currentColor"/></svg>';
-  b.onclick = () => openDefinition(i); return b;
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'hintKey'
+  b.setAttribute('aria-label', headers[i] + 'の説明'); b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-controls', 'glossary')
+  b.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8.3"/><path d="M7.4 7.7a2.63 2.63 0 1 1 4.1 2.25C10.4 10.7 10 11 10 12"/><circle cx="10" cy="14.65" r=".65" fill="currentColor"/></svg>'
+  b.onclick = () => openDefinition(i); return b
 }
 function diagramSvg (i, name, d, isCompact = false) {
-  const isPlan = i === 10;
-  const normalStroke = isPlan ? 3.2 : 2;
-  const compactStroke = isPlan ? 5 : 3;
-  const stroke = isCompact ? compactStroke : normalStroke;
-  let extra = '';
-  if (isPlan)extra = '<path d="M56 49V26m-8 8 8-8 8 8" stroke-width="' + (isCompact ? 3.6 : 2) + '" fill="none"/>';
-  if (name === '下辺に傾斜')extra = '<path d="M68 12H102M68 35L102 21" fill="none" stroke-dasharray="5 6"/>';
-  return '<svg viewBox="0 0 112 66" aria-hidden="true" stroke="currentColor" stroke-width="' + stroke + '" stroke-linejoin="round" stroke-linecap="round"><path d="' + d + '" fill="currentColor" fill-opacity="' + (isPlan ? 0 : 0.2) + '"/>' + extra + '</svg>';
+  const isPlan = i === 10
+  const normalStroke = isPlan ? 3.2 : 2
+  const compactStroke = isPlan ? 5 : 3
+  const stroke = isCompact ? compactStroke : normalStroke
+  let extra = ''
+  if (isPlan)extra = '<path d="M56 49V26m-8 8 8-8 8 8" stroke-width="' + (isCompact ? 3.6 : 2) + '" fill="none"/>'
+  if (name === '下辺に傾斜')extra = '<path d="M68 12H102M68 35L102 21" fill="none" stroke-dasharray="5 6"/>'
+  return '<svg viewBox="0 0 112 66" aria-hidden="true" stroke="currentColor" stroke-width="' + stroke + '" stroke-linejoin="round" stroke-linecap="round"><path d="' + d + '" fill="currentColor" fill-opacity="' + (isPlan ? 0 : 0.2) + '"/>' + extra + '</svg>'
 }
 function openDefinition (i) {
-  hideTip(); closePanel(false);
-  const [lead, items, foot] = definitions[i];
-  $('glossTitle').textContent = (isEffect(i) ? '4D演出　' : '') + headers[i];
+  hideTip(); closePanel(false)
+  const [lead, items, foot] = definitions[i]
+  $('glossTitle').textContent = (isEffect(i) ? '4D演出　' : '') + headers[i]
   const html = items.map(([name, desc, d]) => {
-    const diagram = d ? diagramSvg(i, name, d) : '';
-    return '<div class="def' + (d ? ' illustrated' : '') + '"><dt>' + diagram + '<span>' + name + '</span></dt><dd>' + desc + '</dd></div>';
-  }).join('');
-  $('explain').innerHTML = '<p>' + lead + '</p><dl>' + html + '</dl>' + (foot ? '<p class="foot">' + foot + '</p>' : '');
-  glossary.showModal(); glossary.scrollTop = 0;
+    const diagram = d ? diagramSvg(i, name, d) : ''
+    return '<div class="def' + (d ? ' illustrated' : '') + '"><dt>' + diagram + '<span>' + name + '</span></dt><dd>' + desc + '</dd></div>'
+  }).join('')
+  $('explain').innerHTML = '<p>' + lead + '</p><dl>' + html + '</dl>' + (foot ? '<p class="foot">' + foot + '</p>' : '')
+  glossary.showModal(); glossary.scrollTop = 0
 }
-const coverage = $('coverage');
+const coverage = $('coverage')
 $('coverageButton').onclick = () => {
-  closePanel(false); hideTip(); coverage.showModal(); coverage.scrollTop = 0;
-};
-const helpDialog = $('guide');
+  closePanel(false); hideTip(); coverage.showModal(); coverage.scrollTop = 0
+}
+const helpDialog = $('guide')
 $('helpButton').onclick = () => {
-  closePanel(false); hideTip();
-  helpDialog.showModal(); helpDialog.scrollTop = 0;
-};
+  closePanel(false); hideTip()
+  helpDialog.showModal(); helpDialog.scrollTop = 0
+}
 for (const dialog of [glossary, coverage, helpDialog]) {
   if (!('closedBy' in dialog)) {
     dialog.addEventListener('click', e => {
-      const b = dialog.getBoundingClientRect(); if (e.target === dialog && (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom))dialog.close();
-    });
+      const b = dialog.getBoundingClientRect(); if (e.target === dialog && (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom))dialog.close()
+    })
   }
 }
 function brief (i, v) {
-  if (isEffect(i)) return headers[i] + '　' + (['あり', 'なし'].includes(v) ? meanings[v] + '。' : meanings[v] || v) + ' ' + effects[headers[i]];
-  if (v === '未確認') return headers[i] + 'は未確認です。吹き出しから調査内容の確認や情報提供ができます。';
-  if (i === audioIndex && v === 'SAION -SR EDITION-') return '109シネマズプレミアム新宿の音響システムです。';
-  const def = definitions[i][1].find(([label]) => label === v || label.split('・').includes(v));
-  if (def && (i === 9 || i === 10)) return definitions[i][0] + ' ' + def[1];
-  if (def) return def[1];
-  if (i === 6) return definitions[6][1][2][1];
-  if (i === 7) return definitions[7][0];
-  if (i === audioIndex && v === '6ch') return 'チャンネル数が6と公表されています。音の配置は資料の表記だけでは分かりません。';
-  if (i === audioIndex) return v.split('／').length > 1 ? '複数の対応方式を「／」で区切っています。上映回ごとの音響は劇場でご確認ください。' : definitions[audioIndex][0];
-  return definitions[i][0];
+  if (isEffect(i)) return headers[i] + '　' + (['あり', 'なし'].includes(v) ? meanings[v] + '。' : meanings[v] || v) + ' ' + effects[headers[i]]
+  if (v === '未確認') return headers[i] + 'は未確認です。吹き出しから調査内容の確認や情報提供ができます。'
+  if (i === audioIndex && v === 'SAION -SR EDITION-') return '109シネマズプレミアム新宿の音響システムです。'
+  const def = definitions[i][1].find(([label]) => label === v || label.split('・').includes(v))
+  if (def && (i === 9 || i === 10)) return definitions[i][0] + ' ' + def[1]
+  if (def) return def[1]
+  if (i === 6) return definitions[6][1][2][1]
+  if (i === 7) return definitions[7][0]
+  if (i === audioIndex && v === '6ch') return 'チャンネル数が6と公表されています。音の配置は資料の表記だけでは分かりません。'
+  if (i === audioIndex) return v.split('／').length > 1 ? '複数の対応方式を「／」で区切っています。上映回ごとの音響は劇場でご確認ください。' : definitions[audioIndex][0]
+  return definitions[i][0]
 }
-const tips = new Map();
+const tips = new Map()
 function describe (btn, i, v) {
-  if (!Object.hasOwn(definitions, i)) return;
-  btn.removeAttribute('title'); btn.querySelectorAll('.symbol[title]').forEach(el => el.removeAttribute('title'));
-  const msg = brief(i, v);
+  if (!Object.hasOwn(definitions, i)) return
+  btn.removeAttribute('title'); btn.querySelectorAll('.symbol[title]').forEach(el => el.removeAttribute('title'))
+  const msg = brief(i, v)
   if (!tips.has(msg)) {
-    const el = document.createElement('span'); el.id = 'definition-' + tips.size; el.hidden = true; el.textContent = msg; el.setAttribute('role', 'tooltip');
-    tips.set(msg, el); document.body.append(el);
+    const el = document.createElement('span'); el.id = 'definition-' + tips.size; el.hidden = true; el.textContent = msg; el.setAttribute('role', 'tooltip')
+    tips.set(msg, el); document.body.append(el)
   }
-  btn.dataset.brief = tips.get(msg).id; btn.setAttribute('aria-describedby', btn.dataset.brief);
+  btn.dataset.brief = tips.get(msg).id; btn.setAttribute('aria-describedby', btn.dataset.brief)
 }
-let pointing = null; let delay;
-function hideTip () { clearTimeout(delay); tip.hidden = true; pointing = null; }
+let pointing = null; let delay
+function hideTip () { clearTimeout(delay); tip.hidden = true; pointing = null }
 function scheduleTip (btn, wait = 300) {
-  if (pointing === btn && !tip.hidden) { clearTimeout(delay); return; }
-  hideTip(); pointing = btn;
+  if (pointing === btn && !tip.hidden) { clearTimeout(delay); return }
+  hideTip(); pointing = btn
   delay = setTimeout(() => {
-    if (!btn.isConnected || btn.getClientRects().length === 0 || document.querySelector('dialog[open]')) return hideTip();
-    const r = btn.getBoundingClientRect();
-    tip.textContent = btn.dataset.group || $(btn.dataset.brief).textContent; tip.hidden = false;
-    tip.style.left = Math.max(6, Math.min(innerWidth - tip.offsetWidth - 6, (r.left + r.right - tip.offsetWidth) / 2)) + 'px';
-    tip.style.top = (r.top >= tip.offsetHeight + 9 ? r.top - tip.offsetHeight - 5 : r.bottom + 5) + 'px';
-  }, wait);
+    if (!btn.isConnected || btn.getClientRects().length === 0 || document.querySelector('dialog[open]')) return hideTip()
+    const r = btn.getBoundingClientRect()
+    tip.textContent = btn.dataset.group || $(btn.dataset.brief).textContent; tip.hidden = false
+    tip.style.left = Math.max(6, Math.min(innerWidth - tip.offsetWidth - 6, (r.left + r.right - tip.offsetWidth) / 2)) + 'px'
+    tip.style.top = (r.top >= tip.offsetHeight + 9 ? r.top - tip.offsetHeight - 5 : r.bottom + 5) + 'px'
+  }, wait)
 }
 function leaveTip (e) {
-  if (pointing?.contains(e.relatedTarget) || tip.contains(e.relatedTarget)) return;
-  clearTimeout(delay); delay = setTimeout(hideTip, 140);
+  if (pointing?.contains(e.relatedTarget) || tip.contains(e.relatedTarget)) return
+  clearTimeout(delay); delay = setTimeout(hideTip, 140)
 }
-viewGrid.addEventListener('pointerover', e => { const b = e.target.closest('[data-brief]'); if (b && e.pointerType !== 'touch')scheduleTip(b); });
-viewGrid.addEventListener('pointerout', e => { if (e.target.closest('[data-brief]'))leaveTip(e); });
-viewGrid.addEventListener('focusin', e => { if (e.target.matches('[data-brief]:focus-visible'))scheduleTip(e.target); });
-viewGrid.addEventListener('focusout', hideTip);
-tip.onpointerenter = () => clearTimeout(delay); tip.onpointerleave = leaveTip;
-document.addEventListener('keydown', e => { if (e.key === 'Escape')hideTip(); });
-document.addEventListener('scroll', hideTip, { capture: true }); window.addEventListener('resize', hideTip);
-document.addEventListener('pointerdown', hideTip, { capture: true });
+viewGrid.addEventListener('pointerover', e => { const b = e.target.closest('[data-brief]'); if (b && e.pointerType !== 'touch')scheduleTip(b) })
+viewGrid.addEventListener('pointerout', e => { if (e.target.closest('[data-brief]'))leaveTip(e) })
+viewGrid.addEventListener('focusin', e => { if (e.target.matches('[data-brief]:focus-visible'))scheduleTip(e.target) })
+viewGrid.addEventListener('focusout', hideTip)
+tip.onpointerenter = () => clearTimeout(delay); tip.onpointerleave = leaveTip
+document.addEventListener('keydown', e => { if (e.key === 'Escape')hideTip() })
+document.addEventListener('scroll', hideTip, { capture: true }); window.addEventListener('resize', hideTip)
+document.addEventListener('pointerdown', hideTip, { capture: true })
 for (const [i, th] of Array.from(document.querySelector('thead tr').cells).entries()) {
-  if (!Object.hasOwn(definitions, i)) continue;
-  if (i >= 8 && i <= 10)th.innerHTML = '<span class="headTerm"><span class="prefix">側面スクリーン</span>' + headers[i].slice(7) + '</span>';
-  th.append(hintKey(i));
+  if (!Object.hasOwn(definitions, i)) continue
+  if (i >= 8 && i <= 10)th.innerHTML = '<span class="headTerm"><span class="prefix">側面スクリーン</span>' + headers[i].slice(7) + '</span>'
+  th.append(hintKey(i))
 }
 
 function effectLabel (i, v) {
-  if (i < 11) return v;
-  if (v === 'あり') return '✅';
-  return v === 'なし' ? '❌' : v;
+  if (i < 11) return v
+  if (v === 'あり') return '✅'
+  return v === 'なし' ? '❌' : v
 }
 // 県旗や土地をイメージした配色。値は色相と背景の濃さの補正値。
 const prefColors = new Map([
@@ -284,16 +284,16 @@ const prefColors = new Map([
   ['徳島県', [235, 4]], ['香川県', [62, 2]], ['愛媛県', [31, 4]], ['高知県', [198, 4]],
   ['福岡県', [344, 3]], ['佐賀県', [125, 2]], ['長崎県', [211, 2]], ['熊本県', [7, 4]],
   ['大分県', [84, 2]], ['宮崎県', [35, 4]], ['鹿児島県', [300, 2]], ['沖縄県', [177, 4]]
-]);
+])
 function prefectureBadge (name) {
-  const palette = prefColors.get(name);
-  if (!palette) return document.createTextNode(name);
-  const badge = document.createElement('span');
-  badge.className = 'prefBadge';
-  badge.textContent = name;
-  badge.style.setProperty('--hue', palette[0]);
-  badge.style.setProperty('--tone', palette[1] + '%');
-  return badge;
+  const palette = prefColors.get(name)
+  if (!palette) return document.createTextNode(name)
+  const badge = document.createElement('span')
+  badge.className = 'prefBadge'
+  badge.textContent = name
+  badge.style.setProperty('--hue', palette[0])
+  badge.style.setProperty('--tone', palette[1] + '%')
+  return badge
 }
 // グループごとに、公式サイトから採った帯の色、明るい背景用の文字色、暗い背景用の文字色の順。
 const chainColors = new Map([
@@ -327,137 +327,137 @@ const chainColors = new Map([
   ['アースシネマズ', [['#0054a6'], '#0054a6', '#90c6ff']],
   // ロゴ https://www.furec.jp/_asset2019/img/logo.png
   ['フューレック', [['#4c413c', '#abcd03'], '#4c413c', '#ddcfc8']],
-]);
-const groupIcons = GROUP_ICON_DATA;
+])
+const groupIcons = GROUP_ICON_DATA
 const groupInks = new Map([
   ['TOHOシネマズ', 'paper'], ['イオンシネマ', 'paper'], ['フューレック', 'paper'],
   ['HUMAXシネマズ', 'humax'], ['MOVIE ON', 'movie'], ['中日本興業', 'nakanihon'],
   ['シネマサンシャイン', 'sunshine'], ['フォーラム', 'forum']
-]);
+])
 function groupIcon (group) {
-  const img = document.createElement('img');
-  img.className = 'groupIcon'; img.alt = ''; img.src = groupIcons[group];
-  const ink = groupInks.get(group);
+  const img = document.createElement('img')
+  img.className = 'groupIcon'; img.alt = ''; img.src = groupIcons[group]
+  const ink = groupInks.get(group)
   if (ink) {
-    img.dataset.ink = ink;
-    img.style.setProperty('--ink-filter', 'url(#group-' + ink + ')');
+    img.dataset.ink = ink
+    img.style.setProperty('--ink-filter', 'url(#group-' + ink + ')')
   }
-  return img;
+  return img
 }
 function groupButton (group) {
-  const btn = document.createElement('button');
-  btn.type = 'button'; btn.className = 'groupButton'; btn.dataset.brief = ''; btn.dataset.group = group;
-  btn.setAttribute('aria-label', 'グループ名を表示　' + group);
-  btn.append(groupIcon(group));
-  btn.onclick = () => scheduleTip(btn, 0);
-  return btn;
+  const btn = document.createElement('button')
+  btn.type = 'button'; btn.className = 'groupButton'; btn.dataset.brief = ''; btn.dataset.group = group
+  btn.setAttribute('aria-label', 'グループ名を表示　' + group)
+  btn.append(groupIcon(group))
+  btn.onclick = () => scheduleTip(btn, 0)
+  return btn
 }
 function groupBadge (group) {
-  const colors = chainColors.get(group);
-  if (!colors) return document.createTextNode(group);
-  const [mark, light, dark] = colors;
-  const badge = document.createElement('span');
-  badge.className = 'chainBadge';
-  badge.textContent = group;
-  badge.style.setProperty('--chain-light', light);
-  badge.style.setProperty('--chain-dark', dark);
-  const stops = mark.map((color, i) => color + ' ' + (100 * i / mark.length) + '% ' + (100 * (i + 1) / mark.length) + '%');
-  badge.style.setProperty('--chain-mark', mark.length === 1 ? mark[0] : 'linear-gradient(to bottom,' + stops.join(',') + ')');
-  return badge;
+  const colors = chainColors.get(group)
+  if (!colors) return document.createTextNode(group)
+  const [mark, light, dark] = colors
+  const badge = document.createElement('span')
+  badge.className = 'chainBadge'
+  badge.textContent = group
+  badge.style.setProperty('--chain-light', light)
+  badge.style.setProperty('--chain-dark', dark)
+  const stops = mark.map((color, i) => color + ' ' + (100 * i / mark.length) + '% ' + (100 * (i + 1) / mark.length) + '%')
+  badge.style.setProperty('--chain-mark', mark.length === 1 ? mark[0] : 'linear-gradient(to bottom,' + stops.join(',') + ')')
+  return badge
 }
 function statusLabel (i, value) {
-  if (i === 6) return ratioFigures(value);
+  if (i === 6) return ratioFigures(value)
   if (i === 9 || i === 10) {
-    const path = definitions[i][1].find(([label]) => label === value)?.[2];
-    if (!path) return document.createTextNode(value);
-    const label = document.createElement('span');
-    label.className = 'sideDiagram';
-    label.innerHTML = diagramSvg(i, value, path, true);
-    label.append(value);
-    return label;
+    const path = definitions[i][1].find(([label]) => label === value)?.[2]
+    if (!path) return document.createTextNode(value)
+    const label = document.createElement('span')
+    label.className = 'sideDiagram'
+    label.innerHTML = diagramSvg(i, value, path, true)
+    label.append(value)
+    return label
   }
-  if (i === formatIndex && formatBadges.has(value)) return formatBadges.get(value).cloneNode(true);
+  if (i === formatIndex && formatBadges.has(value)) return formatBadges.get(value).cloneNode(true)
   if (i === groupIndex) {
-    const label = document.createElement('span'); label.className = 'groupChoice';
-    label.append(groupIcon(value), groupBadge(value)); return label;
+    const label = document.createElement('span'); label.className = 'groupChoice'
+    label.append(groupIcon(value), groupBadge(value)); return label
   }
-  if (i === prefIndex) return prefectureBadge(value);
-  const key = value;
-  let style;
-  if (i === 8) style = ({ 新型: 'positive', 旧型: 'negative', 未確認: 'neutral' })[key];
-  else if (i >= 11) style = ({ 共通: 'neutral', あり: 'positive', なし: 'negative', 休止情報: 'caution', 終了報告: 'negative', 未確認: 'neutral' })[key];
+  if (i === prefIndex) return prefectureBadge(value)
+  const key = value
+  let style
+  if (i === 8) style = ({ 新型: 'positive', 旧型: 'negative', 未確認: 'neutral' })[key]
+  else if (i >= 11) style = ({ 共通: 'neutral', あり: 'positive', なし: 'negative', 休止情報: 'caution', 終了報告: 'negative', 未確認: 'neutral' })[key]
   if (i === videoIndex && value.includes('／GT')) {
-    const label = document.createElement('span');
-    label.style.textWrap = 'balance'; label.append('IMAXレーザー／', document.createElement('wbr'), 'GTテクノロジー');
-    return label;
+    const label = document.createElement('span')
+    label.style.textWrap = 'balance'; label.append('IMAXレーザー／', document.createElement('wbr'), 'GTテクノロジー')
+    return label
   }
-  if (!style) return document.createTextNode(value);
-  const tag = document.createElement('i'); tag.className = 'status ' + style; tag.textContent = effectLabel(i, value);
+  if (!style) return document.createTextNode(value)
+  const tag = document.createElement('i'); tag.className = 'status ' + style; tag.textContent = effectLabel(i, value)
   if (tag.textContent !== value) {
-    tag.classList.add('symbol'); tag.title = value; tag.setAttribute('role', 'img'); tag.setAttribute('aria-label', value);
+    tag.classList.add('symbol'); tag.title = value; tag.setAttribute('role', 'img'); tag.setAttribute('aria-label', value)
   }
-  return tag;
+  return tag
 }
-const visionFormat = 'Dolby Vision+Atmos';
-const isDolby = format => format === 'Dolby Cinema' || format === visionFormat;
+const visionFormat = 'Dolby Vision+Atmos'
+const isDolby = format => format === 'Dolby Cinema' || format === visionFormat
 const rows = Array.from(document.querySelectorAll('tbody tr'), el => {
-  const cells = Array.from(el.cells, c => c.textContent);
+  const cells = Array.from(el.cells, c => c.textContent)
   for (const [i] of effectColumns) {
-    if (cells[i] !== '-' || !isExcludedByFormat(cells[4], i)) continue;
-    cells[i] = 'なし';
-    el.cells[i].classList.remove('na');
-    el.cells[i].dataset.excluded = '';
+    if (cells[i] !== '-' || !isExcludedByFormat(cells[4], i)) continue
+    cells[i] = 'なし'
+    el.cells[i].classList.remove('na')
+    el.cells[i].dataset.excluded = ''
   }
-  const format = cells[formatIndex];
-  if (!formatBadges.has(format))formatBadges.set(format, el.cells[formatIndex].querySelector('strong'));
-  el.cells[groupIndex].dataset.group = cells[groupIndex];
-  el.cells[groupIndex].replaceChildren(groupButton(cells[groupIndex]));
-  el.cells[prefIndex].replaceChildren(prefectureBadge(cells[prefIndex]));
-  for (let i = 8; i < audioIndex; i++)el.cells[i].replaceChildren(statusLabel(i, cells[i]));
-  const seats = Number(cells[5]);
-  const hasDolby = isDolby(cells[4]);
-  if (hasDolby)el.dataset.dolby = '';
-  const screenId = el.cells[venueIndex].querySelector('.theater').href + '|' + cells[3];
-  const terms = [...cells];
+  const format = cells[formatIndex]
+  if (!formatBadges.has(format))formatBadges.set(format, el.cells[formatIndex].querySelector('strong'))
+  el.cells[groupIndex].dataset.group = cells[groupIndex]
+  el.cells[groupIndex].replaceChildren(groupButton(cells[groupIndex]))
+  el.cells[prefIndex].replaceChildren(prefectureBadge(cells[prefIndex]))
+  for (let i = 8; i < audioIndex; i++)el.cells[i].replaceChildren(statusLabel(i, cells[i]))
+  const seats = Number(cells[5])
+  const hasDolby = isDolby(cells[4])
+  if (hasDolby)el.dataset.dolby = ''
+  const screenId = el.cells[venueIndex].querySelector('.theater').href + '|' + cells[3]
+  const terms = [...cells]
   if (cells[4] === 'MX4D') {
-    terms.push(...Object.values(mxNames), '水しぶき 突き上げ 地響き');
+    terms.push(...Object.values(mxNames), '水しぶき 突き上げ 地響き')
   } else if (is4D(cells[4])) {
     for (const [name, effect] of Object.entries(seatEffects)) {
-      if (['あり', '共通'].includes(cells[headers.indexOf(name)])) terms.push(effect[1]);
+      if (['あり', '共通'].includes(cells[headers.indexOf(name)])) terms.push(effect[1])
     }
   }
   if (cells[4] === 'IMAX') {
-    terms.push('アイマックス');
-    if (cells[videoIndex].includes('GT')) terms.push('レーザーGT GTレーザー 4K');
-    else terms.push(cells[videoIndex].includes('レーザー') ? '4K' : '2K');
+    terms.push('アイマックス')
+    if (cells[videoIndex].includes('GT')) terms.push('レーザーGT GTレーザー 4K')
+    else terms.push(cells[videoIndex].includes('レーザー') ? '4K' : '2K')
   }
-  terms.push(seats + '席');
-  if (hasDolby) terms.push('ドルビービジョン ドルビーアトモス');
-  if (cells[4] === 'Dolby Cinema') terms.push('ドルビーシネマ');
-  else if (cells[4] === visionFormat) terms.push('ベスティア BESTIA IN Dolby Vision+Atmos Dolby Vision + Atmos');
-  const text = norm(terms.join(' '));
-  return { el, cells, text, screenId };
-});
-const proof = $('proofBox');
-$('proofClose').onclick = () => proof.close();
+  terms.push(seats + '席')
+  if (hasDolby) terms.push('ドルビービジョン ドルビーアトモス')
+  if (cells[4] === 'Dolby Cinema') terms.push('ドルビーシネマ')
+  else if (cells[4] === visionFormat) terms.push('ベスティア BESTIA IN Dolby Vision+Atmos Dolby Vision + Atmos')
+  const text = norm(terms.join(' '))
+  return { el, cells, text, screenId }
+})
+const proof = $('proofBox')
+$('proofClose').onclick = () => proof.close()
 proof.addEventListener('click', e => {
-  const r = proof.getBoundingClientRect();
-  if (e.target === proof && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom))proof.close();
-});
-const dateLabels = { checked: '最終確認日', research: '最終調査日', record: '掲載記録日' };
+  const r = proof.getBoundingClientRect()
+  if (e.target === proof && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom))proof.close()
+})
+const dateLabels = { checked: '最終確認日', research: '最終調査日', record: '掲載記録日' }
 function showFieldDate (r, i) {
-  const box = $('proofDate'); const stamp = JSON.parse(r.el.dataset.dates || '{}')[i];
-  box.replaceChildren();
-  if (Object.hasOwn(r.el.cells[i].dataset, 'excluded')) { box.textContent = '上映方式による判定'; return; }
-  if (!stamp) { box.textContent = '確認日未記録'; return; }
-  const [kind, iso] = stamp; const [y, m, d] = iso.split('-').map(Number);
-  const time = document.createElement('time');
-  time.dateTime = iso; time.textContent = y + '年' + m + '月' + d + '日';
-  box.append(dateLabels[kind], time);
-  const hint = document.createElement('small');
-  const pendingText = kind === 'research' ? '個別に調べた日の記録です。' : 'この項目の確認日は未記録です。';
-  hint.textContent = kind === 'checked' ? '掲載内容を資料と照合' : pendingText;
-  box.append(hint);
+  const box = $('proofDate'); const stamp = JSON.parse(r.el.dataset.dates || '{}')[i]
+  box.replaceChildren()
+  if (Object.hasOwn(r.el.cells[i].dataset, 'excluded')) { box.textContent = '上映方式による判定'; return }
+  if (!stamp) { box.textContent = '確認日未記録'; return }
+  const [kind, iso] = stamp; const [y, m, d] = iso.split('-').map(Number)
+  const time = document.createElement('time')
+  time.dateTime = iso; time.textContent = y + '年' + m + '月' + d + '日'
+  box.append(dateLabels[kind], time)
+  const hint = document.createElement('small')
+  const pendingText = kind === 'research' ? '個別に調べた日の記録です。' : 'この項目の確認日は未記録です。'
+  hint.textContent = kind === 'checked' ? '掲載内容を資料と照合' : pendingText
+  box.append(hint)
 }
 // Identify the specific publisher or contributor, including on posting platforms.
 const sourceSites = {
@@ -483,7 +483,7 @@ const sourceSites = {
   'forum-movie.net': 'フォーラム',
   'image.forum-movie.net': 'フォーラム',
   'tohotheater.jp': 'TOHOシネマズ'
-};
+}
 const outsideSites = {
   'eiga.com': ['個人投稿', '映画.com · 菊千代'],
   'cinebad.net': ['比較記事', 'cinebad.net'],
@@ -540,761 +540,761 @@ const outsideSites = {
   'kagoshima-sunday.com': ['劇場紹介'],
   'ehimedia.jp': ['劇場紹介'],
   'cinematograph.jp': ['劇場紹介']
-};
+}
 function sourceInfo ([label, href]) {
-  const url = new URL(href); const host = url.hostname.replace(/^www\./, ''); const path = url.pathname;
-  const account = path.split('/', 2)[1];
-  const official = sourceSites[host];
-  let [kind, publisher = host] = outsideSites[host] || ['参考資料'];
+  const url = new URL(href); const host = url.hostname.replace(/^www\./, ''); const path = url.pathname
+  const account = path.split('/', 2)[1]
+  const official = sourceSites[host]
+  let [kind, publisher = host] = outsideSites[host] || ['参考資料']
   if (official) {
-    publisher = official;
-    if (host === 'dolby.com' || host === 'cj4dplex.com')kind = 'メーカー公式';
-    else if (host === 'aeonentertainment.jp' || path.startsWith('/news/') || path.includes('/release/') || /公式導入資料/.test(label))kind = '公式発表';
-    else if (/共通演出案内|公式演出一覧/.test(label))kind = '系列公式';
-    else kind = '劇場公式';
+    publisher = official
+    if (host === 'dolby.com' || host === 'cj4dplex.com')kind = 'メーカー公式'
+    else if (host === 'aeonentertainment.jp' || path.startsWith('/news/') || path.includes('/release/') || /公式導入資料/.test(label))kind = '公式発表'
+    else if (/共通演出案内|公式演出一覧/.test(label))kind = '系列公式'
+    else kind = '劇場公式'
   } else {
     switch (host) {
       case 'prtimes.jp': {
-        kind = '公式発表';
-        const company = { '000023468': 'CJ 4DPLEX', '000001956': '109シネマズ', '000034304': 'ユナイテッド・シネマ', '000024925': 'シネマサンシャイン' }[path.split('.').at(-2)];
-        publisher = company ? company + ' · PR TIMES' : 'PR TIMES';
+        kind = '公式発表'
+        const company = { '000023468': 'CJ 4DPLEX', '000001956': '109シネマズ', '000034304': 'ユナイテッド・シネマ', '000024925': 'シネマサンシャイン' }[path.split('.').at(-2)]
+        publisher = company ? company + ' · PR TIMES' : 'PR TIMES'
 
-        break;
+        break
       }
       case 'x.com':
       case 'note.com':
-        publisher = (host === 'x.com' ? 'X' : 'note') + ' · @' + account;
-        if (host === 'x.com') kind = /比較|ビスタ6館/.test(label) ? '比較資料' : '個人投稿';
-        else kind = /比較|OwlCat|体感評価|池袋と豊洲/.test(label) ? '比較記事' : '鑑賞記';
+        publisher = (host === 'x.com' ? 'X' : 'note') + ' · @' + account
+        if (host === 'x.com') kind = /比較|ビスタ6館/.test(label) ? '比較資料' : '個人投稿'
+        else kind = /比較|OwlCat|体感評価|池袋と豊洲/.test(label) ? '比較記事' : '鑑賞記'
 
-        break;
+        break
       case 'funtadelei4dx.exblog.jp':
-        kind = label.includes('鑑賞記') ? '鑑賞記' : '比較資料';
+        kind = label.includes('鑑賞記') ? '鑑賞記' : '比較資料'
 
-        break;
+        break
       case 'ameblo.jp':
-        kind = label.includes('取材') ? '体験記事' : '鑑賞記'; publisher = 'Amebaブログ · ' + account;
+        kind = label.includes('取材') ? '体験記事' : '鑑賞記'; publisher = 'Amebaブログ · ' + account
 
-        break;
+        break
  // No default
     }
   }
-  let topic = label;
+  let topic = label
   if (label === '公式') {
-    const siteName = path.includes('screenx') ? '公式サイト・ScreenXの紹介' : '公式サイト・施設案内';
-    topic = kind === '公式発表' ? '公式発表・導入情報' : siteName;
-  } else if (label === '資料')topic = host === 'cinema.ne.jp' ? '4DX全国一覧' : 'スクリーン情報';
-  else if (label === '一覧' && host === 'ja.wikipedia.org')topic = '一覧・' + decodeURIComponent(path.split('/').pop());
-  else if (label === '更新' || label === '更新情報')topic = label + '・熱風の対応状況';
-  else if (label === '全国比較' || label === '関東比較')topic = label + '・ScreenX';
-  else if (label === '館別設備・音響・公式寸法')topic = '館別設備・座席数・寸法・音響';
-  else if (label === '公式施設案内・寸法')topic = '施設案内・座席数・寸法';
-  else if (label === '座席・寸法')topic = label + '（4DX）';
-  else if (label === '公式・音響')topic = kind === '公式発表' ? '音響設備の導入発表' : '施設案内・音響設備';
-  else if (label === '座席' && kind === '劇場公式')topic = '施設案内・座席数';
-  else if (label === '音響' && kind === '劇場公式')topic = '施設案内・音響設備';
-  else if (label === '公式演出一覧')topic = '公式演出一覧・劇場ごとの違い';
-  else if (label === '公式効果表')topic = '公式効果表・4DXの対応演出';
-  if (label.startsWith('公式導入資料　'))topic = label.replace('公式導入資料　イオンエンターテイメント「4DX」導入発表', '公式導入資料・4DX');
-  if (label.startsWith('公式・音響　'))topic = '施設紹介・音響設備';
-  if (label.startsWith('公式寸法・音響　'))topic = '施設案内・スクリーン寸法と音響';
-  if (label.startsWith('公式寸法　'))topic = '施設案内・スクリーン寸法';
-  if (label.startsWith('公式4DX機能　'))topic = '公式4DX機能・対応演出';
-  if (label.startsWith('座席　'))topic = '座席数・施設案内';
-  if (label.startsWith('共通演出案内　'))topic = '共通演出案内・4DX';
-  if (label === '座席' && host === 'funtadelei4dx.exblog.jp')topic = '座席・4DX設備の比較';
-  if (path.endsWith('.pdf') && !topic.includes('PDF'))topic += '（PDF）';
-  return { label, href, host, path, kind, publisher, topic };
+    const siteName = path.includes('screenx') ? '公式サイト・ScreenXの紹介' : '公式サイト・施設案内'
+    topic = kind === '公式発表' ? '公式発表・導入情報' : siteName
+  } else if (label === '資料')topic = host === 'cinema.ne.jp' ? '4DX全国一覧' : 'スクリーン情報'
+  else if (label === '一覧' && host === 'ja.wikipedia.org')topic = '一覧・' + decodeURIComponent(path.split('/').pop())
+  else if (label === '更新' || label === '更新情報')topic = label + '・熱風の対応状況'
+  else if (label === '全国比較' || label === '関東比較')topic = label + '・ScreenX'
+  else if (label === '館別設備・音響・公式寸法')topic = '館別設備・座席数・寸法・音響'
+  else if (label === '公式施設案内・寸法')topic = '施設案内・座席数・寸法'
+  else if (label === '座席・寸法')topic = label + '（4DX）'
+  else if (label === '公式・音響')topic = kind === '公式発表' ? '音響設備の導入発表' : '施設案内・音響設備'
+  else if (label === '座席' && kind === '劇場公式')topic = '施設案内・座席数'
+  else if (label === '音響' && kind === '劇場公式')topic = '施設案内・音響設備'
+  else if (label === '公式演出一覧')topic = '公式演出一覧・劇場ごとの違い'
+  else if (label === '公式効果表')topic = '公式効果表・4DXの対応演出'
+  if (label.startsWith('公式導入資料　'))topic = label.replace('公式導入資料　イオンエンターテイメント「4DX」導入発表', '公式導入資料・4DX')
+  if (label.startsWith('公式・音響　'))topic = '施設紹介・音響設備'
+  if (label.startsWith('公式寸法・音響　'))topic = '施設案内・スクリーン寸法と音響'
+  if (label.startsWith('公式寸法　'))topic = '施設案内・スクリーン寸法'
+  if (label.startsWith('公式4DX機能　'))topic = '公式4DX機能・対応演出'
+  if (label.startsWith('座席　'))topic = '座席数・施設案内'
+  if (label.startsWith('共通演出案内　'))topic = '共通演出案内・4DX'
+  if (label === '座席' && host === 'funtadelei4dx.exblog.jp')topic = '座席・4DX設備の比較'
+  if (path.endsWith('.pdf') && !topic.includes('PDF'))topic += '（PDF）'
+  return { label, href, host, path, kind, publisher, topic }
 }
 function sourceLink (s) {
-  const a = document.createElement('a');
-  a.dataset.label = s.label; a.href = s.href; a.target = '_blank'; a.rel = 'noopener noreferrer';
-  a.title = s.publisher + '（' + s.host + '）';
+  const a = document.createElement('a')
+  a.dataset.label = s.label; a.href = s.href; a.target = '_blank'; a.rel = 'noopener noreferrer'
+  a.title = s.publisher + '（' + s.host + '）'
   for (const [cls, text] of [['topic', s.topic], ['kind', s.kind], ['publisher', s.publisher]]) {
-    const span = document.createElement('span');
-    span.className = cls; span.textContent = text; a.append(span);
+    const span = document.createElement('span')
+    span.className = cls; span.textContent = text; a.append(span)
   }
-  const arrow = document.createElement('span'); arrow.className = 'out'; arrow.setAttribute('aria-hidden', 'true'); arrow.textContent = '↗';
-  a.append(arrow);
-  return a;
+  const arrow = document.createElement('span'); arrow.className = 'out'; arrow.setAttribute('aria-hidden', 'true'); arrow.textContent = '↗'
+  a.append(arrow)
+  return a
 }
 function showSeatAccess (r, i) {
-  const box = $('seatAccess');
-  box.replaceChildren();
-  box.hidden = true;
-  if (i !== 3 && i !== 5) return;
-  const screen = r.el.cells[3].querySelector('a.screenLink');
-  const seat = r.el.cells[3].querySelector('a.seatmap');
-  const schedule = r.el.dataset.schedule;
+  const box = $('seatAccess')
+  box.replaceChildren()
+  box.hidden = true
+  if (i !== 3 && i !== 5) return
+  const screen = r.el.cells[3].querySelector('a.screenLink')
+  const seat = r.el.cells[3].querySelector('a.seatmap')
+  const schedule = r.el.dataset.schedule
   function addLink (url, label, isSecondary = false) {
-    const link = document.createElement('a');
-    link.href = url; link.textContent = label; link.target = '_blank'; link.rel = 'noopener noreferrer';
-    if (isSecondary)link.className = 'secondaryMap';
-    box.append(link);
+    const link = document.createElement('a')
+    link.href = url; link.textContent = label; link.target = '_blank'; link.rel = 'noopener noreferrer'
+    if (isSecondary)link.className = 'secondaryMap'
+    box.append(link)
   }
-  addLink(screen.href, '劇場公式の施設案内を見る');
-  if (seat)addLink(seat.href, '劇場公式の座席表を見る');
+  addLink(screen.href, '劇場公式の施設案内を見る')
+  if (seat)addLink(seat.href, '劇場公式の座席表を見る')
   if (schedule) {
-    addLink(schedule, '公式の上映スケジュールを開く', true);
+    addLink(schedule, '公式の上映スケジュールを開く', true)
     if (!seat) {
-      const hint = document.createElement('p');
-      hint.textContent = '販売中の上映回を選ぶと、座席を確認できる場合があります。';
-      if (r.cells[groupIndex] === 'USシネマ')hint.textContent += '座席選択の前に個人情報の入力が必要な場合があります。';
-      box.append(hint);
+      const hint = document.createElement('p')
+      hint.textContent = '販売中の上映回を選ぶと、座席を確認できる場合があります。'
+      if (r.cells[groupIndex] === 'USシネマ')hint.textContent += '座席選択の前に個人情報の入力が必要な場合があります。'
+      box.append(hint)
     }
   }
   if (r.el.dataset.cinefav) {
-    addLink(r.el.dataset.cinefav, 'シネファボの座席口コミページを開く', true);
-    box.lastElementChild.classList.add('cinefavPage');
+    addLink(r.el.dataset.cinefav, 'シネファボの座席口コミページを開く', true)
+    box.lastElementChild.classList.add('cinefavPage')
   }
-  box.hidden = !box.childElementCount;
+  box.hidden = !box.childElementCount
 }
 function showProof (r, i) {
-  hideTip(); closePanel(false);
-  const v = r.cells[i]; const col = i === 5 ? '座席数' : document.querySelector('thead tr').cells[i].textContent;
-  const room = r.cells[3]; const place = r.cells[venueIndex] + ' ／ ' + (/^\d+$/.test(room) ? 'スクリーン' + room : room);
-  const cell = r.el.cells[i];
-  const isMissing = v === '未確認';
-  const partial = !isMissing && isIncomplete(i, v);
-  const correctionLabel = partial ? '情報を追加・訂正する' : '訂正を知らせる';
-  $('proofReportText').textContent = isMissing ? '情報を提供する' : correctionLabel;
-  $('proofReport').onclick = () => openReport(cell, r.cells, i, !isMissing);
-  $('proofPlace').textContent = place;
-  $('proofTitle').textContent = col + '　' + v + (i === 7 && v.includes('×') ? ' m' : '');
-  showFieldDate(r, i);
-  showSeatAccess(r, i);
-  let context = i === 3 ? '座席数　' + r.cells[5] : '';
+  hideTip(); closePanel(false)
+  const v = r.cells[i]; const col = i === 5 ? '座席数' : document.querySelector('thead tr').cells[i].textContent
+  const room = r.cells[3]; const place = r.cells[venueIndex] + ' ／ ' + (/^\d+$/.test(room) ? 'スクリーン' + room : room)
+  const cell = r.el.cells[i]
+  const isMissing = v === '未確認'
+  const partial = !isMissing && isIncomplete(i, v)
+  const correctionLabel = partial ? '情報を追加・訂正する' : '訂正を知らせる'
+  $('proofReportText').textContent = isMissing ? '情報を提供する' : correctionLabel
+  $('proofReport').onclick = () => openReport(cell, r.cells, i, !isMissing)
+  $('proofPlace').textContent = place
+  $('proofTitle').textContent = col + '　' + v + (i === 7 && v.includes('×') ? ' m' : '')
+  showFieldDate(r, i)
+  showSeatAccess(r, i)
+  let context = i === 3 ? '座席数　' + r.cells[5] : ''
   if (i === 6 && r.cells[7].includes('×')) {
-    context = '正面スクリーンサイズ　' + r.cells[7] + ' m';
-    if (['4DX', 'MX4D'].includes(r.cells[4]) && !r.cells[notesIndex].includes('館内写真'))context += '。掲載寸法の幅と高さから比率を計算しています。';
+    context = '正面スクリーンサイズ　' + r.cells[7] + ' m'
+    if (['4DX', 'MX4D'].includes(r.cells[4]) && !r.cells[notesIndex].includes('館内写真'))context += '。掲載寸法の幅と高さから比率を計算しています。'
   }
-  if (i === 6 && r.cells[venueIndex].includes('かほく'))context += '。寸法は劇場公式、シネスコの分類は全国比較に基づきます。';
-  if (i === 7)context = '正面スクリーン比率　' + r.cells[6];
-  if (i === videoIndex)context = brief(videoIndex, v);
+  if (i === 6 && r.cells[venueIndex].includes('かほく'))context += '。寸法は劇場公式、シネスコの分類は全国比較に基づきます。'
+  if (i === 7)context = '正面スクリーン比率　' + r.cells[6]
+  if (i === videoIndex)context = brief(videoIndex, v)
   if (r.cells[4] === 'IMAX') {
-    if (i === 5 && r.cells[venueIndex].includes('ららぽーと安城'))context = '定員260人から車いすスペース2台分を除いています。';
-    else if (i === 6)context = r.cells[videoIndex] + 'で上映できる最大の画角です。スクリーンの実寸比とは異なる場合があります。実際の映像の比率は作品やシーンによって変わります。';
+    if (i === 5 && r.cells[venueIndex].includes('ららぽーと安城'))context = '定員260人から車いすスペース2台分を除いています。'
+    else if (i === 6)context = r.cells[videoIndex] + 'で上映できる最大の画角です。スクリーンの実寸比とは異なる場合があります。実際の映像の比率は作品やシーンによって変わります。'
     else if (i === 7) {
-      if (r.el.dataset.refs.includes('別資料')) context = '資料によって寸法が異なるため、目安を掲載しています。各資料の数値は下のリンクで確認できます。';
-      else if (v.startsWith('約')) context = '座席の配置や場内写真などから比較記事の筆者が推定した概算です。幅 × 高さをメートルで示しています。';
-      else context = r.cells[6] === '1.43:1' ? '劇場の公表値です。幅 × 高さをメートルで示しています。' : '比較資料に基づく参考値です。改装などにより現状と異なる場合があります。';
+      if (r.el.dataset.refs.includes('別資料')) context = '資料によって寸法が異なるため、目安を掲載しています。各資料の数値は下のリンクで確認できます。'
+      else if (v.startsWith('約')) context = '座席の配置や場内写真などから比較記事の筆者が推定した概算です。幅 × 高さをメートルで示しています。'
+      else context = r.cells[6] === '1.43:1' ? '劇場の公表値です。幅 × 高さをメートルで示しています。' : '比較資料に基づく参考値です。改装などにより現状と異なる場合があります。'
     }
   }
-  if (i === 6 && !isMissing && isDolby(r.cells[4]))context += r.cells[7] === '未確認' ? '劇場別の比較記事に基づく分類です。' : '。公式の寸法から比率を計算しています。';
-  if (i === audioIndex)context = '設備の対応状況です。実際の音響は作品や上映回によって異なります。';
-  if (isEffect(i))context = v === '共通' ? '方式または系列の共通案内に記載があります。この館での対応は未確認です。' : '実際の演出は作品や設備の状態によって変わります。';
-  if (Object.hasOwn(cell.dataset, 'excluded'))context = 'MX4Dの演出一覧に「' + headers[i] + '」は含まれていないため、この表では「なし」としています。';
+  if (i === 6 && !isMissing && isDolby(r.cells[4]))context += r.cells[7] === '未確認' ? '劇場別の比較記事に基づく分類です。' : '。公式の寸法から比率を計算しています。'
+  if (i === audioIndex)context = '設備の対応状況です。実際の音響は作品や上映回によって異なります。'
+  if (isEffect(i))context = v === '共通' ? '方式または系列の共通案内に記載があります。この館での対応は未確認です。' : '実際の演出は作品や設備の状態によって変わります。'
+  if (Object.hasOwn(cell.dataset, 'excluded'))context = 'MX4Dの演出一覧に「' + headers[i] + '」は含まれていないため、この表では「なし」としています。'
   else if (isSeatEffect(i)) {
-    const desc = seatEffects[headers[i]][r.cells[4] === 'MX4D' ? 2 : 1];
-    const stateText = ({ なし: 'この館では非対応との報告があります。', 未確認: 'この館の対応を確認できませんでした。', 共通: meanings['共通'] })[v] ?? 'この館での対応を示す資料があります。実際の演出は作品や上映回によって異なります。';
-    context = r.cells[4] + 'の演出　' + desc + ' ' + stateText;
-  } else if (r.cells[4] === 'MX4D' && isEffect(i))context = mxNames[headers[i]] + '。' + effects[headers[i]] + ' 実際に使われる演出は作品や設備の状態で変わります。';
-  else if (v === '未確認')context = 'この項目は確認できていません。以下はスクリーン全体の参考資料です。';
-  const conflicts = JSON.parse(r.el.dataset.conflicts || '[]');
-  const conflict = conflicts.includes(i);
-  if (conflict)context = '資料によって判定が分かれています。';
-  if (i === 4 && r.cells[4] === visionFormat)context = 'Dolby Cinemaでは劇場の設計にもドルビーの仕様があります。Dolby Vision+Atmosでは劇場側が設計したシアターに両技術を導入します。';
-  if (i !== notesIndex && !isSeatEffect(i) && !Object.hasOwn(cell.dataset, 'excluded') && (r.cells[4] !== 'IMAX' || [3, 5].includes(i)) && !(i === 4 && r.cells[4] === visionFormat) && r.cells[notesIndex] !== '—' && r.cells[notesIndex] !== '-')context += (context ? '　' : '') + r.cells[notesIndex];
-  $('proofContext').textContent = context;
-  const description = JSON.parse(r.el.dataset.descriptions || '{}')[i];
-  if (description)$('proofContext').textContent = description;
-  const refs = JSON.parse(r.el.dataset.refs).map(value => sourceInfo(value));
-  const chosen = (JSON.parse(r.el.dataset.citations)[i] || []).map(index => refs[index]);
+    const desc = seatEffects[headers[i]][r.cells[4] === 'MX4D' ? 2 : 1]
+    const stateText = ({ なし: 'この館では非対応との報告があります。', 未確認: 'この館の対応を確認できませんでした。', 共通: meanings['共通'] })[v] ?? 'この館での対応を示す資料があります。実際の演出は作品や上映回によって異なります。'
+    context = r.cells[4] + 'の演出　' + desc + ' ' + stateText
+  } else if (r.cells[4] === 'MX4D' && isEffect(i))context = mxNames[headers[i]] + '。' + effects[headers[i]] + ' 実際に使われる演出は作品や設備の状態で変わります。'
+  else if (v === '未確認')context = 'この項目は確認できていません。以下はスクリーン全体の参考資料です。'
+  const conflicts = JSON.parse(r.el.dataset.conflicts || '[]')
+  const conflict = conflicts.includes(i)
+  if (conflict)context = '資料によって判定が分かれています。'
+  if (i === 4 && r.cells[4] === visionFormat)context = 'Dolby Cinemaでは劇場の設計にもドルビーの仕様があります。Dolby Vision+Atmosでは劇場側が設計したシアターに両技術を導入します。'
+  if (i !== notesIndex && !isSeatEffect(i) && !Object.hasOwn(cell.dataset, 'excluded') && (r.cells[4] !== 'IMAX' || [3, 5].includes(i)) && !(i === 4 && r.cells[4] === visionFormat) && r.cells[notesIndex] !== '—' && r.cells[notesIndex] !== '-')context += (context ? '　' : '') + r.cells[notesIndex]
+  $('proofContext').textContent = context
+  const description = JSON.parse(r.el.dataset.descriptions || '{}')[i]
+  if (description)$('proofContext').textContent = description
+  const refs = JSON.parse(r.el.dataset.refs).map(value => sourceInfo(value))
+  const chosen = (JSON.parse(r.el.dataset.citations)[i] || []).map(index => refs[index])
   if (conflicts.includes(8) && (i === 8 || i === notesIndex)) {
     for (const source of chosen) {
-      if (['全国比較', '関東比較'].includes(source.label))source.topic = source.label + '（' + (source.label === '全国比較' ? '新型' : '旧型') + 'と記載）';
+      if (['全国比較', '関東比較'].includes(source.label))source.topic = source.label + '（' + (source.label === '全国比較' ? '新型' : '旧型') + 'と記載）'
     }
   }
-  const official = refs.slice(0, Number(r.el.dataset.common)).filter(s => ['劇場公式', '系列公式', '公式発表', '施設公式'].includes(s.kind));
-  const rest = chosen.length > 0 ? official.filter(s => chosen.every(c => c.href !== s.href)) : [];
-  if (i === 17 && chosen.some(s => s.label === '更新情報'))$('proofContext').textContent = '対応館一覧に掲載がないことから「なし」としています。劇場による非対応の明記は確認できていません。';
+  const official = refs.slice(0, Number(r.el.dataset.common)).filter(s => ['劇場公式', '系列公式', '公式発表', '施設公式'].includes(s.kind))
+  const rest = chosen.length > 0 ? official.filter(s => chosen.every(c => c.href !== s.href)) : []
+  if (i === 17 && chosen.some(s => s.label === '更新情報'))$('proofContext').textContent = '対応館一覧に掲載がないことから「なし」としています。劇場による非対応の明記は確認できていません。'
   if (i === 17 && v === 'あり' && chosen.some(s => s.label.includes('熱風の導入発表'))) {
-    $('proofContext').textContent = '2017年の導入発表に基づく情報です。現在の稼働状況は未確認です。';
+    $('proofContext').textContent = '2017年の導入発表に基づく情報です。現在の稼働状況は未確認です。'
   }
-  const isSurvey = i === 9 || i === 10 || ['Dolby Cinema', 'IMAX', 'MX4D'].includes(r.cells[4]) || isSeatEffect(i);
-  let heading = col + 'の出典';
-  if (conflict) heading = '記載が異なる資料';
-  else if (isMissing && isSurvey) heading = '調査した資料';
-  else if (chosen.length === 0) heading = 'スクリーンの参考資料';
-  else if (v === '共通') heading = '方式・系列の共通案内';
-  $('proofHeading').textContent = heading;
-  $('proofLinks').replaceChildren(...(chosen.length > 0 ? chosen : official).map(value => sourceLink(value)));
-  $('proofMore').open = false; $('proofMore').hidden = rest.length === 0;
-  $('moreLinks').replaceChildren(...rest.map(value => sourceLink(value)));
-  proof.showModal(); proof.scrollTop = 0;
+  const isSurvey = i === 9 || i === 10 || ['Dolby Cinema', 'IMAX', 'MX4D'].includes(r.cells[4]) || isSeatEffect(i)
+  let heading = col + 'の出典'
+  if (conflict) heading = '記載が異なる資料'
+  else if (isMissing && isSurvey) heading = '調査した資料'
+  else if (chosen.length === 0) heading = 'スクリーンの参考資料'
+  else if (v === '共通') heading = '方式・系列の共通案内'
+  $('proofHeading').textContent = heading
+  $('proofLinks').replaceChildren(...(chosen.length > 0 ? chosen : official).map(value => sourceLink(value)))
+  $('proofMore').open = false; $('proofMore').hidden = rest.length === 0
+  $('moreLinks').replaceChildren(...rest.map(value => sourceLink(value)))
+  proof.showModal(); proof.scrollTop = 0
 }
-const requestStatuses = new Set(['未確認', '共通', '休止情報', 'デジタル（詳細不明）']);
+const requestStatuses = new Set(['未確認', '共通', '休止情報', 'デジタル（詳細不明）'])
 function isIncomplete (index, value) {
-  return index >= 6 && index <= audioIndex && requestStatuses.has(value);
+  return index >= 6 && index <= audioIndex && requestStatuses.has(value)
 }
-const sourceIcon = document.querySelector('.sourceLegend svg'); const requestIcon = document.querySelector('.requestLegend svg');
+const sourceIcon = document.querySelector('.sourceLegend svg'); const requestIcon = document.querySelector('.requestLegend svg')
 for (const r of rows) {
   for (let i = 3; i < headers.length; i++) {
-    const cell = r.el.cells[i]; const v = r.cells[i];
-    if (i === formatIndex || v === '-' || (i === notesIndex && v === '—') || cell.querySelector('a')) continue;
-    const fact = document.createElement('span'); const value = document.createElement('span');
-    fact.className = 'fact'; value.className = 'cellValue';
-    value.append(...cell.childNodes);
+    const cell = r.el.cells[i]; const v = r.cells[i]
+    if (i === formatIndex || v === '-' || (i === notesIndex && v === '—') || cell.querySelector('a')) continue
+    const fact = document.createElement('span'); const value = document.createElement('span')
+    fact.className = 'fact'; value.className = 'cellValue'
+    value.append(...cell.childNodes)
     if (i === 7 && v.includes('／')) {
-      value.classList.add('dualSize');
+      value.classList.add('dualSize')
       value.replaceChildren(...v.split('／').map((part, n) => {
-        const size = document.createElement('span'); size.textContent = (n ? '／' : '') + part; return size;
-      }));
+        const size = document.createElement('span'); size.textContent = (n ? '／' : '') + part; return size
+      }))
     }
-    describe(value, i, v);
-    const b = document.createElement('button'); const pending = isIncomplete(i, v);
-    b.type = 'button'; b.className = pending ? 'proof needsInfo' : 'proof';
-    const info = Object.hasOwn(cell.dataset, 'excluded') ? '上映方式による判定と出典' : '出典・確認日';
-    b.title = pending ? '出典・確認日を確認して情報を提供する' : info + 'を見る';
-    b.setAttribute('aria-controls', 'proofBox'); b.setAttribute('aria-haspopup', 'dialog');
-    b.setAttribute('aria-label', r.cells[venueIndex] + '（' + r.cells[3] + '）' + headers[i] + 'の' + info + (pending ? '・情報提供' : ''));
-    if (value.dataset.brief)b.setAttribute('aria-describedby', value.dataset.brief);
-    b.append((pending ? requestIcon : sourceIcon).cloneNode(true));
-    b.onclick = () => showProof(r, i);
-    fact.append(value, b); cell.append(fact);
+    describe(value, i, v)
+    const b = document.createElement('button'); const pending = isIncomplete(i, v)
+    b.type = 'button'; b.className = pending ? 'proof needsInfo' : 'proof'
+    const info = Object.hasOwn(cell.dataset, 'excluded') ? '上映方式による判定と出典' : '出典・確認日'
+    b.title = pending ? '出典・確認日を確認して情報を提供する' : info + 'を見る'
+    b.setAttribute('aria-controls', 'proofBox'); b.setAttribute('aria-haspopup', 'dialog')
+    b.setAttribute('aria-label', r.cells[venueIndex] + '（' + r.cells[3] + '）' + headers[i] + 'の' + info + (pending ? '・情報提供' : ''))
+    if (value.dataset.brief)b.setAttribute('aria-describedby', value.dataset.brief)
+    b.append((pending ? requestIcon : sourceIcon).cloneNode(true))
+    b.onclick = () => showProof(r, i)
+    fact.append(value, b); cell.append(fact)
   }
 }
-$('contribute').hidden = !viewGrid.querySelector('.needsInfo');
+$('contribute').hidden = !viewGrid.querySelector('.needsInfo')
 for (const { el, cells } of rows) {
-  if (cells[3].length > 7)el.cells[3].querySelector('.screenLink').classList.add('longRoom');
-  if (!el.dataset.cinefav) continue;
-  const a = document.createElement('a');
-  a.href = el.dataset.cinefav; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.className = 'reviewLink';
-  a.title = 'シネファボで' + cells[venueIndex] + '（' + cells[3] + '）の座席口コミページを開く（別タブ）';
-  a.setAttribute('aria-label', a.title);
-  const icon = document.querySelector('.reviewLegend .reviewMark').cloneNode(true);
-  icon.alt = 'シネファボ';
-  a.append(icon);
-  el.cells[3].querySelector('.roomLinks').append(a);
+  if (cells[3].length > 7)el.cells[3].querySelector('.screenLink').classList.add('longRoom')
+  if (!el.dataset.cinefav) continue
+  const a = document.createElement('a')
+  a.href = el.dataset.cinefav; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.className = 'reviewLink'
+  a.title = 'シネファボで' + cells[venueIndex] + '（' + cells[3] + '）の座席口コミページを開く（別タブ）'
+  a.setAttribute('aria-label', a.title)
+  const icon = document.querySelector('.reviewLegend .reviewMark').cloneNode(true)
+  icon.alt = 'シネファボ'
+  a.append(icon)
+  el.cells[3].querySelector('.roomLinks').append(a)
 }
-const reportBox = $('reportBox'); const reportDraft = $('reportDraft'); const reportPost = $('reportPost');
-const draftByCell = new WeakMap();
-let activeCell;
+const reportBox = $('reportBox'); const reportDraft = $('reportDraft'); const reportPost = $('reportPost')
+const draftByCell = new WeakMap()
+let activeCell
 function updateReport () {
-  const text = reportDraft.value;
-  draftByCell.set(activeCell, text);
-  $('reportFeedback').textContent = '';
+  const text = reportDraft.value
+  draftByCell.set(activeCell, text)
+  $('reportFeedback').textContent = ''
   if (!text.trim()) {
-    reportPost.removeAttribute('href');
-    reportPost.setAttribute('aria-disabled', 'true');
-    return;
+    reportPost.removeAttribute('href')
+    reportPost.setAttribute('aria-disabled', 'true')
+    return
   }
-  const post = new URL($('requestPost').href);
-  post.searchParams.set('text', text);
-  reportPost.href = post.href;
-  reportPost.removeAttribute('aria-disabled');
+  const post = new URL($('requestPost').href)
+  post.searchParams.set('text', text)
+  reportPost.href = post.href
+  reportPost.removeAttribute('aria-disabled')
 }
-reportDraft.addEventListener('input', updateReport);
-$('reportClose').onclick = () => reportBox.close();
+reportDraft.addEventListener('input', updateReport)
+$('reportClose').onclick = () => reportBox.close()
 $('reportCopy').onclick = async () => {
-  const cell = activeCell; const text = reportDraft.value;
-  if (!text.trim()) { reportDraft.focus(); return; }
+  const cell = activeCell; const text = reportDraft.value
+  if (!text.trim()) { reportDraft.focus(); return }
   try {
-    await navigator.clipboard.writeText(text);
-    if (activeCell === cell && reportDraft.value === text)$('reportFeedback').textContent = '投稿文をコピーしました。';
+    await navigator.clipboard.writeText(text)
+    if (activeCell === cell && reportDraft.value === text)$('reportFeedback').textContent = '投稿文をコピーしました。'
   } catch {
-    if (activeCell !== cell || !reportBox.open) return;
-    reportDraft.select();
-    $('reportFeedback').textContent = '選択した投稿文を端末のコピー機能でコピーしてください。';
+    if (activeCell !== cell || !reportBox.open) return
+    reportDraft.select()
+    $('reportFeedback').textContent = '選択した投稿文を端末のコピー機能でコピーしてください。'
   }
-};
+}
 function reportDetails (cells, index) {
-  const room = /^\d+$/.test(cells[3]) ? 'スクリーン' + cells[3] : cells[3];
-  const place = cells[venueIndex] + '　' + room + (room === cells[4] ? '' : '（' + cells[4] + '）');
-  const field = index === 5 ? '座席数' : document.querySelector('thead tr').cells[index].textContent;
-  const topic = isEffect(index) ? cells[4] + 'の演出「' + field + '」' : field;
-  return { place, topic };
+  const room = /^\d+$/.test(cells[3]) ? 'スクリーン' + cells[3] : cells[3]
+  const place = cells[venueIndex] + '　' + room + (room === cells[4] ? '' : '（' + cells[4] + '）')
+  const field = index === 5 ? '座席数' : document.querySelector('thead tr').cells[index].textContent
+  const topic = isEffect(index) ? cells[4] + 'の演出「' + field + '」' : field
+  return { place, topic }
 }
 function openReport (cell, cells, index, correction) {
-  closePanel(false);
-  const { place, topic } = reportDetails(cells, index);
-  const value = cells[index];
-  let status = value;
-  if (value === '共通') status = '方式・系列の共通案内のみ';
-  else if (index === 5) status += '席';
-  else if (index === 7 && value.includes('×')) status += ' m';
-  const prompt = index === 7 ? '正面スクリーンサイズ（幅×高さ、m）' : topic;
-  const excerpt = status.length > 35 ? status.slice(0, 34) + '…' : status;
-  const partial = correction && isIncomplete(index, value);
-  const correctionField = partial ? '追加・訂正内容' : '訂正内容';
-  const draft = (correction ? '@munieru_jp えいすくの掲載内容について\n' + place + '\n' + topic + '（掲載中）：' + excerpt + '\n' + correctionField : '@munieru_jp えいすくへの情報提供\n' + place + '\n' + prompt) + '：\n確認時期・参考URL：';
-  activeCell = cell;
-  const reportTitle = correction ? '掲載内容の訂正を知らせる' : '情報提供';
-  $('reportTitle').textContent = partial ? '情報の追加・訂正' : reportTitle;
-  $('reportPlace').textContent = place;
-  $('reportStatus').textContent = topic + ' ／ ' + status;
-  $('reportHelp').textContent = (correction && !partial ? '正しい内容と、分かれば確認時期や参考URLをご記入ください。' : '分かる範囲で内容や確認時期、参考URLをご記入ください。') + 'Xの投稿画面で公開するまでは投稿されません。';
-  reportDraft.value = draftByCell.get(cell) ?? draft;
-  updateReport();
-  reportBox.showModal(); reportBox.scrollTop = 0;
-  const pos = reportDraft.value.indexOf('：\n') + 1;
-  reportDraft.setSelectionRange(pos || reportDraft.value.length, pos || reportDraft.value.length);
+  closePanel(false)
+  const { place, topic } = reportDetails(cells, index)
+  const value = cells[index]
+  let status = value
+  if (value === '共通') status = '方式・系列の共通案内のみ'
+  else if (index === 5) status += '席'
+  else if (index === 7 && value.includes('×')) status += ' m'
+  const prompt = index === 7 ? '正面スクリーンサイズ（幅×高さ、m）' : topic
+  const excerpt = status.length > 35 ? status.slice(0, 34) + '…' : status
+  const partial = correction && isIncomplete(index, value)
+  const correctionField = partial ? '追加・訂正内容' : '訂正内容'
+  const draft = (correction ? '@munieru_jp えいすくの掲載内容について\n' + place + '\n' + topic + '（掲載中）：' + excerpt + '\n' + correctionField : '@munieru_jp えいすくへの情報提供\n' + place + '\n' + prompt) + '：\n確認時期・参考URL：'
+  activeCell = cell
+  const reportTitle = correction ? '掲載内容の訂正を知らせる' : '情報提供'
+  $('reportTitle').textContent = partial ? '情報の追加・訂正' : reportTitle
+  $('reportPlace').textContent = place
+  $('reportStatus').textContent = topic + ' ／ ' + status
+  $('reportHelp').textContent = (correction && !partial ? '正しい内容と、分かれば確認時期や参考URLをご記入ください。' : '分かる範囲で内容や確認時期、参考URLをご記入ください。') + 'Xの投稿画面で公開するまでは投稿されません。'
+  reportDraft.value = draftByCell.get(cell) ?? draft
+  updateReport()
+  reportBox.showModal(); reportBox.scrollTop = 0
+  const pos = reportDraft.value.indexOf('：\n') + 1
+  reportDraft.setSelectionRange(pos || reportDraft.value.length, pos || reportDraft.value.length)
 }
-const compactScreen = matchMedia('(max-width: 700px)');
-let savedLayout;
-try { savedLayout = localStorage.getItem('screenx-layout'); } catch {}
-if (!['table', 'cards'].includes(savedLayout))savedLayout = null;
+const compactScreen = matchMedia('(max-width: 700px)')
+let savedLayout
+try { savedLayout = localStorage.getItem('screenx-layout') } catch {}
+if (!['table', 'cards'].includes(savedLayout))savedLayout = null
 function makeCard (r) {
-  const card = document.createElement('article');
+  const card = document.createElement('article')
   function part (parent, tag, className, text) {
-    const node = document.createElement(tag);
-    if (className)node.className = className;
-    if (text)node.textContent = text;
-    parent.append(node);
-    return node;
+    const node = document.createElement(tag)
+    if (className)node.className = className
+    if (text)node.textContent = text
+    parent.append(node)
+    return node
   }
   // Reuse the table's links, status symbols, and source information.
   function field (parent, i, label, extra = '') {
-    const cell = r.el.cells[i]; const link = cell.querySelector('a.screenLink');
-    const item = link ? link.cloneNode(false) : document.createElement('div');
-    item.classList.add('cardField');
-    if (extra)item.classList.add(extra);
-    if (Object.hasOwn(cell.dataset, 'excluded'))item.classList.add('formatExcluded');
+    const cell = r.el.cells[i]; const link = cell.querySelector('a.screenLink')
+    const item = link ? link.cloneNode(false) : document.createElement('div')
+    item.classList.add('cardField')
+    if (extra)item.classList.add(extra)
+    if (Object.hasOwn(cell.dataset, 'excluded'))item.classList.add('formatExcluded')
     if (label) {
-      const term = part(item, 'span', 'cardLabel', label);
+      const term = part(item, 'span', 'cardLabel', label)
       if (Object.hasOwn(definitions, i)) {
-        item.classList.add('withKey');
-        term.append(hintKey(i));
+        item.classList.add('withKey')
+        term.append(hintKey(i))
       }
     }
-    const value = part(item, 'span', 'cardValue'); const fact = cell.querySelector('.fact');
+    const value = part(item, 'span', 'cardValue'); const fact = cell.querySelector('.fact')
     if (fact) {
-      const copy = fact.cloneNode(true);
-      copy.querySelector('.proof').onclick = () => showProof(r, i);
-      if (i === 7 && r.cells[i].includes('×'))copy.querySelector('.cellValue').textContent = r.cells[i] + ' m';
-      value.append(copy);
+      const copy = fact.cloneNode(true)
+      copy.querySelector('.proof').onclick = () => showProof(r, i)
+      if (i === 7 && r.cells[i].includes('×'))copy.querySelector('.cellValue').textContent = r.cells[i] + ' m'
+      value.append(copy)
     } else {
-      const { childNodes } = link || cell;
-      for (const child of childNodes) if (!child.classList?.contains('compat'))value.append(child.cloneNode(true));
+      const { childNodes } = link || cell
+      for (const child of childNodes) if (!child.classList?.contains('compat'))value.append(child.cloneNode(true))
     }
-    parent.append(item);
+    parent.append(item)
   }
-  const top = part(card, 'div', 'cardTop');
-  const location = part(top, 'span', 'cardLocation');
-  location.append(groupButton(r.cells[groupIndex]), prefectureBadge(r.cells[prefIndex]));
-  field(top, 4);
-  const venue = r.el.cells[venueIndex].querySelector('.venueLinks').cloneNode(true);
-  venue.querySelector('.theater').classList.replace('theater', 'cardTheater');
-  part(card, 'h2').append(venue);
-  const meta = part(card, 'div', 'cardMeta');
-  const room = part(meta, 'div', 'roomLinks');
-  field(room, 3, 'スクリーン');
-  const roomLinks = r.el.cells[3].querySelectorAll('.seatmap,.reviewLink');
-  for (const link of roomLinks)room.append(link.cloneNode(true));
-  field(meta, 5, '座席数');
-  field(card, 6, '正面スクリーン比率');
-  const compat = part(card, 'div', 'compat');
-  compat.innerHTML = r.el.cells[6].querySelector('.compat')?.innerHTML || '';
-  field(card, 7, '正面スクリーンサイズ');
-  if (r.cells[8] !== '-') for (const i of [8, 9, 10])field(card, i, headers[i], 'cardSide');
-  field(card, audioIndex, '音響');
-  if (isDolby(r.cells[4]) || r.cells[4] === 'IMAX')field(card, videoIndex, headers[videoIndex], 'cardDolby');
+  const top = part(card, 'div', 'cardTop')
+  const location = part(top, 'span', 'cardLocation')
+  location.append(groupButton(r.cells[groupIndex]), prefectureBadge(r.cells[prefIndex]))
+  field(top, 4)
+  const venue = r.el.cells[venueIndex].querySelector('.venueLinks').cloneNode(true)
+  venue.querySelector('.theater').classList.replace('theater', 'cardTheater')
+  part(card, 'h2').append(venue)
+  const meta = part(card, 'div', 'cardMeta')
+  const room = part(meta, 'div', 'roomLinks')
+  field(room, 3, 'スクリーン')
+  const roomLinks = r.el.cells[3].querySelectorAll('.seatmap,.reviewLink')
+  for (const link of roomLinks)room.append(link.cloneNode(true))
+  field(meta, 5, '座席数')
+  field(card, 6, '正面スクリーン比率')
+  const compat = part(card, 'div', 'compat')
+  compat.innerHTML = r.el.cells[6].querySelector('.compat')?.innerHTML || ''
+  field(card, 7, '正面スクリーンサイズ')
+  if (r.cells[8] !== '-') for (const i of [8, 9, 10])field(card, i, headers[i], 'cardSide')
+  field(card, audioIndex, '音響')
+  if (isDolby(r.cells[4]) || r.cells[4] === 'IMAX')field(card, videoIndex, headers[videoIndex], 'cardDolby')
   if (is4D(r.cells[4])) {
-    const effects = part(card, 'div', 'cardEffects');
-    part(effects, 'h3', '', r.cells[4] + 'の演出');
-    const list = part(effects, 'div', 'effectsGrid');
-    for (const [i, name] of effectColumns) if (r.cells[i] !== '-')field(list, i, name);
+    const effects = part(card, 'div', 'cardEffects')
+    part(effects, 'h3', '', r.cells[4] + 'の演出')
+    const list = part(effects, 'div', 'effectsGrid')
+    for (const [i, name] of effectColumns) if (r.cells[i] !== '-')field(list, i, name)
   }
   if (!['-', '—', ''].includes(r.cells[notesIndex])) {
-    const note = part(card, 'details');
-    part(note, 'summary', '', '備考');
-    field(note, notesIndex);
+    const note = part(card, 'details')
+    part(note, 'summary', '', '備考')
+    field(note, notesIndex)
   }
-  return card;
+  return card
 }
 function syncCards () {
-  if (viewGrid.dataset.layout !== 'cards') return;
-  const visible = [];
+  if (viewGrid.dataset.layout !== 'cards') return
+  const visible = []
   for (const r of displayRows) {
-    if (r.el.hidden) continue;
-    r.card ??= makeCard(r);
-    visible.push(r.card);
+    if (r.el.hidden) continue
+    r.card ??= makeCard(r)
+    visible.push(r.card)
   }
-  $('cards').replaceChildren(...visible);
+  $('cards').replaceChildren(...visible)
 }
 function applyLayout (isInitial = false) {
-  const layout = savedLayout || (compactScreen.matches ? 'cards' : 'table');
-  closePanel(false); viewGrid.dataset.layout = layout;
-  $('quickFilters').hidden = layout !== 'cards';
-  viewGrid.tabIndex = layout === 'table' ? 0 : -1;
+  const layout = savedLayout || (compactScreen.matches ? 'cards' : 'table')
+  closePanel(false); viewGrid.dataset.layout = layout
+  $('quickFilters').hidden = layout !== 'cards'
+  viewGrid.tabIndex = layout === 'table' ? 0 : -1
   for (const b of document.querySelectorAll('#layoutSwitch button')) {
-    const isOn = b.dataset.layout === layout;
-    b.classList.toggle('active', isOn); b.setAttribute('aria-pressed', String(isOn));
+    const isOn = b.dataset.layout === layout
+    b.classList.toggle('active', isOn); b.setAttribute('aria-pressed', String(isOn))
   }
-  if (isInitial) return;
-  if (layout === 'cards')syncCards();
-  else $('cards').replaceChildren();
+  if (isInitial) return
+  if (layout === 'cards')syncCards()
+  else $('cards').replaceChildren()
 }
 for (const b of document.querySelectorAll('#layoutSwitch button')) {
   b.onclick = () => {
-    savedLayout = b.dataset.layout;
-    try { localStorage.setItem('screenx-layout', savedLayout); } catch {}
-    applyLayout();
-  };
+    savedLayout = b.dataset.layout
+    try { localStorage.setItem('screenx-layout', savedLayout) } catch {}
+    applyLayout()
+  }
 }
-compactScreen.addEventListener('change', () => { if (!savedLayout)applyLayout(); });
-const state = new Map(); const buttons = new Map(); const options = new Map();
-let current = null; let draft; let panelOptions; let initialDraft;
-function button (text, run) { const b = document.createElement('button'); b.textContent = text; b.onclick = run; return b; }
-function choices (r, i) { return i === audioIndex ? r.cells[i].split('／') : [r.cells[i]]; }
+compactScreen.addEventListener('change', () => { if (!savedLayout)applyLayout() })
+const state = new Map(); const buttons = new Map(); const options = new Map()
+let current = null; let draft; let panelOptions; let initialDraft
+function button (text, run) { const b = document.createElement('button'); b.textContent = text; b.onclick = run; return b }
+function choices (r, i) { return i === audioIndex ? r.cells[i].split('／') : [r.cells[i]] }
 function inMode (r) {
-  const mode = viewGrid.dataset.mode; const format = r.cells[4];
-  if (mode === 'sx') return format === 'ScreenX' || format === 'ULTRA 4DX';
-  if (mode === 'fx') return is4D(format);
-  if (mode === 'imax') return format === 'IMAX';
-  if (mode === 'dolby') return isDolby(format);
-  return true;
+  const mode = viewGrid.dataset.mode; const format = r.cells[4]
+  if (mode === 'sx') return format === 'ScreenX' || format === 'ULTRA 4DX'
+  if (mode === 'fx') return is4D(format)
+  if (mode === 'imax') return format === 'IMAX'
+  if (mode === 'dolby') return isDolby(format)
+  return true
 }
 function match (r, exclude) {
-  return inMode(r) ? r.text.includes(norm(q.value)) && fields.every(([i]) => i === exclude || !state.has(i) || choices(r, i).some(v => state.get(i).has(v))) : false;
+  return inMode(r) ? r.text.includes(norm(q.value)) && fields.every(([i]) => i === exclude || !state.has(i) || choices(r, i).some(v => state.get(i).has(v))) : false
 }
-const unknownRatio = $('unknownRatio');
+const unknownRatio = $('unknownRatio')
 unknownRatio.onclick = () => {
-  const values = new Set(state.get(6));
-  if (values.has('未確認'))values.delete('未確認'); else values.add('未確認');
-  if (values.size === options.get(6).length)state.delete(6);
-  else state.set(6, values);
-  update();
-  if (unknownRatio.hidden)($('quickFilters').hidden ? headerButtons : buttons).get(6).focus();
-};
+  const values = new Set(state.get(6))
+  if (values.has('未確認'))values.delete('未確認'); else values.add('未確認')
+  if (values.size === options.get(6).length)state.delete(6)
+  else state.set(6, values)
+  update()
+  if (unknownRatio.hidden)($('quickFilters').hidden ? headerButtons : buttons).get(6).focus()
+}
 function updateEffectColumns () {
-  const selected = state.get(4);
-  const mx = !selected || selected.has('MX4D');
-  const cj = !selected || selected.has('4DX') || selected.has('ULTRA 4DX');
-  const family = mx ? 'mx' : 'cj';
-  viewGrid.dataset.family = mx === cj ? 'both' : family;
+  const selected = state.get(4)
+  const mx = !selected || selected.has('MX4D')
+  const cj = !selected || selected.has('4DX') || selected.has('ULTRA 4DX')
+  const family = mx ? 'mx' : 'cj'
+  viewGrid.dataset.family = mx === cj ? 'both' : family
   for (const [i, name] of effectColumns) {
-    const active = (mx && Object.hasOwn(mxNames, name)) || cj;
-    buttons.get(i).hidden = !active && !state.has(i);
+    const active = (mx && Object.hasOwn(mxNames, name)) || cj
+    buttons.get(i).hidden = !active && !state.has(i)
   }
 }
 function update () {
-  if (viewGrid.dataset.mode === 'fx')updateEffectColumns();
-  const sites = new Set(); const screens = new Set(); let visibleRows = 0;
+  if (viewGrid.dataset.mode === 'fx')updateEffectColumns()
+  const sites = new Set(); const screens = new Set(); let visibleRows = 0
   for (const r of rows) {
-    r.el.hidden = !match(r);
+    r.el.hidden = !match(r)
     if (r.el.hidden) {
-      continue;
+      continue
     }
 
-    visibleRows++; sites.add(r.cells[venueIndex]); screens.add(r.screenId);
+    visibleRows++; sites.add(r.cells[venueIndex]); screens.add(r.screenId)
   }
-  const n = screens.size;
-  $('count').hidden = visibleRows === rows.length;
-  $('count').textContent = sites.size + '館・' + n + 'スクリーン'; $('empty').hidden = n !== 0; syncCards();
-  const ratios = state.get(6);
-  const unknownCount = ratios?.size ? rows.filter(r => r.cells[6] === '未確認' && match(r, 6)).length : 0;
-  const included = ratios?.has('未確認');
-  unknownRatio.hidden = !unknownCount || (included && ratios.size === 1);
-  unknownRatio.textContent = '正面比率が未確認の' + unknownCount + '件' + (included ? 'を除く' : 'も表示');
-  $('chips').replaceChildren();
+  const n = screens.size
+  $('count').hidden = visibleRows === rows.length
+  $('count').textContent = sites.size + '館・' + n + 'スクリーン'; $('empty').hidden = n !== 0; syncCards()
+  const ratios = state.get(6)
+  const unknownCount = ratios?.size ? rows.filter(r => r.cells[6] === '未確認' && match(r, 6)).length : 0
+  const included = ratios?.has('未確認')
+  unknownRatio.hidden = !unknownCount || (included && ratios.size === 1)
+  unknownRatio.textContent = '正面比率が未確認の' + unknownCount + '件' + (included ? 'を除く' : 'も表示')
+  $('chips').replaceChildren()
   for (const [i, name] of fields) {
-    const b = buttons.get(i); const set = state.get(i); b.classList.toggle('active', !!set); b.textContent = name + (set ? ' (' + set.size + ')' : '');
-    const head = headerButtons.get(i);
-    head.classList.toggle('isFiltered', !!set);
-    const description = name + 'で絞り込み' + (set ? '（' + set.size + '件選択中）' : '');
-    head.setAttribute('aria-label', description); head.title = description;
-    if (!set) continue;
-    const vals = [...set];
-    const extra = vals.length > 3 ? ' ほか' + (vals.length - 3) + '件' : '';
-    const msg = vals.length > 0 ? vals.slice(0, 3).map(v => effectLabel(i, v)).join('、') + extra : '選択なし';
-    const chip = button(name + '　' + msg + ' ×', () => { state.delete(i); update(); }); chip.title = vals.join('、') + ' ／ 条件を解除'; $('chips').append(chip);
+    const b = buttons.get(i); const set = state.get(i); b.classList.toggle('active', !!set); b.textContent = name + (set ? ' (' + set.size + ')' : '')
+    const head = headerButtons.get(i)
+    head.classList.toggle('isFiltered', !!set)
+    const description = name + 'で絞り込み' + (set ? '（' + set.size + '件選択中）' : '')
+    head.setAttribute('aria-label', description); head.title = description
+    if (!set) continue
+    const vals = [...set]
+    const extra = vals.length > 3 ? ' ほか' + (vals.length - 3) + '件' : ''
+    const msg = vals.length > 0 ? vals.slice(0, 3).map(v => effectLabel(i, v)).join('、') + extra : '選択なし'
+    const chip = button(name + '　' + msg + ' ×', () => { state.delete(i); update() }); chip.title = vals.join('、') + ' ／ 条件を解除'; $('chips').append(chip)
   }
 }
 function filterOptions (i) {
-  if (i !== 6 && i !== videoIndex && viewGrid.dataset.mode === 'base') return options.get(i);
+  if (i !== 6 && i !== videoIndex && viewGrid.dataset.mode === 'base') return options.get(i)
   const scope = rows.filter(r => inMode(r) && ((i !== 6 && i !== videoIndex && !isEffect(i)) ||
-  !state.get(4)?.size || state.get(4).has(r.cells[4])));
-  const available = new Set(scope.flatMap(r => choices(r, i)));
-  return options.get(i).filter(v => available.has(v) || state.get(i)?.has(v));
+  !state.get(4)?.size || state.get(4).has(r.cells[4])))
+  const available = new Set(scope.flatMap(r => choices(r, i)))
+  return options.get(i).filter(v => available.has(v) || state.get(i)?.has(v))
 }
-const vista = 'ビスタ（FLAT）'; const scopeLabel = 'シネスコ';
-let filmShape = null;
+const vista = 'ビスタ（FLAT）'; const scopeLabel = 'シネスコ'
+let filmShape = null
 function screenRatio (v) {
-  if (v === vista) return 1.85;
-  if (v === scopeLabel) return 2.39;
-  const parts = v.split(':').map(Number);
-  return parts.length === 2 && parts.every(x => Number.isFinite(x) && x > 0) ? parts[0] / parts[1] : null;
+  if (v === vista) return 1.85
+  if (v === scopeLabel) return 2.39
+  const parts = v.split(':').map(Number)
+  return parts.length === 2 && parts.every(x => Number.isFinite(x) && x > 0) ? parts[0] / parts[1] : null
 }
 
 function ratioFigures (value) {
-  const parts = value.split('／');
-  const ratios = parts.map(value => screenRatio(value));
-  if (ratios.some(r => !r)) return document.createTextNode(value);
-  const figures = document.createElement('span');
-  figures.className = 'ratioFigures';
+  const parts = value.split('／')
+  const ratios = parts.map(value => screenRatio(value))
+  if (ratios.some(r => !r)) return document.createTextNode(value)
+  const figures = document.createElement('span')
+  figures.className = 'ratioFigures'
   parts.forEach((label, i) => {
     if (i) {
-      const divider = document.createElement('span');
-      divider.className = 'ratioDivider'; divider.textContent = '／'; figures.append(divider);
+      const divider = document.createElement('span')
+      divider.className = 'ratioDivider'; divider.textContent = '／'; figures.append(divider)
     }
-    const line = document.createElement('span'); const shape = document.createElement('span');
-    line.className = 'ratioLine'; shape.className = 'ratioFigure';
-    shape.setAttribute('aria-hidden', 'true');
-    shape.style.setProperty('--aspect', ratios[i]);
-    line.append(shape, label); figures.append(line);
-  });
-  return figures;
+    const line = document.createElement('span'); const shape = document.createElement('span')
+    line.className = 'ratioLine'; shape.className = 'ratioFigure'
+    shape.setAttribute('aria-hidden', 'true')
+    shape.style.setProperty('--aspect', ratios[i])
+    line.append(shape, label); figures.append(line)
+  })
+  return figures
 }
 for (const r of rows) {
-  const value = r.el.cells[6].querySelector('.cellValue');
-  if (value)value.replaceChildren(ratioFigures(r.cells[6]));
+  const value = r.el.cells[6].querySelector('.cellValue')
+  if (value)value.replaceChildren(ratioFigures(r.cells[6]))
 }
-const compareFilm = $('compareFilm'); const closestFirst = $('closestFirst');
-for (const opt of $('filmRatio').options)compareFilm.add(opt.cloneNode(true));
-compareFilm.value = '';
-let displayRows = rows;
+const compareFilm = $('compareFilm'); const closestFirst = $('closestFirst')
+for (const opt of $('filmRatio').options)compareFilm.add(opt.cloneNode(true))
+compareFilm.value = ''
+let displayRows = rows
 function projectionIcon (f, s, fill) {
-  const w = 26; const h = w / s;
-  const iw = fill ? Math.max(w, h * f) : Math.min(w, h * f);
-  const ih = iw / f;
-  const scale = Math.min(1, 26 / iw, 20 / ih);
-  const full = ratioBox(w, h, fill ? 'var(--fitBar)' : '#0d1924');
-  const film = ratioBox(iw, ih, fill ? 'var(--fitClip)' : 'var(--fitBar)');
-  return '<svg viewBox="0 0 28 22" aria-hidden="true"><g transform="translate(14 11) scale(' + scale + ') translate(-14 -11)">' + (fill ? film + full : full + film) + '</g></svg>';
+  const w = 26; const h = w / s
+  const iw = fill ? Math.max(w, h * f) : Math.min(w, h * f)
+  const ih = iw / f
+  const scale = Math.min(1, 26 / iw, 20 / ih)
+  const full = ratioBox(w, h, fill ? 'var(--fitBar)' : '#0d1924')
+  const film = ratioBox(iw, ih, fill ? 'var(--fitClip)' : 'var(--fitBar)')
+  return '<svg viewBox="0 0 28 22" aria-hidden="true"><g transform="translate(14 11) scale(' + scale + ') translate(-14 -11)">' + (fill ? film + full : full + film) + '</g></svg>'
 }
 function projectionStats (screen, film) {
-  if (!film) return '';
-  if (screen.length === 0) return '<div class="compatItem unknown">比率不明のため計算できません</div>';
+  if (!film) return ''
+  if (screen.length === 0) return '<div class="compatItem unknown">比率不明のため計算できません</div>'
   return screen.map(s => {
-    const label = screen.length > 1 ? '<span class="ratioName">' + s.toFixed(2) + ':1 の場合</span>' : '';
-    const diff = unusedArea(s, film);
-    if (!diff) return '<div class="compatItem exact">' + label + '<span class="projectionStat">比率一致<b>黒帯・カット 0%</b></span></div>';
-    const pct = ratioPercent(diff);
+    const label = screen.length > 1 ? '<span class="ratioName">' + s.toFixed(2) + ':1 の場合</span>' : ''
+    const diff = unusedArea(s, film)
+    if (!diff) return '<div class="compatItem exact">' + label + '<span class="projectionStat">比率一致<b>黒帯・カット 0%</b></span></div>'
+    const pct = ratioPercent(diff)
     const line = fill => {
-      const isNarrower = film < s;
-      const axis = isNarrower === fill ? '上下' : '左右';
-      const title = axis + (fill ? 'カット' : 'に黒帯');
-      return '<span class="projectionStat" title="' + (fill ? '正面いっぱいに映した場合のカット率' : '作品全体を映した場合の黒帯率') + '">' + projectionIcon(film, s, fill) + title + '<b>' + pct + '</b></span>';
-    };
-    return '<div class="compatItem">' + label + line(false) + line(true) + '</div>';
-  }).join('');
+      const isNarrower = film < s
+      const axis = isNarrower === fill ? '上下' : '左右'
+      const title = axis + (fill ? 'カット' : 'に黒帯')
+      return '<span class="projectionStat" title="' + (fill ? '正面いっぱいに映した場合のカット率' : '作品全体を映した場合の黒帯率') + '">' + projectionIcon(film, s, fill) + title + '<b>' + pct + '</b></span>'
+    }
+    return '<div class="compatItem">' + label + line(false) + line(true) + '</div>'
+  }).join('')
 }
 function updateCompatibility () {
-  const f = Number(compareFilm.value);
-  viewGrid.classList.toggle('showFilm', !!f);
-  if (f)viewGrid.style.setProperty('--film', f);
-  else viewGrid.style.removeProperty('--film');
-  compareFilm.options[0].textContent = f ? '相性を表示しない' : '作品の比率を選択';
-  if (!f)closestFirst.checked = false;
-  closestFirst.parentElement.hidden = !f;
-  $('compatInfo').hidden = !f;
-  $('compatFilmName').textContent = compareFilm.selectedOptions[0].textContent;
-  const resultByRatio = new Map();
+  const f = Number(compareFilm.value)
+  viewGrid.classList.toggle('showFilm', !!f)
+  if (f)viewGrid.style.setProperty('--film', f)
+  else viewGrid.style.removeProperty('--film')
+  compareFilm.options[0].textContent = f ? '相性を表示しない' : '作品の比率を選択'
+  if (!f)closestFirst.checked = false
+  closestFirst.parentElement.hidden = !f
+  $('compatInfo').hidden = !f
+  $('compatFilmName').textContent = compareFilm.selectedOptions[0].textContent
+  const resultByRatio = new Map()
   for (const r of rows) {
-    const key = r.cells[6];
+    const key = r.cells[6]
     if (!resultByRatio.has(key)) {
-      const ratios = key.split('／').map(value => screenRatio(value)).filter(Boolean);
-      const markup = projectionStats(ratios, f);
-      const diff = f && ratios.length > 0 ? Math.min(...ratios.map(s => unusedArea(s, f))) : Infinity;
-      resultByRatio.set(key, { markup, diff });
+      const ratios = key.split('／').map(value => screenRatio(value)).filter(Boolean)
+      const markup = projectionStats(ratios, f)
+      const diff = f && ratios.length > 0 ? Math.min(...ratios.map(s => unusedArea(s, f))) : Infinity
+      resultByRatio.set(key, { markup, diff })
     }
-    const result = resultByRatio.get(key);
-    r.difference = result.diff;
-    const cell = r.el.cells[6];
-    let detail = cell.querySelector('.compat');
-    if (!detail) { detail = document.createElement('div'); detail.className = 'compat'; cell.append(detail); }
-    detail.innerHTML = result.markup;
-    if (r.card)r.card.querySelector('.compat').innerHTML = result.markup;
+    const result = resultByRatio.get(key)
+    r.difference = result.diff
+    const cell = r.el.cells[6]
+    let detail = cell.querySelector('.compat')
+    if (!detail) { detail = document.createElement('div'); detail.className = 'compat'; cell.append(detail) }
+    detail.innerHTML = result.markup
+    if (r.card)r.card.querySelector('.compat').innerHTML = result.markup
   }
-  const sorted = closestFirst.checked ? rows.toSorted((a, b) => a.difference === b.difference ? 0 : a.difference - b.difference) : rows;
-  if (sorted.some((r, i) => displayRows[i] !== r))viewGrid.querySelector('tbody').replaceChildren(...sorted.map(r => r.el));
-  displayRows = sorted;
-  syncCards();
-  viewGrid.scrollTop = 0;
+  const sorted = closestFirst.checked ? rows.toSorted((a, b) => a.difference === b.difference ? 0 : a.difference - b.difference) : rows
+  if (sorted.some((r, i) => displayRows[i] !== r))viewGrid.querySelector('tbody').replaceChildren(...sorted.map(r => r.el))
+  displayRows = sorted
+  syncCards()
+  viewGrid.scrollTop = 0
 }
 compareFilm.onchange = () => {
   if (compareFilm.value) {
-    $('filmRatio').value = compareFilm.value;
-    $('filmRatio').onchange();
+    $('filmRatio').value = compareFilm.value
+    $('filmRatio').onchange()
   }
-  updateCompatibility();
-};
-closestFirst.onchange = updateCompatibility;
+  updateCompatibility()
+}
+closestFirst.onchange = updateCompatibility
 $('filmRatio').addEventListener('change', () => {
   if (!compareFilm.value || compareFilm.value === $('filmRatio').value) {
-    return;
+    return
   }
 
-  compareFilm.value = $('filmRatio').value;
-  updateCompatibility();
-});
+  compareFilm.value = $('filmRatio').value
+  updateCompatibility()
+})
 $('compareList').onclick = () => {
-  compareFilm.value = $('filmRatio').value;
-  updateCompatibility();
-  compareFilm.focus({ preventScroll: true });
-  $('resultBar').scrollIntoView({ block: 'start' });
-};
+  compareFilm.value = $('filmRatio').value
+  updateCompatibility()
+  compareFilm.focus({ preventScroll: true })
+  $('resultBar').scrollIntoView({ block: 'start' })
+}
 // 一括選択の候補はビスタ（1.85）とシネスコ（2.39）の2種類。
 function fitsFilm (v, shape) {
-  const ratio = screenRatio(v);
-  if (!ratio) return false;
-  return unusedArea(ratio, shape) <= unusedArea(ratio, shape < 2 ? 2.39 : 1.85) + 1e-10;
+  const ratio = screenRatio(v)
+  if (!ratio) return false
+  return unusedArea(ratio, shape) <= unusedArea(ratio, shape < 2 ? 2.39 : 1.85) + 1e-10
 }
 function ratioNote (v) {
-  const ratio = screenRatio(v);
-  if (!filmShape || !ratio || v === vista || v === scopeLabel) return '';
-  if (ratio === filmShape) return '作品と同じ比率';
-  return (ratio > filmShape ? '左右' : '上下') + 'に各約' + (50 * unusedArea(ratio, filmShape)).toFixed(1) + '％の余白';
+  const ratio = screenRatio(v)
+  if (!filmShape || !ratio || v === vista || v === scopeLabel) return ''
+  if (ratio === filmShape) return '作品と同じ比率'
+  return (ratio > filmShape ? '左右' : '上下') + 'に各約' + (50 * unusedArea(ratio, filmShape)).toFixed(1) + '％の余白'
 }
 function pickFilm (shape) {
-  filmShape = shape;
-  draft = new Set(panelOptions.filter(v => fitsFilm(v, shape)));
-  find.value = '';
-  $('ratioHelp').textContent = (shape < 2 ? 'ビスタ作品（1.85:1）' : 'シネスコ作品（2.39:1）') + 'の上映を想定。' + (panelOptions.some(v => v.includes(':')) ? '中間の比率は作品全体を映したときに余白が少ないほうに含めます。' : '') + '選択を調整して「適用」を押してください。';
-  render(); $('list').scrollTop = 0; position();
+  filmShape = shape
+  draft = new Set(panelOptions.filter(v => fitsFilm(v, shape)))
+  find.value = ''
+  $('ratioHelp').textContent = (shape < 2 ? 'ビスタ作品（1.85:1）' : 'シネスコ作品（2.39:1）') + 'の上映を想定。' + (panelOptions.some(v => v.includes(':')) ? '中間の比率は作品全体を映したときに余白が少ないほうに含めます。' : '') + '選択を調整して「適用」を押してください。'
+  render(); $('list').scrollTop = 0; position()
 }
-for (const b of $('filmChoices').querySelectorAll('button'))b.onclick = () => pickFilm(Number(b.dataset.shape));
-function visible () { return panelOptions.filter(x => norm(x).includes(norm(find.value))); }
-function summary () { $('selected').textContent = draft.size + ' / ' + panelOptions.length + ' 選択'; }
+for (const b of $('filmChoices').querySelectorAll('button'))b.onclick = () => pickFilm(Number(b.dataset.shape))
+function visible () { return panelOptions.filter(x => norm(x).includes(norm(find.value))) }
+function summary () { $('selected').textContent = draft.size + ' / ' + panelOptions.length + ' 選択' }
 function render () {
-  const list = $('list'); list.replaceChildren(); const counts = new Map();
+  const list = $('list'); list.replaceChildren(); const counts = new Map()
   for (const r of rows) {
     if (match(r, current)) {
       for (const v of choices(r, current)) {
-        if (!counts.has(v))counts.set(v, new Set());
-        counts.get(v).add(r.screenId);
+        if (!counts.has(v))counts.set(v, new Set())
+        counts.get(v).add(r.screenId)
       }
     }
   }
   for (const v of visible()) {
-    const l = document.createElement('label'); const box = document.createElement('input'); const num = document.createElement('span');
-    box.type = 'checkbox'; box.checked = draft.has(v); box.onchange = () => { if (box.checked) { draft.add(v); } else { draft.delete(v); } summary(); };
-    num.textContent = (counts.get(v)?.size || 0) + 'スクリーン'; l.append(box, statusLabel(current, v), num);
-    if (current === 6 && ratioNote(v)) { const desc = document.createElement('small'); desc.textContent = ratioNote(v); l.append(desc); }
-    list.append(l);
+    const l = document.createElement('label'); const box = document.createElement('input'); const num = document.createElement('span')
+    box.type = 'checkbox'; box.checked = draft.has(v); box.onchange = () => { if (box.checked) { draft.add(v) } else { draft.delete(v) } summary() }
+    num.textContent = (counts.get(v)?.size || 0) + 'スクリーン'; l.append(box, statusLabel(current, v), num)
+    if (current === 6 && ratioNote(v)) { const desc = document.createElement('small'); desc.textContent = ratioNote(v); l.append(desc) }
+    list.append(l)
   }
-  if (list.children.length === 0)list.textContent = '候補がありません';
-  $('all').textContent = find.value ? '検索結果を全選択' : '全選択'; $('clear').textContent = find.value ? '検索結果をクリア' : 'クリア'; summary();
+  if (list.children.length === 0)list.textContent = '候補がありません'
+  $('all').textContent = find.value ? '検索結果を全選択' : '全選択'; $('clear').textContent = find.value ? '検索結果をクリア' : 'クリア'; summary()
 }
-const headerButtons = new Map();
-let panelTrigger = null; let panelAbove = null;
-const funnelIcon = '<svg class="funnel" width="17" height="17" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><path d="M2.4 4h15.2L12 10.6v4.7l-4 1.9v-6.6Z"/></svg>';
+const headerButtons = new Map()
+let panelTrigger = null; let panelAbove = null
+const funnelIcon = '<svg class="funnel" width="17" height="17" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><path d="M2.4 4h15.2L12 10.6v4.7l-4 1.9v-6.6Z"/></svg>'
 function addFilters (i, name) {
-  const toolbar = button(name, () => openPanel(i, name, toolbar));
-  toolbar.className = 'filter';
-  buttons.set(i, toolbar);
-  $(isEffect(i) ? 'fxFilters' : 'fieldFilters').append(toolbar);
-  const th = document.querySelector('thead tr').cells[i]; const hint = th.querySelector('.hintKey');
-  th.scope = 'col'; th.classList.add('filterable');
-  const group = document.createElement('span'); group.className = 'colActions';
-  const header = button('', () => openPanel(i, name, header));
-  header.className = 'filter columnFilter';
-  if (hint)hint.remove();
-  header.append(...th.childNodes);
-  header.insertAdjacentHTML('beforeend', funnelIcon);
-  headerButtons.set(i, header); group.append(header);
-  if (hint)group.append(hint);
-  th.append(group);
+  const toolbar = button(name, () => openPanel(i, name, toolbar))
+  toolbar.className = 'filter'
+  buttons.set(i, toolbar)
+  $(isEffect(i) ? 'fxFilters' : 'fieldFilters').append(toolbar)
+  const th = document.querySelector('thead tr').cells[i]; const hint = th.querySelector('.hintKey')
+  th.scope = 'col'; th.classList.add('filterable')
+  const group = document.createElement('span'); group.className = 'colActions'
+  const header = button('', () => openPanel(i, name, header))
+  header.className = 'filter columnFilter'
+  if (hint)hint.remove()
+  header.append(...th.childNodes)
+  header.insertAdjacentHTML('beforeend', funnelIcon)
+  headerButtons.set(i, header); group.append(header)
+  if (hint)group.append(hint)
+  th.append(group)
   for (const b of [header, toolbar]) {
-    b.type = 'button'; b.setAttribute('aria-controls', 'panel'); b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-expanded', 'false');
+    b.type = 'button'; b.setAttribute('aria-controls', 'panel'); b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-expanded', 'false')
   }
 }
 function closePanel (shouldRestore = true) {
-  if (current === null) return;
-  const trigger = panelTrigger;
-  trigger.setAttribute('aria-expanded', 'false');
-  panel.hidden = true; current = null; panelTrigger = null; panelAbove = null;
-  if (shouldRestore)trigger.focus({ preventScroll: true });
+  if (current === null) return
+  const trigger = panelTrigger
+  trigger.setAttribute('aria-expanded', 'false')
+  panel.hidden = true; current = null; panelTrigger = null; panelAbove = null
+  if (shouldRestore)trigger.focus({ preventScroll: true })
 }
 function position () {
-  if (current === null) return;
-  const viewport = window.visualViewport; const top = viewport?.offsetTop || 0; const left = viewport?.offsetLeft || 0;
-  const width = viewport?.width || document.documentElement.clientWidth; const height = viewport?.height || innerHeight;
-  const r = panelTrigger.getBoundingClientRect();
-  const pad = 8; const gap = 6;
-  panel.style.maxWidth = Math.max(0, width - 2 * pad) + 'px';
-  panel.style.maxHeight = '';
-  const maxHeight = Math.min(Number(getComputedStyle(panel).maxHeight.replace(/px$/, '')) || height, height - pad * 2);
-  const below = top + height - r.bottom - gap - pad; const above = r.top - top - pad - gap;
+  if (current === null) return
+  const viewport = window.visualViewport; const top = viewport?.offsetTop || 0; const left = viewport?.offsetLeft || 0
+  const width = viewport?.width || document.documentElement.clientWidth; const height = viewport?.height || innerHeight
+  const r = panelTrigger.getBoundingClientRect()
+  const pad = 8; const gap = 6
+  panel.style.maxWidth = Math.max(0, width - 2 * pad) + 'px'
+  panel.style.maxHeight = ''
+  const maxHeight = Math.min(Number(getComputedStyle(panel).maxHeight.replace(/px$/, '')) || height, height - pad * 2)
+  const below = top + height - r.bottom - gap - pad; const above = r.top - top - pad - gap
   if (panelAbove === null || (panelAbove ? above : below) < Math.min(260, panel.offsetHeight)) {
-    panelAbove = below < Math.min(maxHeight, panel.offsetHeight) && above > below;
+    panelAbove = below < Math.min(maxHeight, panel.offsetHeight) && above > below
   }
-  const up = panelAbove;
-  const free = up ? above : below;
-  const minimum = current === 6 ? 355 : 268;
-  const available = free >= Math.min(panel.offsetHeight, minimum) ? Math.min(free, maxHeight) : maxHeight;
-  panel.style.maxHeight = available + 'px';
-  let x = r.left;
-  if (x + panel.offsetWidth > left + width - pad)x = r.right - panel.offsetWidth;
-  panel.style.left = Math.max(left + pad, Math.min(x, left + width - panel.offsetWidth - pad)) + 'px';
-  const y = up ? r.top - panel.offsetHeight - gap : r.bottom + gap;
-  panel.style.top = Math.max(top + pad, Math.min(y, top + height - panel.offsetHeight - pad)) + 'px';
+  const up = panelAbove
+  const free = up ? above : below
+  const minimum = current === 6 ? 355 : 268
+  const available = free >= Math.min(panel.offsetHeight, minimum) ? Math.min(free, maxHeight) : maxHeight
+  panel.style.maxHeight = available + 'px'
+  let x = r.left
+  if (x + panel.offsetWidth > left + width - pad)x = r.right - panel.offsetWidth
+  panel.style.left = Math.max(left + pad, Math.min(x, left + width - panel.offsetWidth - pad)) + 'px'
+  const y = up ? r.top - panel.offsetHeight - gap : r.bottom + gap
+  panel.style.top = Math.max(top + pad, Math.min(y, top + height - panel.offsetHeight - pad)) + 'px'
 }
 function openPanel (i, name, trigger = buttons.get(i)) {
-  const isSame = panelTrigger === trigger; closePanel(false); hideTip(); if (isSame) return;
-  current = i; panelTrigger = trigger; trigger.setAttribute('aria-expanded', 'true'); panelOptions = filterOptions(i);
-  draft = new Set(panelOptions.filter(v => !state.has(i) || state.get(i).has(v)));
-  initialDraft = new Set(draft);
-  filmShape = null;
-  panel.classList.toggle('ratioMenu', i === 6);
-  $('filmChoices').hidden = i !== 6;
-  $('removeFilter').hidden = !state.has(i);
-  $('ratioHelp').textContent = '作品の比率に合わせて一括選択できます。' + (panelOptions.includes('2.10:1') ? '中間の比率は余白が少ないほうに含めます。未確認は手動で追加できます。' : 'ビスタは1.85:1、シネスコは2.39:1が目安です。');
+  const isSame = panelTrigger === trigger; closePanel(false); hideTip(); if (isSame) return
+  current = i; panelTrigger = trigger; trigger.setAttribute('aria-expanded', 'true'); panelOptions = filterOptions(i)
+  draft = new Set(panelOptions.filter(v => !state.has(i) || state.get(i).has(v)))
+  initialDraft = new Set(draft)
+  filmShape = null
+  panel.classList.toggle('ratioMenu', i === 6)
+  $('filmChoices').hidden = i !== 6
+  $('removeFilter').hidden = !state.has(i)
+  $('ratioHelp').textContent = '作品の比率に合わせて一括選択できます。' + (panelOptions.includes('2.10:1') ? '中間の比率は余白が少ないほうに含めます。未確認は手動で追加できます。' : 'ビスタは1.85:1、シネスコは2.39:1が目安です。')
   $('title').textContent = name; find.value = ''; panel.hidden = false; render(); panel.scrollTop = 0; $('list').scrollTop = 0; position();
-  (matchMedia('(pointer:coarse)').matches ? panel : find).focus({ preventScroll: true });
+  (matchMedia('(pointer:coarse)').matches ? panel : find).focus({ preventScroll: true })
 }
 for (const [i, name] of fields) {
-  const opts = [...new Set(rows.flatMap(r => choices(r, i)))];
-  if (isEffect(i) && opts.includes('-'))opts.push(...opts.splice(opts.indexOf('-'), 1));
-  if (i === venueIndex || i === groupIndex)opts.sort((a, b) => a.localeCompare(b, 'ja'));
+  const opts = [...new Set(rows.flatMap(r => choices(r, i)))]
+  if (isEffect(i) && opts.includes('-'))opts.push(...opts.splice(opts.indexOf('-'), 1))
+  if (i === venueIndex || i === groupIndex)opts.sort((a, b) => a.localeCompare(b, 'ja'))
   if (i === videoIndex) {
-    const order = definitions[videoIndex][1].map(([label]) => label).concat('-');
-    opts.sort((a, b) => order.indexOf(a) - order.indexOf(b));
+    const order = definitions[videoIndex][1].map(([label]) => label).concat('-')
+    opts.sort((a, b) => order.indexOf(a) - order.indexOf(b))
   }
-  options.set(i, opts); addFilters(i, name);
+  options.set(i, opts); addFilters(i, name)
 }
-$('removeFilter').onclick = () => { state.delete(current); closePanel(); update(); };
+$('removeFilter').onclick = () => { state.delete(current); closePanel(); update() }
 viewGrid.addEventListener('scroll', () => {
-  if (current === null || !panelTrigger.classList.contains('columnFilter')) return;
-  const r = panelTrigger.getBoundingClientRect(); const box = viewGrid.getBoundingClientRect();
-  const start = current > venueIndex ? document.querySelector('thead tr').cells[venueIndex].getBoundingClientRect().right : box.left;
-  if (r.right <= start || r.left >= box.right)closePanel(false); else position();
-}, { passive: true });
+  if (current === null || !panelTrigger.classList.contains('columnFilter')) return
+  const r = panelTrigger.getBoundingClientRect(); const box = viewGrid.getBoundingClientRect()
+  const start = current > venueIndex ? document.querySelector('thead tr').cells[venueIndex].getBoundingClientRect().right : box.left
+  if (r.right <= start || r.left >= box.right)closePanel(false); else position()
+}, { passive: true })
 window.addEventListener('scroll', () => {
-  if (current === null) return;
-  const r = panelTrigger.getBoundingClientRect();
-  if (r.bottom < 0 || r.top > innerHeight)closePanel(false); else position();
-}, { passive: true });
-window.visualViewport?.addEventListener('resize', position);
-window.visualViewport?.addEventListener('scroll', position);
-$('all').onclick = () => { visible().forEach(v => draft.add(v)); render(); };
-$('clear').onclick = () => { visible().forEach(v => draft.delete(v)); render(); };
+  if (current === null) return
+  const r = panelTrigger.getBoundingClientRect()
+  if (r.bottom < 0 || r.top > innerHeight)closePanel(false); else position()
+}, { passive: true })
+window.visualViewport?.addEventListener('resize', position)
+window.visualViewport?.addEventListener('scroll', position)
+$('all').onclick = () => { visible().forEach(v => draft.add(v)); render() }
+$('clear').onclick = () => { visible().forEach(v => draft.delete(v)); render() }
 $('apply').onclick = () => {
-  const isChanged = draft.size !== initialDraft.size || [...draft].some(v => !initialDraft.has(v));
+  const isChanged = draft.size !== initialDraft.size || [...draft].some(v => !initialDraft.has(v))
   if (isChanged) {
-    if (draft.size === panelOptions.length)state.delete(current);
-    else state.set(current, draft);
+    if (draft.size === panelOptions.length)state.delete(current)
+    else state.set(current, draft)
   }
-  closePanel(); update();
-};
-$('cancel').onclick = () => closePanel(); $('reset').onclick = () => { closePanel(false); state.clear(); q.value = ''; compareFilm.value = ''; updateCompatibility(); update(); };
+  closePanel(); update()
+}
+$('cancel').onclick = () => closePanel(); $('reset').onclick = () => { closePanel(false); state.clear(); q.value = ''; compareFilm.value = ''; updateCompatibility(); update() }
 function setView (mode) {
-  closePanel(false); viewGrid.dataset.mode = mode;
-  $('dolbyHelp').hidden = mode !== 'dolby';
-  $('imaxHelp').hidden = mode !== 'imax';
-  buttons.get(videoIndex).hidden = mode !== 'imax';
-  $('fxFilters').hidden = mode !== 'fx';
-  $('fxHelp').hidden = mode !== 'fx';
+  closePanel(false); viewGrid.dataset.mode = mode
+  $('dolbyHelp').hidden = mode !== 'dolby'
+  $('imaxHelp').hidden = mode !== 'imax'
+  buttons.get(videoIndex).hidden = mode !== 'imax'
+  $('fxFilters').hidden = mode !== 'fx'
+  $('fxHelp').hidden = mode !== 'fx'
   for (const btn of document.querySelectorAll('[data-view]')) {
-    const isOn = btn.dataset.view === mode; btn.classList.toggle('active', isOn); btn.setAttribute('aria-pressed', String(isOn));
+    const isOn = btn.dataset.view === mode; btn.classList.toggle('active', isOn); btn.setAttribute('aria-pressed', String(isOn))
   }
 
-  buttons.get(audioIndex).hidden = mode === 'dolby';
-  for (const i of [8, 9, 10])buttons.get(i).hidden = mode !== 'sx';
-  viewGrid.scrollLeft = 0; viewGrid.scrollTop = 0; update();
+  buttons.get(audioIndex).hidden = mode === 'dolby'
+  for (const i of [8, 9, 10])buttons.get(i).hidden = mode !== 'sx'
+  viewGrid.scrollLeft = 0; viewGrid.scrollTop = 0; update()
 }
-document.querySelectorAll('[data-view]').forEach(b => { b.onclick = () => setView(b.dataset.view); });
-q.oninput = update; find.oninput = () => { render(); $('list').scrollTop = 0; position(); };
+document.querySelectorAll('[data-view]').forEach(b => { b.onclick = () => setView(b.dataset.view) })
+q.oninput = update; find.oninput = () => { render(); $('list').scrollTop = 0; position() }
 document.addEventListener('keydown', e => {
   if (current === null || e.key !== 'Escape' || e.isComposing) {
-    return;
+    return
   }
 
-  e.preventDefault(); closePanel();
-});
+  e.preventDefault(); closePanel()
+})
 panel.addEventListener('focusout', e => {
-  if (current !== null && e.relatedTarget && !panel.contains(e.relatedTarget) && !e.relatedTarget.closest('.filter'))closePanel(false);
-});
-document.addEventListener('click', e => { if (!panel.contains(e.target) && !e.target.closest('.filter'))closePanel(false); });
-window.addEventListener('resize', position); applyLayout(true); setView('base');
+  if (current !== null && e.relatedTarget && !panel.contains(e.relatedTarget) && !e.relatedTarget.closest('.filter'))closePanel(false)
+})
+document.addEventListener('click', e => { if (!panel.contains(e.target) && !e.target.closest('.filter'))closePanel(false) })
+window.addEventListener('resize', position); applyLayout(true); setView('base')

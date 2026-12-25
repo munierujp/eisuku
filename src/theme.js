@@ -1,71 +1,71 @@
-const scheme = matchMedia('(prefers-color-scheme: dark)');
-const themeState = { preference: 'auto' };
-try { const saved = localStorage.getItem('screenx-theme'); if (['light', 'dark'].includes(saved))themeState.preference = saved; } catch {}
+const scheme = matchMedia('(prefers-color-scheme: dark)')
+const themeState = { preference: 'auto' }
+try { const saved = localStorage.getItem('screenx-theme'); if (['light', 'dark'].includes(saved))themeState.preference = saved } catch {}
 function applyTheme () {
-  const system = scheme.matches ? 'dark' : 'light';
-  document.documentElement.dataset.theme = themeState.preference === 'auto' ? system : themeState.preference;
+  const system = scheme.matches ? 'dark' : 'light'
+  document.documentElement.dataset.theme = themeState.preference === 'auto' ? system : themeState.preference
 }
-applyTheme();
-scheme.addEventListener('change', applyTheme);
+applyTheme()
+scheme.addEventListener('change', applyTheme)
 
 document.addEventListener('DOMContentLoaded', () => {
-  const root = document.getElementById('theme');
-  const toggle = document.getElementById('themeToggle');
-  const menu = document.getElementById('themeMenu');
-  const items = Array.from(menu.querySelectorAll('button'));
+  const root = document.getElementById('theme')
+  const toggle = document.getElementById('themeToggle')
+  const menu = document.getElementById('themeMenu')
+  const items = Array.from(menu.querySelectorAll('button'))
   function sync () {
-    const current = items.find(item => item.value === themeState.preference);
-    for (const item of items)item.setAttribute('aria-checked', String(item === current));
-    toggle.replaceChildren(current.querySelector('svg').cloneNode(true));
-    toggle.title = '表示テーマを変更（現在は' + current.textContent + '）';
-    toggle.setAttribute('aria-label', toggle.title);
+    const current = items.find(item => item.value === themeState.preference)
+    for (const item of items)item.setAttribute('aria-checked', String(item === current))
+    toggle.replaceChildren(current.querySelector('svg').cloneNode(true))
+    toggle.title = '表示テーマを変更（現在は' + current.textContent + '）'
+    toggle.setAttribute('aria-label', toggle.title)
   }
   function open (target) {
-    menu.hidden = false;
-    toggle.setAttribute('aria-expanded', 'true');
-    target.focus({ preventScroll: true });
+    menu.hidden = false
+    toggle.setAttribute('aria-expanded', 'true')
+    target.focus({ preventScroll: true })
   }
   function close (shouldRestore = false) {
-    if (menu.hidden) return;
-    menu.hidden = true;
-    toggle.setAttribute('aria-expanded', 'false');
-    if (shouldRestore)toggle.focus({ preventScroll: true });
+    if (menu.hidden) return
+    menu.hidden = true
+    toggle.setAttribute('aria-expanded', 'false')
+    if (shouldRestore)toggle.focus({ preventScroll: true })
   }
-  toggle.onclick = () => menu.hidden ? open(items.find(item => item.value === themeState.preference)) : close(true);
+  toggle.onclick = () => menu.hidden ? open(items.find(item => item.value === themeState.preference)) : close(true)
   toggle.onkeydown = e => {
     if (!(e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
-      return;
+      return
     }
 
-    e.preventDefault();
-    open(e.key === 'ArrowDown' ? items[0] : items.at(-1));
-  };
+    e.preventDefault()
+    open(e.key === 'ArrowDown' ? items[0] : items.at(-1))
+  }
   menu.onkeydown = e => {
-    const i = items.indexOf(e.target);
-    const next = { ArrowDown: (i + 1) % items.length, ArrowUp: (i + items.length - 1) % items.length, Home: 0, End: items.length - 1 }[e.key];
+    const i = items.indexOf(e.target)
+    const next = { ArrowDown: (i + 1) % items.length, ArrowUp: (i + items.length - 1) % items.length, Home: 0, End: items.length - 1 }[e.key]
     if (next === undefined) {
-      return;
+      return
     }
 
-    e.preventDefault(); items[next].focus();
-  };
+    e.preventDefault(); items[next].focus()
+  }
   for (const item of items) {
     item.onclick = () => {
-      themeState.preference = item.value;
-      applyTheme();
-      try { localStorage.setItem('screenx-theme', themeState.preference); } catch {}
-      sync();
-      close(true);
-    };
+      themeState.preference = item.value
+      applyTheme()
+      try { localStorage.setItem('screenx-theme', themeState.preference) } catch {}
+      sync()
+      close(true)
+    }
   }
   root.addEventListener('keydown', e => {
     if (e.key !== 'Escape' || menu.hidden) {
-      return;
+      return
     }
 
-    e.preventDefault(); close(true);
-  });
-  root.addEventListener('focusout', e => { if (e.relatedTarget && !root.contains(e.relatedTarget))close(); });
-  document.addEventListener('click', e => { if (!root.contains(e.target))close(); });
-  sync();
-});
+    e.preventDefault(); close(true)
+  })
+  root.addEventListener('focusout', e => { if (e.relatedTarget && !root.contains(e.relatedTarget))close() })
+  document.addEventListener('click', e => { if (!root.contains(e.target))close() })
+  sync()
+})

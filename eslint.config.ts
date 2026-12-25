@@ -8,8 +8,7 @@ export default defineConfig([
   {
     files: ['**/*.mjs', 'src/*.js'],
     rules: {
-      // 既存コードのセミコロンと名前付きインポートを維持する。
-      '@stylistic/semi': ['error', 'always'],
+      // 既存コードの名前付きインポートを維持する。
       'unicorn/import-style': 'off',
       'unicorn/consistent-assert': 'off',
       // 公開APIを持たない内部スクリプト。既存のJSDocは検査する。
