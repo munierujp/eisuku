@@ -170,8 +170,6 @@ header{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:ce
 #cards .group-button{margin:-2px -1px -2px -4px}
 #grid .group-button:is(:hover,:focus-visible){outline:2px solid currentcolor;outline-offset:-1px}
 #panel .group-icon{width:22px;height:22px}
-#panel .group-choice{display:flex;align-items:center;min-width:0;gap:7px}
-#panel #list label .group-choice{margin:0;flex:0 1 auto}
 
 @media print{#grid .group-button{display:none}#grid td:first-child::after{content:attr(data-group);white-space:normal}}
 
@@ -197,25 +195,6 @@ span.pref-badge{
 #seat-access a::after{content:'↗';font-size:12px}
 .map-pin{display:inline-block;vertical-align:-4px;flex:none}
 
-/* 系列色はグループ名のバッジに集約する。 */
-span.chain-badge{
- display:inline-block;position:relative;max-width:100%;min-width:0;margin:0;
- padding:2px 7px 2px 10px;border-radius:5px;font-size:12px;font-weight:600;line-height:1.55;
- white-space:normal;overflow-wrap:anywhere;text-wrap:balance;print-color-adjust:exact;
- color:var(--chain-light);background:#edf0f4;
- background:color-mix(in srgb,var(--chain-light) 10%,white)
-}
-
-:root[data-theme="dark"] span.chain-badge{
- color:var(--chain-dark);background:#333;
- background:color-mix(in srgb,var(--chain-dark) 14%,#1c1c1c)
-}
-
-.chain-badge::before{
- content:"";position:absolute;inset:0 auto 0 0;width:4px;border-radius:5px 0 0 5px;
- background:var(--chain-mark)
-}
-#panel #list label .chain-badge{flex:0 1 auto}
 #grid .venue-links{display:flex;align-items:center;gap:4px;justify-content:space-between}
 #grid .venue-links .theater,#cards .venue-links .card-theater{min-width:0;overflow-wrap:anywhere}
 #grid .venue-actions{display:inline-flex;flex:none;align-items:center}

@@ -398,39 +398,6 @@ function prefectureBadge (name) {
   badge.style.setProperty('--tone', palette[1] + '%')
   return badge
 }
-// グループごとに、公式サイトから採った帯の色、明るい背景用の文字色、暗い背景用の文字色の順。
-const chainColors = new Map([
-  // ロゴ https://www.tohotheater.jp/responsive/images/module/logo-tohocinemas-01.png
-  ['TOHOシネマズ', [['#cf001b', '#727171'], '#bc0019', '#ff909f']],
-  // ロゴ https://img.unitedcinemas.jp/image/home/logo4.gif
-  ['ユナイテッド・シネマ', [['#1f2c5c', '#f39938', '#1eade5', '#b863a4', '#31b370', '#eb6d8e'], '#1f2c5c', '#abbdf7']],
-  // ロゴのSVG https://www.aeoncinema.com/
-  ['イオンシネマ', [['#b50080'], '#a70076', '#ff91df']],
-  // 公式アイコンの4色と文字色 https://109cinemas.net/icon.svg
-  ['109シネマズ', [['#e83817', '#ffe000', '#0074be', '#ec75a2'], '#231815', '#ffede7']],
-  // ヘッダーとロゴ https://movieon.jp/test/wp-content/themes/wp-theme-movieon-renewal/assets/css/header-area.css
-  ['MOVIE ON', [['#c41230', '#231815'], '#b0112b', '#ff93a5']],
-  // ロゴ https://uscinemas.jp/wp-content/themes/cinemax_bootstrap/images/footer_logo.png
-  ['USシネマ', [['#000000', '#ffffff'], '#111111', '#f6f6f6']],
-  // 公式アプリアイコン https://portal.cinemasunshine.smart-spoke.com/uploads/appli_logo_53acec3e8f.png
-  ['シネマサンシャイン', [['#002448', '#000b1d'], '#002448', '#9eceff']],
-  // ロゴ https://www.forum-movie.net/images/common/portal/header-logo.svg
-  ['フォーラム', [['#007737'], '#006c31', '#75d9a4']],
-  // ロゴ https://www.smt-cinema.com/assets/img/img_sidelogo.png
-  ['松竹マルチプレックスシアターズ', [['#46529d', '#d74622', '#46a196', '#efbe62'], '#414c94', '#b8c0ff']],
-  // https://tjoy.jp/img/common/fav/130_favicon.ico と tjoy.jp の theme-color
-  ['T・ジョイ', [['#e60070', '#fdbf00', '#547bb7'], '#ba000e', '#ff978d']],
-  // primary / secondary https://humax-cinema.co.jp/wp-content/themes/original/assets/css/common.css
-  ['HUMAXシネマズ', [['#163a64', '#cba373'], '#163a64', '#aacbf1']],
-  // 公式アイコン https://cinema.korona.co.jp/uploads/favicon_e9ae7a91c5.png
-  ['コロナシネマワールド', [['#c30e23', '#132b88'], '#b00c20', '#ff929f']],
-  // 見出しと白抜きロゴ https://www.nakanihonkogyo.co.jp/css/style.css
-  ['中日本興業', [['#001e34', '#ffffff'], '#001e34', '#a8d4f4']],
-  // ロゴ https://earthcinemas.co.jp/wp-content/uploads/2019/10/EarthCinemas_logo.png
-  ['アースシネマズ', [['#0054a6'], '#0054a6', '#90c6ff']],
-  // ロゴ https://www.furec.jp/_asset2019/img/logo.png
-  ['フューレック', [['#4c413c', '#abcd03'], '#4c413c', '#ddcfc8']],
-])
 const groupIcons = JSON.parse($('groupIcons').textContent)
 const groupInks = new Map([
   ['TOHOシネマズ', 'paper'], ['イオンシネマ', 'paper'], ['フューレック', 'paper'],
@@ -466,24 +433,6 @@ function groupButton (group) {
   return btn
 }
 /**
- * グループの配色を使って名前を表示する。
- * @param {string} group - グループ名
- * @returns {globalThis.Node} バッジまたはグループ名
- */
-function groupBadge (group) {
-  const colors = chainColors.get(group)
-  if (!colors) return document.createTextNode(group)
-  const [mark, light, dark] = colors
-  const badge = document.createElement('span')
-  badge.className = 'chain-badge'
-  badge.textContent = group
-  badge.style.setProperty('--chain-light', light)
-  badge.style.setProperty('--chain-dark', dark)
-  const stops = mark.map((color, i) => color + ' ' + (100 * i / mark.length) + '% ' + (100 * (i + 1) / mark.length) + '%')
-  badge.style.setProperty('--chain-mark', mark.length === 1 ? mark[0] : 'linear-gradient(to bottom,' + stops.join(',') + ')')
-  return badge
-}
-/**
  * 項目に応じて比率図、バッジ、テキストを選ぶ。
  * @param {number} i - 列番号
  * @param {string} value - 項目の値
@@ -502,8 +451,9 @@ function statusLabel (i, value) {
   }
   if (i === formatIndex && formatBadges.has(value)) return formatBadges.get(value).cloneNode(true)
   if (i === groupIndex) {
-    const label = document.createElement('span'); label.className = 'group-choice'
-    label.append(groupIcon(value), groupBadge(value)); return label
+    const choice = document.createDocumentFragment()
+    choice.append(groupIcon(value), value)
+    return choice
   }
   if (i === prefIndex) return prefectureBadge(value)
   const key = value
