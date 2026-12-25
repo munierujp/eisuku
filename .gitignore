@@ -29,3 +29,9 @@ node_modules/
 
 # Lighthouse CI temporary reports
 /.lighthouseci/
+
+# Nuxt prototype
+/prototype/.nuxt/
+/prototype/.output/
+/prototype/app/screens.generated.json
+/prototype/dist
