@@ -30,8 +30,14 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       await page.setViewport({ width, height: 820 })
       page.setDefaultTimeout(6000)
       await page.goto(origin, { waitUntil: 'networkidle2' })
-      assert.equal(await page.$eval('link[rel="canonical"]', el => el.href), PUBLIC_BASE)
-      assert.equal(await page.$eval('meta[property="og:url"]', el => el.content), PUBLIC_BASE)
+      const checkUrl = async path => {
+        const expected = new URL(path, PUBLIC_BASE).href
+        await page.waitForSelector(`link[rel="canonical"][href="${expected}"]`)
+        assert.deepEqual(await page.$$eval('link[rel="canonical"]', links => links.map(el => el.href)), [expected])
+        assert.equal(await page.$eval('meta[property="og:url"]', el => el.content), expected)
+        assert.equal(await page.$eval('meta[property="og:title"]', el => el.content), await page.title())
+      }
+      await checkUrl('')
       assert.equal(await page.$eval('meta[property="og:image"]', el => el.content), PUBLIC_BASE + 'eisuku-ogp.png')
       assert.ok(!await page.$('meta[name="robots"][content*="noindex"]'))
       await page.click('#theme-toggle')
@@ -53,13 +59,16 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       await page.keyboard.press('Escape')
       await page.click('nav a[href="/aspect-ratio"]')
       await page.waitForSelector('#sxLandscape[href]')
+      await checkUrl('aspect-ratio/')
       assert.match(await page.$eval('#fitResult', el => el.textContent), /22\.6%/)
       assert.match(await page.$eval('#fillResult', el => el.textContent), /22\.6%/)
       await page.click('nav a[href="/"]')
       await page.waitForSelector('#q')
+      await checkUrl('')
       assert.equal(await page.$eval('#q', el => el.value), 'USシネマつくば')
       await page.goto(origin + '/aspect-ratio/', { waitUntil: 'networkidle2' })
       await page.waitForSelector('#sxLandscape[href]')
+      await checkUrl('aspect-ratio/')
       assert.deepEqual(errors, [])
     })
   }
