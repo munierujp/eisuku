@@ -6,12 +6,20 @@ import { formats } from './render.mjs';
 
 export const effects = '雨 嵐 風 煙 雪 ミスト 熱風 フラッシュ 香り 泡 顔への噴射 座面 振動 耳・首元 足元 背中'.split(' ');
 const mxExcluded = new Set(['雨', '嵐', '雪', '熱風', '泡']);
-const side = ['sideType', 'sideShape', 'sideAngle'];
+const side = new Set(['sideType', 'sideShape', 'sideAngle']);
 const labels = {
-  name: 'スクリーン', format: '上映方式', seats: '座席数', ratio: '正面スクリーン比率',
-  size: '正面スクリーンサイズ', sideType: '側面スクリーン方式', sideShape: '側面スクリーン形状',
-  sideAngle: '側面スクリーン角度', ...Object.fromEntries(effects.map(k => [k, k])),
-  audio: '音響', projection: '映像方式', notes: '備考',
+  name: 'スクリーン',
+  format: '上映方式',
+  seats: '座席数',
+  ratio: '正面スクリーン比率',
+  size: '正面スクリーンサイズ',
+  sideType: '側面スクリーン方式',
+  sideShape: '側面スクリーン形状',
+  sideAngle: '側面スクリーン角度',
+  ...Object.fromEntries(effects.map(k => [k, k])),
+  audio: '音響',
+  projection: '映像方式',
+  notes: '備考',
 };
 export const headers = ['グループ', '劇場', '都道府県', ...Object.values(labels)];
 export const csvColumns = ['都道府県', '劇場', '公式サイト', 'グループ', 'スクリーン', '上映方式', '座席数',
@@ -23,12 +31,12 @@ const unresolved = new Set(['未確認', '共通', '休止情報', 'デジタル
 const screenKeys = ['facility', 'seatMap', 'schedule', 'cinefav', 'references', 'excludedSources', 'effects',
   ...Object.keys(labels).filter(k => !effects.includes(k))];
 
-function checkKeys(object, allowed) {
+function checkKeys (object, allowed) {
   assert(object && typeof object === 'object' && !Array.isArray(object), 'オブジェクトを指定してください');
   for (const key of Object.keys(object)) assert(allowed.includes(key), `項目名が不正です ${key}`);
 }
 
-function validateFact(key, fact) {
+function validateFact (key, fact) {
   const label = labels[key];
   checkKeys(fact, ['value', 'sources', 'method', 'description', 'conflicting', ...Object.keys(dateFields)]);
   if (key === 'seats') assert(Number.isSafeInteger(fact.value) && fact.value > 0, '座席数は正の整数で指定してください');
@@ -40,12 +48,12 @@ function validateFact(key, fact) {
   }
   if (fact.description !== undefined) assert(typeof fact.description === 'string' && fact.description.trim(), label);
   if (effects.includes(key)) assert(['あり', 'なし', '未確認', '共通', '休止情報'].includes(fact.value), `${label} の演出が不正です`);
-  if (side.includes(key)) {
+  if (side.has(key)) {
     const allowed = { sideType: ['旧型', '新型'], sideShape: ['長方形', '台形', '下辺に傾斜'], sideAngle: ['平行', '外開き'] };
     assert(fact.value === '未確認' || allowed[key].includes(fact.value), label + ' の値が不正です');
   }
   if (key === 'ratio') assert(/^(シネスコ|ビスタ（FLAT）|未確認|[1-9]\d*(?:\.\d+)?:1)$/.test(fact.value), '正面スクリーン比率が不正です');
-  if (key === 'size') {
+  else if (key === 'size') {
     const dimension = String.raw`\d+(?:\.\d+)?(?:〜\d+(?:\.\d+)?|以上)?`;
     assert(fact.value === '未確認' || new RegExp(`^約?${dimension}×${dimension}$`).test(fact.value), 'サイズは幅×高さで指定してください');
   }
@@ -60,27 +68,37 @@ function validateFact(key, fact) {
   return dateKey;
 }
 
-function applies(key, format) {
-  if (side.includes(key)) return ['ScreenX', 'ULTRA 4DX'].includes(format);
+function applies (key, format) {
+  if (side.has(key)) return ['ScreenX', 'ULTRA 4DX'].includes(format);
   if (key === 'projection') return ['IMAX', 'Dolby Cinema', 'Dolby Vision+Atmos'].includes(format);
   if (effects.includes(key)) return format === 'MX4D' ? !mxExcluded.has(key) : ['4DX', 'ULTRA 4DX'].includes(format);
   return true;
 }
 
-export function screenRecord(theater, screen) {
+export function screenRecord (theater, screen) {
   checkKeys(screen, screenKeys);
   checkKeys(screen.effects ?? {}, effects);
   const format = screen.format?.value;
   assert(formats.has(format), `上映方式が不正です ${format}`);
-  if (format === 'MX4D') assert(Array.isArray(screen.excludedSources) && screen.excludedSources.length, 'MX4Dの非対応演出の出典がありません');
-  else assert(!('excludedSources' in screen), 'excludedSources はMX4D専用です');
+  if (format === 'MX4D') assert(Array.isArray(screen.excludedSources) && screen.excludedSources.length > 0, 'MX4Dの非対応演出の出典がありません');
+  else assert(!Object.hasOwn(screen, 'excludedSources'), 'excludedSources はMX4D専用です');
   const row = {
-    都道府県: theater.prefecture, 劇場: theater.name, 公式サイト: theater.url, グループ: theater.group,
-    座席表URL: screen.seatMap ?? '', 座席表出典: screen.seatMap ? '劇場公式' : '',
+    都道府県: theater.prefecture,
+    劇場: theater.name,
+    公式サイト: theater.url,
+    グループ: theater.group,
+    座席表URL: screen.seatMap ?? '',
+    座席表出典: screen.seatMap ? '劇場公式' : '',
   };
+  const { meta, register } = screenSources(theater, screen);
+  const { stamps, dates } = collectFacts(screen, row, meta, register);
+  return { row, meta, stamps, dates };
+}
+
+function screenSources (theater, screen) {
   const refs = [];
   const indices = new Map();
-  function register(id) {
+  function register (id) {
     assert(typeof id === 'string' && Object.hasOwn(theater.sources, id), `未定義の出典です ${id}`);
     if (!indices.has(id)) {
       const item = theater.sources[id];
@@ -91,18 +109,33 @@ export function screenRecord(theater, screen) {
   }
   // スクリーン共通の参考資料と、個別項目だけの出典を区別する。
   assert(Array.isArray(screen.references), 'references に共通の参考資料を指定してください');
-  screen.references.forEach(register);
+  for (const id of screen.references) register(id);
   const meta = { facility: screen.facility, eiga: theater.eiga, refs, common: refs.length, citations: {} };
-  for (const key of ['schedule', 'cinefav']) if (key in screen) meta[key] = screen[key];
+  for (const key of ['schedule', 'cinefav']) if (Object.hasOwn(screen, key)) meta[key] = screen[key];
+  return { meta, register };
+}
+
+function addEvidence (meta, index, fact, register) {
+  meta.citations[index] = fact.sources.map(id => register(id));
+  if (fact.description) { meta.descriptions ??= {}; meta.descriptions[index] = fact.description; }
+  if (!fact.conflicting) {
+    return;
+  }
+
+  meta.conflicts ??= []; meta.conflicts.push(index);
+}
+
+function collectFacts (screen, row, meta, register) {
+  const format = screen.format.value;
   const stamps = {};
   const dates = [];
   for (const [key, label] of Object.entries(labels)) {
     const fact = effects.includes(key) ? screen.effects?.[key] : screen[key];
     const index = headers.indexOf(label);
-    if (!applies(key, format) || (key === 'notes' && fact == null)) {
+    if (!applies(key, format) || (key === 'notes' && (fact === undefined || fact === null))) {
       assert(fact === undefined || (key === 'notes' && fact === null), `${format} に対象外の項目があります ${label}`);
       row[label] = fact === null ? '—' : '-';
-      if (format === 'MX4D' && mxExcluded.has(key)) meta.citations[index] = screen.excludedSources.map(register);
+      if (format === 'MX4D' && mxExcluded.has(key)) meta.citations[index] = screen.excludedSources.map(id => register(id));
       continue;
     }
     assert(fact, `${label} がありません`);
@@ -111,23 +144,41 @@ export function screenRecord(theater, screen) {
     const iso = fact[dateKey];
     row[label] = String(fact.value);
     stamps[index] = [kind, iso];
-    meta.citations[index] = fact.sources.map(register);
-    if (fact.description) (meta.descriptions ??= {})[index] = fact.description;
-    if (fact.conflicting) (meta.conflicts ??= []).push(index);
+    addEvidence(meta, index, fact, register);
     dates.push({
-      劇場: theater.name, スクリーン: screen.name.value, 上映方式: format, 項目: label,
-      掲載内容: row[label], 最終確認日: '', 最終調査日: '', 掲載記録日: '',
-      [dateLabel]: iso, 記録の種類: fact.method, 公式サイト: theater.url,
+      劇場: row.劇場,
+      スクリーン: screen.name.value,
+      上映方式: format,
+      項目: label,
+      掲載内容: row[label],
+      最終確認日: '',
+      最終調査日: '',
+      掲載記録日: '',
+      [dateLabel]: iso,
+      記録の種類: fact.method,
+      公式サイト: row.公式サイト,
     });
   }
-  return { row, meta, stamps, dates };
+  return { stamps, dates };
 }
 
-export function loadTheaters(root) {
+function validateSources (theater) {
+  for (const [name, ref] of Object.entries(theater.sources)) {
+    assert(name.trim(), '出典名が空です');
+    if (typeof ref !== 'string') {
+      checkKeys(ref, ['label', 'url']);
+      assert(ref.label?.trim(), '資料名が空です');
+    }
+    host(typeof ref === 'string' ? ref : ref.url);
+  }
+}
+
+export function loadTheaters (root) {
   const records = [];
   const names = new Set();
   const ids = new Set();
-  for (const path of readdirSync(root, { recursive: true }).filter(p => p.endsWith('.json')).sort()) {
+  const paths = readdirSync(root, { recursive: true }).filter(p => p.endsWith('.json'));
+  for (const path of paths) {
     try {
       const theater = JSON.parse(readFileSync(join(root, path), 'utf8'));
       checkKeys(theater, ['$schema', 'name', 'prefecture', 'group', 'url', 'eiga', 'sources', 'screens']);
@@ -140,15 +191,8 @@ export function loadTheaters(root) {
       assert(theater.prefecture?.trim() && theater.group?.trim(), '都道府県またはグループが空です');
       host(theater.url);
       host(theater.eiga);
-      for (const [name, ref] of Object.entries(theater.sources)) {
-        assert(name.trim(), '出典名が空です');
-        if (typeof ref !== 'string') {
-          checkKeys(ref, ['label', 'url']);
-          assert(ref.label?.trim(), '資料名が空です');
-        }
-        host(typeof ref === 'string' ? ref : ref.url);
-      }
-      assert(Array.isArray(theater.screens) && theater.screens.length, 'スクリーンがありません');
+      validateSources(theater);
+      assert(Array.isArray(theater.screens) && theater.screens.length > 0, 'スクリーンがありません');
       const rooms = new Set();
       for (const screen of theater.screens) {
         const entry = screenRecord(theater, screen);
@@ -160,6 +204,9 @@ export function loadTheaters(root) {
       throw new Error(`${path}  ${error.message}`, { cause: error });
     }
   }
-  return records.sort((a, b) => a.region.localeCompare(b.region) ||
-    (a.row.劇場 < b.row.劇場 ? -1 : a.row.劇場 > b.row.劇場 ? 1 : 0));
+  return records.toSorted((a, b) => {
+    if (a.region !== b.region) return a.region.localeCompare(b.region);
+    if (a.row.劇場 === b.row.劇場) return 0;
+    return a.row.劇場 < b.row.劇場 ? -1 : 1;
+  });
 }

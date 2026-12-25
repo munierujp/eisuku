@@ -1,7 +1,7 @@
 import { crc32, deflateRawSync } from 'node:zlib';
 
 // 公開用の小さなファイル一式を ZIP32 にまとめる。更新日時は再現性のため固定する。
-export function siteZip(files) {
+export function siteZip (files) {
   const entries = [];
   const directory = [];
   let offset = 0;
@@ -20,12 +20,12 @@ export function siteZip(files) {
     info.writeUInt16LE(filename.length, 22);
 
     const header = Buffer.alloc(30);
-    header.writeUInt32LE(0x04034b50);
+    header.writeUInt32LE(0x04034B50);
     info.copy(header, 4);
     entries.push(header, filename, compressed);
 
     const record = Buffer.alloc(46);
-    record.writeUInt32LE(0x02014b50);
+    record.writeUInt32LE(0x02014B50);
     record.writeUInt16LE(20, 4);
     info.copy(record, 6);
     record.writeUInt32LE(offset, 42);
@@ -34,7 +34,7 @@ export function siteZip(files) {
   }
   const central = Buffer.concat(directory);
   const end = Buffer.alloc(22);
-  end.writeUInt32LE(0x06054b50);
+  end.writeUInt32LE(0x06054B50);
   end.writeUInt16LE(files.size, 8);
   end.writeUInt16LE(files.size, 10);
   end.writeUInt32LE(central.length, 12);
