@@ -149,15 +149,11 @@
       "audio": {
         "value": "SR／SRD／SRD-EX／DTS",
         "sources": ["音響"],
+        "description": "「映画の時間」に掲載された音声方式です。改装後のチャンネル数は未確認です。",
         "recordedAt": "2026-12-25",
         "method": "掲載記録のみ"
       },
-      "notes": {
-        "value": "「映画の時間」に掲載された音声方式。改装後のチャンネル数は未確認。",
-        "sources": ["公式施設案内・寸法", "公式効果表", "音響"],
-        "recordedAt": "2026-12-25",
-        "method": "掲載記録のみ"
-      }
+      "notes": null
     }
   ]
 }

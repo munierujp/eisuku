@@ -148,22 +148,49 @@ const formatBadges = new Map()
 const groupIndex = headers.indexOf('グループ')
 const notesIndex = headers.indexOf('備考')
 const audioIndex = headers.indexOf('音響'); const videoIndex = headers.indexOf('映像方式')
-const firstEffect = headers.indexOf('雨'); const firstSeat = headers.indexOf('顔への噴射')
+const sideTypeIndex = headers.indexOf('側面スクリーン方式')
+const sideAngleIndex = headers.indexOf('側面スクリーン角度')
+const sideColumns = [sideTypeIndex, sideAngleIndex]
+const firstEffect = headers.indexOf('雨')
 const isEffect = i => i >= firstEffect && i < audioIndex
 const effectColumns = headers.slice(firstEffect, audioIndex).map((name, k) => [firstEffect + k, name])
-const fields = [groupIndex, venueIndex, prefIndex, 4, 6, 8, 9, 10, audioIndex, videoIndex].map(i => [i, headers[i]]).concat(effectColumns)
+const fields = [groupIndex, venueIndex, prefIndex, 4, 6, ...sideColumns, audioIndex, videoIndex].map(i => [i, headers[i]]).concat(effectColumns)
 const is4D = format => ['4DX', 'ULTRA 4DX', 'MX4D'].includes(format)
-const mxNames = { 風: 'ウインド', 煙: 'フォグ', ミスト: 'ウォーターブラスト', フラッシュ: 'ストロボ', 香り: 'セント', 顔への噴射: 'エアーブラスト', 座面: 'シートポッパー', 振動: 'ランブラー', 耳・首元: 'ネックティクラー', 足元: 'レッグティクラー', 背中: 'バックポーカー' }
+const mxNames = { 風: 'ウインド', 煙: 'フォグ', 水: 'ウォーターブラスト', フラッシュ: 'ストロボ', 香り: 'セント', 顔への風: 'エアーブラスト', 座面への刺激: 'シートポッパー', 振動: 'ランブラー', 耳・首元への風: 'ネックティクラー', 足元への刺激: 'レッグティクラー', 背中への刺激: 'バックポーカー' }
 // Keep format exclusions distinct from venue records, even though both filter as なし.
 const isExcludedByFormat = (format, i) => format === 'MX4D' && isEffect(i) && !Object.hasOwn(mxNames, headers[i])
-const isSeatEffect = i => i >= firstSeat && i < audioIndex
 const seatEffects = {
-  顔への噴射: ['顔に向けて空気を吹き付けます。場内のファンによる「風」とは別の演出です。', 'フェイスエアーなどで顔に風を送ります。', 'エアーブラストで顔に突風を送ります。'],
-  座面: ['座面からお尻に直接伝わる刺激です。座席全体の上下動は含めません。', 'ボトムシェイカーやボトムティックラーで座面に振動や刺激を伝えます。', 'シートポッパーで下から突き上げる感覚を出します。'],
-  振動: ['車の走行や地響きなどを座席の細かな揺れで表します。座面や背中の装置が振動を兼ねる場合があります。', 'シェイカーなどが座席を振動させます。', 'ランブラーで地響きを再現します。'],
-  耳・首元: ['頭の横や首の近くに空気を送ります。熱を伴う演出は「熱風」で比較できます。', 'サイドエアー（エアーショット）が頬や耳元をかすめます。', 'ネックティクラーが首元に風を当てます。'],
-  足元: ['脚の周りで何かが動いたり、触れたりする感覚です。', 'レッグティックラーが足元に刺激を与えます。', 'レッグティクラーが脚に何かが触れる感覚を作ります。'],
-  背中: ['背もたれから背中に直接伝わる刺激です。', 'バックシェイカーによる振動や、バックティックラーなどによる打撃を含みます。', 'バックポーカーが背中をつつきます。']
+  耳・首元への風: {
+    name: 'サイドエアー（エアーショット）',
+    description: '4DXでは頬や耳元を空気がかすめ、MX4Dでは首元に風が当たります。熱を伴う演出は「熱風」で比較できます。',
+    cj: '頬や耳元を空気がかすめます。',
+    mx: '首元に風を当てます。'
+  },
+  足元への刺激: {
+    name: 'レッグティックラー',
+    description: '脚の周りで何かが動いたり、触れたりする感覚です。',
+    cj: '足元に刺激を与えます。',
+    mx: '脚に何かが触れる感覚を作ります。'
+  },
+  背中への刺激: {
+    name: 'バックシェイカー／バックティックラー',
+    description: '4DXでは背もたれからの振動や打撃、MX4Dでは背中をつつく刺激を指します。',
+    cj: '背もたれからの振動や打撃を含みます。',
+    mx: '背中をつつきます。'
+  }
+}
+const isSeatEffect = i => Object.hasOwn(seatEffects, headers[i])
+/**
+ * 座席演出の見出しを部位と刺激の種類に分ける。
+ * @param {string} label - 演出の共通名
+ * @returns {globalThis.HTMLSpanElement} 見出し
+ */
+function seatTerm (label) {
+  const term = document.createElement('span')
+  term.className = 'head-term seat-term'
+  const split = label.indexOf('への')
+  term.append(label.slice(0, split), document.createElement('br'), label.slice(split))
+  return term
 }
 const glossary = $('glossary'); const tip = $('brief-tip')
 /**
@@ -186,22 +213,17 @@ const definitions = {
   7: ['正面のスクリーンを幅 × 高さの順にメートルで表示しています。左右の投影面は含みません。', [
     ['幅 × 高さ', '例えば 16.0×8.6 は幅16.0 m、高さ8.6 mです。作品によって実際に映像が出る範囲は変わります。']
   ]],
-  8: ['側面の素材と投影機による、えいすく独自の分類です。', [
+  [sideTypeIndex]: ['側面の素材と投影機による、えいすく独自の分類です。', [
     ['旧型', '左右の壁面に映像を投影する従来の方式です。'],
     ['新型', '左右にも正面と同様のスクリーン素材を使い、側面用の投影機も改良した方式です。'],
     ['未確認', '仕様が公表されていないか、資料によって判定が分かれています。']
-  ], '導入年だけでは判定できません。側面の形状や設置角度は別の項目で比較できます。'],
-  9: ['片側の投影面を真横から見た図です。左が正面スクリーン側、右が客席後方です。', [
-    ['長方形', '後方までほぼ同じ高さが続きます。', 'M10 12H102V54H10Z'],
-    ['台形', '後方ほど高さが小さくなり、後端にも高さが残ります。下辺が途中から上がる形も含みます。', 'M10 12H102V29L41 54H10Z'],
-    ['三角形', '後方に向かって細くなり、上下の辺がほぼ一点で合わさります。', 'M10 12H102L10 54Z'],
-    ['下辺に傾斜', '下辺の傾きは分かりますが、後端まで確認できず、台形か三角形かを絞れません。破線は形状が未確認の部分です。', 'M67 35L22 54H10V12H67']
-  ], '場内写真や取材記事をもとにした概形です。扉などによる局所的な欠けは分類に含めません。'],
-  10: ['劇場を上から見た図です。上が正面スクリーン、下が客席後方です。左右の投影面の間隔を比べます。', [
-    ['平行', '正面から後ろまで、左右の間隔がほぼ一定です。', 'M24 55V11H88V55'],
-    ['外開き', '客席後方に向かって、左右の間隔が広がります。', 'M10 55L30 11H82L102 55'],
-    ['内開き', '客席後方に向かって、左右の間隔が狭まります。', 'M30 55L10 11H102L82 55']
-  ], '公式座席図のスクリーン線や鑑賞記から読み取った配置の目安です。「270度」は視界の広がりを示す表現で、設置角度の実測値ではありません。'],
+  ], '導入年だけでは判定できません。投影面の形状については、各館の方式の情報アイコンから確認できます。'],
+  [sideAngleIndex]: ['正面と側面のスクリーンが客席側につくる角度の目安です。劇場を上から見た図で、上が正面、円弧が角度を示します。', [
+    ['直角', '約90°。左右のスクリーンの間隔は客席後方までほぼ一定です。', 'M24 55V11H88V55 M40 11A16 16 0 0 1 24 27 M72 11A16 16 0 0 0 88 27'],
+    ['鈍角', '90°より大きく、客席後方ほど左右のスクリーンの間隔が広がります。', 'M10 55L30 11H82L102 55 M46 11A16 16 0 0 1 23.38 25.57 M66 11A16 16 0 0 0 88.62 25.57'],
+    ['鋭角', '90°より小さく、客席後方ほど左右のスクリーンの間隔が狭まります。', 'M30 55L10 11H102L82 55 M26 11A16 16 0 0 1 16.62 25.57 M86 11A16 16 0 0 0 95.38 25.57'],
+    ['未確認', '公開資料から正面と側面の角度を判別できません。']
+  ], '公式座席図や鑑賞記をもとに分類しています。「270度」は視界の広がりを示す表現で、設置角度の実測値ではありません。'],
   [videoIndex]: ['IMAXとDolbyの映像方式を示します。', [
     ['IMAXレーザー／GTテクノロジー', '2台の4Kレーザー映写機を使い、最大1.43:1に対応します。'],
     ['IMAXレーザー', '4Kレーザー映写機を使い、最大1.90:1に対応します。CoLaとXTをまとめています。'],
@@ -215,23 +237,20 @@ const definitions = {
   ]]
 }
 const effects = {
-  ...Object.fromEntries(Object.entries(seatEffects).map(([name, lines]) => [name, lines[0]])),
+  ...Object.fromEntries(Object.entries(seatEffects).map(([name, seat]) => [name, seat.description])),
   雨: '上から水滴が降り、雨に打たれる感覚を再現します。',
   嵐: '強い風と水を組み合わせて、暴風雨を表現します。',
-  風: '送風機で風を起こし、移動の速さや風の強さを伝えます。',
   煙: 'スクリーン付近などに煙を出し、霧や爆発を表現します。',
   雪: '雪のような粒が客席に舞い降ります。',
-  ミスト: '顔や体に細かな水しぶきがかかります。',
+  水: '顔や体に水しぶきがかかります。上から降る水滴は「雨」で比較できます。',
   熱風: '温かい風で炎や爆発の熱を表現します。',
   フラッシュ: '強い光を瞬間的に点滅させ、雷や閃光を表現します。',
   香り: '場面に合わせて香りを放ちます。',
-  泡: '客席にシャボン玉を飛ばします。'
+  バブル: '客席にシャボン玉を飛ばします。'
 }
 const meanings = { あり: '対応', なし: '非対応', 未確認: 'この館での対応は未確認です。', 休止情報: '休止の報告があり、再開を確認できていません。', 共通: '方式または系列の案内に掲載されていますが、館別の対応は未確認です。' }
 for (let i = firstEffect; i < audioIndex; i++) {
-  const name = headers[i]; const seat = seatEffects[name]
-  const comparison = seat ? [['4DX・ULTRA 4DX', seat[1]], ['MX4D', seat[2]]] : []
-  definitions[i] = [effects[name], [...comparison, ['✅ あり ／ ❌ なし', '❌ には上映方式自体が対応していない場合も含みます。'], ['共通', meanings['共通']], ['休止情報', meanings['休止情報']], ['未確認', meanings['未確認']]], '演出の有無や強さは作品や設備の稼働状況によって異なります。']
+  definitions[i] = [effects[headers[i]], [['✅ あり ／ ❌ なし', '❌ には上映方式自体が対応していない場合も含みます。'], ['共通', meanings['共通']], ['休止情報', meanings['休止情報']], ['未確認', meanings['未確認']]], '演出の有無や強さは作品や設備の稼働状況によって異なります。']
 }
 /**
  * 列の用語説明を開くボタンを作る。
@@ -245,22 +264,34 @@ function hintKey (i) {
   b.addEventListener('click', () => openDefinition(i)); return b
 }
 /**
- * 側面の形状や角度を表す図を作る。
+ * 正面の比率や側面の角度を表す図を作る。
  * @param {number} i - 列番号
- * @param {string} name - 表示名
  * @param {string} d - SVGのパス
  * @param {boolean} [isCompact] - 小さな図を使うか
  * @returns {string} SVGのマークアップ
  */
-function diagramSvg (i, name, d, isCompact = false) {
-  const isPlan = i === 10
+function diagramSvg (i, d, isCompact = false) {
+  const isPlan = i === sideAngleIndex
   const normalStroke = isPlan ? 3.2 : 2
   const compactStroke = isPlan ? 5 : 3
   const stroke = isCompact ? compactStroke : normalStroke
   let extra = ''
   if (isPlan)extra = '<path d="M56 49V26m-8 8 8-8 8 8" stroke-width="' + (isCompact ? 3.6 : 2) + '" fill="none"/>'
-  if (name === '下辺に傾斜')extra = '<path d="M68 12H102M68 35L102 21" fill="none" stroke-dasharray="5 6"/>'
   return '<svg viewBox="0 0 112 66" aria-hidden="true" stroke="currentColor" stroke-width="' + stroke + '" stroke-linejoin="round" stroke-linecap="round"><path d="' + d + '" fill="currentColor" fill-opacity="' + (isPlan ? 0 : 0.2) + '"/>' + extra + '</svg>'
+}
+/**
+ * 4Dの共通項目に対応する国内の劇場案内での呼び名を並べる。
+ * @param {globalThis.HTMLDialogElement} dialog - 説明または出典ダイアログ
+ * @param {number} i - 列番号
+ */
+function showEffectNames (dialog, i) {
+  const box = dialog.querySelector('.effect-names')
+  box.hidden = !isEffect(i)
+  if (box.hidden) return
+  const name = headers[i]
+  const [cj, mx] = box.querySelectorAll('dd')
+  cj.textContent = seatEffects[name]?.name ?? (name === '水' ? 'ミスト' : name)
+  mx.textContent = mxNames[name] ?? '該当なし'
 }
 /**
  * 列に対応する用語の一覧と図を表示する。
@@ -271,10 +302,11 @@ function openDefinition (i) {
   const [lead, items, foot] = definitions[i]
   $('glossTitle').textContent = (isEffect(i) ? '4D演出\u{3000}' : '') + headers[i]
   const html = items.map(([name, desc, d]) => {
-    const diagram = d ? diagramSvg(i, name, d) : ''
+    const diagram = d ? diagramSvg(i, d) : ''
     return '<div class="def' + (d ? ' illustrated' : '') + '"><dt>' + diagram + '<span>' + name + '</span></dt><dd>' + desc + '</dd></div>'
   }).join('')
   $('explain').innerHTML = '<p>' + lead + '</p><dl>' + html + '</dl>' + (foot ? '<p class="foot">' + foot + '</p>' : '')
+  showEffectNames(glossary, i)
   glossary.showModal(); glossary.scrollTop = 0
 }
 enableBackdropClose(glossary)
@@ -289,7 +321,7 @@ function brief (i, v) {
   if (v === '未確認') return headers[i] + 'は未確認です。吹き出しから調査内容の確認や情報提供ができます。'
   if (i === audioIndex && v === 'SAION -SR EDITION-') return '109シネマズプレミアム新宿の音響システムです。'
   const def = definitions[i][1].find(([label]) => label === v || label.split('・').includes(v))
-  if (def && (i === 9 || i === 10)) return definitions[i][0] + ' ' + def[1]
+  if (def && i === sideAngleIndex) return definitions[i][0] + ' ' + def[1]
   if (def) return def[1]
   if (i === 6) return definitions[6][1][2][1]
   if (i === 7) return definitions[7][0]
@@ -351,7 +383,9 @@ document.addEventListener('scroll', hideTip, { capture: true, signal: lifetime.s
 document.addEventListener('pointerdown', hideTip, { capture: true, signal: lifetime.signal })
 for (const [i, th] of Array.from(document.querySelector('thead tr').cells).entries()) {
   if (!Object.hasOwn(definitions, i)) continue
-  if (i >= 8 && i <= 10)th.innerHTML = '<span class="head-term"><span class="prefix">側面スクリーン</span>' + headers[i].slice(7) + '</span>'
+  if (sideColumns.includes(i))th.innerHTML = '<span class="head-term"><span class="prefix">側面スクリーン</span>' + headers[i].slice(7) + '</span>'
+  if (isSeatEffect(i))th.replaceChildren(seatTerm(headers[i]))
+  if (isExcludedByFormat('MX4D', i))th.dataset.excluded = ''
   th.append(hintKey(i))
 }
 
@@ -362,7 +396,7 @@ for (const [i, th] of Array.from(document.querySelector('thead tr').cells).entri
  * @returns {string} 表示する記号または元の値
  */
 function effectLabel (i, v) {
-  if (i < 11) return v
+  if (!isEffect(i)) return v
   if (v === 'あり') return '✅'
   return v === 'なし' ? '❌' : v
 }
@@ -441,12 +475,12 @@ function groupButton (group) {
  */
 function statusLabel (i, value) {
   if (i === 6) return ratioFigures(value)
-  if (i === 9 || i === 10) {
+  if (i === sideAngleIndex) {
     const path = definitions[i][1].find(([label]) => label === value)?.[2]
     if (!path) return document.createTextNode(value)
     const label = document.createElement('span')
     label.className = 'side-diagram'
-    label.innerHTML = diagramSvg(i, value, path, true)
+    label.innerHTML = diagramSvg(i, path, true)
     label.append(value)
     return label
   }
@@ -459,8 +493,8 @@ function statusLabel (i, value) {
   if (i === prefIndex) return prefectureBadge(value)
   const key = value
   let style
-  if (i === 8) style = ({ 新型: 'positive', 旧型: 'negative', 未確認: 'neutral' })[key]
-  else if (i >= 11) style = ({ 共通: 'neutral', あり: 'positive', なし: 'negative', 休止情報: 'caution', 終了報告: 'negative', 未確認: 'neutral' })[key]
+  if (i === sideTypeIndex) style = ({ 新型: 'positive', 旧型: 'negative', 未確認: 'neutral' })[key]
+  else if (isEffect(i)) style = ({ 共通: 'neutral', あり: 'positive', なし: 'negative', 休止情報: 'caution', 終了報告: 'negative', 未確認: 'neutral' })[key]
   if (i === videoIndex && value.includes('／GT')) {
     const label = document.createElement('span')
     label.style.textWrap = 'balance'; label.append('IMAXレーザー／', document.createElement('wbr'), 'GTテクノロジー')
@@ -492,12 +526,14 @@ const rows = rowElements.map(el => {
   const hasDolby = isDolby(cells[4])
   if (hasDolby)el.dataset.dolby = ''
   const screenId = el.cells[venueIndex].querySelector('.theater').href + '|' + cells[3]
-  const terms = [...cells]
+  const descriptions = JSON.parse(el.dataset.descriptions || '{}')
+  const terms = [...cells, ...Object.values(descriptions)]
   if (cells[4] === 'MX4D') {
     terms.push(...Object.values(mxNames), '水しぶき 突き上げ 地響き')
   } else if (is4D(cells[4])) {
+    terms.push('フェイスエアー ボトムシェイカー ボトムティックラー シェイカー')
     for (const [name, effect] of Object.entries(seatEffects)) {
-      if (['あり', '共通'].includes(cells[headers.indexOf(name)])) terms.push(effect[1])
+      if (['あり', '共通'].includes(cells[headers.indexOf(name)])) terms.push(effect.name, effect.cj)
     }
   }
   if (cells[4] === 'IMAX') {
@@ -510,7 +546,7 @@ const rows = rowElements.map(el => {
   if (cells[4] === 'Dolby Cinema') terms.push('ドルビーシネマ')
   else if (cells[4] === visionFormat) terms.push('ベスティア BESTIA IN Dolby Vision+Atmos Dolby Vision + Atmos')
   const text = norm(terms.join(' '))
-  return { el, cells, text, screenId }
+  return { el, cells, text, screenId, descriptions }
 })
 const proof = $('proof-box')
 const proofTarget = {}
@@ -526,13 +562,11 @@ proof.addEventListener('click', e => {
 const dateLabels = { checked: '最終確認日', research: '最終調査日', record: '掲載記録日' }
 /**
  * 出典ダイアログに確認日、調査日、記録日のいずれかを表示する。
- * @param {object} r - 表示するスクリーンの行
- * @param {number} i - 列番号
+ * @param {globalThis.HTMLElement} box - 日付の表示先
+ * @param {string[]} stamp - 日付の種類と年月日
  */
-function showFieldDate (r, i) {
-  const box = $('proof-date'); const stamp = JSON.parse(r.el.dataset.dates || '{}')[i]
+function showFieldDate (box, stamp) {
   box.replaceChildren()
-  if (Object.hasOwn(r.el.cells[i].dataset, 'excluded')) { box.textContent = '上映方式による判定'; return }
   if (!stamp) { box.textContent = '確認日未記録'; return }
   const [kind, iso] = stamp; const [y, m, d] = iso.split('-').map(Number)
   const time = document.createElement('time')
@@ -756,6 +790,20 @@ function showSeatAccess (r, i) {
   box.hidden = !box.childElementCount
 }
 /**
+ * 側面の方式を開いたときだけ、投影面の形状とその調査資料を補足する。
+ * @param {string | undefined} data - 形状の調査記録
+ * @param {object[]} refs - スクリーンの出典一覧
+ */
+function showShape (data, refs) {
+  $('proof-shape').hidden = !data
+  if (!data) return
+  const shape = JSON.parse(data)
+  $('shape-title').textContent = '投影面の形状\u{3000}' + shape.value
+  $('shape-description').textContent = shape.description || ''
+  showFieldDate($('shape-date'), shape.stamp)
+  $('shape-links').replaceChildren(...shape.citations.map(index => sourceLink(refs[index])))
+}
+/**
  * 対象セルの資料と確認日、情報提供先を表示する。
  * @param {object} r - 表示するスクリーンの行
  * @param {number} i - 列番号
@@ -773,19 +821,20 @@ function showProof (r, i) {
   proofTarget.index = i
   $('proofPlace').textContent = place
   $('proofTitle').textContent = col + '\u{3000}' + v + (i === 7 && v.includes('×') ? ' m' : '')
-  showFieldDate(r, i)
+  if (Object.hasOwn(cell.dataset, 'excluded')) $('proof-date').textContent = '上映方式による判定'
+  else showFieldDate($('proof-date'), JSON.parse(r.el.dataset.dates || '{}')[i])
+  showEffectNames(proof, i)
   showSeatAccess(r, i)
+  const description = r.descriptions[i]
   let context = i === 3 ? '座席数\u{3000}' + r.cells[5] : ''
   if (i === 6 && r.cells[7].includes('×')) {
     context = '正面スクリーンサイズ\u{3000}' + r.cells[7] + ' m'
-    if (['4DX', 'MX4D'].includes(r.cells[4]) && !r.cells[notesIndex].includes('館内写真'))context += '。掲載寸法の幅と高さから比率を計算しています。'
+    if (!description && ['4DX', 'MX4D'].includes(r.cells[4]))context += '。掲載寸法の幅と高さから比率を計算しています。'
   }
-  if (i === 6 && r.cells[venueIndex].includes('かほく'))context += '。寸法は劇場公式、シネスコの分類は全国比較に基づきます。'
   if (i === 7)context = '正面スクリーン比率\u{3000}' + r.cells[6]
   if (i === videoIndex)context = brief(videoIndex, v)
   if (r.cells[4] === 'IMAX') {
-    if (i === 5 && r.cells[venueIndex].includes('ららぽーと安城'))context = '定員260人から車いすスペース2台分を除いています。'
-    else if (i === 6)context = r.cells[videoIndex] + 'で上映できる最大の画角です。スクリーンの実寸比とは異なる場合があります。実際の映像の比率は作品やシーンによって変わります。'
+    if (i === 6)context = r.cells[videoIndex] + 'で上映できる最大の画角です。スクリーンの実寸比とは異なる場合があります。実際の映像の比率は作品やシーンによって変わります。'
     else if (i === 7) {
       if (r.el.dataset.refs.includes('別資料')) context = '資料によって寸法が異なるため、目安を掲載しています。各資料の数値は下のリンクで確認できます。'
       else if (v.startsWith('約')) context = '座席の配置や場内写真などから比較記事の筆者が推定した概算です。幅 × 高さをメートルで示しています。'
@@ -797,40 +846,36 @@ function showProof (r, i) {
   if (isEffect(i))context = v === '共通' ? '方式または系列の共通案内に記載があります。この館での対応は未確認です。' : '実際の演出は作品や設備の状態によって変わります。'
   if (Object.hasOwn(cell.dataset, 'excluded'))context = 'MX4Dの演出一覧に「' + headers[i] + '」は含まれていないため、この表では「なし」としています。'
   else if (isSeatEffect(i)) {
-    const desc = seatEffects[headers[i]][r.cells[4] === 'MX4D' ? 2 : 1]
+    const seat = seatEffects[headers[i]]
+    const desc = r.cells[4] === 'MX4D' ? seat.mx : seat.cj
     const stateText = ({ なし: 'この館では非対応との報告があります。', 未確認: 'この館の対応を確認できませんでした。', 共通: meanings['共通'] })[v] ?? 'この館での対応を示す資料があります。実際の演出は作品や上映回によって異なります。'
-    context = r.cells[4] + 'の演出\u{3000}' + desc + ' ' + stateText
-  } else if (r.cells[4] === 'MX4D' && isEffect(i))context = mxNames[headers[i]] + '。' + effects[headers[i]] + ' 実際に使われる演出は作品や設備の状態で変わります。'
+    context = desc + ' ' + stateText
+  } else if (r.cells[4] === 'MX4D' && isEffect(i))context = effects[headers[i]] + ' 実際に使われる演出は作品や設備の状態で変わります。'
   else if (v === '未確認')context = 'この項目は確認できていません。以下はスクリーン全体の参考資料です。'
-  const conflicts = JSON.parse(r.el.dataset.conflicts || '[]')
-  const conflict = conflicts.includes(i)
+  const conflict = JSON.parse(r.el.dataset.conflicts || '[]').includes(i)
   if (conflict)context = '資料によって判定が分かれています。'
   if (i === 4 && r.cells[4] === visionFormat)context = 'Dolby Cinemaでは劇場の設計にもドルビーの仕様があります。Dolby Vision+Atmosでは劇場側が設計したシアターに両技術を導入します。'
-  if (i !== notesIndex && !isSeatEffect(i) && !Object.hasOwn(cell.dataset, 'excluded') && (r.cells[4] !== 'IMAX' || [3, 5].includes(i)) && !(i === 4 && r.cells[4] === visionFormat) && r.cells[notesIndex] !== '—' && r.cells[notesIndex] !== '-')context += (context ? '\u{3000}' : '') + r.cells[notesIndex]
+  if (description && context && !isMissing && (i === 6 || i === 7)) context += '。' + description
+  else if (description) context = description
   $('proofContext').textContent = context
-  const description = JSON.parse(r.el.dataset.descriptions || '{}')[i]
-  if (description)$('proofContext').textContent = description
   const refs = JSON.parse(r.el.dataset.refs).map(value => sourceInfo(value))
   const chosen = (JSON.parse(r.el.dataset.citations)[i] || []).map(index => refs[index])
-  if (conflicts.includes(8) && (i === 8 || i === notesIndex)) {
+  if (conflict && i === sideTypeIndex) {
     for (const source of chosen) {
       if (['全国比較', '関東比較'].includes(source.label))source.topic = source.label + '（' + (source.label === '全国比較' ? '新型' : '旧型') + 'と記載）'
     }
   }
   const official = refs.slice(0, Number(r.el.dataset.common)).filter(s => ['劇場公式', '系列公式', '公式発表', '施設公式'].includes(s.kind))
   const rest = chosen.length > 0 ? official.filter(s => chosen.every(c => c.href !== s.href)) : []
-  if (i === 17 && chosen.some(s => s.label === '更新情報'))$('proofContext').textContent = '対応館一覧に掲載がないことから「なし」としています。劇場による非対応の明記は確認できていません。'
-  if (i === 17 && v === 'あり' && chosen.some(s => s.label.includes('熱風の導入発表'))) {
-    $('proofContext').textContent = '2017年の導入発表に基づく情報です。現在の稼働状況は未確認です。'
-  }
-  const isSurvey = i === 9 || i === 10 || ['Dolby Cinema', 'IMAX', 'MX4D'].includes(r.cells[4]) || isSeatEffect(i)
+  const isSurvey = i === sideAngleIndex || ['Dolby Cinema', 'IMAX', 'MX4D'].includes(r.cells[4]) || isSeatEffect(i)
   let heading = col + 'の出典'
   if (conflict) heading = '記載が異なる資料'
-  else if (isMissing && isSurvey) heading = '調査した資料'
+  else if (isMissing && (isSurvey || chosen.length > 0)) heading = '調査した資料'
   else if (chosen.length === 0) heading = 'スクリーンの参考資料'
   else if (v === '共通') heading = '方式・系列の共通案内'
   $('proofHeading').textContent = heading
   $('proofLinks').replaceChildren(...(chosen.length > 0 ? chosen : official).map(value => sourceLink(value)))
+  showShape(i === sideTypeIndex ? r.el.dataset.shape : undefined, refs)
   $('proofMore').open = false; $('proofMore').hidden = rest.length === 0
   $('moreLinks').replaceChildren(...rest.map(value => sourceLink(value)))
   proof.showModal(); proof.scrollTop = 0
@@ -857,7 +902,7 @@ function prepareRow (r) {
   el.cells[groupIndex].dataset.group = cells[groupIndex]
   el.cells[groupIndex].replaceChildren(groupButton(cells[groupIndex]))
   el.cells[prefIndex].replaceChildren(prefectureBadge(cells[prefIndex]))
-  for (let i = 8; i < audioIndex; i++)el.cells[i].replaceChildren(statusLabel(i, cells[i]))
+  for (let i = sideTypeIndex; i < audioIndex; i++)el.cells[i].replaceChildren(statusLabel(i, cells[i]))
   for (let i = 3; i < headers.length; i++) {
     const cell = r.el.cells[i]; const v = r.cells[i]
     if (i === formatIndex || v === '-' || (i === notesIndex && v === '—') || cell.querySelector('a')) continue
@@ -1025,6 +1070,7 @@ function makeCard (r) {
     if (Object.hasOwn(cell.dataset, 'excluded'))item.classList.add('format-excluded')
     if (label) {
       const term = part(item, 'span', 'card-label', label)
+      if (isSeatEffect(i))term.replaceChildren(seatTerm(label))
       if (Object.hasOwn(definitions, i)) {
         item.classList.add('with-key')
         term.append(hintKey(i))
@@ -1060,7 +1106,7 @@ function makeCard (r) {
   if (compat) card.append(compat.cloneNode(true))
   else part(card, 'div', 'compat')
   field(card, 7, '正面スクリーンサイズ')
-  if (r.cells[8] !== '-') for (const i of [8, 9, 10])field(card, i, headers[i], 'card-side')
+  if (r.cells[sideTypeIndex] !== '-') for (const i of sideColumns)field(card, i, headers[i], 'card-side')
   field(card, audioIndex, '音響')
   if (isDolby(r.cells[4]) || r.cells[4] === 'IMAX')field(card, videoIndex, headers[videoIndex], 'card-dolby')
   if (is4D(r.cells[4])) {
@@ -1603,7 +1649,7 @@ function setView (mode) {
   }
 
   buttons.get(audioIndex).hidden = mode === 'dolby'
-  for (const i of [8, 9, 10])buttons.get(i).hidden = mode !== 'sx'
+  for (const i of sideColumns)buttons.get(i).hidden = mode !== 'sx'
   viewGrid.scrollLeft = 0; viewGrid.scrollTop = 0; update()
 }
 document.querySelectorAll('[data-view]').forEach(b => { b.addEventListener('click', () => setView(b.dataset.view)) })

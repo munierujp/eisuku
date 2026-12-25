@@ -31,12 +31,14 @@
       "seats": {
         "value": 141,
         "sources": ["館別設備・音響・公式寸法"],
+        "description": "座席数のほかに車いすスペースが2台分あります。",
         "checkedAt": "2026-12-25",
         "method": "公式資料の照合"
       },
       "ratio": {
         "value": "ビスタ（FLAT）",
         "sources": ["館別設備・音響・公式寸法"],
+        "description": "公表寸法の比率は16:9に近い値です。",
         "checkedAt": "2026-12-25",
         "method": "保存資料の照合"
       },
@@ -72,12 +74,7 @@
         "recordedAt": "2026-12-24",
         "method": "掲載記録のみ"
       },
-      "notes": {
-        "value": "寸法は16:9に近い。車いすスペースは別に2台分。",
-        "sources": ["館別設備・音響・公式寸法"],
-        "recordedAt": "2026-12-25",
-        "method": "掲載記録のみ"
-      }
+      "notes": null
     }
   ]
 }

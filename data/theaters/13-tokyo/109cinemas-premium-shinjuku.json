@@ -33,6 +33,7 @@
       "seats": {
         "value": 96,
         "sources": ["座席・音響"],
+        "description": "座席数のほかに車いすスペースが2台分あります。",
         "checkedAt": "2026-12-25",
         "method": "保存資料の照合"
       },
@@ -74,12 +75,7 @@
         "recordedAt": "2026-12-24",
         "method": "掲載記録のみ"
       },
-      "notes": {
-        "value": "SAION -SR EDITION-。車いすスペースは別に2台分。",
-        "sources": ["座席・音響"],
-        "recordedAt": "2026-12-24",
-        "method": "掲載記録のみ"
-      }
+      "notes": null
     }
   ]
 }

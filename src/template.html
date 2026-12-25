@@ -46,7 +46,7 @@ THEME_JS</script>
 <aside id="contribute" aria-labelledby="requestTitle" hidden>
 <div class="request-bar">
 <h2 id="requestTitle"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 8h5l10-5v16L8 14H3a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1ZM8 8v6m-4 0 2 7h4l-2-7m13-5q2 2 0 4"/></svg>情報提供募集中</h2>
-<p>スクリーンの比率・寸法、側面の形状・角度、4Dの演出、音響などの情報をお寄せください。</p>
+<p>スクリーンの比率・寸法、側面の方式・角度、4Dの演出、音響などの情報をお寄せください。</p>
 <div class="request-actions">
 <a id="request-post" href="https://x.com/intent/post?text=%40munieru_jp%20えいすくへの情報提供%0A劇場名・スクリーン番号%EF%BC%9A%0A項目・内容%EF%BC%9A%0A参考URL・確認時期など%EF%BC%9A" target="_blank" rel="noopener noreferrer" aria-label="Xで情報提供（新しいタブで公開投稿の作成画面を開く）">Xで情報提供 <span aria-hidden="true">↗</span></a>
 </div></div>
@@ -114,7 +114,7 @@ THEME_JS</script>
 <button data-view="imax" aria-pressed="false">IMAX</button>
 </div>
 <div id="fx-help" hidden>
-<p>4DX・ULTRA 4DX・MX4Dの演出を、体感する場所や効果で比較できます。たとえば「耳・首元」は4DXの耳元をかすめる空気とMX4Dの首元への風をまとめた項目です。</p>
+<p>4DX・ULTRA 4DX・MX4Dで、劇場や方式によって違いがある12種類の演出を比較できます。共通する演出はヘルプにまとめています。</p>
 <p>✅ 対応　❌ 非対応　「共通」は方式や系列の案内にあり、劇場ごとの対応は未確認です。項目名横の「？」で方式ごとの違いを確認できます。</p>
 </div>
 <div id="imax-help" hidden>
@@ -143,7 +143,7 @@ THEME_JS</script>
 <div id="quick-filters" hidden><div id="field-filters"></div><div id="fx-filters" hidden></div></div>
 <div id="chips"></div>
 <button id="unknown-ratio" hidden type="button" aria-controls="grid"></button>
-<div id="grid" data-mode="base" role="region" aria-label="スクリーン一覧" tabindex="0"><table><thead><tr><th>グループ</th><th>劇場</th><th>都道府県</th><th>スクリーン</th><th>上映方式</th><th>座席数</th><th>正面スクリーン比率</th><th>正面スクリーンサイズ</th><th>側面スクリーン方式</th><th>側面スクリーン形状</th><th>側面スクリーン角度</th>FXHEAD<th>音響</th><th>映像方式</th><th>備考</th></tr></thead><tbody>ROWSHERE</tbody></table><div id="cards"></div><div id="empty" hidden>該当するスクリーンがありません。条件を変更してください。</div></div>
+<div id="grid" data-mode="base" role="region" aria-label="スクリーン一覧" tabindex="0"><table><thead><tr><th>グループ</th><th>劇場</th><th>都道府県</th><th>スクリーン</th><th>上映方式</th><th>座席数</th><th>正面スクリーン比率</th><th>正面スクリーンサイズ</th><th>側面スクリーン方式</th><th>側面スクリーン角度</th>FXHEAD<th>音響</th><th>映像方式</th><th>備考</th></tr></thead><tbody>ROWSHERE</tbody></table><div id="cards"></div><div id="empty" hidden>該当するスクリーンがありません。条件を変更してください。</div></div>
 </main>
 <section id="panel" tabindex="-1" role="dialog" aria-labelledby="title" hidden>
 <h2 id="title">絞り込み</h2><div id="film-choices" hidden>
@@ -200,26 +200,34 @@ FORMAT_TOTALS
 <h4>サイズの読み方</h4>
 <p>幅 × 高さ（m）で表示します。ビスタとシネスコの両方が分かる場合はシネスコ上映時の寸法を掲載します。上映寸法はスクリーン全体の実寸と異なる場合があります。</p>
 <h4>比率の判定方法</h4>
-<p>ビスタとシネスコの分類には、寸法や正面写真から判断したものも含みます。写真を使った場合は備考に記載し、写真から実寸は推定しません。寸法には公式以外の資料による参考値も含みます。</p>
+<p>ビスタとシネスコの分類には、寸法や正面写真から判断したものも含みます。写真を使った場合は正面スクリーン比率のⓘに記載します。写真から実寸は推定しません。寸法には公式以外の資料による参考値も含みます。</p>
 <p>4DXとMX4Dは幅を高さで割り、1.85±0.10をビスタ、2.39±0.15をシネスコの目安とします。範囲外は数値で表示します。通常の4DXでは高さを1として小数第2位に丸めます。実際の投影範囲は作品やマスク設定で変わります。</p>
 </div>
 <h3>ScreenX・ULTRA 4DXの側面スクリーン</h3><div class="help-body">
 <p>「ScreenX」ではScreenXとULTRA 4DXの側面スクリーンを比較できます。正面の画型は公式寸法を優先し、判別できない場合は比較資料や鑑賞記を参照します。</p>
 <h4>新型と旧型</h4>
 <p>箕面で発表された素材と投影機の改良を新型の基準にしています。所沢と横浜ブルク13は資料によって判定が分かれるため「未確認」です。</p>
-<h4>形状と角度</h4>
-<p>側面スクリーンの形状・角度は当サイト独自の分類です。形状は真横から見た投影面の輪郭、角度は上から見た左右の配置を、座席図のスクリーン線や場内写真、鑑賞記で判定しています。写真の遠近感だけで角度は決めず、判別できない場合は「未確認」としています。</p>
+<h4>設置角度</h4>
+<p>劇場を上から見たときに正面と側面のスクリーンが客席側につくる角度の目安です。約90°なら「直角」、客席後方に向かって左右の間隔が広がる場合は「鈍角」、狭まる場合は「鋭角」としています。</p>
+<p>座席図や場内写真、鑑賞記をもとにした当サイト独自の分類です。写真の遠近感だけで角度は決めず、判別できない場合は「未確認」としています。</p>
 </div>
 <h3>4Dの演出と対応状況</h3><div class="help-body">
 <p>「4D」では4DX・ULTRA 4DX・MX4Dを比較できます。</p>
 <ul><li>✅ 対応　❌ 非対応（方式自体が対応しない場合も含む）</li>
 <li><i class="status neutral">共通</i> 方式や系列の共通案内のみで、劇場ごとの対応は未確認です。</li>
 <li><i class="status caution">休止情報</i> 休止の報告後に再開を確認できていません。</li></ul>
-<p>館別の案内、導入資料、取材記事や鑑賞記を参照します。資料が食い違う場合は「未確認」とします。ユナイテッド・シネマの雪と泡には公式の例外一覧を反映しています。導入時の仕様も含むため、現在の稼働状況は劇場にご確認ください。</p>
+<p>館別の案内、導入資料、取材記事や鑑賞記を参照します。資料が食い違う場合は「未確認」とします。ユナイテッド・シネマの雪とバブルには公式の例外一覧を反映しています。導入時の仕様も含むため、現在の稼働状況は劇場にご確認ください。</p>
+<h4>両方式に共通する演出</h4>
+<p>次の4つは4DX・ULTRA 4DXとMX4Dの案内に共通しているため、比較項目から外しています。劇場によって装置や強さが異なり、すべての劇場での搭載や稼働を確認できているわけではありません。</p>
+<ul><li><b>風</b>　場内の送風機で風を起こします。MX4Dではウインドと呼びます。</li>
+<li><b>顔への風</b>　顔に向かって空気を吹き付けます。4DXのフェイスエアー、MX4Dのエアーブラストにあたります。</li>
+<li><b>座面への刺激</b>　4DXでは座面を振動させるボトムシェイカーなど、MX4Dでは下から突き上げるシートポッパーで刺激を伝えます。</li>
+<li><b>振動</b>　4DXのシェイカーやMX4Dのランブラーで、走行時の揺れや地響きを表現します。</li></ul>
 <h4>演出名の読み替え</h4>
-<p>雨は上から降る水、ミストは顔や体への水しぶき、嵐は風と水を組み合わせた演出です。泡はシャボン玉を指します。</p>
-<p>「雨」から「泡」までの環境演出の並びは<a href="https://cj4dplex.com/4dx" target="_blank" rel="noopener noreferrer">CJ 4DPLEXの4DX公式ページ</a>に合わせています。</p>
-<p>MX4Dは<a href="https://www.tohotheater.jp/service/mx4d/" target="_blank" rel="noopener noreferrer">TOHOシネマズ</a>と<a href="https://www.aeoncinema.com/facility/mx4d/" target="_blank" rel="noopener noreferrer">イオンシネマ</a>の案内をもとに、11種類の演出を掲載しています。ウインドは「風」、フォグは「煙」、ウォーターブラストは「ミスト」、ストロボは「フラッシュ」、セントは「香り」の列で比較できます。名称をそろえた演出も、方式によって強さや出る位置は異なります。</p>
+<p>「雨」は上から降る水滴、「水」は顔や体にかかる水しぶきです。4DXでは「水」をミストと呼びます。「嵐」は風と水を組み合わせた演出で、「バブル」はシャボン玉を指します。</p>
+<p>「？」とⓘには、方式ごとの呼び名を表示します。4DX・ULTRA 4DXは<a href="https://109cinemas.net/4dx/" target="_blank" rel="noopener noreferrer">109シネマズ</a>や<a href="https://cinema.korona.co.jp/pages/4dx/about.html" target="_blank" rel="noopener noreferrer">コロナワールド</a>などの案内を参照しています。MX4Dの案内に対応する演出がない場合は「該当なし」と表示します。</p>
+<p>環境演出は<a href="https://cj4dplex.com/4dx" target="_blank" rel="noopener noreferrer">CJ 4DPLEXの4DX公式ページ</a>の掲載順に沿って並べています。</p>
+<p>MX4Dは<a href="https://www.tohotheater.jp/service/mx4d/" target="_blank" rel="noopener noreferrer">TOHOシネマズ</a>と<a href="https://www.aeoncinema.com/facility/mx4d/" target="_blank" rel="noopener noreferrer">イオンシネマ</a>の案内を参照しています。フォグは「煙」、ウォーターブラストは「水」、ストロボは「フラッシュ」、セントは「香り」の列で比較できます。MX4Dだけに絞り込むと、対応する7項目を表示します。</p>
 </div>
 <h3>IMAX・Dolby Cinemaと音響</h3><div class="help-body">
 <h4>IMAX</h4>
@@ -242,6 +250,7 @@ FORMAT_TOTALS
 <li><b>最終調査日</b>は、確認日の記録がなく、個別に調べた日が分かる場合に表示します。未確認の項目も含みます。</li>
 <li><b>掲載記録日</b>は、過去の一覧にその内容が残っている日です。確認日も調査日も分からない場合に表示します。</li>
 </ul>
+<p>判定の理由や補足は各項目のⓘから確認できます。備考には、3D上映時の座席数の違いや映像の見切れなど、そのスクリーン固有の注意点を掲載します。</p>
 <p>「-」は対象外、「未確認」は情報を確認できていない項目です。備考の「—」は特記事項がないことを示します。</p>
 </div>
 <h3>劇場・スクリーン・座席数の数え方</h3><div class="help-body">
@@ -257,6 +266,7 @@ FORMAT_TOTALS
 </dialog>
 <dialog id="glossary" aria-labelledby="glossTitle" closedby="any">
 <form method="dialog"><h2 id="glossTitle">用語の説明</h2><button type="submit" autofocus aria-label="閉じる"><svg viewBox="0 0 16 16" width="14" height="14"><path d="m3 3 10 10M3 13 13 3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></form>
+<dl class="effect-names" aria-label="方式別の呼び名" hidden><dt>4DX・ULTRA 4DX</dt><dd></dd><dt>MX4D</dt><dd></dd></dl>
 <div id="explain"></div></dialog><div id="brief-tip" hidden></div>
 <dialog id="report-box" aria-labelledby="reportTitle" aria-describedby="report-place report-status report-help">
 <div class="report-top"><h2 id="reportTitle">情報提供</h2><button type="button" id="report-close" aria-label="閉じる" autofocus><svg viewBox="0 0 16 16" width="14" height="14"><path d="m3 3 10 10M3 13 13 3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
@@ -276,8 +286,15 @@ FORMAT_TOTALS
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5 4 4M4 16 17 3a2.83 2.83 0 0 1 4 4L8 20l-5 1 1-5ZM13 21h8"/></svg>
 <span id="proofReportText">訂正を知らせる</span></button></div>
 <div id="seat-access" hidden></div>
+<dl class="effect-names" aria-label="方式別の呼び名" hidden><dt>4DX・ULTRA 4DX</dt><dd></dd><dt>MX4D</dt><dd></dd></dl>
 <p id="proofContext"></p>
 <section id="proofMain"><h3 id="proofHeading">出典</h3><div class="refs" id="proofLinks"></div></section>
+<section id="proof-shape" hidden>
+<h3 id="shape-title"></h3>
+<p id="shape-description"></p>
+<p class="field-date" id="shape-date"></p>
+<div class="refs" id="shape-links"></div>
+</section>
 <details id="proofMore"><summary>この劇場のその他の公式資料</summary><div class="refs" id="moreLinks"></div></details>
 </dialog>
 <script type="application/json" id="groupIcons">GROUP_ICON_DATA</script>
