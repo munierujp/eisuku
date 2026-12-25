@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 
 // UTF-8 CSV。引用符内のカンマ、改行、二重引用符を保持する。
-export function parseCsv (text, name = 'CSV') {
+export function parseCsv(text, name = 'CSV') {
   const field = /(?:"((?:[^"]|"")*)"|([^",\r\n]*))(,|\r\n?|\n|$)/y;
-  field.lastIndex = text.startsWith('\u{FEFF}') ? 1 : 0;
+  field.lastIndex = text.startsWith('\uFEFF') ? 1 : 0;
   let columns;
   const rows = [];
   let row = [];
@@ -29,18 +29,17 @@ export function parseCsv (text, name = 'CSV') {
   return rows;
 }
 
-export function host (url) {
+export function host(url) {
   const parsed = new URL(url);
   assert(parsed.protocol === 'https:' && !parsed.username && !parsed.password, `URLを確認してください ${url}`);
   return parsed.hostname;
 }
 
-function quote (value) {
-  assert.equal(typeof value, 'string');
-  return /[",\r\n]/.test(value) ? '"' + value.replaceAll('"', '""') + '"' : value;
-}
-
-export function encodeCsv (records, columns = Object.keys(records[0])) {
+export function encodeCsv(records, columns = Object.keys(records[0])) {
+  function quote(value) {
+    assert.equal(typeof value, 'string');
+    return /[",\r\n]/.test(value) ? '"' + value.replaceAll('"', '""') + '"' : value;
+  }
   const lines = [columns, ...records.map(row => columns.map(key => row[key]))];
-  return '\u{FEFF}' + lines.map(line => line.map(value => quote(value)).join(',')).join('\n') + '\n';
+  return '\uFEFF' + lines.map(line => line.map(quote).join(',')).join('\n') + '\n';
 }

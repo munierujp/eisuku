@@ -1,5 +1,0 @@
-{
-  "extends": ["@tsconfig/node26/tsconfig.json", "@tsconfig/strictest/tsconfig.json"],
-  "compilerOptions": { "noEmit": true, "erasableSyntaxOnly": true },
-  "include": ["eslint.config.ts"]
-}
