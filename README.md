@@ -128,8 +128,6 @@ npm run lighthouse
 
 ## ライセンス
 
-[MIT License](LICENSE) は、えいすくの自作コードに限って適用します。`package.json` の `SEE LICENSE IN LICENSE` は [npm のライセンスファイル指定](https://docs.npmjs.com/cli/v11/configuring-npm/package-json/#license) です。対象は `build.mjs`、`src/` の JavaScript・CSS と `template.html` の HTML マークアップ、`test/`・`checks/` のコード、`eslint.config.ts` です。
+[MIT License](LICENSE)
 
-- 劇場データ、出典の一覧、解説文、自作画像は MIT の対象外です。このライセンスでの再配布や利用の許諾は行いません。
-- 第三者のロゴ、アイコン、商標、画像、引用などは各権利者の条件に従ってください。
-- 生成された HTML や ZIP でも適用範囲は同じです。HTML の冒頭に対象範囲とライセンス本文を収録しています。
+第三者の著作物、商標等に関する権利は、それぞれの権利者に帰属します。
