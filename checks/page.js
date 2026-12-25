@@ -30,6 +30,9 @@ document.addEventListener('DOMContentLoaded', () => {
     get('#filmRatio').dispatchEvent(new Event('change'))
     check(compare.value === '1.85', '比率比較から一覧へ反映')
     layout('table')
+    const footerBottom = get('.site-footer').getBoundingClientRect().bottom + globalThis.scrollY
+    const bottomPadding = Number(globalThis.getComputedStyle(document.body).paddingBottom.replace('px', ''))
+    check(document.documentElement.scrollHeight <= Math.ceil(footerBottom + bottomPadding), 'フッターの下に余分なスクロール領域がない')
     const hasColumn = name => Array.from(get('thead tr').cells).some(cell =>
       cell.textContent.includes(name) && cell.getClientRects().length > 0)
     check(hasColumn('備考') && !hasColumn('熱風'), 'すべての基本列')
