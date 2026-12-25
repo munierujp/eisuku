@@ -32,6 +32,7 @@
       "seats": {
         "value": 139,
         "sources": ["座席"],
+        "description": "座席数のほかに車いすスペースが2台分あります。",
         "checkedAt": "2026-12-25",
         "method": "保存資料の照合"
       },
@@ -50,6 +51,7 @@
       "sideType": {
         "value": "旧型",
         "sources": ["全国比較"],
+        "description": "2020年にScreenXを導入しました。",
         "checkedAt": "2026-12-25",
         "method": "保存資料の照合"
       },
@@ -69,16 +71,12 @@
       },
       "audio": {
         "value": "未確認",
-        "sources": [],
+        "sources": ["音響"],
+        "description": "「映画の時間」には館全体の情報として5.1chと記載されています。このスクリーン単独の仕様は未確認です。",
         "recordedAt": "2026-12-25",
         "method": "掲載記録のみ"
       },
-      "notes": {
-        "value": "「映画の時間」は館単位で5.1chと記載。該当スクリーン単独の仕様は未確認。2020年導入。車いすスペースは別に2台分。",
-        "sources": ["座席", "音響"],
-        "recordedAt": "2026-12-25",
-        "method": "掲載記録のみ"
-      }
+      "notes": null
     }
   ]
 }

@@ -513,7 +513,8 @@ const rows = rowElements.map(el => {
   const hasDolby = isDolby(cells[4])
   if (hasDolby)el.dataset.dolby = ''
   const screenId = el.cells[venueIndex].querySelector('.theater').href + '|' + cells[3]
-  const terms = [...cells]
+  const descriptions = JSON.parse(el.dataset.descriptions || '{}')
+  const terms = [...cells, ...Object.values(descriptions)]
   if (cells[4] === 'MX4D') {
     terms.push(...Object.values(mxNames), '水しぶき 突き上げ 地響き')
   } else if (is4D(cells[4])) {
@@ -532,7 +533,7 @@ const rows = rowElements.map(el => {
   if (cells[4] === 'Dolby Cinema') terms.push('ドルビーシネマ')
   else if (cells[4] === visionFormat) terms.push('ベスティア BESTIA IN Dolby Vision+Atmos Dolby Vision + Atmos')
   const text = norm(terms.join(' '))
-  return { el, cells, text, screenId }
+  return { el, cells, text, screenId, descriptions }
 })
 const proof = $('proof-box')
 const proofTarget = {}
@@ -811,17 +812,16 @@ function showProof (r, i) {
   else showFieldDate($('proof-date'), JSON.parse(r.el.dataset.dates || '{}')[i])
   showEffectNames(proof, i)
   showSeatAccess(r, i)
+  const description = r.descriptions[i]
   let context = i === 3 ? '座席数\u{3000}' + r.cells[5] : ''
   if (i === 6 && r.cells[7].includes('×')) {
     context = '正面スクリーンサイズ\u{3000}' + r.cells[7] + ' m'
-    if (['4DX', 'MX4D'].includes(r.cells[4]) && !r.cells[notesIndex].includes('館内写真'))context += '。掲載寸法の幅と高さから比率を計算しています。'
+    if (!description && ['4DX', 'MX4D'].includes(r.cells[4]))context += '。掲載寸法の幅と高さから比率を計算しています。'
   }
-  if (i === 6 && r.cells[venueIndex].includes('かほく'))context += '。寸法は劇場公式、シネスコの分類は全国比較に基づきます。'
   if (i === 7)context = '正面スクリーン比率\u{3000}' + r.cells[6]
   if (i === videoIndex)context = brief(videoIndex, v)
   if (r.cells[4] === 'IMAX') {
-    if (i === 5 && r.cells[venueIndex].includes('ららぽーと安城'))context = '定員260人から車いすスペース2台分を除いています。'
-    else if (i === 6)context = r.cells[videoIndex] + 'で上映できる最大の画角です。スクリーンの実寸比とは異なる場合があります。実際の映像の比率は作品やシーンによって変わります。'
+    if (i === 6)context = r.cells[videoIndex] + 'で上映できる最大の画角です。スクリーンの実寸比とは異なる場合があります。実際の映像の比率は作品やシーンによって変わります。'
     else if (i === 7) {
       if (r.el.dataset.refs.includes('別資料')) context = '資料によって寸法が異なるため、目安を掲載しています。各資料の数値は下のリンクで確認できます。'
       else if (v.startsWith('約')) context = '座席の配置や場内写真などから比較記事の筆者が推定した概算です。幅 × 高さをメートルで示しています。'
@@ -839,31 +839,25 @@ function showProof (r, i) {
     context = desc + ' ' + stateText
   } else if (r.cells[4] === 'MX4D' && isEffect(i))context = effects[headers[i]] + ' 実際に使われる演出は作品や設備の状態で変わります。'
   else if (v === '未確認')context = 'この項目は確認できていません。以下はスクリーン全体の参考資料です。'
-  const conflicts = JSON.parse(r.el.dataset.conflicts || '[]')
-  const conflict = conflicts.includes(i)
+  const conflict = JSON.parse(r.el.dataset.conflicts || '[]').includes(i)
   if (conflict)context = '資料によって判定が分かれています。'
   if (i === 4 && r.cells[4] === visionFormat)context = 'Dolby Cinemaでは劇場の設計にもドルビーの仕様があります。Dolby Vision+Atmosでは劇場側が設計したシアターに両技術を導入します。'
-  if (i !== notesIndex && !isSeatEffect(i) && !Object.hasOwn(cell.dataset, 'excluded') && (r.cells[4] !== 'IMAX' || [3, 5].includes(i)) && !(i === 4 && r.cells[4] === visionFormat) && r.cells[notesIndex] !== '—' && r.cells[notesIndex] !== '-')context += (context ? '\u{3000}' : '') + r.cells[notesIndex]
+  if (description && context && !isMissing && (i === 6 || i === 7)) context += '。' + description
+  else if (description) context = description
   $('proofContext').textContent = context
-  const description = JSON.parse(r.el.dataset.descriptions || '{}')[i]
-  if (description)$('proofContext').textContent = description
   const refs = JSON.parse(r.el.dataset.refs).map(value => sourceInfo(value))
   const chosen = (JSON.parse(r.el.dataset.citations)[i] || []).map(index => refs[index])
-  if (conflicts.includes(sideTypeIndex) && (i === sideTypeIndex || i === notesIndex)) {
+  if (conflict && i === sideTypeIndex) {
     for (const source of chosen) {
       if (['全国比較', '関東比較'].includes(source.label))source.topic = source.label + '（' + (source.label === '全国比較' ? '新型' : '旧型') + 'と記載）'
     }
   }
   const official = refs.slice(0, Number(r.el.dataset.common)).filter(s => ['劇場公式', '系列公式', '公式発表', '施設公式'].includes(s.kind))
   const rest = chosen.length > 0 ? official.filter(s => chosen.every(c => c.href !== s.href)) : []
-  if (headers[i] === '熱風' && chosen.some(s => s.label === '更新情報'))$('proofContext').textContent = '対応館一覧に掲載がないことから「なし」としています。劇場による非対応の明記は確認できていません。'
-  if (v === 'あり' && headers[i] === '熱風' && chosen.some(s => s.label.includes('熱風の導入発表'))) {
-    $('proofContext').textContent = '2017年の導入発表に基づく情報です。現在の稼働状況は未確認です。'
-  }
   const isSurvey = i === sideAngleIndex || ['Dolby Cinema', 'IMAX', 'MX4D'].includes(r.cells[4]) || isSeatEffect(i)
   let heading = col + 'の出典'
   if (conflict) heading = '記載が異なる資料'
-  else if (isMissing && isSurvey) heading = '調査した資料'
+  else if (isMissing && (isSurvey || chosen.length > 0)) heading = '調査した資料'
   else if (chosen.length === 0) heading = 'スクリーンの参考資料'
   else if (v === '共通') heading = '方式・系列の共通案内'
   $('proofHeading').textContent = heading

@@ -37,6 +37,7 @@
       "seats": {
         "value": 206,
         "sources": ["座席"],
+        "description": "座席数のほかに車いすスペースが4台分あります。",
         "checkedAt": "2026-12-25",
         "method": "保存資料の照合"
       },
@@ -56,6 +57,7 @@
         "value": "未確認",
         "sources": ["全国比較", "関東比較"],
         "conflicting": true,
+        "description": "全国比較では新型、関東比較では旧型とされており、判定が分かれています。",
         "researchedAt": "2026-12-25",
         "method": "項目別の調査記録"
       },
@@ -79,12 +81,7 @@
         "recordedAt": "2026-12-24",
         "method": "掲載記録のみ"
       },
-      "notes": {
-        "value": "側面は全国比較で新型、関東比較で旧型。車いすスペースは別に4台分。",
-        "sources": ["座席", "全国比較", "関東比較"],
-        "recordedAt": "2026-12-24",
-        "method": "掲載記録のみ"
-      }
+      "notes": null
     },
     {
       "name": {

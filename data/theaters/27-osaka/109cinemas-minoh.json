@@ -38,12 +38,14 @@
       "seats": {
         "value": 285,
         "sources": ["座席"],
+        "description": "座席数のほかに車いすスペースが2台分あります。",
         "checkedAt": "2026-12-25",
         "method": "保存資料の照合"
       },
       "ratio": {
         "value": "シネスコ",
-        "sources": ["鑑賞記"],
+        "sources": ["鑑賞記", "鑑賞記 2"],
+        "description": "鑑賞記にシネスコ（SCOPE）と記載されています。",
         "checkedAt": "2026-12-25",
         "method": "保存資料の照合"
       },
@@ -56,6 +58,7 @@
       "sideType": {
         "value": "新型",
         "sources": ["側面スクリーンの導入発表"],
+        "description": "国内で初めて新型を導入した劇場です。",
         "checkedAt": "2026-12-25",
         "method": "公式資料の照合"
       },
@@ -79,12 +82,7 @@
         "recordedAt": "2026-12-24",
         "method": "掲載記録のみ"
       },
-      "notes": {
-        "value": "国内初の新型。鑑賞記にもSCOPEの記載。車いすスペースは別に2台分。",
-        "sources": ["側面スクリーンの導入発表", "座席", "音響", "鑑賞記", "鑑賞記 2"],
-        "recordedAt": "2026-12-24",
-        "method": "掲載記録のみ"
-      }
+      "notes": null
     }
   ]
 }

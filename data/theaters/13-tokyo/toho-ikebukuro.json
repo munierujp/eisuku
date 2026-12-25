@@ -33,6 +33,7 @@
       "seats": {
         "value": 304,
         "sources": ["公式・音響　TOHOシネマズ池袋「施設紹介」"],
+        "description": "座席数のほかに車いすスペースが2台分あります。",
         "checkedAt": "2026-12-25",
         "method": "保存資料の照合"
       },
@@ -71,15 +72,11 @@
       "audio": {
         "value": "Dolby Atmos",
         "sources": ["公式・音響　TOHOシネマズ池袋「施設紹介」"],
+        "description": "カスタムオーダーメイドスピーカーを採用しています。",
         "checkedAt": "2026-12-25",
         "method": "保存資料の照合"
       },
-      "notes": {
-        "value": "カスタムオーダーメイドスピーカーを採用。車いすスペースは別に2台分。",
-        "sources": ["公式・音響　TOHOシネマズ池袋「施設紹介」"],
-        "recordedAt": "2026-12-24",
-        "method": "掲載記録のみ"
-      }
+      "notes": null
     }
   ]
 }

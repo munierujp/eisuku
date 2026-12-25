@@ -21,6 +21,11 @@ const checkEffectNames = columns => {
 }
 
 const checkProof = (row, columns) => {
+  check(row.cells[columns.indexOf('備考')].textContent === '—', '個別項目の補足を備考に表示しない')
+  row.cells[columns.indexOf('正面スクリーンサイズ')].querySelector('.proof').click()
+  check(get('#proofContext').textContent.includes('16.0×8.6 m'), '画型別の寸法はサイズの補足に表示')
+  check(!get('#proofContext').textContent.includes('車いす'), '異なる項目の説明を表示しない')
+  get('#proof-close').click()
   row.cells[columns.indexOf('側面スクリーン方式')].querySelector('.proof').click()
   check(get('#proof-box .effect-names').hidden, '側面の出典に演出名を残さない')
   check(!get('#proof-shape').hidden && get('#shape-links a') && get('#shape-date time'), '側面の方式に形状の調査資料を補足')
@@ -107,6 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
     check(room.querySelector('.room-name').textContent === 'ADMIX' && room.textContent === room.title, '施設案内の表示名と読み上げ用の説明')
     checkProof(rows[0], columns)
     rows[0].cells[5].querySelector('.proof').click()
+    check(get('#proofContext').textContent.includes('車いす'), '車いすスペースは座席数の補足に表示')
     get('#proof-report').click()
     check(get('#report-box').open && get('#report-status').textContent.includes('座席数'), '開き直した項目への情報提供')
     get('#report-close').click()
@@ -116,6 +122,10 @@ document.addEventListener('DOMContentLoaded', () => {
     check(get('#cards').querySelectorAll('.card-side').length === 2, '側面のカード項目は2つ')
     check(!get('#field-filters').textContent.includes('側面スクリーン形状'), 'フィルターから形状を除外')
     check(get('#cards .compat-value').textContent.endsWith('%'), 'カードに作品との相性をパーセントで表示')
+    check(!get('#cards details'), '備考がないカードには備考欄を表示しない')
+    get('#cards .proof[aria-label*="正面スクリーンサイズ"]').click()
+    check(get('#proofContext').textContent.includes('16.0×8.6 m'), 'カードからも寸法の補足を表示')
+    get('#proof-close').click()
     get('#help-button').click()
     check(get('#guide').open && get('#guide').textContent.includes('最終確認日'), 'ヘルプの本文')
     check(get('#guide').scrollWidth === get('#guide').clientWidth, 'ヘルプの横幅')
