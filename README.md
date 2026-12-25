@@ -70,9 +70,9 @@ npm run check
 
 `check` はロックファイル、秘密情報、JavaScript、CSS、ビルド後の HTML、設定ファイルの型、単体テスト、ブラウザーテストを順番に確認します。
 
-PR では [check](.github/workflows/check.yml) が、7つの検査と[ビルド](.github/workflows/build.yml)、[単体テスト](.github/workflows/test.yml)、[E2E テスト](.github/workflows/test-e2e.yml)を並列に実行します。全10ジョブが成功すると、必須チェック `check` が成功します。
+PR と `main` へのプッシュで、[各ワークフロー](.github/workflows) が個別に実行されます。`main` へのマージには、7つの検査と[ビルド](.github/workflows/build.yml)、[単体テスト](.github/workflows/test.yml)、[E2E テスト](.github/workflows/test-e2e.yml)の計10件が必須です。Lighthouse は計測用です。
 
-`main` への反映後は各ワークフローが直接実行され、ページ先頭のバッジに結果が表示されます。各ワークフローは個別に手動実行できます。
+ページ先頭のバッジで各ワークフローの結果を確認できます。個別の手動実行も可能です。
 
 必要な検査だけを実行する場合は、`npm ci` の後に次のコマンドから選べます。
 
