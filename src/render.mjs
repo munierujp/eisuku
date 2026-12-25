@@ -5,8 +5,8 @@ import { host } from './data.mjs';
 const PUBLIC_BASE = 'https://eisuku.munieru.app/';
 const description = '全国のScreenX・4DX・ULTRA 4DX・MX4D・Dolby Cinema・Dolby Vision+Atmos・IMAXを、スクリーンの比率やサイズ、座席数、音響、演出で比較できます。';
 const alt = 'えいすく 〜映画館のスクリーン比べてみた〜。赤い客席が並ぶ映画館の正面スクリーンに、夕暮れの湖と山並みが映る。';
-const mapIcon = readFileSync(new URL('map.svg', import.meta.url), 'utf8').trim();
-export const seatIcon = readFileSync(new URL('seat.svg', import.meta.url), 'utf8').trim();
+const mapIcon = readFileSync(new URL('./map.svg', import.meta.url), 'utf8').trim();
+export const seatIcon = readFileSync(new URL('./seat.svg', import.meta.url), 'utf8').trim();
 
 // 値はテンプレートの上映方式別 CSS クラスに対応する。
 export const formats = new Map([
@@ -16,17 +16,17 @@ export const formats = new Map([
 
 const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' };
 
-export function escapeHtml (text) {
-  return text.replaceAll(/[&<>"']/g, c => entities[c]);
+export function escapeHtml(text) {
+  return text.replace(/[&<>"']/g, c => entities[c]);
 }
 
 // 埋め込み JSON の区切りにだけ空白を入れ、既存の HTML と同じ書式を保つ。
-export function inlineJson (value) {
-  return JSON.stringify(value).replaceAll(/"(?:[^"\\]|\\.)*"|[:,]/g, token =>
+export function inlineJson(value) {
+  return JSON.stringify(value).replace(/"(?:[^"\\]|\\.)*"|[:,]/g, token =>
     token.length === 1 ? token + ' ' : token);
 }
 
-function theaterLinks (row, schedule) {
+function theaterLinks(row, schedule) {
   const name = escapeHtml(row.劇場);
   const official = `<a class="theater" href="${escapeHtml(row.公式サイト)}" target="_blank" rel="noopener noreferrer">${name}</a>`;
   const query = new URLSearchParams({ api: '1', query: row.都道府県 + ' ' + row.劇場 });
@@ -37,12 +37,12 @@ function theaterLinks (row, schedule) {
   return `<span class="venueLinks">${official}<span class="venueActions">${location}${movie}</span></span>`;
 }
 
-function screenLink (row, facility) {
+function screenLink(row, facility) {
   const site = host(row.公式サイト);
   assert.equal(host(facility), site, `施設案内のドメインを確認してください ${facility}`);
   const room = escapeHtml(row.スクリーン);
   const name = `${escapeHtml(row.劇場)}（${room}）`;
-  function link (cls, url, label, content) {
+  function link(cls, url, label, content) {
     return `<a class="${cls}" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" title="${label}" aria-label="${label}">${content}</a>`;
   }
   let result = link('screenLink', facility, name + 'の公式施設案内を別タブで開く', room);
@@ -56,7 +56,7 @@ function screenLink (row, facility) {
   return `<span class="roomLinks">${result}</span>`;
 }
 
-export function renderRow (row, meta, stamps, headers) {
+export function renderRow(row, meta, stamps, headers) {
   const key = row.劇場 + ' ' + row.スクリーン;
   assert(/^[1-9]\d*$/.test(row.座席数), `座席数が不正です ${key}`);
   assert.equal(host(meta.eiga), 'eiga.com', key);
@@ -64,7 +64,7 @@ export function renderRow (row, meta, stamps, headers) {
   for (const [, url] of meta.refs) host(url);
   const attrs = { refs: meta.refs, dates: JSON.stringify(stamps) };
   for (const name of ['common', 'citations', 'conflicts', 'descriptions', 'schedule', 'cinefav']) {
-    if (!Object.hasOwn(meta, name)) continue;
+    if (!(name in meta)) continue;
     if (name === 'schedule' || name === 'cinefav') host(meta[name]);
     attrs[name] = meta[name];
   }
@@ -90,7 +90,7 @@ const icons = [
   ['apple-touch-icon', 'image/png', '180x180', 'apple-touch-icon.png'],
 ];
 
-export function publishFiles (page, asset) {
+export function publishFiles(page, asset) {
   const title = page.match(/<title>(.*?)<\/title>/)[1];
   const marker = '<!--SITE_METADATA-->';
   assert.equal(page.split(marker).length, 2);
@@ -101,25 +101,13 @@ export function publishFiles (page, asset) {
   assert.equal(pic.readUInt32BE(20), 630);
   const share = PUBLIC_BASE + image;
   const tags = {
-    'og:type': 'website',
-    'og:locale': 'ja_JP',
-    'og:site_name': 'えいすく',
-    'og:title': title,
-    'og:description': description,
-    'og:url': PUBLIC_BASE,
-    'og:image': share,
-    'og:image:type': 'image/png',
-    'og:image:width': '1200',
-    'og:image:height': '630',
-    'og:image:alt': alt,
-    description,
-    'twitter:card': 'summary_large_image',
-    'twitter:description': description,
-    'twitter:image': share,
-    'twitter:image:alt': alt,
-    'twitter:title': title,
+    description, 'og:type': 'website', 'og:locale': 'ja_JP', 'og:site_name': 'えいすく',
+    'og:title': title, 'og:description': description, 'og:url': PUBLIC_BASE, 'og:image': share,
+    'og:image:type': 'image/png', 'og:image:width': '1200', 'og:image:height': '630', 'og:image:alt': alt,
+    'twitter:card': 'summary_large_image', 'twitter:title': title, 'twitter:description': description,
+    'twitter:image': share, 'twitter:image:alt': alt,
   };
-  function render (offline) {
+  function render(offline) {
     const head = Object.entries(tags).map(([key, value]) => {
       const attr = key.startsWith('og:') ? 'property' : 'name';
       return `<meta ${attr}="${key}" content="${escapeHtml(value)}">`;
@@ -136,9 +124,6 @@ export function publishFiles (page, asset) {
     return Buffer.from(result);
   }
   const files = new Map([['index.html', render(false)], [image, pic]]);
-  for (const icon of icons) {
-    const name = icon[3];
-    files.set(name, asset('site/' + name));
-  }
+  for (const [, , , name] of icons) files.set(name, asset('site/' + name));
   return { files, preview: render(true) };
 }

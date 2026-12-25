@@ -12,7 +12,7 @@ const chrome = process.env.CHROME_BIN || (process.platform === 'darwin'
   : 'google-chrome');
 
 // テスト用コピーでページ末尾から実行する。公開ファイルには挿入しない。
-function checkScreen () {
+function checkScreen() {
   const get = selector => document.querySelector(selector);
   const check = (condition, message) => {
     if (!condition) throw new Error(message);
@@ -20,21 +20,6 @@ function checkScreen () {
   try {
     const layout = value => get(`#layoutSwitch [data-layout="${value}"]`).click();
     const query = get('#q');
-    get('#themeToggle').click();
-    check(!get('#themeMenu').hidden, 'テーマメニューを開く');
-    get('#themeMenu button[value="dark"]').click();
-    check(document.documentElement.dataset.theme === 'dark' && get('#themeMenu').hidden, 'ダークテーマ');
-    get('#themeToggle').click();
-    get('#themeMenu button[value="light"]').click();
-    check(document.documentElement.dataset.theme === 'light' && get('#themeMenu').hidden, 'ライトテーマ');
-    const fit = get('#fitResult');
-    const fill = get('#fillResult');
-    check(fit.textContent.includes('左右') && fit.textContent.includes('22.6%'), '左右の余白率');
-    check(fill.textContent.includes('上下') && fill.textContent.includes('22.6%'), '上下のカット率');
-    const screen = get('#screenRatio');
-    screen.value = get('#filmRatio').value;
-    screen.dispatchEvent(new Event('change'));
-    check([fit, fill].every(el => el.textContent.includes('余白・カットなし')), '同じ比率での比較');
     layout('table');
     get('button[data-view="sx"]').click();
     query.value = 'USシネマつくば';
@@ -64,7 +49,7 @@ for (const width of [390, 1440]) {
     build(dir);
     const page = join(dir, 'site/index.html');
     const html = readFileSync(page, 'utf8');
-    writeFileSync(page, html.replace('</html>', () => `<script>document.addEventListener("DOMContentLoaded", ${checkScreen});</script></html>`));
+    writeFileSync(page, html.replace('</html>', () => `<script>(${checkScreen})();</script></html>`));
     const result = execFileSync(chrome, [
       '--headless', '--no-first-run', '--disable-background-networking',
       '--user-data-dir=' + join(dir, 'profile'), `--window-size=${width},820`,

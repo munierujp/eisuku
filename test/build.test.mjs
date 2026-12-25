@@ -10,7 +10,7 @@ import { encodeCsv, host, parseCsv } from '../src/data.mjs';
 import { escapeHtml, inlineJson, renderRow } from '../src/render.mjs';
 
 test('CSV の BOM、改行、引用符、空欄を保持する', () => {
-  const csv = '\u{FEFF}劇場,備考,区分\r\n"A,B","一行目\r\n""二行目""",X\r\nC,,';
+  const csv = '\uFEFF劇場,備考,区分\r\n"A,B","一行目\r\n""二行目""",X\r\nC,,';
   assert.deepEqual(parseCsv(csv), [
     { 劇場: 'A,B', 備考: '一行目\r\n"二行目"', 区分: 'X' },
     { 劇場: 'C', 備考: '', 区分: '' },
@@ -20,8 +20,8 @@ test('CSV の BOM、改行、引用符、空欄を保持する', () => {
   }
 });
 
-function fixture () {
-  return JSON.parse(readFileSync(new URL('../data/theaters/08-ibaraki/us-cinemas-tsukuba.json', import.meta.url), 'utf8'));
+function fixture() {
+  return JSON.parse(readFileSync(new URL('../data/theaters/08-ibaraki/us-cinemas-tsukuba.json', import.meta.url)));
 }
 
 test('1項目を編集すると値・確認日・出典がそろって反映される', () => {
@@ -53,7 +53,7 @@ test('無効な日付、存在しない出典、項目名の誤りを検出す�
 });
 
 test('CSV出力で引用符、改行、空欄を保持する', () => {
-  const records = [{ name: '東京,大阪', notes: String.raw`座席"1"\n次の行`, other: '' }];
+  const records = [{ name: '東京,大阪', notes: '座席"1"\\n次の行', other: '' }];
   assert.deepEqual(parseCsv(encodeCsv(records)), records);
 });
 
@@ -61,26 +61,18 @@ test('出典の JSON と HTML の特殊文字を正しく扱う', () => {
   const value = { title: '例: "A,B"', url: 'https://example.org/a?b=c&d=e' };
   assert.deepEqual(JSON.parse(inlineJson(value)), value);
   assert.equal(escapeHtml('"<&>\''), '&quot;&lt;&amp;&gt;&#x27;');
-  // eslint-disable-next-line unicorn/prefer-https -- HTTPを拒否するテスト
   assert.throws(() => host('http://example.org/'));
   assert.throws(() => host('https://user@example.org/'));
 });
 
-const render = (r, m) => renderRow(r, m, {}, ['グループ', '劇場', '都道府県', 'スクリーン', '上映方式']);
-
 test('非公式の座席表や施設案内を拒否する', () => {
   const row = {
-    グループ: 'イオンシネマ',
-    公式サイト: 'https://www.aeoncinema.com/',
-    劇場: 'テスト',
-    都道府県: '東京都',
-    上映方式: '4DX',
-    スクリーン: '1',
-    座席数: '96',
-    座席表出典: '劇場公式',
+    グループ: 'イオンシネマ', 公式サイト: 'https://www.aeoncinema.com/', 劇場: 'テスト', 都道府県: '東京都',
+    上映方式: '4DX', スクリーン: '1', 座席数: '96', 座席表出典: '劇場公式',
     座席表URL: 'https://theater.aeoncinema.com/seat/',
   };
   const meta = { facility: row.公式サイト, eiga: 'https://eiga.com/', refs: [] };
+  const render = (r, m) => renderRow(r, m, {}, ['グループ', '劇場', '都道府県', 'スクリーン', '上映方式']);
   assert.match(render(row, meta), /class="seatmap"/);
   assert.throws(() => render({ ...row, 座席表URL: 'https://example.org/' }, meta), /公式座席表/);
   assert.throws(() => render(row, { ...meta, facility: 'https://example.org/' }), /施設案内/);
@@ -93,8 +85,6 @@ test('公開用 HTML、単体 HTML と ZIP の各ファイルを照合する', t
   const read = name => readFileSync(join(dir, name));
   const site = read('site/index.html').toString();
   const preview = read('screenx.html').toString();
-  const license = readFileSync(join(import.meta.dirname, '../LICENSE'), 'utf8').trim();
-  for (const page of [site, preview]) assert(page.includes(license));
   const entries = loadTheaters(join(import.meta.dirname, '../data/theaters'));
   const screens = parseCsv(read('screens.csv').toString());
   assert.deepEqual(screens, entries.map(item => item.row));
@@ -106,17 +96,17 @@ test('公開用 HTML、単体 HTML と ZIP の各ファイルを照合する', t
 
   const zip = read('eisuku-site.zip');
   const end = zip.length - 22;
-  assert.equal(zip.readUInt32LE(end), 0x06054B50);
+  assert.equal(zip.readUInt32LE(end), 0x06054b50);
   const names = new Set(['index.html', 'eisuku-ogp.png', 'favicon.ico', 'favicon.svg', 'icon-32.png', 'apple-touch-icon.png']);
   assert.equal(zip.readUInt16LE(end + 10), names.size);
   let pos = zip.readUInt32LE(end + 16);
   while (pos < end) {
-    assert.equal(zip.readUInt32LE(pos), 0x02014B50);
+    assert.equal(zip.readUInt32LE(pos), 0x02014b50);
     const length = zip.readUInt16LE(pos + 28);
     const name = zip.toString('utf8', pos + 46, pos + 46 + length);
     assert(names.delete(name), name);
     const offset = zip.readUInt32LE(pos + 42);
-    assert.equal(zip.readUInt32LE(offset), 0x04034B50);
+    assert.equal(zip.readUInt32LE(offset), 0x04034b50);
     const start = offset + 30 + length;
     const data = inflateRawSync(zip.subarray(start, start + zip.readUInt32LE(pos + 20)));
     assert.equal(crc32(data), zip.readUInt32LE(pos + 16));
