@@ -8,35 +8,10 @@
   --font-sans: sans-serif;
 }
 
-/* HTMLの初回表示から画面幅を反映し、利用者が切り替えた後は選択を優先する。 */
-/* stylelint-disable at-rule-no-unknown, nesting-selector-no-missing-scoping-root -- Tailwind CSS のカスタムバリアント */
-@custom-variant as-list {
-  &:where(.list *) {
-    @slot;
-  }
-
-  @media (width > 760px) {
-    &:where(.auto *) {
-      @slot;
-    }
-  }
-}
-/* stylelint-enable at-rule-no-unknown, nesting-selector-no-missing-scoping-root */
-
+/* 現行の比較画面はブラウザー標準の余白、フォーム、ダイアログを前提とする。 */
 @layer base {
-  html {
-    word-break: auto-phrase;
-    overflow-wrap: anywhere;
-    text-autospace: normal;
+  .comparison-page :where(header, main, footer, dialog, section),
+  .comparison-page :where(header, main, footer, dialog, section) * {
+    all: revert-layer;
   }
 }
-
-/* stylelint-disable at-rule-no-unknown, at-rule-prelude-no-invalid -- Tailwind CSS のユーティリティ */
-.screen-row {
-  @apply as-list:min-w-[1020px] as-list:grid-cols-[2.1fr_.85fr_1.25fr_1.25fr_1fr_.55fr_1.3fr] as-list:gap-4;
-}
-
-.screen-row > span > small {
-  @apply mb-1 block text-xs text-muted as-list:sr-only;
-}
-/* stylelint-enable at-rule-no-unknown, at-rule-prelude-no-invalid */

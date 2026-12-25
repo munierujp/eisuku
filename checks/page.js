@@ -30,7 +30,15 @@ document.addEventListener('DOMContentLoaded', () => {
     get('#filmRatio').dispatchEvent(new Event('change'))
     check(compare.value === '1.85', '比率比較から一覧へ反映')
     layout('table')
+    const hasColumn = name => Array.from(get('thead tr').cells).some(cell =>
+      cell.textContent.includes(name) && cell.getClientRects().length > 0)
+    check(hasColumn('備考') && !hasColumn('熱風'), 'すべての基本列')
+    get('button[data-view="fx"]').click()
+    check(hasColumn('熱風') && hasColumn('背中'), '4D演出の列')
+    get('button[data-view="imax"]').click()
+    check(hasColumn('映像方式'), 'IMAXの映像方式')
     get('button[data-view="sx"]').click()
+    check(hasColumn('側面スクリーン形状') && hasColumn('側面スクリーン角度'), '側面の形状と角度')
     query.value = 'USシネマつくば'
     query.dispatchEvent(new Event('input', { bubbles: true }))
     const rows = document.querySelectorAll('tbody tr:not([hidden])')

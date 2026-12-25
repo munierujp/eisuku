@@ -5,7 +5,7 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
   modules: ['@nuxt/image', '@nuxt/ui', '@nuxt/eslint'],
   ui: { fonts: false, eslint: true },
-  colorMode: { preference: 'system', fallback: 'light' },
+  colorMode: { preference: 'system', fallback: 'light', dataValue: 'theme', storageKey: 'screenx-theme' },
   icon: {
     provider: { server: 'server', client: 'none' },
     fallbackToApi: false,

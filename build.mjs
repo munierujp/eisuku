@@ -13,10 +13,11 @@ const asset = name => readFileSync(nodePath.join(root, 'assets', name))
 const json = name => JSON.parse(read('data/' + name))
 
 /**
- * グループごとの画像形式を検証してHTMLに埋め込む。
- * @returns {Record<string, string>} グループ名ごとのデータURL
+ * グループごとの画像形式を検証し、表示に使うURLを決める。
+ * @param {(image: object) => string} [saveIcon] - 画像を別ファイルに出力する場合の処理
+ * @returns {Record<string, string>} グループ名ごとの画像URL
  */
-function groupIcons () {
+function groupIcons (saveIcon) {
   const signatures = [
     ['\u{0}\u{0}\u{1}\u{0}', 'x-icon'], ['\u{89}PNG', 'png'], ['\u{FF}\u{D8}', 'jpeg'],
     ['<?xml', 'svg+xml'], ['<svg', 'svg+xml'],
@@ -29,17 +30,17 @@ function groupIcons () {
     const start = data.toString('latin1', 0, 5)
     const match = signatures.find(([prefix]) => start.startsWith(prefix))
     assert.ok(match, `ロゴの形式が不明です ${name}`)
-    icons[name] = `data:image/${match[1]};base64,${data.toString('base64')}`
+    icons[name] = saveIcon ? saveIcon({ key, type: match[1], data }) : `data:image/${match[1]};base64,${data.toString('base64')}`
   }
   return icons
 }
 
 /**
- * 公開用のサイト・ZIPと確認用のHTML・CSVを生成する。
- * @param {string} [output] - 出力先ディレクトリ
- * @returns {string} 劇場数、スクリーン数と公開用HTMLのパス
+ * 公開版とNuxt検証版で同じデータ検証とHTML生成を使う。
+ * @param {(image: object) => string} [saveIcon] - グループ画像の保存処理
+ * @returns {object} 表示用の値、行ごとのHTML、CSVの元データ
  */
-export function build (output = nodePath.join(root, 'build')) {
+export function comparisonData (saveIcon) {
   const entries = loadTheaters(nodePath.join(root, 'data/theaters'))
   const screens = entries.map(entry => entry.row)
   const dates = entries.flatMap(entry => entry.dates)
@@ -47,7 +48,7 @@ export function build (output = nodePath.join(root, 'build')) {
   for (const row of dates) if (row.最終確認日 > latest) latest = row.最終確認日
   assert.ok(latest, '最終確認日がありません')
   const [year, month, day] = latest.split('-').map(Number)
-  const icons = groupIcons()
+  const icons = groupIcons(saveIcon)
   const counts = new Map()
   const rows = entries.map(({ row, meta, stamps }) => {
     assert.ok(Object.hasOwn(icons, row.グループ), 'グループが未登録です ' + row.劇場)
@@ -71,12 +72,32 @@ export function build (output = nodePath.join(root, 'build')) {
     LASTCHECKISO: latest,
     LASTCHECKDATE: `${year}年${month}月${day}日`,
   }
+  return { values, rows, screens, dates }
+}
+
+/**
+ * 置換対象を一度だけ展開し、劇場データ内の文字列を再解釈しない。
+ * @param {string} template - 元のテンプレート
+ * @param {Record<string, string | number>} values - 差し込む値
+ * @returns {string} 展開済みのHTML
+ */
+export function renderTemplate (template, values) {
+  return template.replace(new RegExp(Object.keys(values).join('|'), 'g'), key => values[key])
+}
+
+/**
+ * 公開用のサイト・ZIPと確認用のHTML・CSVを生成する。
+ * @param {string} [output] - 出力先ディレクトリ
+ * @returns {string} 劇場数、スクリーン数と公開用HTMLのパス
+ */
+export function build (output = nodePath.join(root, 'build')) {
+  const { values, rows, screens, dates } = comparisonData()
   const template = read('src/template.html')
     .replace('SITE_CSS', () => read('src/style.css'))
     .replace('THEME_JS', () => read('src/theme.js'))
     .replace('APP_JS', () => read('src/app.js'))
   for (const key of Object.keys(values)) assert.ok(template.includes(key), `テンプレートに ${key} がありません`)
-  const page = template.replace(new RegExp(Object.keys(values).join('|'), 'g'), key => values[key])
+  const page = renderTemplate(template, values)
   const { files, preview } = publishFiles(page, asset)
   const site = nodePath.join(output, 'site')
   mkdirSync(site, { recursive: true })

@@ -33,5 +33,6 @@ node_modules/
 # Nuxt prototype
 /prototype/.nuxt/
 /prototype/.output/
-/prototype/app/screens.generated.json
+/prototype/generated/
+/prototype/public/comparison/
 /prototype/dist
