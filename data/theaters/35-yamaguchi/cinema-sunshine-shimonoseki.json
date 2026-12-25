@@ -1,0 +1,83 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "シネマサンシャイン下関",
+  "prefecture": "山口県",
+  "group": "シネマサンシャイン",
+  "url": "https://www.cinemasunshine.co.jp/theater/shimonoseki/",
+  "eiga": "https://eiga.com/theater/35/350201/7087/",
+  "sources": {
+    "館別設備・音響・公式寸法": "https://www.cinemasunshine.co.jp/theater/shimonoseki/floor-guide/",
+    "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
+    "側面の形状・劇場案内": "https://www.cinemasunshine.co.jp/theater/shimonoseki/",
+    "側面の角度・劇場案内": "https://www.cinemasunshine.co.jp/theater/shimonoseki/"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "7",
+        "sources": ["館別設備・音響・公式寸法"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "format": {
+        "value": "ScreenX",
+        "sources": ["館別設備・音響・公式寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "公式資料の照合"
+      },
+      "facility": "https://www.cinemasunshine.co.jp/theater/shimonoseki/floor-guide/",
+      "schedule": "https://www.cinemasunshine.co.jp/theater/shimonoseki/#schedule",
+      "references": ["館別設備・音響・公式寸法", "全国比較"],
+      "seats": {
+        "value": 141,
+        "sources": ["館別設備・音響・公式寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "公式資料の照合"
+      },
+      "ratio": {
+        "value": "ビスタ（FLAT）",
+        "sources": ["館別設備・音響・公式寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "size": {
+        "value": "8.70×4.90",
+        "sources": ["館別設備・音響・公式寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "公式資料の照合"
+      },
+      "sideType": {
+        "value": "旧型",
+        "sources": ["全国比較"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "sideShape": {
+        "value": "未確認",
+        "sources": ["側面の形状・劇場案内"],
+        "description": "側面を横から見たときの下辺や後端の形が分かる資料を確認できませんでした。",
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      },
+      "sideAngle": {
+        "value": "未確認",
+        "sources": ["側面の角度・劇場案内"],
+        "description": "左右の投影面の向きを確認できませんでした。座席の並びや部屋の外枠だけでは判定していません。",
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      },
+      "audio": {
+        "value": "6ch",
+        "sources": ["館別設備・音響・公式寸法"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "notes": {
+        "value": "寸法は16:9に近い。車いすスペースは別に2台分。",
+        "sources": ["館別設備・音響・公式寸法"],
+        "recordedAt": "2026-12-25",
+        "method": "掲載記録のみ"
+      }
+    }
+  ]
+}

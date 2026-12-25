@@ -1,0 +1,293 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "ローソン・ユナイテッドシネマ札幌",
+  "prefecture": "北海道",
+  "group": "ユナイテッド・シネマ",
+  "url": "https://www.unitedcinemas.jp/sapporo/",
+  "eiga": "https://eiga.com/theater/1/10101/1001/",
+  "sources": {
+    "公式・音響": "https://www.unitedcinemas.jp/sapporo/about_facilities.html",
+    "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
+    "側面の形状・参考の座席図": "https://www.unitedcinemas.jp/sapporo/seat/06.html",
+    "側面の角度・公式座席図": "https://www.unitedcinemas.jp/sapporo/seat/06.html",
+    "公式演出一覧": "https://www.unitedcinemas.jp/4dx/index.html",
+    "公式導入資料": "https://www.unitedcinemas.jp/4dx/info/sapporo201505.pdf",
+    "4DXの座席演出・系列案内（2018年）": "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2",
+    "施設案内・座席数": "https://www.unitedcinemas.jp/sapporo/about_facilities.html",
+    "映像方式": "https://www.unitedcinemas.jp/imax/",
+    "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
+    "音響・映像方式": "https://www.unitedcinemas.jp/imax/imax_laser.html",
+    "寸法の比較": "https://cinebad.net/entry/location-of-imax/"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "6",
+        "sources": ["公式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "format": {
+        "value": "ScreenX",
+        "sources": ["公式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "facility": "https://www.unitedcinemas.jp/sapporo/about_facilities.html",
+      "seatMap": "https://www.unitedcinemas.jp/sapporo/seat/06.html",
+      "cinefav": "https://cinefav.com/review/395/2914",
+      "references": ["公式・音響", "全国比較"],
+      "seats": {
+        "value": 245,
+        "sources": ["公式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "ratio": {
+        "value": "シネスコ",
+        "sources": ["全国比較"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "size": {
+        "value": "未確認",
+        "sources": [],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "sideType": {
+        "value": "新型",
+        "sources": ["全国比較"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "sideShape": {
+        "value": "未確認",
+        "sources": ["側面の形状・参考の座席図"],
+        "description": "側面を横から見たときの下辺や後端の形が分かる資料を確認できませんでした。",
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      },
+      "sideAngle": {
+        "value": "外開き",
+        "sources": ["側面の角度・公式座席図"],
+        "description": "公式座席図で、正面の両端から伸びる太い線の間隔が後方ほど広がっています。",
+        "checkedAt": "2026-12-25",
+        "method": "公式座席図"
+      },
+      "audio": {
+        "value": "5.1ch",
+        "sources": ["公式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "notes": {
+        "value": "公式寸法欄はScreenX表記。",
+        "sources": ["公式・音響"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      }
+    },
+    {
+      "name": {
+        "value": "1",
+        "sources": ["公式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "format": {
+        "value": "4DX",
+        "sources": ["公式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "facility": "https://www.unitedcinemas.jp/sapporo/about_facilities.html",
+      "seatMap": "https://www.unitedcinemas.jp/sapporo/seat/01.html",
+      "cinefav": "https://cinefav.com/review/395/2907",
+      "references": ["公式・音響", "公式演出一覧", "公式導入資料"],
+      "seats": {
+        "value": 96,
+        "sources": ["公式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "ratio": {
+        "value": "シネスコ",
+        "sources": ["公式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "size": {
+        "value": "11.9×4.9",
+        "sources": ["公式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "effects": {
+        "雨": {
+          "value": "あり",
+          "sources": ["公式演出一覧"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "嵐": {
+          "value": "あり",
+          "sources": ["公式演出一覧", "公式導入資料"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "風": {
+          "value": "あり",
+          "sources": ["公式演出一覧"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "煙": {
+          "value": "あり",
+          "sources": ["公式演出一覧", "公式導入資料"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "雪": {
+          "value": "あり",
+          "sources": ["公式演出一覧"],
+          "checkedAt": "2026-12-25",
+          "method": "保存資料の照合"
+        },
+        "ミスト": {
+          "value": "あり",
+          "sources": ["公式演出一覧", "公式導入資料"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "熱風": {
+          "value": "なし",
+          "sources": ["公式演出一覧"],
+          "checkedAt": "2026-12-25",
+          "method": "公式資料の照合"
+        },
+        "フラッシュ": {
+          "value": "あり",
+          "sources": ["公式演出一覧", "公式導入資料"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "香り": {
+          "value": "あり",
+          "sources": ["公式演出一覧", "公式導入資料"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "泡": {
+          "value": "あり",
+          "sources": ["公式演出一覧"],
+          "checkedAt": "2026-12-25",
+          "method": "保存資料の照合"
+        },
+        "顔への噴射": {
+          "value": "あり",
+          "sources": ["公式導入資料"],
+          "checkedAt": "2026-12-25",
+          "method": "公式導入資料"
+        },
+        "座面": {
+          "value": "共通",
+          "sources": ["4DXの座席演出・系列案内（2018年）"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "振動": {
+          "value": "共通",
+          "sources": ["4DXの座席演出・系列案内（2018年）"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "耳・首元": {
+          "value": "あり",
+          "sources": ["公式導入資料"],
+          "checkedAt": "2026-12-25",
+          "method": "公式導入資料"
+        },
+        "足元": {
+          "value": "共通",
+          "sources": ["4DXの座席演出・系列案内（2018年）"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "背中": {
+          "value": "共通",
+          "sources": ["4DXの座席演出・系列案内（2018年）"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        }
+      },
+      "audio": {
+        "value": "5.1ch",
+        "sources": ["公式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "notes": {
+        "value": "運営会社が列挙する熱風対応11館の対象外。嵐・煙・ミスト・フラッシュ・香りは公式導入資料に記載。",
+        "sources": ["公式・音響", "公式演出一覧", "公式導入資料"],
+        "recordedAt": "2026-12-25",
+        "method": "掲載記録のみ"
+      }
+    },
+    {
+      "name": {
+        "value": "11",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "format": {
+        "value": "IMAX",
+        "sources": ["映像方式", "音響・映像方式"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "facility": "https://www.unitedcinemas.jp/sapporo/about_facilities.html",
+      "seatMap": "https://www.unitedcinemas.jp/sapporo/seat/11.html",
+      "schedule": "https://www.unitedcinemas.jp/sapporo/",
+      "cinefav": "https://cinefav.com/review/395/2909",
+      "references": ["施設案内・座席数", "映像方式", "最大上映比率・方式の比較", "音響・映像方式", "寸法の比較"],
+      "seats": {
+        "value": 338,
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "ratio": {
+        "value": "1.90:1",
+        "sources": ["最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "方式別の最大上映比率"
+      },
+      "size": {
+        "value": "24.9×13.9",
+        "sources": ["寸法の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "比較資料"
+      },
+      "audio": {
+        "value": "IMAX 12ch",
+        "sources": ["音響・映像方式"],
+        "checkedAt": "2026-12-25",
+        "method": "設備・方式別資料"
+      },
+      "projection": {
+        "value": "IMAXレーザー",
+        "sources": ["映像方式", "最大上映比率・方式の比較", "音響・映像方式"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場・導入一覧"
+      },
+      "notes": {
+        "value": "3D上映時は304席。",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "MOVIX京都",
+  "prefecture": "京都府",
+  "group": "松竹マルチプレックスシアターズ",
+  "url": "https://www.smt-cinema.com/site/kyoto/",
+  "eiga": "https://eiga.com/theater/26/260103/5008/",
+  "sources": {
+    "施設案内・座席数": "https://www.smt-cinema.com/site/kyoto/facility.html",
+    "映像・音響の技術解説": "https://www.dolby.com/ja/experience/cinema/"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "Dolby Cinema",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "format": {
+        "value": "Dolby Cinema",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "facility": "https://www.smt-cinema.com/site/kyoto/facility.html",
+      "seatMap": "https://www.smt-cinema.com/site/kyoto/theater/images/kyt-dolby.jpg",
+      "schedule": "https://www.smt-cinema.com/site/kyoto/index.html",
+      "cinefav": "https://cinefav.com/review/193/1930",
+      "references": ["施設案内・座席数", "映像・音響の技術解説"],
+      "seats": {
+        "value": 306,
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "ratio": {
+        "value": "シネスコ",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "公式寸法から算出"
+      },
+      "size": {
+        "value": "12.38×5.18",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "audio": {
+        "value": "Dolby Atmos",
+        "sources": ["映像・音響の技術解説"],
+        "checkedAt": "2026-12-25",
+        "method": "Dolby公式"
+      },
+      "projection": {
+        "value": "Dolby Vision",
+        "sources": ["映像・音響の技術解説"],
+        "checkedAt": "2026-12-25",
+        "method": "Dolby公式"
+      },
+      "notes": {
+        "value": "4階。",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      }
+    }
+  ]
+}

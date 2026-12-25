@@ -35,47 +35,11 @@ export function host(url) {
   return parsed.hostname;
 }
 
-function dateKey(row, column) {
-  return JSON.stringify([row.公式サイト, row.スクリーン, row.上映方式, column]);
-}
-
-export function fieldDates(records) {
-  const fields = { 最終確認日: 'checked', 最終調査日: 'research', 掲載記録日: 'record' };
-  const unresolved = new Set(['未確認', '共通', '休止情報', 'デジタル（詳細不明）']);
-  const dates = new Map();
-  let latest = '';
-  for (const row of records) {
-    const key = dateKey(row, row.項目);
-    const names = Object.keys(fields).filter(name => row[name]);
-    assert(names.length === 1 && !dates.has(key), `日付が空か重複しています ${key}`);
-    const kind = fields[names[0]];
-    const iso = row[names[0]];
-    const date = new Date(iso);
-    assert(/^\d{4}-\d\d-\d\d$/.test(iso) && Number.isFinite(date.getTime()) &&
-      date.toISOString().slice(0, 10) === iso, `日付が不正です ${key} ${iso}`);
-    if (kind === 'checked') {
-      assert(!unresolved.has(row.掲載内容), `未確認の値には調査日か掲載記録日を指定してください ${key}`);
-      if (iso > latest) latest = iso;
-    }
-    dates.set(key, { value: row.掲載内容, kind, iso });
+export function encodeCsv(records, columns = Object.keys(records[0])) {
+  function quote(value) {
+    assert.equal(typeof value, 'string');
+    return /[",\r\n]/.test(value) ? '"' + value.replaceAll('"', '""') + '"' : value;
   }
-
-  return {
-    latest,
-    forScreen(row, headers) {
-      const stamps = {};
-      for (const [index, column] of headers.entries()) {
-        const key = dateKey(row, column);
-        const stamp = dates.get(key);
-        if (!stamp) continue;
-        assert.equal(row[column], stamp.value, `日付の掲載内容が一致しません ${key}`);
-        stamps[index] = [stamp.kind, stamp.iso];
-        dates.delete(key);
-      }
-      return stamps;
-    },
-    checkRemaining() {
-      assert.equal(dates.size, 0, `一覧に対応しない日付があります ${dates.keys().next().value}`);
-    },
-  };
+  const lines = [columns, ...records.map(row => columns.map(key => row[key]))];
+  return '\uFEFF' + lines.map(line => line.map(quote).join(',')).join('\n') + '\n';
 }

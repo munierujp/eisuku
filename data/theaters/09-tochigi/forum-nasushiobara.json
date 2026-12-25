@@ -1,0 +1,162 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "フォーラム那須塩原",
+  "prefecture": "栃木県",
+  "group": "フォーラム",
+  "url": "https://www.forum-movie.net/nasushiobara/",
+  "eiga": "https://eiga.com/theater/9/90701/3240/",
+  "sources": {
+    "公式": "https://www.forum-movie.net/nasushiobara/facility",
+    "公式効果案内": "https://www.forum-movie.net/page/4641",
+    "公式効果表": "https://image.forum-movie.net/media/7ab53fcf-51f4-43b1-b0cd-95770abee274.png",
+    "音響": "https://iko-yo.net/facilities/9172",
+    "鑑賞記": "https://funtadelei4dx.exblog.jp/30555703/"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "3",
+        "sources": ["公式"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "format": {
+        "value": "4DX",
+        "sources": ["公式"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "facility": "https://www.forum-movie.net/nasushiobara/facility",
+      "schedule": "https://www.forum-movie.net/nasushiobara/#schedule-top",
+      "references": ["公式", "公式効果案内", "公式効果表", "音響", "鑑賞記"],
+      "seats": {
+        "value": 112,
+        "sources": ["公式"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "ratio": {
+        "value": "シネスコ",
+        "sources": ["鑑賞記"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "size": {
+        "value": "未確認",
+        "sources": [],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "effects": {
+        "雨": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "嵐": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "風": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "煙": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "雪": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "ミスト": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "熱風": {
+          "value": "なし",
+          "sources": ["公式効果表"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "フラッシュ": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "香り": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "泡": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "顔への噴射": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "checkedAt": "2026-12-25",
+          "method": "公式効果表"
+        },
+        "座面": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "checkedAt": "2026-12-25",
+          "method": "公式効果表"
+        },
+        "振動": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "checkedAt": "2026-12-25",
+          "method": "公式効果表"
+        },
+        "耳・首元": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "checkedAt": "2026-12-25",
+          "method": "公式効果表"
+        },
+        "足元": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "checkedAt": "2026-12-25",
+          "method": "公式効果表"
+        },
+        "背中": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "checkedAt": "2026-12-25",
+          "method": "公式効果表"
+        }
+      },
+      "audio": {
+        "value": "SRD-EX",
+        "sources": ["音響"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "notes": {
+        "value": "劇場紹介で全シアターにSRD-EXを導入と記載。シネスコ上映時に左右の幕が開くとの鑑賞記。公式効果表に熱風終了の明記あり。",
+        "sources": ["公式", "公式効果表", "音響", "鑑賞記"],
+        "recordedAt": "2026-12-25",
+        "method": "掲載記録のみ"
+      }
+    }
+  ]
+}

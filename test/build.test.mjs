@@ -4,8 +4,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { crc32, inflateRawSync } from 'node:zlib';
+import { loadTheaters, screenRecord, headers } from '../src/theaters.mjs';
 import { build } from '../build.mjs';
-import { fieldDates, host, parseCsv } from '../src/data.mjs';
+import { encodeCsv, host, parseCsv } from '../src/data.mjs';
 import { escapeHtml, inlineJson, renderRow } from '../src/render.mjs';
 
 test('CSV の BOM、改行、引用符、空欄を保持する', () => {
@@ -19,18 +20,41 @@ test('CSV の BOM、改行、引用符、空欄を保持する', () => {
   }
 });
 
-test('日付の重複、無効な日付、掲載内容の不一致を検出する', () => {
-  const row = { 公式サイト: 'https://example.org/', スクリーン: '1', 上映方式: '4DX', 座席数: '96' };
-  const record = { ...row, 項目: '座席数', 掲載内容: '96', 最終確認日: '2024-02-29' };
-  const dates = fieldDates([record]);
-  assert.equal(dates.latest, '2024-02-29');
-  assert.throws(() => dates.forScreen({ ...row, 座席数: '97' }, ['座席数']), /一致/);
-  assert.throws(() => dates.checkRemaining(), /対応しない/);
-  assert.deepEqual(dates.forScreen(row, ['座席数']), { 0: ['checked', '2024-02-29'] });
-  dates.checkRemaining();
-  assert.throws(() => fieldDates([record, record]), /重複/);
-  assert.throws(() => fieldDates([{ ...record, 最終確認日: '2025-02-29' }]), /日付/);
-  assert.throws(() => fieldDates([{ ...record, 掲載内容: '共通' }]), /調査日/);
+function fixture() {
+  return JSON.parse(readFileSync(new URL('../data/theaters/08-ibaraki/us-cinemas-tsukuba.json', import.meta.url)));
+}
+
+test('1項目を編集すると値・確認日・出典がそろって反映される', () => {
+  const theater = fixture();
+  const screen = theater.screens[0];
+  const url = 'https://example.org/seats';
+  theater.sources['座席の資料'] = url;
+  screen.seats = { value: 123, checkedAt: '2024-02-29', method: '公式案内', sources: ['座席の資料'] };
+  const { row, meta, stamps, dates } = screenRecord(theater, screen);
+  const i = headers.indexOf('座席数');
+  assert.equal(row.座席数, '123');
+  assert.deepEqual(stamps[i], ['checked', '2024-02-29']);
+  assert.deepEqual(meta.refs[meta.citations[i][0]], ['座席の資料', url]);
+  assert.equal(dates.find(item => item.項目 === '座席数').掲載内容, '123');
+});
+
+test('無効な日付、存在しない出典、項目名の誤りを検出する', () => {
+  const theater = fixture();
+  const screen = theater.screens[0];
+  const initial = { value: 100, sources: ['テスト資料'], checkedAt: '2024-02-29', method: '劇場公式' };
+  theater.sources['テスト資料'] = 'https://example.org/test';
+  const make = seats => screenRecord(theater, { ...screen, seats: { ...initial, ...seats } });
+  assert.throws(() => make({ recordedAt: '2024-02-29' }), /日付/);
+  assert.throws(() => make({ checkedAt: '2025-02-29' }), /日付/);
+  assert.throws(() => make({ sources: ['存在しない資料'] }), /未定義/);
+  assert.throws(() => make({ checkedOn: '2024-02-29' }), /項目名/);
+  assert.throws(() => make({ value: 0 }), /正の整数/);
+  assert.throws(() => screenRecord(theater, { ...screen, ratio: { ...initial, value: '未確認' } }), /調査日/);
+});
+
+test('CSV出力で引用符、改行、空欄を保持する', () => {
+  const records = [{ name: '東京,大阪', notes: '座席"1"\\n次の行', other: '' }];
+  assert.deepEqual(parseCsv(encodeCsv(records)), records);
 });
 
 test('出典の JSON と HTML の特殊文字を正しく扱う', () => {
@@ -61,7 +85,10 @@ test('公開用 HTML、単体 HTML と ZIP の各ファイルを照合する', t
   const read = name => readFileSync(join(dir, name));
   const site = read('site/index.html').toString();
   const preview = read('screenx.html').toString();
-  const screens = parseCsv(readFileSync(new URL('../data/screens.csv', import.meta.url), 'utf8'));
+  const entries = loadTheaters(join(import.meta.dirname, '../data/theaters'));
+  const screens = parseCsv(read('screens.csv').toString());
+  assert.deepEqual(screens, entries.map(item => item.row));
+  assert.deepEqual(parseCsv(read('dates.csv').toString()), entries.flatMap(item => item.dates));
   assert.equal(site.match(/<tr data-refs=/g).length, screens.length);
   assert.match(preview, /href="data:image\/x-icon;base64,/);
   assert.match(site, /href="favicon.ico"/);

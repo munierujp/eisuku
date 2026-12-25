@@ -1,0 +1,64 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "ららぽーと安城コロナシネマワールド",
+  "prefecture": "愛知県",
+  "group": "コロナシネマワールド",
+  "url": "https://cinema.korona.co.jp/theaters/laa/",
+  "eiga": "https://eiga.com/theater/23/230701/4183/",
+  "sources": {
+    "施設案内・映像方式": "https://cinema.korona.co.jp/theaters/laa/floor-guide/",
+    "座席数・国内導入一覧・映像方式・音響": "https://ja.wikipedia.org/wiki/IMAX",
+    "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
+    "寸法の比較（概算）": "https://note.com/sakurakee/n/n7d9ae24ebfa7"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "1",
+        "sources": ["施設案内・映像方式"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "format": {
+        "value": "IMAX",
+        "sources": ["施設案内・映像方式", "座席数・国内導入一覧・映像方式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "facility": "https://cinema.korona.co.jp/theaters/laa/floor-guide/",
+      "schedule": "https://cinema.korona.co.jp/theaters/laa/#schedule",
+      "cinefav": "https://cinefav.com/review/343/2347",
+      "references": ["施設案内・映像方式", "座席数・国内導入一覧・映像方式・音響", "最大上映比率・方式の比較", "寸法の比較（概算）"],
+      "seats": {
+        "value": 258,
+        "sources": ["座席数・国内導入一覧・映像方式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "国内導入一覧"
+      },
+      "ratio": {
+        "value": "1.90:1",
+        "sources": ["最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "方式別の最大上映比率"
+      },
+      "size": {
+        "value": "約19×10",
+        "sources": ["寸法の比較（概算）"],
+        "researchedAt": "2026-12-25",
+        "method": "比較記事の概算"
+      },
+      "audio": {
+        "value": "IMAX 12ch",
+        "sources": ["座席数・国内導入一覧・映像方式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "設備・方式別資料"
+      },
+      "projection": {
+        "value": "IMAXレーザー",
+        "sources": ["施設案内・映像方式", "座席数・国内導入一覧・映像方式・音響", "最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場・導入一覧"
+      }
+    }
+  ]
+}

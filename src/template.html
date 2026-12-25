@@ -1385,10 +1385,8 @@ function statusLabel(i,value){
 }
 const visionFormat='Dolby Vision+Atmos';
 const isDolby=format=>format==='Dolby Cinema'||format===visionFormat;
-const seatSources=new WeakMap();
 const rows=Array.from(document.querySelectorAll('tbody tr'),el=>{
  const cells=Array.from(el.cells,c=>c.textContent);
- if(el.dataset.seatEffects)seatSources.set(cells,JSON.parse(el.dataset.seatEffects));
  for(const [i] of effectColumns){
   if(cells[i]!=='-'||!formatExcludes(cells[4],i))continue;
   cells[i]='なし';
@@ -1414,47 +1412,6 @@ proof.addEventListener('click',e=>{
  const r=proof.getBoundingClientRect();
  if(e.target===proof&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))proof.close()
 });
-function conflictingSources(i,row){
- if(row[i]!=='未確認')return null;
- if(i===8&&row[notesIndex].includes('全国比較で新型、関東比較で旧型'))return /全国比較|関東比較/;
- if(row[venueIndex]==='109シネマズ富谷'&&i===15)return /富谷紹介|名取と富谷/;
- if(row[venueIndex]==='109シネマズ富谷'&&i===20)return /富谷紹介|名取と富谷|富谷の体験取材/;
- if(row[venueIndex]==='グランドシネマサンシャイン池袋'&&i===20)return /共通演出案内|館別設備|鑑賞記|池袋と豊洲|^演出$/;
- return null
-}
-function sourceGroup(i,value,row){
- const conflicting=conflictingSources(i,row);
- if(conflicting)return conflicting;
- if(value==='未確認')return null;
- if(i===audioIndex)return /音響/;
- if(i===3||i===5)return /座席|スクリーン番号|館別案内|館別集計|館別設備|^公式($|・)/;
- if(i===4)return /導入|全国比較|^公式($|・)|^一覧$/;
- if(i===8)return /全国比較|関東比較|導入発表|新旧/;
- if(i===6&&row[4]!=='4DX')return /全国比較|関東比較|ビスタ|寸法|画型|館別案内/;
- if(i===6&&row[notesIndex].includes("館内写真"))return /正面写真/;
- if((i===6||i===7)&&row[notesIndex].includes("シネマ・デ・アモ"))return /画型別寸法/;
- if(i===6||i===7)return /寸法|館別案内|館別設備|画型|^公式($|・)|鑑賞記/;
- if(i===17)return /熱風|公式演出一覧|公式効果表|対応館調査|更新|全国一覧|導入館|鑑賞記/;
- if(isEffect(i)){
-  if(value==='共通')return /共通演出案内|公式演出一覧/;
-  if(i===12&&row[venueIndex].includes('シアタス調布'))return /調布の停止告知/;
-  if(i===20&&row[venueIndex].includes('シアタス調布'))return /調布の鑑賞記/;
-  if(i===15&&row[venueIndex].includes('みなとみらい'))return /鑑賞記/;
-  if(i===14&&row[venueIndex].includes('浦添'))return /浦添の劇場紹介/;
-  if(i===16&&row[venueIndex].includes('浦添'))return /浦添の施設案内/;
-  if([14,16].includes(i)&&row[venueIndex].includes('松戸'))return /松戸の鑑賞記/;
-  if(i===14&&row[venueIndex].includes('シアタス調布'))return /調布体験記/;
-  if([13,16,19].includes(i)&&row[venueIndex].includes('名取'))return /公式4DX機能|公式導入資料/;
-  if(row[venueIndex].includes('ららぽーと沼津')){
-   if(i===12)return /前方装置|^演出$/;
-   if([11,13,15].includes(i))return /鑑賞記|^演出$/;
-   return /館別設備|鑑賞記/;
-  }
-  if(row[groupIndex]==='ユナイテッド・シネマ'&&[15,20].includes(i))return /公式演出一覧|雪と泡/;
-  return /千葉興行|公式館内ポスター|公式効果表|公式演出一覧|公式機能図|公式4DX機能|演出の鑑賞記|公式導入資料|体験|鑑賞記|取材|導入記事|劇場告知|環境効果|館別設備|名取と富谷|富谷紹介|池袋と豊洲|対応館調査|前方装置|^演出$/;
- }
- return null
-}
 const dateLabels={checked:'最終確認日',research:'最終調査日',record:'掲載記録日'};
 function showFieldDate(r,i){
  const box=$('proofDate'),stamp=JSON.parse(r.el.dataset.dates||'{}')[i];
@@ -1568,133 +1525,6 @@ function sourceLink(s){
  a.append(arrow);
  return a
 }
-function itemSources(refs,i,v,row){
- if(isSeatEffect(i)&&seatSources.has(row))return [sourceInfo(seatSources.get(row)[i-firstSeat])];
- if(row[4]==='MX4D'){
-  if(isEffect(i))return refs.filter(s=>s.label==='MX4Dの演出');
-  if(i===6||i===7)return refs.filter(s=>s.label.includes('寸法')||s.label.includes('施設案内'));
-  return refs.filter(s=>s.label.includes('施設案内'))
- }
- if(row[4]==='IMAX'){
-  const which=({4:/映像方式/,5:/座席数/,6:/最大上映比率/,7:v==='未確認'?/施設案内/:/寸法/,[audioIndex]:/音響/,[videoIndex]:/映像方式|方式の比較/,[notesIndex]:/施設案内|旧番号|寸法$|公式発表/})[i]||/施設案内/;
-  return refs.filter(s=>which.test(s.label))
- }
- if(row[4]===visionFormat){
-  const key=({4:/導入発表|上映方式/,[videoIndex]:/上映方式/,[notesIndex]:/導入発表|3D上映/})[i]||/施設案内/;
-  return refs.filter(s=>key.test(s.label))
- }
- if(row[4]==='Dolby Cinema'){
-  const select=pattern=>refs.filter(s=>pattern.test(s.label));
-  if(i===audioIndex||i===videoIndex)return select(/技術解説/);
-  if(i===6||i===7){
-   if(v==='未確認')return select(/施設案内|比率の比較/);
-   if(row[7]==='未確認')return select(/比率の比較/);
-   if(select(/公式寸法/).length)return select(/公式寸法/)
-  }
-  if(i===notesIndex&&row[6]==='未確認')return select(/比率の比較/);
-  return select(/施設案内/)
- }
- const pattern=sourceGroup(i,v,row);
- const matched=refs.filter(s=>pattern?.test(s.label));
- if(conflictingSources(i,row)){
-  if(i===8)for(const s of matched)s.topic=s.label+'（'+(s.label==='全国比較'?'新型':'旧型')+'と記載）';
-  return matched
- }
- if(i===notesIndex){
-  const cited=new Set();
-  for(let col=3;col<videoIndex;col++)if(row[col]!=='-')for(const source of itemSources(refs,col,row[col],row))cited.add(source);
-  if(v.includes('前方送風'))for(const s of refs)if(s.label==='環境効果')cited.add(s);
-  if(v.includes('OwlCat'))for(const s of refs)if(s.label==='体感評価')cited.add(s);
-  if(v.includes('映画の時間'))for(const s of refs)if(s.host==='movie.jorudan.co.jp')cited.add(s);
-  if(v.includes('鑑賞記')||v.includes('左右の映像'))for(const s of refs)if(/鑑賞記|寸法と画型/.test(s.label))cited.add(s);
-  return refs.filter(s=>cited.has(s)&&(s.host!=='x.com'||/全国比較|関東比較|更新版|休止|終了の報告/.test(v)))
- }
- if(v==='未確認'||v==='共通')return matched;
- const name=row[venueIndex],group=row[groupIndex],format=row[4];
- const pick=test=>refs.filter(test);
- const choose=test=>{const found=pick(test);return found.length?found:matched};
- const byTitle=re=>choose(s=>re.test(s.label));
- const byHost=host=>choose(s=>s.host===host);
- const floor=pick(s=>s.path.endsWith('/floor-guide/'));
- if(i===audioIndex)return matched;
- if(i===3&&refs.some(s=>s.label==='スクリーン番号'))return byTitle(/スクリーン番号/);
- if(i>=3&&i<=7&&floor.length){
-  if(i===6&&name.includes('かほく'))return floor.concat(pick(s=>s.label==='全国比較'));
-  return floor
- }
- if(i===3||i===4||i===5){
-  if(i===4&&format==='ScreenX'&&name==='USシネマつくば')return choose(s=>s.path.includes('admixscreenx'));
-  if(i===3&&group==='USシネマ'&&row[3]==='4')return byTitle(/館別座席|座席表/);
-  if(i===4&&format==='ULTRA 4DX'&&group==='アースシネマズ')return byTitle(/^公式・音響$|公式4DX機能/);
-  if(i===4&&group==='イオンシネマ')return byTitle(/公式4DX機能/);
-  const venue=pick(s=>s.kind==='劇場公式'&&/座席|館別案内|^公式($|・|寸法)/.test(s.label)&&!s.path.includes('admixscreenx')&&!s.path.includes('/cp/'));
-  if(venue.length)return venue
- }
- if(i===8){
-  if(refs.some(s=>s.label==='側面スクリーンの導入発表'))return byTitle(/^側面スクリーンの導入発表$/);
-  if(name.includes('エミフル'))return byTitle(/報道/);
-  return byTitle(/全国比較|関東比較/)
- }
- if(i===6||i===7){
-  if(i===6&&row[notesIndex].includes('館内写真'))return byTitle(/正面写真/);
-  if(row[7].includes('×')){
-   if(group==='ユナイテッド・シネマ'||group==='TOHOシネマズ'||group==='USシネマ')return choose(s=>s.kind==='劇場公式'&&/館別案内|^公式($|・)/.test(s.label)&&!s.path.includes('admixscreenx'));
-   if(group==='イオンシネマ')return byTitle(/公式寸法/);
-   if(group==='109シネマズ')return byTitle(/画型別寸法/)
-  }
-  if(/箕面|グランベリーパーク|姫路/.test(name))return choose(s=>s.host==='trga.psumega.net'&&s.label==='鑑賞記');
-  if(format!=='4DX'&&refs.some(s=>s.label==='全国比較'))return byTitle(/^全国比較$/);
-  if(group==='フォーラム'||name.includes('エキスポシティ'))return byTitle(/鑑賞記/)
- }
- if(i===17){
-  if(v==='休止情報')return byTitle(/熱風の導入発表|熱風の休止報告/);
-  if(refs.some(s=>s.label.includes('熱風の導入発表')))return byTitle(/熱風の導入発表/);
-  if(name.includes('パルナ稲敷'))return byTitle(/熱風の終了報告/);
-  if(row[notesIndex].includes('更新版の対応館にも掲載なし'))return byTitle(/全国一覧|更新情報/);
-  if(name.includes('シアタス調布'))return byTitle(/^鑑賞記[12]$/);
-  if(name.includes('千葉ニュータウン'))return byTitle(/^座席$/);
-  if(name.includes('エキスポシティ'))return byTitle(/鑑賞記2020/);
-  if(name.includes('京都桂川'))return byTitle(/^4DX鑑賞記$/);
-  if(name.includes('みなとみらい'))return byTitle(/^鑑賞記$/);
-  if(group==='ユナイテッド・シネマ')return byTitle(/公式演出一覧/);
-  if(group==='コロナシネマワールド'||group==='フォーラム')return byTitle(/公式効果表/);
-  if(format==='ULTRA 4DX')return byTitle(/熱風比較|鑑賞記|^演出$/);
-  if(!matched.length)return byHost('funtadelei4dx.exblog.jp')
- }
- if(isEffect(i)){
-  if(group==='イオンシネマ'){
-   if(name.includes('名取')&&[15,20].includes(i))return byTitle(/名取と富谷/);
-   if(name.includes('シアタス調布'))return [12,14,20].includes(i)?matched:byTitle(/^鑑賞記1$/);
-   if(name.includes('みなとみらい')&&i===15)return matched;
-   if(name.includes('京都桂川')){
-    if(i===12||i===16)return byTitle(/公式導入資料|京都桂川の鑑賞記/);
-    if(i===13)return byTitle(/^4DX鑑賞記$/)
-   }
-   return byTitle(/公式4DX機能|公式導入資料|劇場告知/)
-  }
-  if(group==='シネマサンシャイン'&&[14,16,18,19,20].includes(i)&&floor.length)return floor;
-  if(name.includes('エミフル'))return byTitle(i===13?/エミフルの鑑賞記/:/現地取材/);
-  if(name.includes('大和郡山')&&[13,15].includes(i))return byTitle(/現地取材/);
-  if(name.includes('平和島'))return byTitle([12,15].includes(i)?/環境効果/:/導入記事/);
-  if(name.includes('グランドシネマサンシャイン')&&[13,15].includes(i))return byTitle(/鑑賞記|池袋と豊洲|^演出$/);
-  if(name.includes('北島')&&[13,15].includes(i)||name.includes('姶良')&&i===13)return byTitle(/熱風の導入発表/);
-  if(group==='ユナイテッド・シネマ'){
-   if([11,13,15,20].includes(i)&&!(i===13&&/平塚|岸和田/.test(name)))return byTitle(/公式演出一覧/);
-   if(name.includes('松戸')&&[14,16].includes(i)||name.includes('浦添')&&[14,16].includes(i))return matched;
-   if(i!==17)return byTitle(/公式導入資料|公式館内ポスター|公式演出一覧/)
-  }
-  if(group==='コロナシネマワールド'||group==='フォーラム')return byTitle(/公式効果表/);
-  if(group==='USシネマ'&&i!==17){
-   if(name.includes('千葉ニュータウン'))return byTitle([15,19,20].includes(i)?/千葉興行/:/演出の鑑賞記/);
-   return byTitle(/公式効果表/)
-  }
-  if(group==='109シネマズ'&&refs.some(s=>s.label==='公式導入資料'))return byTitle(/公式導入資料/);
-  if(group==='アースシネマズ'&&i!==17)return byTitle(/公式機能図|公式4DX機能/);
-  if(name.includes('グランドシネマサンシャイン')&&[11,12].includes(i))return byTitle(/Mart/);
-  if(name.includes('大和郡山')&&[11,12].includes(i))return byTitle(/大和郡山の取材記事/)
- }
- return matched
-}
 function showSeatAccess(r,i){
  const box=$('seatAccess');
  box.replaceChildren();
@@ -1763,21 +1593,26 @@ function showProof(r,i){
   context=r.cells[4]+'の演出　'+desc+' '+stateText
  }else if(r.cells[4]==='MX4D'&&isEffect(i))context=mxNames[headers[i]]+'。'+effects[headers[i]]+' 実際に使われる演出は作品や設備の状態で変わります。';
  else if(v==='未確認')context='この項目は確認できていません。以下はスクリーン全体の参考資料です。';
- if(conflictingSources(i,r.cells))context='資料によって判定が分かれています。';
+ const conflicts=JSON.parse(r.el.dataset.conflicts||'[]');
+ const conflict=conflicts.includes(i);
+ if(conflict)context='資料によって判定が分かれています。';
  if(r.cells[4]===visionFormat&&i===4)context='Dolby Cinemaでは劇場の設計にもドルビーの仕様があります。Dolby Vision+Atmosでは劇場側が設計したシアターに両技術を導入します。';
  if(!cell.hasAttribute('data-excluded')&&!isSeatEffect(i)&&i!==notesIndex&&(r.cells[4]!=='IMAX'||[3,5].includes(i))&&!(r.cells[4]===visionFormat&&i===4)&&r.cells[notesIndex]!=='—'&&r.cells[notesIndex]!=='-')context+=(context?'　':'')+r.cells[notesIndex];
  $('proofContext').textContent=context;
- const geometry=(i===9||i===10)?JSON.parse(r.el.dataset.geometry)[i-9]:null;
- if(geometry)$('proofContext').textContent=geometry.description;
+ const description=JSON.parse(r.el.dataset.descriptions||'{}')[i];
+ if(description)$('proofContext').textContent=description;
  const refs=JSON.parse(r.el.dataset.refs).map(sourceInfo);
- const chosen=geometry?[sourceInfo(geometry.ref)]:itemSources(refs,i,v,r.cells);
- const official=refs.filter(s=>['劇場公式','系列公式','公式発表','施設公式'].includes(s.kind));
+ const chosen=(JSON.parse(r.el.dataset.citations)[i]||[]).map(index=>refs[index]);
+ if(conflicts.includes(8)&&(i===8||i===notesIndex))for(const source of chosen){
+  if(['全国比較','関東比較'].includes(source.label))source.topic=source.label+'（'+(source.label==='全国比較'?'新型':'旧型')+'と記載）'
+ }
+ const official=refs.slice(0,Number(r.el.dataset.common)).filter(s=>['劇場公式','系列公式','公式発表','施設公式'].includes(s.kind));
  const rest=chosen.length?official.filter(s=>!chosen.some(c=>c.href===s.href)):[];
  if(i===17&&chosen.some(s=>s.label==='更新情報'))$('proofContext').textContent='対応館一覧に掲載がないことから「なし」としています。劇場による非対応の明記は確認できていません。';
  if(i===17&&v==='あり'&&chosen.some(s=>s.label.includes('熱風の導入発表'))) {
   $('proofContext').textContent='2017年の導入発表に基づく情報です。現在の稼働状況は未確認です。'
  }
- $('proofHeading').textContent=conflictingSources(i,r.cells)?'記載が異なる資料':(geometry||isSeatEffect(i)||r.cells[4]==='Dolby Cinema'||r.cells[4]==='IMAX'||r.cells[4]==='MX4D')&&missing?'調査した資料':!chosen.length?'スクリーンの参考資料':v==='共通'?'方式・系列の共通案内':col+'の出典';
+ $('proofHeading').textContent=conflict?'記載が異なる資料':(i===9||i===10||isSeatEffect(i)||r.cells[4]==='Dolby Cinema'||r.cells[4]==='IMAX'||r.cells[4]==='MX4D')&&missing?'調査した資料':!chosen.length?'スクリーンの参考資料':v==='共通'?'方式・系列の共通案内':col+'の出典';
  $('proofLinks').replaceChildren(...(chosen.length?chosen:official).map(sourceLink));
  $('proofMore').open=false;$('proofMore').hidden=!rest.length;
  $('moreLinks').replaceChildren(...rest.map(sourceLink));

@@ -1,0 +1,218 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "イオンシネマ 四條畷",
+  "prefecture": "大阪府",
+  "group": "イオンシネマ",
+  "url": "https://www.aeoncinema.com/shijonawate/",
+  "eiga": "https://eiga.com/theater/27/271501/5075/",
+  "sources": {
+    "公式4DX機能　イオンシネマ 四條畷「4DX」": "https://www.aeoncinema.com/shijonawate/facility/4dx/",
+    "座席　イオンシネマ 四條畷「施設案内」": "https://www.aeoncinema.com/shijonawate/facility/",
+    "共通演出案内　イオンシネマ「4DX」": "https://www.aeoncinema.com/facility/4dx/",
+    "公式導入資料　イオンエンターテイメント「4DX」導入発表（2015年9月7日）": "https://www.aeonentertainment.jp/assets/pdf/news/15/09/0907_2.pdf",
+    "全国一覧": "https://cinema.ne.jp/article/detail/45576",
+    "体感評価": "https://note.com/owlcat291/n/n1ae79dc816e8",
+    "更新情報": "https://x.com/AIkFbsIkTOWYfN1/status/1953078969051561997",
+    "4DXの機能一覧": "https://www.cj4dplex.com/4dx",
+    "施設案内・座席数": "https://www.aeoncinema.com/shijonawate/facility/",
+    "映像方式・音響": "https://www.aeoncinema.com/facility/imax/",
+    "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "1",
+        "sources": ["座席　イオンシネマ 四條畷「施設案内」"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "format": {
+        "value": "4DX",
+        "sources": ["公式4DX機能　イオンシネマ 四條畷「4DX」"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "facility": "https://www.aeoncinema.com/shijonawate/facility/",
+      "seatMap": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1077/01.gif",
+      "cinefav": "https://cinefav.com/review/119/898",
+      "references": ["公式4DX機能　イオンシネマ 四條畷「4DX」", "座席　イオンシネマ 四條畷「施設案内」", "共通演出案内　イオンシネマ「4DX」", "公式導入資料　イオンエンターテイメント「4DX」導入発表（2015年9月7日）", "全国一覧", "体感評価", "更新情報"],
+      "seats": {
+        "value": 108,
+        "sources": ["座席　イオンシネマ 四條畷「施設案内」"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "ratio": {
+        "value": "未確認",
+        "sources": [],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "size": {
+        "value": "未確認",
+        "sources": [],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "effects": {
+        "雨": {
+          "value": "あり",
+          "sources": ["公式4DX機能　イオンシネマ 四條畷「4DX」", "公式導入資料　イオンエンターテイメント「4DX」導入発表（2015年9月7日）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "嵐": {
+          "value": "あり",
+          "sources": ["公式4DX機能　イオンシネマ 四條畷「4DX」", "公式導入資料　イオンエンターテイメント「4DX」導入発表（2015年9月7日）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "風": {
+          "value": "あり",
+          "sources": ["公式4DX機能　イオンシネマ 四條畷「4DX」", "公式導入資料　イオンエンターテイメント「4DX」導入発表（2015年9月7日）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "煙": {
+          "value": "あり",
+          "sources": ["公式4DX機能　イオンシネマ 四條畷「4DX」", "公式導入資料　イオンエンターテイメント「4DX」導入発表（2015年9月7日）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "雪": {
+          "value": "あり",
+          "sources": ["公式4DX機能　イオンシネマ 四條畷「4DX」", "公式導入資料　イオンエンターテイメント「4DX」導入発表（2015年9月7日）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "ミスト": {
+          "value": "あり",
+          "sources": ["公式4DX機能　イオンシネマ 四條畷「4DX」", "公式導入資料　イオンエンターテイメント「4DX」導入発表（2015年9月7日）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "熱風": {
+          "value": "なし",
+          "sources": ["全国一覧", "更新情報"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "フラッシュ": {
+          "value": "あり",
+          "sources": ["公式4DX機能　イオンシネマ 四條畷「4DX」", "公式導入資料　イオンエンターテイメント「4DX」導入発表（2015年9月7日）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "香り": {
+          "value": "あり",
+          "sources": ["公式4DX機能　イオンシネマ 四條畷「4DX」", "公式導入資料　イオンエンターテイメント「4DX」導入発表（2015年9月7日）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "泡": {
+          "value": "あり",
+          "sources": ["公式4DX機能　イオンシネマ 四條畷「4DX」", "公式導入資料　イオンエンターテイメント「4DX」導入発表（2015年9月7日）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "顔への噴射": {
+          "value": "あり",
+          "sources": ["公式4DX機能　イオンシネマ 四條畷「4DX」"],
+          "checkedAt": "2026-12-25",
+          "method": "公式4DX機能　イオンシネマ 四條畷「4DX」"
+        },
+        "座面": {
+          "value": "共通",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "振動": {
+          "value": "あり",
+          "sources": ["公式導入資料　イオンエンターテイメント「4DX」導入発表（2015年9月7日）"],
+          "checkedAt": "2026-12-25",
+          "method": "公式導入資料　イオンエンターテイメント「4DX」導入発表（2015年9月7日）"
+        },
+        "耳・首元": {
+          "value": "共通",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "足元": {
+          "value": "未確認",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "背中": {
+          "value": "共通",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        }
+      },
+      "audio": {
+        "value": "未確認",
+        "sources": [],
+        "recordedAt": "2026-12-25",
+        "method": "掲載記録のみ"
+      },
+      "notes": {
+        "value": "全国一覧で熱風の印がなく、更新版の対応館にも掲載なし。該当スクリーンの幅・高さや画型を特定できる資料なし。OwlCatが紹介した体感評価では、座席の振動が強い。",
+        "sources": ["公式4DX機能　イオンシネマ 四條畷「4DX」", "座席　イオンシネマ 四條畷「施設案内」", "公式導入資料　イオンエンターテイメント「4DX」導入発表（2015年9月7日）", "全国一覧", "体感評価", "更新情報"],
+        "recordedAt": "2026-12-25",
+        "method": "掲載記録のみ"
+      }
+    },
+    {
+      "name": {
+        "value": "IMAX",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "format": {
+        "value": "IMAX",
+        "sources": ["映像方式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "facility": "https://www.aeoncinema.com/shijonawate/facility/",
+      "seatMap": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1077/10.gif",
+      "schedule": "https://www.aeoncinema.com/shijonawate/",
+      "cinefav": "https://cinefav.com/review/119/2845",
+      "references": ["施設案内・座席数", "映像方式・音響", "最大上映比率・方式の比較"],
+      "seats": {
+        "value": 378,
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "ratio": {
+        "value": "1.90:1",
+        "sources": ["最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "方式別の最大上映比率"
+      },
+      "size": {
+        "value": "未確認",
+        "sources": ["施設案内・座席数"],
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      },
+      "audio": {
+        "value": "IMAX 12ch",
+        "sources": ["映像方式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "設備・方式別資料"
+      },
+      "projection": {
+        "value": "IMAXレーザー",
+        "sources": ["映像方式・音響", "最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場・導入一覧"
+      }
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "シネマサンシャインかほく",
+  "prefecture": "石川県",
+  "group": "シネマサンシャイン",
+  "url": "https://www.cinemasunshine.co.jp/theater/kahoku/",
+  "eiga": "https://eiga.com/theater/17/170301/4157/",
+  "sources": {
+    "館別設備・音響・公式寸法": "https://www.cinemasunshine.co.jp/theater/kahoku/floor-guide/",
+    "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
+    "側面の形状・劇場案内": "https://www.cinemasunshine.co.jp/theater/kahoku/",
+    "側面の角度・劇場案内": "https://www.cinemasunshine.co.jp/theater/kahoku/"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "2",
+        "sources": ["館別設備・音響・公式寸法"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "format": {
+        "value": "ScreenX",
+        "sources": ["館別設備・音響・公式寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "公式資料の照合"
+      },
+      "facility": "https://www.cinemasunshine.co.jp/theater/kahoku/floor-guide/",
+      "schedule": "https://www.cinemasunshine.co.jp/theater/kahoku/#schedule",
+      "references": ["館別設備・音響・公式寸法", "全国比較"],
+      "seats": {
+        "value": 170,
+        "sources": ["館別設備・音響・公式寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "公式資料の照合"
+      },
+      "ratio": {
+        "value": "シネスコ",
+        "sources": ["館別設備・音響・公式寸法", "全国比較"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "size": {
+        "value": "12.70×5.68",
+        "sources": ["館別設備・音響・公式寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "公式資料の照合"
+      },
+      "sideType": {
+        "value": "旧型",
+        "sources": ["全国比較"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "sideShape": {
+        "value": "未確認",
+        "sources": ["側面の形状・劇場案内"],
+        "description": "側面を横から見たときの下辺や後端の形が分かる資料を確認できませんでした。",
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      },
+      "sideAngle": {
+        "value": "未確認",
+        "sources": ["側面の角度・劇場案内"],
+        "description": "左右の投影面の向きを確認できませんでした。座席の並びや部屋の外枠だけでは判定していません。",
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      },
+      "audio": {
+        "value": "7.1ch",
+        "sources": ["館別設備・音響・公式寸法"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "notes": {
+        "value": "比率は標準より狭い。全国比較のシネスコ分類と整合。車いすスペースは別に2台分。",
+        "sources": ["館別設備・音響・公式寸法", "全国比較"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      }
+    }
+  ]
+}

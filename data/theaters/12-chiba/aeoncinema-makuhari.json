@@ -1,0 +1,65 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "イオンシネマ 幕張新都心",
+  "prefecture": "千葉県",
+  "group": "イオンシネマ",
+  "url": "https://www.aeoncinema.com/makuhari/",
+  "eiga": "https://eiga.com/theater/12/120102/3257/",
+  "sources": {
+    "施設案内・座席数": "https://www.aeoncinema.com/makuhari/facility/",
+    "映像方式・音響": "https://www.aeoncinema.com/facility/imax/",
+    "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
+    "寸法の比較（概算）": "https://note.com/sakurakee/n/nc5415f53efed"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "IMAX",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "format": {
+        "value": "IMAX",
+        "sources": ["映像方式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "facility": "https://www.aeoncinema.com/makuhari/facility/",
+      "seatMap": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1070/08.gif",
+      "schedule": "https://www.aeoncinema.com/makuhari/",
+      "cinefav": "https://cinefav.com/review/138/2851",
+      "references": ["施設案内・座席数", "映像方式・音響", "最大上映比率・方式の比較", "寸法の比較（概算）"],
+      "seats": {
+        "value": 295,
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "ratio": {
+        "value": "1.90:1",
+        "sources": ["最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "方式別の最大上映比率"
+      },
+      "size": {
+        "value": "約19.5×10.5",
+        "sources": ["寸法の比較（概算）"],
+        "researchedAt": "2026-12-25",
+        "method": "比較記事の概算"
+      },
+      "audio": {
+        "value": "IMAX 12ch",
+        "sources": ["映像方式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "設備・方式別資料"
+      },
+      "projection": {
+        "value": "IMAXレーザー",
+        "sources": ["映像方式・音響", "最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場・導入一覧"
+      }
+    }
+  ]
+}

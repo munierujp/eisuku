@@ -1,0 +1,464 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "えいすく 劇場データ",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "name",
+    "prefecture",
+    "group",
+    "url",
+    "eiga",
+    "sources",
+    "screens"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "../../theater.schema.json"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "title": "劇場名"
+    },
+    "prefecture": {
+      "type": "string",
+      "minLength": 1,
+      "title": "都道府県"
+    },
+    "group": {
+      "type": "string",
+      "minLength": 1,
+      "title": "グループ（data/groups.json のキー）"
+    },
+    "url": {
+      "$ref": "#/definitions/url"
+    },
+    "eiga": {
+      "$ref": "#/definitions/url"
+    },
+    "sources": {
+      "type": "object",
+      "description": "劇場内の出典名とURL",
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "$ref": "#/definitions/url"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label",
+              "url"
+            ],
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "url": {
+                "$ref": "#/definitions/url"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "screens": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/screen"
+      }
+    }
+  },
+  "definitions": {
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "sourceNames": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "この劇場の sources に登録した出典名"
+    },
+    "fact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "sources",
+        "method"
+      ],
+      "properties": {
+        "value": {},
+        "sources": {
+          "$ref": "#/definitions/sourceNames"
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1,
+          "title": "記録の種類"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "conflicting": {
+          "const": true
+        },
+        "checkedAt": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "title": "最終確認日"
+        },
+        "researchedAt": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "title": "最終調査日"
+        },
+        "recordedAt": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "title": "掲載記録日"
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "checkedAt"
+          ]
+        },
+        {
+          "required": [
+            "researchedAt"
+          ]
+        },
+        {
+          "required": [
+            "recordedAt"
+          ]
+        }
+      ]
+    },
+    "effect": {
+      "title": "演出",
+      "allOf": [
+        {
+          "$ref": "#/definitions/fact"
+        },
+        {
+          "properties": {
+            "value": {
+              "enum": [
+                "あり",
+                "なし",
+                "共通",
+                "休止情報",
+                "未確認"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "screen": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "format",
+        "facility",
+        "references",
+        "seats",
+        "ratio",
+        "size",
+        "audio"
+      ],
+      "properties": {
+        "name": {
+          "title": "スクリーン名・番号",
+          "allOf": [
+            {
+              "$ref": "#/definitions/fact"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          ]
+        },
+        "format": {
+          "title": "上映方式",
+          "allOf": [
+            {
+              "$ref": "#/definitions/fact"
+            },
+            {
+              "properties": {
+                "value": {
+                  "enum": [
+                    "ScreenX",
+                    "4DX",
+                    "ULTRA 4DX",
+                    "MX4D",
+                    "Dolby Cinema",
+                    "Dolby Vision+Atmos",
+                    "IMAX"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "facility": {
+          "$ref": "#/definitions/url"
+        },
+        "schedule": {
+          "$ref": "#/definitions/url"
+        },
+        "seatMap": {
+          "$ref": "#/definitions/url"
+        },
+        "cinefav": {
+          "$ref": "#/definitions/url"
+        },
+        "references": {
+          "$ref": "#/definitions/sourceNames"
+        },
+        "excludedSources": {
+          "$ref": "#/definitions/sourceNames"
+        },
+        "seats": {
+          "title": "座席数",
+          "allOf": [
+            {
+              "$ref": "#/definitions/fact"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          ]
+        },
+        "ratio": {
+          "title": "正面スクリーン比率",
+          "allOf": [
+            {
+              "$ref": "#/definitions/fact"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          ]
+        },
+        "size": {
+          "title": "正面スクリーンサイズ（幅×高さ、m）",
+          "allOf": [
+            {
+              "$ref": "#/definitions/fact"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          ]
+        },
+        "sideType": {
+          "title": "側面スクリーン方式",
+          "allOf": [
+            {
+              "$ref": "#/definitions/fact"
+            },
+            {
+              "properties": {
+                "value": {
+                  "enum": [
+                    "旧型",
+                    "新型",
+                    "未確認"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "sideShape": {
+          "title": "側面スクリーン形状",
+          "allOf": [
+            {
+              "$ref": "#/definitions/fact"
+            },
+            {
+              "properties": {
+                "value": {
+                  "enum": [
+                    "長方形",
+                    "台形",
+                    "下辺に傾斜",
+                    "未確認"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "sideAngle": {
+          "title": "側面スクリーン角度",
+          "allOf": [
+            {
+              "$ref": "#/definitions/fact"
+            },
+            {
+              "properties": {
+                "value": {
+                  "enum": [
+                    "平行",
+                    "外開き",
+                    "未確認"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "effects": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {
+            "雨": {
+              "$ref": "#/definitions/effect"
+            },
+            "嵐": {
+              "$ref": "#/definitions/effect"
+            },
+            "風": {
+              "$ref": "#/definitions/effect"
+            },
+            "煙": {
+              "$ref": "#/definitions/effect"
+            },
+            "雪": {
+              "$ref": "#/definitions/effect"
+            },
+            "ミスト": {
+              "$ref": "#/definitions/effect"
+            },
+            "熱風": {
+              "$ref": "#/definitions/effect"
+            },
+            "フラッシュ": {
+              "$ref": "#/definitions/effect"
+            },
+            "香り": {
+              "$ref": "#/definitions/effect"
+            },
+            "泡": {
+              "$ref": "#/definitions/effect"
+            },
+            "顔への噴射": {
+              "$ref": "#/definitions/effect"
+            },
+            "座面": {
+              "$ref": "#/definitions/effect"
+            },
+            "振動": {
+              "$ref": "#/definitions/effect"
+            },
+            "耳・首元": {
+              "$ref": "#/definitions/effect"
+            },
+            "足元": {
+              "$ref": "#/definitions/effect"
+            },
+            "背中": {
+              "$ref": "#/definitions/effect"
+            }
+          }
+        },
+        "audio": {
+          "title": "音響",
+          "allOf": [
+            {
+              "$ref": "#/definitions/fact"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          ]
+        },
+        "projection": {
+          "title": "映像方式",
+          "allOf": [
+            {
+              "$ref": "#/definitions/fact"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          ]
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "title": "備考",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/fact"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

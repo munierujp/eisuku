@@ -1,0 +1,63 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "T・ジョイ博多",
+  "prefecture": "福岡県",
+  "group": "T・ジョイ",
+  "url": "https://tjoy.jp/t-joy_hakata/",
+  "eiga": "https://eiga.com/theater/40/400101/7080/",
+  "sources": {
+    "施設案内・座席数": "https://tjoy.jp/t-joy_hakata/facilities",
+    "正面スクリーン比率の比較": "https://idomizu.dev/dolby-cinema-imax-laser-gt/",
+    "映像・音響の技術解説": "https://www.dolby.com/ja/experience/cinema/"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "9",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "format": {
+        "value": "Dolby Cinema",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "facility": "https://tjoy.jp/t-joy_hakata/facilities",
+      "seatMap": "https://tjoy.jp/img/front/images/theater/550/map_09.png",
+      "cinefav": "https://cinefav.com/review/371/2718",
+      "references": ["施設案内・座席数", "正面スクリーン比率の比較", "映像・音響の技術解説"],
+      "seats": {
+        "value": 346,
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "ratio": {
+        "value": "ビスタ（FLAT）",
+        "sources": ["正面スクリーン比率の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "比較記事"
+      },
+      "size": {
+        "value": "未確認",
+        "sources": ["施設案内・座席数", "正面スクリーン比率の比較"],
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      },
+      "audio": {
+        "value": "Dolby Atmos",
+        "sources": ["映像・音響の技術解説"],
+        "checkedAt": "2026-12-25",
+        "method": "Dolby公式"
+      },
+      "projection": {
+        "value": "Dolby Vision",
+        "sources": ["映像・音響の技術解説"],
+        "checkedAt": "2026-12-25",
+        "method": "Dolby公式"
+      }
+    }
+  ]
+}

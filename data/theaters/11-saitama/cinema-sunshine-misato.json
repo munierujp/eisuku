@@ -1,0 +1,70 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "シネマサンシャイン三郷",
+  "prefecture": "埼玉県",
+  "group": "シネマサンシャイン",
+  "url": "https://www.cinemasunshine.co.jp/theater/misato/",
+  "eiga": "https://eiga.com/theater/11/110302/3329/",
+  "sources": {
+    "施設案内・座席数・寸法・音響": "https://www.cinemasunshine.co.jp/theater/misato/floor-guide/",
+    "3D上映の対象劇場": "https://www.cinemasunshine.co.jp/qa/",
+    "BESTIAへの導入発表": "https://www.dolby.com/globalassets/japan-assets/latest-news/-bestia--dolby-vision--atmos106.pdf",
+    "映像・音響と上映方式": "https://www.cinemasunshine.co.jp/pages/bestia_dolbyvision_atmos/"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "12",
+        "sources": ["施設案内・座席数・寸法・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "format": {
+        "value": "Dolby Vision+Atmos",
+        "sources": ["BESTIAへの導入発表", "映像・音響と上映方式"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "facility": "https://www.cinemasunshine.co.jp/theater/misato/floor-guide/",
+      "schedule": "https://www.cinemasunshine.co.jp/theater/misato/#schedule",
+      "cinefav": "https://cinefav.com/review/331/2115",
+      "references": ["施設案内・座席数・寸法・音響", "3D上映の対象劇場", "BESTIAへの導入発表", "映像・音響と上映方式"],
+      "seats": {
+        "value": 281,
+        "sources": ["施設案内・座席数・寸法・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "ratio": {
+        "value": "ビスタ（FLAT）",
+        "sources": ["施設案内・座席数・寸法・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "公式寸法から算出"
+      },
+      "size": {
+        "value": "11.2×6.054",
+        "sources": ["施設案内・座席数・寸法・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "audio": {
+        "value": "7.1ch／Dolby Atmos",
+        "sources": ["施設案内・座席数・寸法・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "projection": {
+        "value": "Dolby Vision",
+        "sources": ["映像・音響と上映方式"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "notes": {
+        "value": "シネマサンシャイン独自の「BESTIA」にDolby VisionとDolby Atmosを導入。3D上映は対象外です。",
+        "sources": ["3D上映の対象劇場", "BESTIAへの導入発表"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      }
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "109シネマズ明和",
+  "prefecture": "三重県",
+  "group": "109シネマズ",
+  "url": "https://109cinemas.net/meiwa/",
+  "eiga": "https://eiga.com/theater/24/240801/4154/",
+  "sources": {
+    "座席": "https://109cinemas.net/meiwa/establishment.html",
+    "音響": "https://movie.jorudan.co.jp/theater/1001704/",
+    "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
+    "側面の形状・公式施設案内": "https://109cinemas.net/meiwa/establishment.html",
+    "側面の角度・公式施設案内": "https://109cinemas.net/meiwa/establishment.html"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "7",
+        "sources": ["座席"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "format": {
+        "value": "ScreenX",
+        "sources": ["座席"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "facility": "https://109cinemas.net/meiwa/establishment.html",
+      "seatMap": "https://109cinemas.net/meiwa/seat/theater-7.gif",
+      "references": ["座席", "音響", "全国比較"],
+      "seats": {
+        "value": 139,
+        "sources": ["座席"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "ratio": {
+        "value": "シネスコ",
+        "sources": ["全国比較"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "size": {
+        "value": "未確認",
+        "sources": [],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "sideType": {
+        "value": "旧型",
+        "sources": ["全国比較"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "sideShape": {
+        "value": "未確認",
+        "sources": ["側面の形状・公式施設案内"],
+        "description": "施設案内のイメージ写真からは、客席に沿った投影面の形状・角度は分かりません。",
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      },
+      "sideAngle": {
+        "value": "未確認",
+        "sources": ["側面の角度・公式施設案内"],
+        "description": "施設案内のイメージ写真からは、客席に沿った投影面の形状・角度は分かりません。",
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      },
+      "audio": {
+        "value": "未確認",
+        "sources": [],
+        "recordedAt": "2026-12-25",
+        "method": "掲載記録のみ"
+      },
+      "notes": {
+        "value": "「映画の時間」は館単位で5.1chと記載。該当スクリーン単独の仕様は未確認。2020年導入。車いすスペースは別に2台分。",
+        "sources": ["座席", "音響"],
+        "recordedAt": "2026-12-25",
+        "method": "掲載記録のみ"
+      }
+    }
+  ]
+}

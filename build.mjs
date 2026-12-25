@@ -1,14 +1,15 @@
 import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { fieldDates, parseCsv } from './src/data.mjs';
+import { encodeCsv } from './src/data.mjs';
+import { loadTheaters, csvColumns, effects, headers } from './src/theaters.mjs';
 import { escapeHtml, formats, inlineJson, publishFiles, renderRow, seatIcon } from './src/render.mjs';
 import { siteZip } from './src/zip.mjs';
 
 const root = import.meta.dirname;
 const read = name => readFileSync(join(root, name), 'utf8');
 const asset = name => readFileSync(join(root, 'assets', name));
-const csv = name => parseCsv(read('data/' + name), name);
+
 const json = name => JSON.parse(read('data/' + name));
 
 function groupIcons() {
@@ -29,28 +30,19 @@ function groupIcons() {
 }
 
 export function build(output = join(root, 'build')) {
-  const screens = csv('screens.csv');
-  const sources = new Map(Object.entries(json('sources.json')));
-  const dates = fieldDates(csv('dates.csv'));
-  assert(dates.latest, '最終確認日がありません');
-  const [year, month, day] = dates.latest.split('-').map(Number);
-  const columns = Object.keys(screens[0]);
-  const start = columns.indexOf('正面スクリーン比率');
-  assert(start >= 0 && columns.indexOf('雨') > start && columns.indexOf('音響') > columns.indexOf('雨'));
-  const headers = ['グループ', '劇場', '都道府県', 'スクリーン', '上映方式', '座席数', ...columns.slice(start)];
-  const effects = headers.slice(headers.indexOf('雨'), headers.indexOf('音響'));
+  const entries = loadTheaters(join(root, 'data/theaters'));
+  const screens = entries.map(entry => entry.row);
+  const dates = entries.flatMap(entry => entry.dates);
+  const latest = dates.reduce((last, row) => row.最終確認日 > last ? row.最終確認日 : last, '');
+  assert(latest, '最終確認日がありません');
+  const [year, month, day] = latest.split('-').map(Number);
   const icons = groupIcons();
   const counts = new Map();
-  const rows = screens.map(row => {
-    const key = row.劇場 + '|' + row.スクリーン;
-    assert(sources.has(key) && Object.hasOwn(icons, row.グループ), `重複、出典またはロゴの不足 ${key}`);
-    const meta = sources.get(key);
-    sources.delete(key);
+  const rows = entries.map(({ row, meta, stamps }) => {
+    assert(Object.hasOwn(icons, row.グループ), 'グループが未登録です ' + row.劇場);
     counts.set(row.上映方式, (counts.get(row.上映方式) ?? 0) + 1);
-    return renderRow(row, meta, dates.forScreen(row, headers), headers);
+    return renderRow(row, meta, stamps, headers);
   });
-  dates.checkRemaining();
-  assert.equal(sources.size, 0, `一覧に対応しない出典があります ${sources.keys().next().value}`);
 
   const values = {
     GROUP_ICON_DATA: inlineJson(icons),
@@ -64,7 +56,7 @@ export function build(output = join(root, 'build')) {
       .map(name => `<div><dt>${name}</dt><dd>${counts.get(name)}</dd></div>`).join('\n'),
     VENUECOUNT: new Set(screens.map(row => row.劇場)).size,
     SCREENCOUNT: rows.length,
-    LASTCHECKISO: dates.latest,
+    LASTCHECKISO: latest,
     LASTCHECKDATE: `${year}年${month}月${day}日`,
   };
   const template = read('src/template.html');
@@ -75,6 +67,8 @@ export function build(output = join(root, 'build')) {
   mkdirSync(site, { recursive: true });
   for (const [name, data] of files) writeFileSync(join(site, name), data);
   writeFileSync(join(output, 'screenx.html'), preview);
+  writeFileSync(join(output, 'screens.csv'), encodeCsv(screens, csvColumns));
+  writeFileSync(join(output, 'dates.csv'), encodeCsv(dates));
   writeFileSync(join(output, 'eisuku-site.zip'), siteZip(files));
   return `${values.VENUECOUNT}館・${rows.length}スクリーン  ${join(site, 'index.html')}`;
 }

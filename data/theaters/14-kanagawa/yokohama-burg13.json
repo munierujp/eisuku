@@ -1,0 +1,140 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "横浜ブルク13",
+  "prefecture": "神奈川県",
+  "group": "T・ジョイ",
+  "url": "https://tjoy.jp/yokohama_burg13/",
+  "eiga": "https://eiga.com/theater/14/140102/3242/",
+  "sources": {
+    "座席・音響": "https://tjoy.jp/yokohama_burg13/facilities",
+    "公式": "https://tjoy.jp/cp/screenx/",
+    "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
+    "関東比較": "https://x.com/spe_cpk/status/2120906237772730661",
+    "側面の形状・現地の記録": "https://buminchan.net/attack-on-titan-screenx-review-2026/",
+    "側面の角度・現地の記録": "https://buminchan.net/attack-on-titan-screenx-review-2026/",
+    "施設案内・座席数": "https://tjoy.jp/yokohama_burg13/facilities",
+    "映像方式・音響": "https://tjoy.jp/imax/",
+    "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
+    "寸法の比較": "https://cinebad.net/entry/location-of-imax/"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "12",
+        "sources": ["座席・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "format": {
+        "value": "ScreenX",
+        "sources": ["座席・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "facility": "https://tjoy.jp/yokohama_burg13/facilities",
+      "seatMap": "https://tjoy.jp/img/front/images/theater/170/map_12.png",
+      "cinefav": "https://cinefav.com/review/315/2304",
+      "references": ["座席・音響", "公式", "全国比較", "関東比較"],
+      "seats": {
+        "value": 231,
+        "sources": ["座席・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "ratio": {
+        "value": "シネスコ",
+        "sources": ["全国比較"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "size": {
+        "value": "未確認",
+        "sources": [],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "sideType": {
+        "value": "未確認",
+        "sources": ["全国比較", "関東比較"],
+        "conflicting": true,
+        "researchedAt": "2026-12-25",
+        "method": "項目別の調査記録"
+      },
+      "sideShape": {
+        "value": "未確認",
+        "sources": ["側面の形状・現地の記録"],
+        "description": "正面を向いた写真からは、後方の下辺や左右の配置を判別できません。",
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      },
+      "sideAngle": {
+        "value": "未確認",
+        "sources": ["側面の角度・現地の記録"],
+        "description": "正面を向いた写真からは、後方の下辺や左右の配置を判別できません。",
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      },
+      "audio": {
+        "value": "Dolby Atmos",
+        "sources": ["座席・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "notes": {
+        "value": "側面は全国比較で新型、関東比較で旧型。車いすスペースは別に2台分。",
+        "sources": ["座席・音響", "全国比較", "関東比較"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      }
+    },
+    {
+      "name": {
+        "value": "7",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "format": {
+        "value": "IMAX",
+        "sources": ["映像方式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "facility": "https://tjoy.jp/yokohama_burg13/facilities",
+      "seatMap": "https://tjoy.jp/img/front/images/theater/170/map_07.png",
+      "schedule": "https://tjoy.jp/yokohama_burg13/",
+      "cinefav": "https://cinefav.com/review/315/2311",
+      "references": ["施設案内・座席数", "映像方式・音響", "最大上映比率・方式の比較", "寸法の比較"],
+      "seats": {
+        "value": 355,
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "ratio": {
+        "value": "1.90:1",
+        "sources": ["最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "方式別の最大上映比率"
+      },
+      "size": {
+        "value": "19.1×10.5",
+        "sources": ["寸法の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "比較資料"
+      },
+      "audio": {
+        "value": "IMAX 12ch",
+        "sources": ["映像方式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "設備・方式別資料"
+      },
+      "projection": {
+        "value": "IMAXレーザー",
+        "sources": ["映像方式・音響", "最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場・導入一覧"
+      }
+    }
+  ]
+}

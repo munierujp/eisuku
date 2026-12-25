@@ -1,0 +1,163 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "小田原コロナシネマワールド",
+  "prefecture": "神奈川県",
+  "group": "コロナシネマワールド",
+  "url": "https://cinema.korona.co.jp/theaters/odw",
+  "eiga": "https://eiga.com/theater/14/140401/3150/",
+  "sources": {
+    "公式施設案内・寸法": "https://cinema.korona.co.jp/theaters/odw/floor-guide/",
+    "公式効果表": "https://cinema.korona.co.jp/pages/4dx/about.html",
+    "音響": "https://movie.jorudan.co.jp/theater/1001716/",
+    "4DXの機能一覧": "https://www.cj4dplex.com/4dx",
+    "座席タイプの比較・実地記録": "https://funtadelei4dx.exblog.jp/30631956/"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "10",
+        "sources": ["公式施設案内・寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "format": {
+        "value": "4DX",
+        "sources": ["公式施設案内・寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "公式資料の照合"
+      },
+      "facility": "https://cinema.korona.co.jp/theaters/odw/floor-guide/",
+      "schedule": "https://cinema.korona.co.jp/theaters/odw/#schedule",
+      "cinefav": "https://cinefav.com/review/312/2290",
+      "references": ["公式施設案内・寸法", "公式効果表", "音響"],
+      "seats": {
+        "value": 112,
+        "sources": ["公式施設案内・寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "公式資料の照合"
+      },
+      "ratio": {
+        "value": "シネスコ",
+        "sources": ["公式施設案内・寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "size": {
+        "value": "12.28×5.25",
+        "sources": ["公式施設案内・寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "公式資料の照合"
+      },
+      "effects": {
+        "雨": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "checkedAt": "2026-12-25",
+          "method": "保存資料の照合"
+        },
+        "嵐": {
+          "value": "なし",
+          "sources": ["公式効果表"],
+          "checkedAt": "2026-12-25",
+          "method": "保存資料の照合"
+        },
+        "風": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "checkedAt": "2026-12-25",
+          "method": "保存資料の照合"
+        },
+        "煙": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "checkedAt": "2026-12-25",
+          "method": "保存資料の照合"
+        },
+        "雪": {
+          "value": "なし",
+          "sources": ["公式効果表"],
+          "checkedAt": "2026-12-25",
+          "method": "保存資料の照合"
+        },
+        "ミスト": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "checkedAt": "2026-12-25",
+          "method": "保存資料の照合"
+        },
+        "熱風": {
+          "value": "なし",
+          "sources": ["公式効果表"],
+          "checkedAt": "2026-12-25",
+          "method": "保存資料の照合"
+        },
+        "フラッシュ": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "checkedAt": "2026-12-25",
+          "method": "保存資料の照合"
+        },
+        "香り": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "checkedAt": "2026-12-25",
+          "method": "保存資料の照合"
+        },
+        "泡": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "checkedAt": "2026-12-25",
+          "method": "保存資料の照合"
+        },
+        "顔への噴射": {
+          "value": "共通",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "座面": {
+          "value": "共通",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "振動": {
+          "value": "共通",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "耳・首元": {
+          "value": "あり",
+          "sources": ["座席タイプの比較・実地記録"],
+          "checkedAt": "2026-12-25",
+          "method": "座席タイプの比較・実地記録"
+        },
+        "足元": {
+          "value": "未確認",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "背中": {
+          "value": "あり",
+          "sources": ["座席タイプの比較・実地記録"],
+          "checkedAt": "2026-12-25",
+          "method": "座席タイプの比較・実地記録"
+        }
+      },
+      "audio": {
+        "value": "SR／SRD／SRD-EX／DTS",
+        "sources": ["音響"],
+        "recordedAt": "2026-12-25",
+        "method": "掲載記録のみ"
+      },
+      "notes": {
+        "value": "「映画の時間」に掲載された音声方式。改装後のチャンネル数は未確認。",
+        "sources": ["公式施設案内・寸法", "公式効果表", "音響"],
+        "recordedAt": "2026-12-25",
+        "method": "掲載記録のみ"
+      }
+    }
+  ]
+}

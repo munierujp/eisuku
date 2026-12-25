@@ -1,0 +1,86 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "T・ジョイ京都",
+  "prefecture": "京都府",
+  "group": "T・ジョイ",
+  "url": "https://tjoy.jp/t-joy_kyoto/",
+  "eiga": "https://eiga.com/theater/26/260101/5222/",
+  "sources": {
+    "座席・音響": "https://tjoy.jp/t-joy_kyoto/facilities",
+    "公式": "https://tjoy.jp/cp/screenx/",
+    "鑑賞記": "https://note.com/aksara/n/n7ac19faa53c0",
+    "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
+    "側面の形状・現地の記録": "https://www.cinra.net/article/202406-tjoykyoto_hrtkzm/gallery",
+    "側面の角度・現地の記録": "https://www.cinra.net/article/202406-tjoykyoto_hrtkzm/gallery"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "9",
+        "sources": ["座席・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "format": {
+        "value": "ScreenX",
+        "sources": ["座席・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "facility": "https://tjoy.jp/t-joy_kyoto/facilities",
+      "seatMap": "https://tjoy.jp/img/front/images/theater/360/map_09.png",
+      "cinefav": "https://cinefav.com/review/194/1548",
+      "references": ["座席・音響", "公式", "鑑賞記", "全国比較"],
+      "seats": {
+        "value": 262,
+        "sources": ["座席・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "ratio": {
+        "value": "シネスコ",
+        "sources": ["全国比較"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "size": {
+        "value": "未確認",
+        "sources": [],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "sideType": {
+        "value": "新型",
+        "sources": ["全国比較"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "sideShape": {
+        "value": "長方形",
+        "sources": ["側面の形状・現地の記録"],
+        "description": "客席を前から撮った写真と側面の写真から、客席が高くなる後方でも下辺がほぼ水平に続くと読み取りました。",
+        "checkedAt": "2026-12-25",
+        "method": "場内写真・現地記録"
+      },
+      "sideAngle": {
+        "value": "未確認",
+        "sources": ["側面の角度・現地の記録"],
+        "description": "側面の輪郭は写真で確認できますが、上から見た左右の開き方は特定できません。",
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      },
+      "audio": {
+        "value": "Dolby Atmos",
+        "sources": ["座席・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "notes": {
+        "value": "全国比較でシネスコ・新型。個別の鑑賞記には上下の見切れが記載されている。車いすスペースは別に2台分。",
+        "sources": ["座席・音響", "鑑賞記", "全国比較"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      }
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "TOHOシネマズ池袋",
+  "prefecture": "東京都",
+  "group": "TOHOシネマズ",
+  "url": "https://www.tohotheater.jp/theater/084/institution.html",
+  "eiga": "https://eiga.com/theater/13/130501/3307/",
+  "sources": {
+    "公式・音響　TOHOシネマズ池袋「施設紹介」": "https://www.tohotheater.jp/theater/084/institution.html",
+    "鑑賞記": "https://note.com/leach_mrs/n/ndfcd8bf03788",
+    "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
+    "側面の形状・劇場案内": "https://www.tohotheater.jp/theater/084/institution.html",
+    "側面の角度・劇場案内": "https://www.tohotheater.jp/theater/084/institution.html"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "10",
+        "sources": ["公式・音響　TOHOシネマズ池袋「施設紹介」"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "format": {
+        "value": "ScreenX",
+        "sources": ["公式・音響　TOHOシネマズ池袋「施設紹介」"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "facility": "https://www.tohotheater.jp/theater/084/institution.html",
+      "schedule": "https://hlo.tohotheater.jp/net/schedule/084/TNPI2000J01.do#theater-schedule",
+      "cinefav": "https://cinefav.com/review/8/422",
+      "references": ["公式・音響　TOHOシネマズ池袋「施設紹介」", "鑑賞記", "全国比較"],
+      "seats": {
+        "value": 304,
+        "sources": ["公式・音響　TOHOシネマズ池袋「施設紹介」"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "ratio": {
+        "value": "シネスコ",
+        "sources": ["公式・音響　TOHOシネマズ池袋「施設紹介」"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "size": {
+        "value": "14.4×6.0",
+        "sources": ["公式・音響　TOHOシネマズ池袋「施設紹介」"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "sideType": {
+        "value": "新型",
+        "sources": ["全国比較"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "sideShape": {
+        "value": "未確認",
+        "sources": ["側面の形状・劇場案内"],
+        "description": "側面を横から見たときの下辺や後端の形が分かる資料を確認できませんでした。",
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      },
+      "sideAngle": {
+        "value": "未確認",
+        "sources": ["側面の角度・劇場案内"],
+        "description": "左右の投影面の向きを確認できませんでした。座席の並びや部屋の外枠だけでは判定していません。",
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      },
+      "audio": {
+        "value": "Dolby Atmos",
+        "sources": ["公式・音響　TOHOシネマズ池袋「施設紹介」"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "notes": {
+        "value": "カスタムオーダーメイドスピーカーを採用。車いすスペースは別に2台分。",
+        "sources": ["公式・音響　TOHOシネマズ池袋「施設紹介」"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      }
+    }
+  ]
+}

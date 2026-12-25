@@ -1,0 +1,165 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "ユナイテッドシネマなかま16",
+  "prefecture": "福岡県",
+  "group": "ユナイテッド・シネマ",
+  "url": "https://www.unitedcinemas.jp/nakama/",
+  "eiga": "https://eiga.com/theater/40/400401/7020/",
+  "sources": {
+    "公式・音響": "https://www.unitedcinemas.jp/nakama/about_facilities.html",
+    "公式演出一覧": "https://www.unitedcinemas.jp/4dx/index.html",
+    "公式導入資料（なかま16・PDF）": "https://www.unitedcinemas.jp/img/release/2022/20220318142.pdf",
+    "公式導入資料（2022年）": "https://prtimes.jp/main/html/rd/p/000000281.000034304.html",
+    "環境効果": "https://funtadelei4dx.exblog.jp/30077187/",
+    "4DX公式演出一覧": "https://www.unitedcinemas.jp/4dx/",
+    "4DXの座席演出・系列案内（2018年）": "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "13",
+        "sources": ["公式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "format": {
+        "value": "4DX",
+        "sources": ["公式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "facility": "https://www.unitedcinemas.jp/nakama/about_facilities.html",
+      "seatMap": "https://www.unitedcinemas.jp/nakama/seat/13.html",
+      "cinefav": "https://cinefav.com/review/377/2774",
+      "references": ["公式・音響", "公式演出一覧", "公式導入資料（なかま16・PDF）", "公式導入資料（2022年）", "環境効果"],
+      "seats": {
+        "value": 56,
+        "sources": ["公式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "ratio": {
+        "value": "ビスタ（FLAT）",
+        "sources": ["公式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "size": {
+        "value": "6.9×3.7",
+        "sources": ["公式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "effects": {
+        "雨": {
+          "value": "あり",
+          "sources": ["公式演出一覧"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "嵐": {
+          "value": "あり",
+          "sources": ["公式演出一覧", "公式導入資料（なかま16・PDF）", "公式導入資料（2022年）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "風": {
+          "value": "あり",
+          "sources": ["公式演出一覧"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "煙": {
+          "value": "あり",
+          "sources": ["公式演出一覧", "公式導入資料（なかま16・PDF）", "公式導入資料（2022年）"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "雪": {
+          "value": "なし",
+          "sources": ["公式演出一覧"],
+          "checkedAt": "2026-12-25",
+          "method": "保存資料の照合"
+        },
+        "ミスト": {
+          "value": "あり",
+          "sources": ["公式演出一覧", "公式導入資料（なかま16・PDF）", "公式導入資料（2022年）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "熱風": {
+          "value": "あり",
+          "sources": ["公式演出一覧"],
+          "checkedAt": "2026-12-25",
+          "method": "公式資料の照合"
+        },
+        "フラッシュ": {
+          "value": "あり",
+          "sources": ["公式演出一覧", "公式導入資料（なかま16・PDF）", "公式導入資料（2022年）"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "香り": {
+          "value": "あり",
+          "sources": ["公式演出一覧", "公式導入資料（なかま16・PDF）", "公式導入資料（2022年）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "泡": {
+          "value": "なし",
+          "sources": ["公式演出一覧"],
+          "checkedAt": "2026-12-25",
+          "method": "保存資料の照合"
+        },
+        "顔への噴射": {
+          "value": "共通",
+          "sources": ["4DX公式演出一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "座面": {
+          "value": "共通",
+          "sources": ["4DXの座席演出・系列案内（2018年）"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "振動": {
+          "value": "共通",
+          "sources": ["4DXの座席演出・系列案内（2018年）"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "耳・首元": {
+          "value": "共通",
+          "sources": ["4DX公式演出一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "足元": {
+          "value": "共通",
+          "sources": ["4DXの座席演出・系列案内（2018年）"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "背中": {
+          "value": "あり",
+          "sources": ["公式導入資料（なかま16・PDF）"],
+          "checkedAt": "2026-12-25",
+          "method": "公式導入資料（なかま16・PDF）"
+        }
+      },
+      "audio": {
+        "value": "5.1ch",
+        "sources": ["公式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "notes": {
+        "value": "前方送風。雪・泡は公式に非対応。煙・フラッシュは公式導入資料（2022年）に記載。",
+        "sources": ["公式・音響", "公式演出一覧", "公式導入資料（なかま16・PDF）", "公式導入資料（2022年）", "環境効果"],
+        "recordedAt": "2026-12-25",
+        "method": "掲載記録のみ"
+      }
+    }
+  ]
+}

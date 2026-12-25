@@ -1,0 +1,139 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "T・ジョイ エミテラス所沢",
+  "prefecture": "埼玉県",
+  "group": "T・ジョイ",
+  "url": "https://tjoy.jp/t-joy_emiterrace_tokorozawa/",
+  "eiga": "https://eiga.com/theater/11/110313/3327/",
+  "sources": {
+    "座席": "https://tjoy.jp/t-joy_emiterrace_tokorozawa/facilities",
+    "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
+    "関東比較": "https://x.com/spe_cpk/status/2120906237772730661",
+    "側面の形状・現地の記録": "https://www.snr.co.jp/archives/12067/",
+    "側面の角度・現地の記録": "https://www.snr.co.jp/archives/12067/",
+    "施設案内・座席数": "https://tjoy.jp/t-joy_emiterrace_tokorozawa/facilities",
+    "映像方式・音響": "https://tjoy.jp/imax/",
+    "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
+    "寸法の比較（概算）": "https://note.com/sakurakee/n/n846ee0d055fb"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "3",
+        "sources": ["座席"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "format": {
+        "value": "ScreenX",
+        "sources": ["座席"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "facility": "https://tjoy.jp/t-joy_emiterrace_tokorozawa/facilities",
+      "seatMap": "https://tjoy.jp/img/front/images/theater/200/map_03.png",
+      "cinefav": "https://cinefav.com/review/327/2080",
+      "references": ["座席", "全国比較", "関東比較"],
+      "seats": {
+        "value": 206,
+        "sources": ["座席"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "ratio": {
+        "value": "シネスコ",
+        "sources": ["全国比較"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "size": {
+        "value": "未確認",
+        "sources": [],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "sideType": {
+        "value": "未確認",
+        "sources": ["全国比較", "関東比較"],
+        "conflicting": true,
+        "researchedAt": "2026-12-25",
+        "method": "項目別の調査記録"
+      },
+      "sideShape": {
+        "value": "台形",
+        "sources": ["側面の形状・現地の記録"],
+        "description": "内覧会の写真で、客席の傾斜に沿って下辺が上がり、最後方にも白い面が残っています。",
+        "checkedAt": "2026-12-25",
+        "method": "場内写真・現地記録"
+      },
+      "sideAngle": {
+        "value": "未確認",
+        "sources": ["側面の角度・現地の記録"],
+        "description": "側面の輪郭は写真で確認できますが、上から見た左右の開き方は特定できません。",
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      },
+      "audio": {
+        "value": "未確認",
+        "sources": [],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "notes": {
+        "value": "側面は全国比較で新型、関東比較で旧型。車いすスペースは別に4台分。",
+        "sources": ["座席", "全国比較", "関東比較"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      }
+    },
+    {
+      "name": {
+        "value": "2",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "format": {
+        "value": "IMAX",
+        "sources": ["映像方式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "facility": "https://tjoy.jp/t-joy_emiterrace_tokorozawa/facilities",
+      "seatMap": "https://tjoy.jp/img/front/images/theater/200/map_02.png",
+      "schedule": "https://tjoy.jp/t-joy_emiterrace_tokorozawa/",
+      "cinefav": "https://cinefav.com/review/327/2079",
+      "references": ["施設案内・座席数", "映像方式・音響", "最大上映比率・方式の比較", "寸法の比較（概算）"],
+      "seats": {
+        "value": 232,
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "ratio": {
+        "value": "1.90:1",
+        "sources": ["最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "方式別の最大上映比率"
+      },
+      "size": {
+        "value": "約16〜18×8〜9",
+        "sources": ["寸法の比較（概算）"],
+        "researchedAt": "2026-12-25",
+        "method": "比較記事の概算"
+      },
+      "audio": {
+        "value": "IMAX 12ch",
+        "sources": ["映像方式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "設備・方式別資料"
+      },
+      "projection": {
+        "value": "IMAXレーザー",
+        "sources": ["映像方式・音響", "最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場・導入一覧"
+      }
+    }
+  ]
+}

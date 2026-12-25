@@ -1,0 +1,164 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "109シネマズ佐野",
+  "prefecture": "栃木県",
+  "group": "109シネマズ",
+  "url": "https://109cinemas.net/sano/",
+  "eiga": "https://eiga.com/theater/9/90401/3226/",
+  "sources": {
+    "公式": "https://109cinemas.net/sano/establishment.html",
+    "共通演出案内": "https://109cinemas.net/4dx/",
+    "公式導入資料": "https://prtimes.jp/main/html/rd/p/000000210.000001956.html",
+    "音響": "https://movie.jorudan.co.jp/theater/1001782/",
+    "座席": "https://funtadelei4dx.exblog.jp/30631956/",
+    "4DX導入発表・座席の機能": "https://prtimes.jp/main/html/rd/p/000000210.000001956.html",
+    "109シネマズの4DX共通演出案内": "https://109cinemas.net/4dx/"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "10",
+        "sources": ["公式"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "format": {
+        "value": "4DX",
+        "sources": ["公式"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "facility": "https://109cinemas.net/sano/establishment.html",
+      "seatMap": "https://109cinemas.net/sano/seat/theater-10.gif",
+      "references": ["公式", "共通演出案内", "公式導入資料", "音響", "座席"],
+      "seats": {
+        "value": 96,
+        "sources": ["公式"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "ratio": {
+        "value": "未確認",
+        "sources": [],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "size": {
+        "value": "未確認",
+        "sources": [],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "effects": {
+        "雨": {
+          "value": "あり",
+          "sources": ["公式導入資料"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "嵐": {
+          "value": "あり",
+          "sources": ["公式導入資料"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "風": {
+          "value": "あり",
+          "sources": ["公式導入資料"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "煙": {
+          "value": "あり",
+          "sources": ["公式導入資料"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "雪": {
+          "value": "あり",
+          "sources": ["公式導入資料"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "ミスト": {
+          "value": "あり",
+          "sources": ["公式導入資料"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "熱風": {
+          "value": "なし",
+          "sources": ["座席"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "フラッシュ": {
+          "value": "あり",
+          "sources": ["公式導入資料"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "香り": {
+          "value": "あり",
+          "sources": ["公式導入資料"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "泡": {
+          "value": "あり",
+          "sources": ["公式導入資料"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "顔への噴射": {
+          "value": "あり",
+          "sources": ["4DX導入発表・座席の機能"],
+          "checkedAt": "2026-12-25",
+          "method": "4DX導入発表・座席の機能"
+        },
+        "座面": {
+          "value": "共通",
+          "sources": ["109シネマズの4DX共通演出案内"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "振動": {
+          "value": "あり",
+          "sources": ["4DX導入発表・座席の機能"],
+          "checkedAt": "2026-12-25",
+          "method": "4DX導入発表・座席の機能"
+        },
+        "耳・首元": {
+          "value": "あり",
+          "sources": ["4DX導入発表・座席の機能"],
+          "checkedAt": "2026-12-25",
+          "method": "4DX導入発表・座席の機能"
+        },
+        "足元": {
+          "value": "あり",
+          "sources": ["4DX導入発表・座席の機能"],
+          "checkedAt": "2026-12-25",
+          "method": "4DX導入発表・座席の機能"
+        },
+        "背中": {
+          "value": "あり",
+          "sources": ["4DX導入発表・座席の機能"],
+          "checkedAt": "2026-12-25",
+          "method": "4DX導入発表・座席の機能"
+        }
+      },
+      "audio": {
+        "value": "5.1ch",
+        "sources": ["音響"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "notes": {
+        "value": "該当スクリーンの幅・高さや画型を特定できる資料なし。2015年の運営会社の導入発表に雪・泡・煙・香りの記載あり。現在の稼働状況は未確認。",
+        "sources": ["公式", "公式導入資料", "音響", "座席"],
+        "recordedAt": "2026-12-25",
+        "method": "掲載記録のみ"
+      }
+    }
+  ]
+}

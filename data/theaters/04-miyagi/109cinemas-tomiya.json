@@ -1,0 +1,247 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "109シネマズ富谷",
+  "prefecture": "宮城県",
+  "group": "109シネマズ",
+  "url": "https://109cinemas.net/tomiya/",
+  "eiga": "https://eiga.com/theater/4/40501/2030/",
+  "sources": {
+    "公式": "https://109cinemas.net/news/7732.html",
+    "座席": "https://109cinemas.net/tomiya/establishment.html",
+    "側面スクリーンの導入発表": "https://prtimes.jp/main/html/rd/p/000000515.000001956.html",
+    "音響": "https://movie.jorudan.co.jp/theater/1001684/",
+    "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
+    "側面の形状・現地の記録": "https://s-style.machico.mu/pickup/37834",
+    "側面の角度・現地の記録": "https://s-style.machico.mu/pickup/37834",
+    "公式 2": {
+      "label": "公式",
+      "url": "https://109cinemas.net/tomiya/establishment.html"
+    },
+    "共通演出案内": "https://109cinemas.net/4dx/",
+    "全国一覧": "https://cinema.ne.jp/article/detail/45576",
+    "対応館調査": "https://funtadelei4dx.exblog.jp/30077187/",
+    "富谷紹介": "https://localtomiya.com/109cinematomiya4dx/",
+    "名取と富谷": "https://www.zest-system.com/leader-blog/%E6%98%A0%E7%94%BB%E9%A4%A8%E8%AA%9E%E3%82%8A/",
+    "画型別寸法": "https://www.cinemadeamo.com/info_109.html",
+    "富谷の体験取材（泡・2015年）": "https://ameblo.jp/cinemadeamo/entry-12045510401.html",
+    "更新情報": "https://x.com/AIkFbsIkTOWYfN1/status/1953078969051561997",
+    "4DX導入発表・座席の機能": "https://prtimes.jp/main/html/rd/p/000000194.000001956.html",
+    "109シネマズの4DX共通演出案内": "https://109cinemas.net/4dx/"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "1",
+        "sources": ["座席"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "format": {
+        "value": "ScreenX",
+        "sources": ["座席"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "facility": "https://109cinemas.net/tomiya/establishment.html",
+      "seatMap": "https://109cinemas.net/tomiya/seat/theater-1.gif",
+      "references": ["公式", "座席", "側面スクリーンの導入発表", "音響", "全国比較"],
+      "seats": {
+        "value": 279,
+        "sources": ["座席"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "ratio": {
+        "value": "シネスコ",
+        "sources": ["全国比較"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "size": {
+        "value": "未確認",
+        "sources": [],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "sideType": {
+        "value": "新型",
+        "sources": ["側面スクリーンの導入発表"],
+        "checkedAt": "2026-12-25",
+        "method": "公式資料の照合"
+      },
+      "sideShape": {
+        "value": "台形",
+        "sources": ["側面の形状・現地の記録"],
+        "description": "内覧写真で後方に向かって側面の下辺が上がり、後端にも高さが残っています。",
+        "checkedAt": "2026-12-25",
+        "method": "場内写真・現地記録"
+      },
+      "sideAngle": {
+        "value": "未確認",
+        "sources": ["側面の角度・現地の記録"],
+        "description": "側面の輪郭は写真で確認できますが、上から見た左右の開き方は特定できません。",
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      },
+      "audio": {
+        "value": "5.1ch",
+        "sources": ["音響"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "notes": {
+        "value": "新型の国内2館目。車いすスペースは別に4台分。",
+        "sources": ["座席", "側面スクリーンの導入発表", "音響"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      }
+    },
+    {
+      "name": {
+        "value": "3",
+        "sources": ["公式 2"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "format": {
+        "value": "4DX",
+        "sources": ["公式 2"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "facility": "https://109cinemas.net/tomiya/establishment.html",
+      "seatMap": "https://109cinemas.net/tomiya/seat/theater-3.gif",
+      "references": ["公式 2", "共通演出案内", "音響", "全国一覧", "対応館調査", "富谷紹介", "名取と富谷", "画型別寸法", "富谷の体験取材（泡・2015年）", "更新情報"],
+      "seats": {
+        "value": 112,
+        "sources": ["公式 2"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "ratio": {
+        "value": "シネスコ",
+        "sources": ["画型別寸法"],
+        "researchedAt": "2026-12-25",
+        "method": "項目別の調査記録"
+      },
+      "size": {
+        "value": "13.45×5.6",
+        "sources": ["画型別寸法"],
+        "researchedAt": "2026-12-25",
+        "method": "項目別の調査記録"
+      },
+      "effects": {
+        "雨": {
+          "value": "あり",
+          "sources": ["対応館調査", "富谷紹介", "名取と富谷", "富谷の体験取材（泡・2015年）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "嵐": {
+          "value": "あり",
+          "sources": ["対応館調査", "富谷紹介", "名取と富谷", "富谷の体験取材（泡・2015年）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "風": {
+          "value": "あり",
+          "sources": ["対応館調査", "富谷紹介", "名取と富谷", "富谷の体験取材（泡・2015年）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "煙": {
+          "value": "あり",
+          "sources": ["対応館調査", "富谷紹介", "名取と富谷", "富谷の体験取材（泡・2015年）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "雪": {
+          "value": "未確認",
+          "sources": ["富谷紹介", "名取と富谷"],
+          "conflicting": true,
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "ミスト": {
+          "value": "あり",
+          "sources": ["対応館調査", "富谷紹介", "名取と富谷", "富谷の体験取材（泡・2015年）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "熱風": {
+          "value": "なし",
+          "sources": ["全国一覧", "更新情報"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "フラッシュ": {
+          "value": "あり",
+          "sources": ["対応館調査", "富谷紹介", "名取と富谷", "富谷の体験取材（泡・2015年）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "香り": {
+          "value": "あり",
+          "sources": ["対応館調査", "富谷紹介", "名取と富谷", "富谷の体験取材（泡・2015年）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "泡": {
+          "value": "未確認",
+          "sources": ["富谷紹介", "名取と富谷", "富谷の体験取材（泡・2015年）"],
+          "conflicting": true,
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "顔への噴射": {
+          "value": "あり",
+          "sources": ["4DX導入発表・座席の機能"],
+          "checkedAt": "2026-12-25",
+          "method": "4DX導入発表・座席の機能"
+        },
+        "座面": {
+          "value": "共通",
+          "sources": ["109シネマズの4DX共通演出案内"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "振動": {
+          "value": "あり",
+          "sources": ["4DX導入発表・座席の機能"],
+          "checkedAt": "2026-12-25",
+          "method": "4DX導入発表・座席の機能"
+        },
+        "耳・首元": {
+          "value": "あり",
+          "sources": ["4DX導入発表・座席の機能"],
+          "checkedAt": "2026-12-25",
+          "method": "4DX導入発表・座席の機能"
+        },
+        "足元": {
+          "value": "あり",
+          "sources": ["4DX導入発表・座席の機能"],
+          "checkedAt": "2026-12-25",
+          "method": "4DX導入発表・座席の機能"
+        },
+        "背中": {
+          "value": "あり",
+          "sources": ["4DX導入発表・座席の機能"],
+          "checkedAt": "2026-12-25",
+          "method": "4DX導入発表・座席の機能"
+        }
+      },
+      "audio": {
+        "value": "5.1ch",
+        "sources": ["音響"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "notes": {
+        "value": "全国一覧で熱風の印がなく、更新版の対応館にも掲載なし。雪・泡はトミコスで対応、ゼストシステムの鑑賞記で非対応と記載。シネマ・デ・アモのシアター3（4DX・112席）の記録。シネスコ時は13.45×5.6m、ビスタ時は10.4×5.6m。2015年のデモ上映で泡の作動記録あり。2025年の非対応報告と時期が異なるため、現在の対応状況は未確認。",
+        "sources": ["公式 2", "音響", "全国一覧", "対応館調査", "富谷紹介", "名取と富谷", "画型別寸法", "富谷の体験取材（泡・2015年）", "更新情報"],
+        "recordedAt": "2026-12-25",
+        "method": "掲載記録のみ"
+      }
+    }
+  ]
+}

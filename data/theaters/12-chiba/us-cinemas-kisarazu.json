@@ -1,0 +1,163 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "USシネマ木更津",
+  "prefecture": "千葉県",
+  "group": "USシネマ",
+  "url": "https://uscinemas.jp/category/kisarazu/",
+  "eiga": "https://eiga.com/theater/12/120108/3260/",
+  "sources": {
+    "館別案内": "https://uscinemas.jp/theater-guide/",
+    "公式効果表": "https://uscinemas.jp/4dx%e4%bd%9c%e5%93%81%e3%80%80%e6%b0%b4%e3%81%ae%e5%8a%b9%e6%9e%9c%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6/",
+    "全国一覧": "https://cinema.ne.jp/article/detail/45576",
+    "更新情報": "https://x.com/AIkFbsIkTOWYfN1/status/1953078969051561997",
+    "4DXの機能一覧": "https://www.cj4dplex.com/4dx"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "4DX",
+        "sources": ["館別案内"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "format": {
+        "value": "4DX",
+        "sources": ["館別案内"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "facility": "https://uscinemas.jp/theater-guide-kisarazu/",
+      "seatMap": "https://uscinemas.jp/wp-content/uploads/2024/07/4DX.png",
+      "cinefav": "https://cinefav.com/review/361/2523",
+      "references": ["館別案内", "公式効果表", "全国一覧", "更新情報"],
+      "seats": {
+        "value": 100,
+        "sources": ["館別案内"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "ratio": {
+        "value": "ビスタ（FLAT）",
+        "sources": ["館別案内"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "size": {
+        "value": "10.25×5.55",
+        "sources": ["館別案内"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "effects": {
+        "雨": {
+          "value": "なし",
+          "sources": ["公式効果表"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "嵐": {
+          "value": "なし",
+          "sources": ["公式効果表"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "風": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "煙": {
+          "value": "なし",
+          "sources": ["公式効果表"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "雪": {
+          "value": "なし",
+          "sources": ["公式効果表"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "ミスト": {
+          "value": "なし",
+          "sources": ["公式効果表"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "熱風": {
+          "value": "なし",
+          "sources": ["全国一覧", "更新情報"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "フラッシュ": {
+          "value": "なし",
+          "sources": ["公式効果表"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "香り": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "泡": {
+          "value": "なし",
+          "sources": ["公式効果表"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "顔への噴射": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "checkedAt": "2026-12-25",
+          "method": "公式効果表"
+        },
+        "座面": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "checkedAt": "2026-12-25",
+          "method": "公式効果表"
+        },
+        "振動": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "checkedAt": "2026-12-25",
+          "method": "公式効果表"
+        },
+        "耳・首元": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "checkedAt": "2026-12-25",
+          "method": "公式効果表"
+        },
+        "足元": {
+          "value": "未確認",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "背中": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "checkedAt": "2026-12-25",
+          "method": "公式効果表"
+        }
+      },
+      "audio": {
+        "value": "未確認",
+        "sources": [],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "notes": {
+        "value": "公式のスクリーン名は4DX。公式の効果表では水・雨・雪・雷・嵐・煙・泡が対象外。全国一覧で熱風の印がなく、更新版の対応館にも掲載なし。",
+        "sources": ["館別案内", "公式効果表", "全国一覧", "更新情報"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      }
+    }
+  ]
+}

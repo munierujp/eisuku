@@ -1,0 +1,252 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "グランドシネマサンシャイン池袋",
+  "prefecture": "東京都",
+  "group": "シネマサンシャイン",
+  "url": "https://www.cinemasunshine.co.jp/theater/gdcs/",
+  "eiga": "https://eiga.com/theater/13/130501/3291/",
+  "sources": {
+    "館別設備・音響・公式寸法": "https://www.cinemasunshine.co.jp/theater/gdcs/floor-guide/",
+    "共通演出案内": "https://www.cinemasunshine.co.jp/pages/4dx-about/",
+    "Martの体験記事": "https://mart-magazine.com/spot/travel-leisure/316791/",
+    "鑑賞記": "https://note.com/leach_mrs/n/ndfcd8bf03788",
+    "演出": "https://funtadelei4dx.exblog.jp/30077187/",
+    "鑑賞記 2": {
+      "label": "鑑賞記",
+      "url": "https://note.com/kaito_tabirou/n/n67b9a82ff0fc"
+    },
+    "熱風比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
+    "池袋と豊洲": "https://note.com/royal_hyssop2951/n/n733d7e66e783",
+    "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
+    "側面の形状・現地の記録": "https://ride-on-movie.com/2019/08/18/theater13/",
+    "側面の角度・現地の記録": "https://note.com/kachi2_namako/n/n4ee5d6bc40db",
+    "4DX共通演出案内": "https://www.cinemasunshine.co.jp/pages/4dx-about/",
+    "4DXの機能一覧": "https://www.cj4dplex.com/4dx",
+    "施設案内・座席数・音響・寸法": "https://www.cinemasunshine.co.jp/theater/gdcs/floor-guide/",
+    "映像方式・最大上映比率": "https://www.cinemasunshine.co.jp/pages/imax-about/",
+    "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "4",
+        "sources": ["館別設備・音響・公式寸法"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "format": {
+        "value": "ULTRA 4DX",
+        "sources": ["館別設備・音響・公式寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "公式資料の照合"
+      },
+      "facility": "https://www.cinemasunshine.co.jp/theater/gdcs/floor-guide/",
+      "schedule": "https://www.cinemasunshine.co.jp/theater/gdcs/#schedule",
+      "cinefav": "https://cinefav.com/review/267/1813",
+      "references": ["館別設備・音響・公式寸法", "共通演出案内", "Martの体験記事", "鑑賞記", "演出", "鑑賞記 2", "熱風比較", "池袋と豊洲", "全国比較"],
+      "seats": {
+        "value": 160,
+        "sources": ["館別設備・音響・公式寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "公式資料の照合"
+      },
+      "ratio": {
+        "value": "シネスコ",
+        "sources": ["館別設備・音響・公式寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "size": {
+        "value": "13.6×5.8",
+        "sources": ["館別設備・音響・公式寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "公式資料の照合"
+      },
+      "sideType": {
+        "value": "旧型",
+        "sources": ["全国比較"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "sideShape": {
+        "value": "未確認",
+        "sources": ["側面の形状・現地の記録"],
+        "description": "前方の写真では、後方の輪郭まで確認できません。",
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      },
+      "sideAngle": {
+        "value": "平行",
+        "sources": ["側面の角度・現地の記録"],
+        "description": "ULTRA 4DXの鑑賞記に、左右の面が正面に対して直角との記述があります。",
+        "checkedAt": "2026-12-25",
+        "method": "場内写真・現地記録"
+      },
+      "effects": {
+        "雨": {
+          "value": "あり",
+          "sources": ["Martの体験記事"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "嵐": {
+          "value": "あり",
+          "sources": ["Martの体験記事"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "風": {
+          "value": "あり",
+          "sources": ["鑑賞記", "演出", "鑑賞記 2", "池袋と豊洲"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "煙": {
+          "value": "あり",
+          "sources": ["館別設備・音響・公式寸法"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "雪": {
+          "value": "なし",
+          "sources": ["鑑賞記", "演出", "鑑賞記 2", "池袋と豊洲"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "ミスト": {
+          "value": "あり",
+          "sources": ["館別設備・音響・公式寸法"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "熱風": {
+          "value": "あり",
+          "sources": ["鑑賞記", "演出", "鑑賞記 2", "熱風比較"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "フラッシュ": {
+          "value": "あり",
+          "sources": ["館別設備・音響・公式寸法"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "香り": {
+          "value": "あり",
+          "sources": ["館別設備・音響・公式寸法"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "泡": {
+          "value": "未確認",
+          "sources": ["館別設備・音響・公式寸法", "共通演出案内", "鑑賞記", "演出", "鑑賞記 2", "池袋と豊洲"],
+          "conflicting": true,
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "顔への噴射": {
+          "value": "共通",
+          "sources": ["4DX共通演出案内"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "座面": {
+          "value": "共通",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "振動": {
+          "value": "共通",
+          "sources": ["4DX共通演出案内"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "耳・首元": {
+          "value": "共通",
+          "sources": ["4DX共通演出案内"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "足元": {
+          "value": "未確認",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "背中": {
+          "value": "共通",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        }
+      },
+      "audio": {
+        "value": "7.1ch",
+        "sources": ["館別設備・音響・公式寸法"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "notes": {
+        "value": "天井から送風。泡は公式の4DX紹介に記載がある一方、池袋のULTRA 4DXを扱う鑑賞記2件では非対応。雪も非対応との報告。雨・嵐はMartの体験記事に記載。",
+        "sources": ["館別設備・音響・公式寸法", "共通演出案内", "Martの体験記事", "鑑賞記", "演出", "鑑賞記 2", "熱風比較", "池袋と豊洲"],
+        "recordedAt": "2026-12-25",
+        "method": "掲載記録のみ"
+      }
+    },
+    {
+      "name": {
+        "value": "IMAX",
+        "sources": ["施設案内・座席数・音響・寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "format": {
+        "value": "IMAX",
+        "sources": ["映像方式・最大上映比率"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "facility": "https://www.cinemasunshine.co.jp/theater/gdcs/floor-guide/",
+      "schedule": "https://www.cinemasunshine.co.jp/theater/gdcs/#schedule",
+      "cinefav": "https://cinefav.com/review/267/1810",
+      "references": ["施設案内・座席数・音響・寸法", "映像方式・最大上映比率", "最大上映比率・方式の比較"],
+      "seats": {
+        "value": 532,
+        "sources": ["施設案内・座席数・音響・寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "ratio": {
+        "value": "1.43:1",
+        "sources": ["映像方式・最大上映比率", "最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "方式別の最大上映比率"
+      },
+      "size": {
+        "value": "25.8×18.9",
+        "sources": ["施設案内・座席数・音響・寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "audio": {
+        "value": "IMAX 12ch",
+        "sources": ["施設案内・座席数・音響・寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "設備・方式別資料"
+      },
+      "projection": {
+        "value": "IMAXレーザー／GTテクノロジー",
+        "sources": ["映像方式・最大上映比率", "最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場・導入一覧"
+      },
+      "notes": {
+        "value": "12階。",
+        "sources": ["施設案内・座席数・音響・寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      }
+    }
+  ]
+}

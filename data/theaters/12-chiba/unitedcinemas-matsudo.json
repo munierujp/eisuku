@@ -1,0 +1,294 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "ユナイテッド・シネマ テラスモール松戸",
+  "prefecture": "千葉県",
+  "group": "ユナイテッド・シネマ",
+  "url": "https://www.unitedcinemas.jp/matsudo/",
+  "eiga": "https://eiga.com/theater/12/120201/3293/",
+  "sources": {
+    "公式": "https://www.unitedcinemas.jp/matsudo/about_facilities.html",
+    "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
+    "側面の形状・参考の座席図": "https://www.unitedcinemas.jp/matsudo/seat/05.html",
+    "側面の角度・参考の座席図": "https://www.unitedcinemas.jp/matsudo/seat/05.html",
+    "公式演出一覧": "https://www.unitedcinemas.jp/4dx/index.html",
+    "公式導入資料": "https://www.unitedcinemas.jp/img/release/2019/20190826129.pdf",
+    "松戸の鑑賞記（2026年11月）": "https://note.com/brooksilk/n/ne5d5b232242f",
+    "4DX公式演出一覧": "https://www.unitedcinemas.jp/4dx/",
+    "4DXの座席演出・系列案内（2018年）": "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2",
+    "施設案内・座席数": "https://www.unitedcinemas.jp/matsudo/about_facilities.html",
+    "映像方式": "https://www.unitedcinemas.jp/imax/",
+    "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
+    "音響・映像方式": "https://www.unitedcinemas.jp/imax/imax_laser.html"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "5",
+        "sources": ["公式"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "format": {
+        "value": "ScreenX",
+        "sources": ["公式"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "facility": "https://www.unitedcinemas.jp/matsudo/about_facilities.html",
+      "seatMap": "https://www.unitedcinemas.jp/matsudo/seat/05.html",
+      "cinefav": "https://cinefav.com/review/365/2563",
+      "references": ["公式", "全国比較"],
+      "seats": {
+        "value": 198,
+        "sources": ["公式"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "ratio": {
+        "value": "シネスコ",
+        "sources": ["全国比較"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "size": {
+        "value": "未確認",
+        "sources": [],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "sideType": {
+        "value": "旧型",
+        "sources": ["全国比較"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "sideShape": {
+        "value": "未確認",
+        "sources": ["側面の形状・参考の座席図"],
+        "description": "側面を横から見たときの下辺や後端の形が分かる資料を確認できませんでした。",
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      },
+      "sideAngle": {
+        "value": "未確認",
+        "sources": ["側面の角度・参考の座席図"],
+        "description": "左右の投影面の向きを確認できませんでした。座席の並びや部屋の外枠だけでは判定していません。",
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      },
+      "audio": {
+        "value": "未確認",
+        "sources": [],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "notes": {
+        "value": "公式寸法欄はScreenX表記。",
+        "sources": ["公式"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      }
+    },
+    {
+      "name": {
+        "value": "11",
+        "sources": ["公式"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "format": {
+        "value": "4DX",
+        "sources": ["公式"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "facility": "https://www.unitedcinemas.jp/matsudo/about_facilities.html",
+      "seatMap": "https://www.unitedcinemas.jp/matsudo/seat/11.html",
+      "cinefav": "https://cinefav.com/review/365/2559",
+      "references": ["公式", "公式演出一覧", "公式導入資料", "松戸の鑑賞記（2026年11月）"],
+      "seats": {
+        "value": 96,
+        "sources": ["公式"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "ratio": {
+        "value": "シネスコ",
+        "sources": ["公式"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "size": {
+        "value": "10.6×4.4",
+        "sources": ["公式"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "effects": {
+        "雨": {
+          "value": "あり",
+          "sources": ["公式演出一覧"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "嵐": {
+          "value": "共通",
+          "sources": ["公式演出一覧"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "風": {
+          "value": "あり",
+          "sources": ["公式演出一覧"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "煙": {
+          "value": "あり",
+          "sources": ["松戸の鑑賞記（2026年11月）"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "雪": {
+          "value": "あり",
+          "sources": ["公式演出一覧"],
+          "checkedAt": "2026-12-25",
+          "method": "保存資料の照合"
+        },
+        "ミスト": {
+          "value": "あり",
+          "sources": ["松戸の鑑賞記（2026年11月）"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "熱風": {
+          "value": "あり",
+          "sources": ["公式演出一覧"],
+          "checkedAt": "2026-12-25",
+          "method": "公式資料の照合"
+        },
+        "フラッシュ": {
+          "value": "あり",
+          "sources": ["公式演出一覧", "公式導入資料"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "香り": {
+          "value": "共通",
+          "sources": ["公式演出一覧"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "泡": {
+          "value": "あり",
+          "sources": ["公式演出一覧"],
+          "checkedAt": "2026-12-25",
+          "method": "保存資料の照合"
+        },
+        "顔への噴射": {
+          "value": "共通",
+          "sources": ["4DX公式演出一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "座面": {
+          "value": "共通",
+          "sources": ["4DXの座席演出・系列案内（2018年）"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "振動": {
+          "value": "共通",
+          "sources": ["4DXの座席演出・系列案内（2018年）"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "耳・首元": {
+          "value": "共通",
+          "sources": ["4DX公式演出一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "足元": {
+          "value": "共通",
+          "sources": ["4DXの座席演出・系列案内（2018年）"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "背中": {
+          "value": "共通",
+          "sources": ["4DXの座席演出・系列案内（2018年）"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        }
+      },
+      "audio": {
+        "value": "未確認",
+        "sources": [],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "notes": {
+        "value": "フラッシュは公式導入資料に記載。2026年11月の鑑賞記でスモークと水しぶきの作動を報告。水しぶきはミストに分類。",
+        "sources": ["公式", "公式演出一覧", "公式導入資料", "松戸の鑑賞記（2026年11月）"],
+        "recordedAt": "2026-12-25",
+        "method": "掲載記録のみ"
+      }
+    },
+    {
+      "name": {
+        "value": "9",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "format": {
+        "value": "IMAX",
+        "sources": ["映像方式", "音響・映像方式"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "facility": "https://www.unitedcinemas.jp/matsudo/about_facilities.html",
+      "seatMap": "https://www.unitedcinemas.jp/matsudo/seat/09.html",
+      "schedule": "https://www.unitedcinemas.jp/matsudo/",
+      "cinefav": "https://cinefav.com/review/365/2567",
+      "references": ["施設案内・座席数", "映像方式", "最大上映比率・方式の比較", "音響・映像方式"],
+      "seats": {
+        "value": 347,
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "ratio": {
+        "value": "1.90:1",
+        "sources": ["最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "方式別の最大上映比率"
+      },
+      "size": {
+        "value": "未確認",
+        "sources": ["施設案内・座席数"],
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      },
+      "audio": {
+        "value": "IMAX 12ch",
+        "sources": ["音響・映像方式"],
+        "checkedAt": "2026-12-25",
+        "method": "設備・方式別資料"
+      },
+      "projection": {
+        "value": "IMAXレーザー",
+        "sources": ["映像方式", "最大上映比率・方式の比較", "音響・映像方式"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場・導入一覧"
+      },
+      "notes": {
+        "value": "3D上映時は303席。",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      }
+    }
+  ]
+}

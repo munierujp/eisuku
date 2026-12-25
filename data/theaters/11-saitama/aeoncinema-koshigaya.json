@@ -1,0 +1,219 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "イオンシネマ 越谷レイクタウン",
+  "prefecture": "埼玉県",
+  "group": "イオンシネマ",
+  "url": "https://www.aeoncinema.com/koshigaya/",
+  "eiga": "https://eiga.com/theater/11/110303/3196/",
+  "sources": {
+    "公式4DX機能　イオンシネマ 越谷レイクタウン「4DX」": "https://www.aeoncinema.com/koshigaya/facility/4dx/",
+    "座席　イオンシネマ 越谷レイクタウン「施設案内」": "https://www.aeoncinema.com/koshigaya/facility/",
+    "共通演出案内　イオンシネマ「4DX」": "https://www.aeoncinema.com/facility/4dx/",
+    "公式導入資料　イオンエンターテイメント「4DX」導入発表（2016年2月19日）": "https://www.aeonentertainment.jp/assets/pdf/news/16/02/0219.pdf",
+    "音響": "https://movie.jorudan.co.jp/theater/1001899/",
+    "全国一覧": "https://cinema.ne.jp/article/detail/45576",
+    "更新情報": "https://x.com/AIkFbsIkTOWYfN1/status/1953078969051561997",
+    "4DXの機能一覧": "https://www.cj4dplex.com/4dx",
+    "施設案内・座席数": "https://www.aeoncinema.com/koshigaya/facility/",
+    "映像方式・音響": "https://www.aeoncinema.com/facility/imax/",
+    "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
+    "寸法の比較（概算）": "https://note.com/sakurakee/n/nc5415f53efed"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "1",
+        "sources": ["座席　イオンシネマ 越谷レイクタウン「施設案内」"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "format": {
+        "value": "4DX",
+        "sources": ["公式4DX機能　イオンシネマ 越谷レイクタウン「4DX」"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "facility": "https://www.aeoncinema.com/koshigaya/facility/",
+      "seatMap": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1508/01.gif",
+      "cinefav": "https://cinefav.com/review/181/1422",
+      "references": ["公式4DX機能　イオンシネマ 越谷レイクタウン「4DX」", "座席　イオンシネマ 越谷レイクタウン「施設案内」", "共通演出案内　イオンシネマ「4DX」", "公式導入資料　イオンエンターテイメント「4DX」導入発表（2016年2月19日）", "音響", "全国一覧", "更新情報"],
+      "seats": {
+        "value": 84,
+        "sources": ["座席　イオンシネマ 越谷レイクタウン「施設案内」"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "ratio": {
+        "value": "未確認",
+        "sources": [],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "size": {
+        "value": "未確認",
+        "sources": [],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "effects": {
+        "雨": {
+          "value": "あり",
+          "sources": ["公式4DX機能　イオンシネマ 越谷レイクタウン「4DX」", "公式導入資料　イオンエンターテイメント「4DX」導入発表（2016年2月19日）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "嵐": {
+          "value": "あり",
+          "sources": ["公式4DX機能　イオンシネマ 越谷レイクタウン「4DX」", "公式導入資料　イオンエンターテイメント「4DX」導入発表（2016年2月19日）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "風": {
+          "value": "あり",
+          "sources": ["公式4DX機能　イオンシネマ 越谷レイクタウン「4DX」", "公式導入資料　イオンエンターテイメント「4DX」導入発表（2016年2月19日）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "煙": {
+          "value": "あり",
+          "sources": ["公式4DX機能　イオンシネマ 越谷レイクタウン「4DX」", "公式導入資料　イオンエンターテイメント「4DX」導入発表（2016年2月19日）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "雪": {
+          "value": "あり",
+          "sources": ["公式4DX機能　イオンシネマ 越谷レイクタウン「4DX」", "公式導入資料　イオンエンターテイメント「4DX」導入発表（2016年2月19日）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "ミスト": {
+          "value": "あり",
+          "sources": ["公式4DX機能　イオンシネマ 越谷レイクタウン「4DX」", "公式導入資料　イオンエンターテイメント「4DX」導入発表（2016年2月19日）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "熱風": {
+          "value": "なし",
+          "sources": ["全国一覧", "更新情報"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "フラッシュ": {
+          "value": "あり",
+          "sources": ["公式4DX機能　イオンシネマ 越谷レイクタウン「4DX」", "公式導入資料　イオンエンターテイメント「4DX」導入発表（2016年2月19日）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "香り": {
+          "value": "あり",
+          "sources": ["公式4DX機能　イオンシネマ 越谷レイクタウン「4DX」", "公式導入資料　イオンエンターテイメント「4DX」導入発表（2016年2月19日）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "泡": {
+          "value": "あり",
+          "sources": ["公式4DX機能　イオンシネマ 越谷レイクタウン「4DX」", "公式導入資料　イオンエンターテイメント「4DX」導入発表（2016年2月19日）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "顔への噴射": {
+          "value": "あり",
+          "sources": ["公式4DX機能　イオンシネマ 越谷レイクタウン「4DX」"],
+          "checkedAt": "2026-12-25",
+          "method": "公式4DX機能　イオンシネマ 越谷レイクタウン「4DX」"
+        },
+        "座面": {
+          "value": "共通",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "振動": {
+          "value": "あり",
+          "sources": ["公式導入資料　イオンエンターテイメント「4DX」導入発表（2016年2月19日）"],
+          "checkedAt": "2026-12-25",
+          "method": "公式導入資料　イオンエンターテイメント「4DX」導入発表（2016年2月19日）"
+        },
+        "耳・首元": {
+          "value": "共通",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "足元": {
+          "value": "未確認",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "背中": {
+          "value": "共通",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        }
+      },
+      "audio": {
+        "value": "5.1ch",
+        "sources": ["音響"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "notes": {
+        "value": "全国一覧で熱風の印がなく、更新版の対応館にも掲載なし。該当スクリーンの幅・高さや画型を特定できる資料なし。",
+        "sources": ["公式4DX機能　イオンシネマ 越谷レイクタウン「4DX」", "座席　イオンシネマ 越谷レイクタウン「施設案内」", "公式導入資料　イオンエンターテイメント「4DX」導入発表（2016年2月19日）", "音響", "全国一覧", "更新情報"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      }
+    },
+    {
+      "name": {
+        "value": "IMAX",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "format": {
+        "value": "IMAX",
+        "sources": ["映像方式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "facility": "https://www.aeoncinema.com/koshigaya/facility/",
+      "seatMap": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1508/02.gif",
+      "schedule": "https://www.aeoncinema.com/koshigaya/",
+      "cinefav": "https://cinefav.com/review/181/2856",
+      "references": ["施設案内・座席数", "映像方式・音響", "最大上映比率・方式の比較", "寸法の比較（概算）"],
+      "seats": {
+        "value": 382,
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "ratio": {
+        "value": "1.90:1",
+        "sources": ["最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "方式別の最大上映比率"
+      },
+      "size": {
+        "value": "約19〜20×10〜10.5",
+        "sources": ["寸法の比較（概算）"],
+        "researchedAt": "2026-12-25",
+        "method": "比較記事の概算"
+      },
+      "audio": {
+        "value": "IMAX 12ch",
+        "sources": ["映像方式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "設備・方式別資料"
+      },
+      "projection": {
+        "value": "IMAXレーザー",
+        "sources": ["映像方式・音響", "最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場・導入一覧"
+      }
+    }
+  ]
+}

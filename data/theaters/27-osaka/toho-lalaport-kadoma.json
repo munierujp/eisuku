@@ -1,0 +1,69 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "TOHOシネマズららぽーと門真",
+  "prefecture": "大阪府",
+  "group": "TOHOシネマズ",
+  "url": "https://www.tohotheater.jp/theater/088/institution.html",
+  "eiga": "https://eiga.com/theater/27/271701/5081/",
+  "sources": {
+    "施設案内・座席数": "https://www.tohotheater.jp/theater/088/institution.html",
+    "正面スクリーン比率の比較": "https://idomizu.dev/dolby-cinema-imax-laser-gt/",
+    "映像・音響の技術解説": "https://www.dolby.com/ja/experience/cinema/"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "6",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "format": {
+        "value": "Dolby Cinema",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "facility": "https://www.tohotheater.jp/theater/088/institution.html",
+      "schedule": "https://hlo.tohotheater.jp/net/schedule/088/TNPI2000J01.do#theater-schedule",
+      "cinefav": "https://cinefav.com/review/52/98",
+      "references": ["施設案内・座席数", "正面スクリーン比率の比較", "映像・音響の技術解説"],
+      "seats": {
+        "value": 232,
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "ratio": {
+        "value": "未確認",
+        "sources": ["施設案内・座席数", "正面スクリーン比率の比較"],
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      },
+      "size": {
+        "value": "未確認",
+        "sources": ["施設案内・座席数", "正面スクリーン比率の比較"],
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      },
+      "audio": {
+        "value": "Dolby Atmos",
+        "sources": ["映像・音響の技術解説"],
+        "checkedAt": "2026-12-25",
+        "method": "Dolby公式"
+      },
+      "projection": {
+        "value": "Dolby Vision",
+        "sources": ["映像・音響の技術解説"],
+        "checkedAt": "2026-12-25",
+        "method": "Dolby公式"
+      },
+      "notes": {
+        "value": "比較記事ではビスタとシネスコの中間とされています。正確な比率は未確認です。",
+        "sources": ["正面スクリーン比率の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "比較記事"
+      }
+    }
+  ]
+}

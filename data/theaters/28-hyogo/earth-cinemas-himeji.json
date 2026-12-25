@@ -1,0 +1,247 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "アースシネマズ姫路",
+  "prefecture": "兵庫県",
+  "group": "アースシネマズ",
+  "url": "https://earthcinemas.co.jp/",
+  "eiga": "https://eiga.com/theater/28/280401/5122/",
+  "sources": {
+    "公式・音響": "https://earthcinemas.co.jp/theaters/",
+    "公式4DX機能": "https://earthcinemas.co.jp/4dx/",
+    "公式機能図": "https://earthcinemas.co.jp/wp-content/themes/rumble_tcd058/img/4dx/4dx2.png",
+    "鑑賞記": "https://trga.psumega.net/archives/2749",
+    "演出": "https://funtadelei4dx.exblog.jp/30077187/",
+    "スクリーン番号": "https://www.asd-ykmr.online/2173-2/",
+    "熱風比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
+    "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
+    "側面の形状・現地の記録": "https://trga.psumega.net/archives/2749",
+    "側面の角度・現地の記録": "https://trga.psumega.net/archives/2749",
+    "4DXの機能一覧": "https://www.cj4dplex.com/4dx",
+    "施設案内・座席数・音響": "https://earthcinemas.co.jp/theaters/",
+    "映像方式": "https://earthcinemas.co.jp/imax/",
+    "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
+    "旧番号": "https://ja.wikipedia.org/wiki/IMAX"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "4",
+        "sources": ["スクリーン番号"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "format": {
+        "value": "ULTRA 4DX",
+        "sources": ["公式・音響", "公式4DX機能"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "facility": "https://earthcinemas.co.jp/theaters/",
+      "schedule": "https://reserve.smart-theater.com/projects/earthcinemas-production",
+      "cinefav": "https://cinefav.com/review/201/1601",
+      "references": ["公式・音響", "公式4DX機能", "公式機能図", "鑑賞記", "演出", "スクリーン番号", "熱風比較", "全国比較"],
+      "seats": {
+        "value": 96,
+        "sources": ["公式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "ratio": {
+        "value": "シネスコ",
+        "sources": ["鑑賞記"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "size": {
+        "value": "未確認",
+        "sources": [],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "sideType": {
+        "value": "旧型",
+        "sources": ["全国比較"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "sideShape": {
+        "value": "台形",
+        "sources": ["側面の形状・現地の記録"],
+        "description": "客席後方を向いた写真で下辺が客席に沿って上がり、後端に高さが残ると読み取りました。前方の扉周りは除きます。",
+        "checkedAt": "2026-12-25",
+        "method": "場内写真・現地記録"
+      },
+      "sideAngle": {
+        "value": "未確認",
+        "sources": ["側面の角度・現地の記録"],
+        "description": "側面の輪郭は写真で確認できますが、上から見た左右の開き方は特定できません。",
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      },
+      "effects": {
+        "雨": {
+          "value": "あり",
+          "sources": ["公式4DX機能", "公式機能図"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "嵐": {
+          "value": "未確認",
+          "sources": [],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "風": {
+          "value": "あり",
+          "sources": ["公式4DX機能", "公式機能図"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "煙": {
+          "value": "あり",
+          "sources": ["公式4DX機能", "公式機能図"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "雪": {
+          "value": "未確認",
+          "sources": [],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "ミスト": {
+          "value": "あり",
+          "sources": ["公式4DX機能", "公式機能図"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "熱風": {
+          "value": "なし",
+          "sources": ["鑑賞記", "演出", "熱風比較"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "フラッシュ": {
+          "value": "あり",
+          "sources": ["公式4DX機能", "公式機能図"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "香り": {
+          "value": "あり",
+          "sources": ["公式4DX機能", "公式機能図"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "泡": {
+          "value": "あり",
+          "sources": ["公式4DX機能", "公式機能図"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "顔への噴射": {
+          "value": "あり",
+          "sources": ["公式機能図"],
+          "checkedAt": "2026-12-25",
+          "method": "公式機能図"
+        },
+        "座面": {
+          "value": "あり",
+          "sources": ["公式機能図"],
+          "checkedAt": "2026-12-25",
+          "method": "公式機能図"
+        },
+        "振動": {
+          "value": "あり",
+          "sources": ["公式機能図"],
+          "checkedAt": "2026-12-25",
+          "method": "公式機能図"
+        },
+        "耳・首元": {
+          "value": "あり",
+          "sources": ["公式機能図"],
+          "checkedAt": "2026-12-25",
+          "method": "公式機能図"
+        },
+        "足元": {
+          "value": "未確認",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "背中": {
+          "value": "あり",
+          "sources": ["公式機能図"],
+          "checkedAt": "2026-12-25",
+          "method": "公式機能図"
+        }
+      },
+      "audio": {
+        "value": "7.1ch",
+        "sources": ["公式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "notes": {
+        "value": "熱風なし。背中への打撃・耳元の噴気あり。左右の投影面上部に効果装置。公式は光・風・水・香り・煙・雨を案内。劇場公式の機能図には雨と泡があり、嵐と雪の記載なし。全機能を列挙した図か不明のため非対応とは判定せず。鑑賞記はSCOPEと明記。",
+        "sources": ["公式・音響", "公式4DX機能", "公式機能図", "鑑賞記", "演出", "スクリーン番号", "熱風比較"],
+        "recordedAt": "2026-12-25",
+        "method": "掲載記録のみ"
+      }
+    },
+    {
+      "name": {
+        "value": "IMAX",
+        "sources": ["施設案内・座席数・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "format": {
+        "value": "IMAX",
+        "sources": ["映像方式"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "facility": "https://earthcinemas.co.jp/theaters/",
+      "schedule": "https://earthcinemas.co.jp/",
+      "cinefav": "https://cinefav.com/review/201/1602",
+      "references": ["施設案内・座席数・音響", "映像方式", "最大上映比率・方式の比較", "旧番号"],
+      "seats": {
+        "value": 230,
+        "sources": ["施設案内・座席数・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "ratio": {
+        "value": "1.90:1",
+        "sources": ["最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "方式別の最大上映比率"
+      },
+      "size": {
+        "value": "未確認",
+        "sources": ["施設案内・座席数・音響"],
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      },
+      "audio": {
+        "value": "IMAX 12ch",
+        "sources": ["施設案内・座席数・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "設備・方式別資料"
+      },
+      "projection": {
+        "value": "IMAXレーザー",
+        "sources": ["映像方式", "最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場・導入一覧"
+      },
+      "notes": {
+        "value": "6階の旧スクリーン5。",
+        "sources": ["施設案内・座席数・音響", "旧番号"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "TOHOシネマズ大井町",
+  "prefecture": "東京都",
+  "group": "TOHOシネマズ",
+  "url": "https://www.tohotheater.jp/theater/090/institution.html",
+  "eiga": "https://eiga.com/theater/13/130719/3333/",
+  "sources": {
+    "施設案内・座席数": "https://www.tohotheater.jp/theater/090/institution.html",
+    "公式寸法・開業資料": "https://www.tohocinemas.co.jp/news/pdf/2026/260226a.pdf#page=1",
+    "映像・音響の技術解説": "https://www.dolby.com/ja/experience/cinema/"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "8",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "format": {
+        "value": "Dolby Cinema",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "facility": "https://www.tohotheater.jp/theater/090/institution.html",
+      "schedule": "https://hlo.tohotheater.jp/net/schedule/090/TNPI2000J01.do#theater-schedule",
+      "cinefav": "https://cinefav.com/review/384/2874",
+      "references": ["施設案内・座席数", "公式寸法・開業資料", "映像・音響の技術解説"],
+      "seats": {
+        "value": 262,
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "ratio": {
+        "value": "シネスコ",
+        "sources": ["公式寸法・開業資料"],
+        "checkedAt": "2026-12-25",
+        "method": "公式寸法から算出"
+      },
+      "size": {
+        "value": "14.0×5.9",
+        "sources": ["公式寸法・開業資料"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "audio": {
+        "value": "Dolby Atmos",
+        "sources": ["映像・音響の技術解説"],
+        "checkedAt": "2026-12-25",
+        "method": "Dolby公式"
+      },
+      "projection": {
+        "value": "Dolby Vision",
+        "sources": ["映像・音響の技術解説"],
+        "checkedAt": "2026-12-25",
+        "method": "Dolby公式"
+      }
+    }
+  ]
+}

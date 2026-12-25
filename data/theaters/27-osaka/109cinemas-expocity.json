@@ -1,0 +1,221 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "109シネマズ大阪エキスポシティ",
+  "prefecture": "大阪府",
+  "group": "109シネマズ",
+  "url": "https://109cinemas.net/osaka-expocity/",
+  "eiga": "https://eiga.com/theater/27/271401/5070/",
+  "sources": {
+    "公式": "https://109cinemas.net/osaka-expocity/establishment.html",
+    "共通演出案内": "https://109cinemas.net/4dx/",
+    "公式導入資料": "https://prtimes.jp/main/html/rd/p/000000194.000001956.html",
+    "対応館調査": "https://funtadelei4dx.exblog.jp/30077187/",
+    "鑑賞記2020": "https://trga.psumega.net/archives/2964",
+    "鑑賞記2021": "https://trga.psumega.net/archives/2829",
+    "4DX導入発表・座席の機能": "https://prtimes.jp/main/html/rd/p/000000194.000001956.html",
+    "109シネマズの4DX共通演出案内": "https://109cinemas.net/4dx/",
+    "施設案内・座席数": "https://109cinemas.net/osaka-expocity/establishment.html",
+    "映像方式": "https://109cinemas.net/imax/",
+    "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
+    "最大上映比率": "https://109cinemas.net/news/9498.html",
+    "音響・映像方式": "https://109cinemas.net/imax/imax-with-laser.html",
+    "寸法": "https://prtimes.jp/main/html/rd/p/000000649.000001956.html"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "4",
+        "sources": ["公式"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "format": {
+        "value": "4DX",
+        "sources": ["公式"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "facility": "https://109cinemas.net/osaka-expocity/establishment.html",
+      "seatMap": "https://109cinemas.net/osaka-expocity/seat/theater-4.gif",
+      "cinefav": "https://cinefav.com/review/83/639",
+      "references": ["公式", "共通演出案内", "公式導入資料", "対応館調査", "鑑賞記2020", "鑑賞記2021"],
+      "seats": {
+        "value": 52,
+        "sources": ["公式"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "ratio": {
+        "value": "ビスタ（FLAT）",
+        "sources": ["鑑賞記2020", "鑑賞記2021"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "size": {
+        "value": "未確認",
+        "sources": [],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "effects": {
+        "雨": {
+          "value": "あり",
+          "sources": ["公式導入資料"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "嵐": {
+          "value": "あり",
+          "sources": ["公式導入資料"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "風": {
+          "value": "あり",
+          "sources": ["公式導入資料"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "煙": {
+          "value": "あり",
+          "sources": ["公式導入資料"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "雪": {
+          "value": "あり",
+          "sources": ["公式導入資料"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "ミスト": {
+          "value": "あり",
+          "sources": ["公式導入資料"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "熱風": {
+          "value": "なし",
+          "sources": ["鑑賞記2020"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "フラッシュ": {
+          "value": "あり",
+          "sources": ["公式導入資料"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "香り": {
+          "value": "あり",
+          "sources": ["公式導入資料"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "泡": {
+          "value": "あり",
+          "sources": ["公式導入資料"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "顔への噴射": {
+          "value": "あり",
+          "sources": ["4DX導入発表・座席の機能"],
+          "checkedAt": "2026-12-25",
+          "method": "4DX導入発表・座席の機能"
+        },
+        "座面": {
+          "value": "共通",
+          "sources": ["109シネマズの4DX共通演出案内"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "振動": {
+          "value": "あり",
+          "sources": ["4DX導入発表・座席の機能"],
+          "checkedAt": "2026-12-25",
+          "method": "4DX導入発表・座席の機能"
+        },
+        "耳・首元": {
+          "value": "あり",
+          "sources": ["4DX導入発表・座席の機能"],
+          "checkedAt": "2026-12-25",
+          "method": "4DX導入発表・座席の機能"
+        },
+        "足元": {
+          "value": "あり",
+          "sources": ["4DX導入発表・座席の機能"],
+          "checkedAt": "2026-12-25",
+          "method": "4DX導入発表・座席の機能"
+        },
+        "背中": {
+          "value": "あり",
+          "sources": ["4DX導入発表・座席の機能"],
+          "checkedAt": "2026-12-25",
+          "method": "4DX導入発表・座席の機能"
+        }
+      },
+      "audio": {
+        "value": "未確認",
+        "sources": [],
+        "recordedAt": "2026-12-25",
+        "method": "掲載記録のみ"
+      },
+      "notes": {
+        "value": "2020年と2021年の鑑賞記でビスタと確認。2020年の記録に熱風非対応の記載あり。2015年の運営会社の導入発表に雪・泡・煙・香りの記載あり。現在の稼働状況は未確認。",
+        "sources": ["公式", "公式導入資料", "鑑賞記2020", "鑑賞記2021"],
+        "recordedAt": "2026-12-25",
+        "method": "掲載記録のみ"
+      }
+    },
+    {
+      "name": {
+        "value": "11",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "format": {
+        "value": "IMAX",
+        "sources": ["映像方式", "音響・映像方式"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "facility": "https://109cinemas.net/osaka-expocity/establishment.html",
+      "seatMap": "https://109cinemas.net/osaka-expocity/seat/theater-11.gif",
+      "schedule": "https://109cinemas.net/osaka-expocity/",
+      "cinefav": "https://cinefav.com/review/83/636",
+      "references": ["施設案内・座席数", "映像方式", "最大上映比率・方式の比較", "最大上映比率", "音響・映像方式", "寸法"],
+      "seats": {
+        "value": 404,
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "ratio": {
+        "value": "1.43:1",
+        "sources": ["最大上映比率・方式の比較", "最大上映比率"],
+        "checkedAt": "2026-12-25",
+        "method": "方式別の最大上映比率"
+      },
+      "size": {
+        "value": "26.0×18.0",
+        "sources": ["寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "公式発表"
+      },
+      "audio": {
+        "value": "IMAX 12ch",
+        "sources": ["音響・映像方式"],
+        "checkedAt": "2026-12-25",
+        "method": "設備・方式別資料"
+      },
+      "projection": {
+        "value": "IMAXレーザー／GTテクノロジー",
+        "sources": ["映像方式", "最大上映比率・方式の比較", "音響・映像方式"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場・導入一覧"
+      }
+    }
+  ]
+}

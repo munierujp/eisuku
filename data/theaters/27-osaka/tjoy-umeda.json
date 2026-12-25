@@ -1,0 +1,63 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "T・ジョイ梅田",
+  "prefecture": "大阪府",
+  "group": "T・ジョイ",
+  "url": "https://tjoy.jp/t-joy_umeda/",
+  "eiga": "https://eiga.com/theater/27/270102/5023/",
+  "sources": {
+    "施設案内・座席数": "https://tjoy.jp/t-joy_umeda/facilities",
+    "正面スクリーン比率の比較": "https://idomizu.dev/dolby-cinema-imax-laser-gt/",
+    "映像・音響の技術解説": "https://www.dolby.com/ja/experience/cinema/"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "1",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "format": {
+        "value": "Dolby Cinema",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "facility": "https://tjoy.jp/t-joy_umeda/facilities",
+      "seatMap": "https://tjoy.jp/img/front/images/theater/320/map_01.png",
+      "cinefav": "https://cinefav.com/review/86/666",
+      "references": ["施設案内・座席数", "正面スクリーン比率の比較", "映像・音響の技術解説"],
+      "seats": {
+        "value": 376,
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "ratio": {
+        "value": "ビスタ（FLAT）",
+        "sources": ["正面スクリーン比率の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "比較記事"
+      },
+      "size": {
+        "value": "未確認",
+        "sources": ["施設案内・座席数", "正面スクリーン比率の比較"],
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      },
+      "audio": {
+        "value": "Dolby Atmos",
+        "sources": ["映像・音響の技術解説"],
+        "checkedAt": "2026-12-25",
+        "method": "Dolby公式"
+      },
+      "projection": {
+        "value": "Dolby Vision",
+        "sources": ["映像・音響の技術解説"],
+        "checkedAt": "2026-12-25",
+        "method": "Dolby公式"
+      }
+    }
+  ]
+}

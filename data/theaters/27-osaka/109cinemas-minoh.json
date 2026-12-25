@@ -1,0 +1,90 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "109シネマズ箕面",
+  "prefecture": "大阪府",
+  "group": "109シネマズ",
+  "url": "https://109cinemas.net/minoh/",
+  "eiga": "https://eiga.com/theater/27/271101/5067/",
+  "sources": {
+    "側面スクリーンの導入発表": "https://109cinemas.net/news/7436.html",
+    "座席": "https://109cinemas.net/minoh/establishment.html",
+    "音響": "https://movie.jorudan.co.jp/theater/1001714/",
+    "鑑賞記": "https://trga.psumega.net/archives/2572",
+    "鑑賞記 2": {
+      "label": "鑑賞記",
+      "url": "https://note.com/lul2pipi/n/naf342ca65476"
+    },
+    "側面の形状・現地の記録": "https://gigazine.net/news/20230718-109-cinemas-minoh-screenx/",
+    "側面の角度・現地の記録": "https://gigazine.net/news/20230718-109-cinemas-minoh-screenx/"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "6",
+        "sources": ["座席"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "format": {
+        "value": "ScreenX",
+        "sources": ["座席"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "facility": "https://109cinemas.net/minoh/establishment.html",
+      "seatMap": "https://109cinemas.net/minoh/seat/theater-6.gif",
+      "cinefav": "https://cinefav.com/review/84/650",
+      "references": ["側面スクリーンの導入発表", "座席", "音響", "鑑賞記", "鑑賞記 2"],
+      "seats": {
+        "value": 285,
+        "sources": ["座席"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "ratio": {
+        "value": "シネスコ",
+        "sources": ["鑑賞記"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "size": {
+        "value": "未確認",
+        "sources": [],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "sideType": {
+        "value": "新型",
+        "sources": ["側面スクリーンの導入発表"],
+        "checkedAt": "2026-12-25",
+        "method": "公式資料の照合"
+      },
+      "sideShape": {
+        "value": "台形",
+        "sources": ["側面の形状・現地の記録"],
+        "description": "左右の壁面の写真で、下辺が後方へ上がり、最後に短い水平部分があるため台形に分類しました。",
+        "checkedAt": "2026-12-25",
+        "method": "場内写真・現地記録"
+      },
+      "sideAngle": {
+        "value": "未確認",
+        "sources": ["側面の角度・現地の記録"],
+        "description": "側面の輪郭は写真で確認できますが、上から見た左右の開き方は特定できません。",
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      },
+      "audio": {
+        "value": "5.1ch",
+        "sources": ["音響"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "notes": {
+        "value": "国内初の新型。鑑賞記にもSCOPEの記載。車いすスペースは別に2台分。",
+        "sources": ["側面スクリーンの導入発表", "座席", "音響", "鑑賞記", "鑑賞記 2"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      }
+    }
+  ]
+}

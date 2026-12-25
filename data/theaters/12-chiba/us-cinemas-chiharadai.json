@@ -1,0 +1,215 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "USシネマちはら台",
+  "prefecture": "千葉県",
+  "group": "USシネマ",
+  "url": "https://uscinemas.jp/category/chiharadai/",
+  "eiga": "https://eiga.com/theater/12/120401/3175/",
+  "sources": {
+    "館別案内": "https://uscinemas.jp/theater-guide/",
+    "公式効果表": "https://uscinemas.jp/4dx%e4%bd%9c%e5%93%81%e3%81%ae%e5%8a%b9%e6%9e%9c%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6-7/",
+    "熱風の導入発表（2017年）": "https://prtimes.jp/main/html/rd/p/000000005.000023468.html",
+    "館別座席": "https://www.livewalker.com/web/detail/30760",
+    "4DXの機能一覧": "https://www.cj4dplex.com/4dx",
+    "施設案内・座席数・映像方式": "https://uscinemas.jp/theater-guide-chiharadai/",
+    "国内導入一覧・映像方式・音響": "https://ja.wikipedia.org/wiki/IMAX",
+    "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
+    "寸法の比較": "https://cinebad.net/entry/location-of-imax/"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "4",
+        "sources": ["館別座席"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "format": {
+        "value": "4DX",
+        "sources": ["館別案内"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "facility": "https://uscinemas.jp/theater-guide-chiharadai/",
+      "schedule": "https://uscinemas.jp/category/chiharadai/#Schedules",
+      "cinefav": "https://cinefav.com/review/359/2504",
+      "references": ["館別案内", "公式効果表", "熱風の導入発表（2017年）", "館別座席"],
+      "seats": {
+        "value": 112,
+        "sources": ["館別案内"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "ratio": {
+        "value": "ビスタ（FLAT）",
+        "sources": ["館別案内"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "size": {
+        "value": "11.5×6.0",
+        "sources": ["館別案内"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "effects": {
+        "雨": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "嵐": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "風": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "煙": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "雪": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "ミスト": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "熱風": {
+          "value": "あり",
+          "sources": ["熱風の導入発表（2017年）"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "フラッシュ": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "香り": {
+          "value": "なし",
+          "sources": ["公式効果表"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "泡": {
+          "value": "なし",
+          "sources": ["公式効果表"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "顔への噴射": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "checkedAt": "2026-12-25",
+          "method": "公式効果表"
+        },
+        "座面": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "checkedAt": "2026-12-25",
+          "method": "公式効果表"
+        },
+        "振動": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "checkedAt": "2026-12-25",
+          "method": "公式効果表"
+        },
+        "耳・首元": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "checkedAt": "2026-12-25",
+          "method": "公式効果表"
+        },
+        "足元": {
+          "value": "未確認",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "背中": {
+          "value": "あり",
+          "sources": ["公式効果表"],
+          "checkedAt": "2026-12-25",
+          "method": "公式効果表"
+        }
+      },
+      "audio": {
+        "value": "未確認",
+        "sources": [],
+        "recordedAt": "2026-12-25",
+        "method": "掲載記録のみ"
+      },
+      "notes": {
+        "value": "公式の効果表では香り・泡が対象外。熱風は2017年のCJ 4DPLEXの導入発表に記載。",
+        "sources": ["館別案内", "公式効果表", "熱風の導入発表（2017年）", "館別座席"],
+        "recordedAt": "2026-12-25",
+        "method": "掲載記録のみ"
+      }
+    },
+    {
+      "name": {
+        "value": "3",
+        "sources": ["施設案内・座席数・映像方式"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "format": {
+        "value": "IMAX",
+        "sources": ["施設案内・座席数・映像方式", "国内導入一覧・映像方式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "facility": "https://uscinemas.jp/theater-guide-chiharadai/",
+      "schedule": "https://uscinemas.jp/category/chiharadai/",
+      "cinefav": "https://cinefav.com/review/359/2503",
+      "references": ["施設案内・座席数・映像方式", "国内導入一覧・映像方式・音響", "最大上映比率・方式の比較", "寸法の比較"],
+      "seats": {
+        "value": 327,
+        "sources": ["施設案内・座席数・映像方式"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "ratio": {
+        "value": "1.90:1",
+        "sources": ["最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "方式別の最大上映比率"
+      },
+      "size": {
+        "value": "17.4×9.2",
+        "sources": ["寸法の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "比較資料"
+      },
+      "audio": {
+        "value": "IMAX 5.1ch",
+        "sources": ["国内導入一覧・映像方式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "設備・方式別資料"
+      },
+      "projection": {
+        "value": "IMAXデジタルシアター",
+        "sources": ["施設案内・座席数・映像方式", "国内導入一覧・映像方式・音響", "最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場・導入一覧"
+      }
+    }
+  ]
+}

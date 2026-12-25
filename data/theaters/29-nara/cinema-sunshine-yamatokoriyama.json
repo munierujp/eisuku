@@ -1,0 +1,220 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "シネマサンシャイン大和郡山",
+  "prefecture": "奈良県",
+  "group": "シネマサンシャイン",
+  "url": "https://www.cinemasunshine.co.jp/theater/yamatokoriyama/",
+  "eiga": "https://eiga.com/theater/29/290401/5118/",
+  "sources": {
+    "館別設備・音響・公式寸法": "https://www.cinemasunshine.co.jp/theater/yamatokoriyama/floor-guide/",
+    "共通演出案内": "https://www.cinemasunshine.co.jp/pages/4dx-about/",
+    "熱風の導入発表（2017年）": "https://prtimes.jp/main/html/rd/p/000000005.000023468.html",
+    "スクリーン番号": "https://www.asd-ykmr.online/2173-2/",
+    "体感評価": "https://note.com/owlcat291/n/n1ae79dc816e8",
+    "現地取材": "https://www.lmaga.jp/news/2026/01/1003125/",
+    "大和郡山の取材記事": "https://www.narakko.jp/cinemasunshine-yk2/",
+    "4DX共通演出案内": "https://www.cinemasunshine.co.jp/pages/4dx-about/",
+    "4DXの機能一覧": "https://www.cj4dplex.com/4dx",
+    "施設案内・座席数・音響": "https://www.cinemasunshine.co.jp/theater/yamatokoriyama/floor-guide/",
+    "映像方式": "https://www.cinemasunshine.co.jp/pages/imax-about/",
+    "国内導入一覧・映像方式": "https://ja.wikipedia.org/wiki/IMAX",
+    "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
+    "寸法の比較": "https://cinebad.net/entry/location-of-imax/"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "6",
+        "sources": ["スクリーン番号"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "format": {
+        "value": "4DX",
+        "sources": ["館別設備・音響・公式寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "公式資料の照合"
+      },
+      "facility": "https://www.cinemasunshine.co.jp/theater/yamatokoriyama/floor-guide/",
+      "schedule": "https://www.cinemasunshine.co.jp/theater/yamatokoriyama/#schedule",
+      "cinefav": "https://cinefav.com/review/213/1648",
+      "references": ["館別設備・音響・公式寸法", "共通演出案内", "熱風の導入発表（2017年）", "スクリーン番号", "体感評価", "現地取材", "大和郡山の取材記事"],
+      "seats": {
+        "value": 48,
+        "sources": ["館別設備・音響・公式寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "公式資料の照合"
+      },
+      "ratio": {
+        "value": "ビスタ（FLAT）",
+        "sources": ["館別設備・音響・公式寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "size": {
+        "value": "7.1×3.8",
+        "sources": ["館別設備・音響・公式寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "公式資料の照合"
+      },
+      "effects": {
+        "雨": {
+          "value": "あり",
+          "sources": ["大和郡山の取材記事"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "嵐": {
+          "value": "あり",
+          "sources": ["大和郡山の取材記事"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "風": {
+          "value": "あり",
+          "sources": ["現地取材"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "煙": {
+          "value": "あり",
+          "sources": ["館別設備・音響・公式寸法"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "雪": {
+          "value": "あり",
+          "sources": ["現地取材"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "ミスト": {
+          "value": "あり",
+          "sources": ["館別設備・音響・公式寸法"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "熱風": {
+          "value": "あり",
+          "sources": ["熱風の導入発表（2017年）"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "フラッシュ": {
+          "value": "あり",
+          "sources": ["館別設備・音響・公式寸法"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "香り": {
+          "value": "あり",
+          "sources": ["館別設備・音響・公式寸法"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "泡": {
+          "value": "あり",
+          "sources": ["館別設備・音響・公式寸法"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "顔への噴射": {
+          "value": "共通",
+          "sources": ["4DX共通演出案内"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "座面": {
+          "value": "共通",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "振動": {
+          "value": "共通",
+          "sources": ["4DX共通演出案内"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "耳・首元": {
+          "value": "共通",
+          "sources": ["4DX共通演出案内"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "足元": {
+          "value": "未確認",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "背中": {
+          "value": "共通",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        }
+      },
+      "audio": {
+        "value": "7.1ch",
+        "sources": ["館別設備・音響・公式寸法"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "notes": {
+        "value": "OwlCatが紹介した体感評価では、座席の揺れが特に強い。雨・嵐は大和郡山の取材記事に記載。",
+        "sources": ["館別設備・音響・公式寸法", "熱風の導入発表（2017年）", "スクリーン番号", "体感評価", "現地取材", "大和郡山の取材記事"],
+        "recordedAt": "2026-12-25",
+        "method": "掲載記録のみ"
+      }
+    },
+    {
+      "name": {
+        "value": "4",
+        "sources": ["施設案内・座席数・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "format": {
+        "value": "IMAX",
+        "sources": ["映像方式", "国内導入一覧・映像方式"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "facility": "https://www.cinemasunshine.co.jp/theater/yamatokoriyama/floor-guide/",
+      "schedule": "https://www.cinemasunshine.co.jp/theater/yamatokoriyama/#schedule",
+      "cinefav": "https://cinefav.com/review/213/1648",
+      "references": ["施設案内・座席数・音響", "映像方式", "国内導入一覧・映像方式", "最大上映比率・方式の比較", "寸法の比較"],
+      "seats": {
+        "value": 372,
+        "sources": ["施設案内・座席数・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "ratio": {
+        "value": "1.90:1",
+        "sources": ["最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "方式別の最大上映比率"
+      },
+      "size": {
+        "value": "18.3×9.6",
+        "sources": ["寸法の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "比較資料"
+      },
+      "audio": {
+        "value": "IMAX 12ch",
+        "sources": ["施設案内・座席数・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "設備・方式別資料"
+      },
+      "projection": {
+        "value": "IMAXレーザー",
+        "sources": ["映像方式", "国内導入一覧・映像方式", "最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場・導入一覧"
+      }
+    }
+  ]
+}

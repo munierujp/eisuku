@@ -1,0 +1,165 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "USシネマ千葉ニュータウン",
+  "prefecture": "千葉県",
+  "group": "USシネマ",
+  "url": "https://uscinemas.jp/category/chiban/",
+  "eiga": "https://eiga.com/theater/12/120202/3167/",
+  "sources": {
+    "館別案内・音響": "https://uscinemas.jp/theater-guide/",
+    "共通演出案内": "https://uscinemas.jp/4dx/",
+    "スクリーン番号": "https://freetherock.com/service/cinemaad/theater/uscinemas_chiban/",
+    "座席": "https://funtadelei4dx.exblog.jp/30631956/",
+    "演出の鑑賞記": "https://funtadelei4dx.exblog.jp/30444105/",
+    "千葉興行の導入発表（2015年・転載）": "https://expydoc.com/doc/5724907/2015-%E5%B9%B4-4-%E6%9C%88-23-%E6%97%A5-%E5%8D%83%E8%91%89%E8%88%88%E8%A1%8C%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE-%C2%AE-%E5%8D%83%E8%91%89%E8%88%88%E8%A1%8C%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%E3%81%AF",
+    "4DXの機能一覧": "https://www.cj4dplex.com/4dx"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "4",
+        "sources": ["スクリーン番号"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "format": {
+        "value": "4DX",
+        "sources": ["館別案内・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "facility": "https://uscinemas.jp/theater-guide-chiban/",
+      "seatMap": "https://uscinemas.jp/wp-content/themes/cinemax_bootstrap/images/cinema4.pdf",
+      "cinefav": "https://cinefav.com/review/360/2514",
+      "references": ["館別案内・音響", "共通演出案内", "スクリーン番号", "座席", "演出の鑑賞記", "千葉興行の導入発表（2015年・転載）"],
+      "seats": {
+        "value": 128,
+        "sources": ["館別案内・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "ratio": {
+        "value": "ビスタ（FLAT）",
+        "sources": ["館別案内・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "size": {
+        "value": "11.28×6.10",
+        "sources": ["館別案内・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "effects": {
+        "雨": {
+          "value": "あり",
+          "sources": ["演出の鑑賞記"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "嵐": {
+          "value": "休止情報",
+          "sources": ["演出の鑑賞記"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "風": {
+          "value": "あり",
+          "sources": ["演出の鑑賞記"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "煙": {
+          "value": "あり",
+          "sources": ["演出の鑑賞記"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "雪": {
+          "value": "あり",
+          "sources": ["千葉興行の導入発表（2015年・転載）"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "ミスト": {
+          "value": "あり",
+          "sources": ["演出の鑑賞記"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "熱風": {
+          "value": "なし",
+          "sources": ["座席"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "フラッシュ": {
+          "value": "あり",
+          "sources": ["演出の鑑賞記"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "香り": {
+          "value": "あり",
+          "sources": ["千葉興行の導入発表（2015年・転載）"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "泡": {
+          "value": "あり",
+          "sources": ["千葉興行の導入発表（2015年・転載）"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "顔への噴射": {
+          "value": "共通",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "座面": {
+          "value": "共通",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "振動": {
+          "value": "共通",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "耳・首元": {
+          "value": "あり",
+          "sources": ["演出の鑑賞記"],
+          "checkedAt": "2026-12-25",
+          "method": "演出の鑑賞記"
+        },
+        "足元": {
+          "value": "未確認",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "背中": {
+          "value": "あり",
+          "sources": ["演出の鑑賞記"],
+          "checkedAt": "2026-12-25",
+          "method": "演出の鑑賞記"
+        }
+      },
+      "audio": {
+        "value": "5.1ch",
+        "sources": ["館別案内・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "notes": {
+        "value": "館別案内の4DX・128席の寸法を幅×高さの順に換算。2024年9月の鑑賞記では煙の装置が3台。嵐の不稼働報告があり、再開状況は不明。雪・泡・香りは千葉興行の導入発表（2015年・転載）に記載。",
+        "sources": ["館別案内・音響", "スクリーン番号", "座席", "演出の鑑賞記", "千葉興行の導入発表（2015年・転載）"],
+        "recordedAt": "2026-12-25",
+        "method": "掲載記録のみ"
+      }
+    }
+  ]
+}

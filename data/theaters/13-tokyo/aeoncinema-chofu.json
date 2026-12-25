@@ -1,0 +1,221 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "イオンシネマ シアタス調布",
+  "prefecture": "東京都",
+  "group": "イオンシネマ",
+  "url": "https://www.aeoncinema.com/chofu/",
+  "eiga": "https://eiga.com/theater/13/130811/3275/",
+  "sources": {
+    "公式4DX機能　イオンシネマ シアタス調布「4DX」": "https://www.aeoncinema.com/chofu/facility/4dx/",
+    "座席　イオンシネマ シアタス調布「施設案内」": "https://www.aeoncinema.com/chofu/facility/",
+    "共通演出案内　イオンシネマ「4DX」": "https://www.aeoncinema.com/facility/4dx/",
+    "鑑賞記1": "https://note.com/sakurakee/n/n3ecd189fbbc8",
+    "鑑賞記2": "https://note.com/tsukinomichi82/n/nc28b643c69a3",
+    "正面写真": "https://www.nire.com/2017/10/theatus-4dx-ajin-part2/",
+    "調布体験記": "https://www.tohto.ne.jp/shop/chofu/topics/good/topics_shop-56349/",
+    "調布の鑑賞記（泡・2023年）": "https://nandakke.hatenadiary.com/entry/2023/11/23/233000",
+    "調布の停止告知の記録（2017年）": "https://www.nire.com/2017/10/theatus-4dx-ajin/",
+    "4DXの機能一覧": "https://www.cj4dplex.com/4dx",
+    "施設案内・座席数": "https://www.aeoncinema.com/chofu/facility/",
+    "映像方式・音響": "https://www.aeoncinema.com/facility/imax/",
+    "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
+    "寸法の比較": "https://note.com/sakurakee/n/nc5415f53efed"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "6",
+        "sources": ["座席　イオンシネマ シアタス調布「施設案内」"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "format": {
+        "value": "4DX",
+        "sources": ["公式4DX機能　イオンシネマ シアタス調布「4DX」"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "facility": "https://www.aeoncinema.com/chofu/facility/",
+      "seatMap": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1084/06.gif",
+      "cinefav": "https://cinefav.com/review/102/759",
+      "references": ["公式4DX機能　イオンシネマ シアタス調布「4DX」", "座席　イオンシネマ シアタス調布「施設案内」", "共通演出案内　イオンシネマ「4DX」", "鑑賞記1", "鑑賞記2", "正面写真", "調布体験記", "調布の鑑賞記（泡・2023年）", "調布の停止告知の記録（2017年）"],
+      "seats": {
+        "value": 128,
+        "sources": ["座席　イオンシネマ シアタス調布「施設案内」"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "ratio": {
+        "value": "ビスタ（FLAT）",
+        "sources": ["正面写真"],
+        "researchedAt": "2026-12-25",
+        "method": "項目別の調査記録"
+      },
+      "size": {
+        "value": "未確認",
+        "sources": [],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "effects": {
+        "雨": {
+          "value": "あり",
+          "sources": ["鑑賞記1"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "嵐": {
+          "value": "休止情報",
+          "sources": ["調布の停止告知の記録（2017年）"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "風": {
+          "value": "あり",
+          "sources": ["鑑賞記1"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "煙": {
+          "value": "あり",
+          "sources": ["調布体験記"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "雪": {
+          "value": "あり",
+          "sources": ["鑑賞記1"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "ミスト": {
+          "value": "あり",
+          "sources": ["鑑賞記1"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "熱風": {
+          "value": "なし",
+          "sources": ["鑑賞記1", "鑑賞記2"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "フラッシュ": {
+          "value": "あり",
+          "sources": ["鑑賞記1"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "香り": {
+          "value": "あり",
+          "sources": ["鑑賞記1"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "泡": {
+          "value": "あり",
+          "sources": ["調布の鑑賞記（泡・2023年）"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "顔への噴射": {
+          "value": "あり",
+          "sources": ["公式4DX機能　イオンシネマ シアタス調布「4DX」"],
+          "checkedAt": "2026-12-25",
+          "method": "公式4DX機能　イオンシネマ シアタス調布「4DX」"
+        },
+        "座面": {
+          "value": "共通",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "振動": {
+          "value": "共通",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "耳・首元": {
+          "value": "共通",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "足元": {
+          "value": "未確認",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "背中": {
+          "value": "共通",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        }
+      },
+      "audio": {
+        "value": "未確認",
+        "sources": [],
+        "recordedAt": "2026-12-25",
+        "method": "掲載記録のみ"
+      },
+      "notes": {
+        "value": "調布の鑑賞記2件で熱風非対応と報告。雪・雨などは鑑賞記1での作動報告。2017年の館内写真で正面の上下辺の平均幅と高さを比較すると約1.84:1。ビスタと判断。実寸は不明。2023年11月の鑑賞記でシャボン玉の作動を報告。嵐は2017年の設備調整時に停止。以後の再開状況は不明。",
+        "sources": ["公式4DX機能　イオンシネマ シアタス調布「4DX」", "座席　イオンシネマ シアタス調布「施設案内」", "鑑賞記1", "鑑賞記2", "正面写真", "調布体験記", "調布の鑑賞記（泡・2023年）", "調布の停止告知の記録（2017年）"],
+        "recordedAt": "2026-12-25",
+        "method": "掲載記録のみ"
+      }
+    },
+    {
+      "name": {
+        "value": "IMAX",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "format": {
+        "value": "IMAX",
+        "sources": ["映像方式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "facility": "https://www.aeoncinema.com/chofu/facility/",
+      "seatMap": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1084/10.gif",
+      "schedule": "https://www.aeoncinema.com/chofu/",
+      "cinefav": "https://cinefav.com/review/102/2843",
+      "references": ["施設案内・座席数", "映像方式・音響", "最大上映比率・方式の比較", "寸法の比較"],
+      "seats": {
+        "value": 432,
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "ratio": {
+        "value": "1.90:1",
+        "sources": ["最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "方式別の最大上映比率"
+      },
+      "size": {
+        "value": "19.08×10.0",
+        "sources": ["寸法の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "比較資料"
+      },
+      "audio": {
+        "value": "IMAX 12ch",
+        "sources": ["映像方式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "設備・方式別資料"
+      },
+      "projection": {
+        "value": "IMAXレーザー",
+        "sources": ["映像方式・音響", "最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場・導入一覧"
+      }
+    }
+  ]
+}

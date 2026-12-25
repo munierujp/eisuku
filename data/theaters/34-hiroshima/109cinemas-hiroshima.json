@@ -1,0 +1,238 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "109シネマズ広島",
+  "prefecture": "広島県",
+  "group": "109シネマズ",
+  "url": "https://109cinemas.net/hiroshima/",
+  "eiga": "https://eiga.com/theater/34/340101/6016/",
+  "sources": {
+    "側面スクリーンの導入発表": "https://109cinemas.net/news/8139.html",
+    "座席": "https://109cinemas.net/hiroshima/establishment.html",
+    "音響": "https://movie.jorudan.co.jp/theater/1001918/",
+    "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
+    "側面の形状・現地の記録": "https://tabetainjya.com/archives/nisiku2/screen-x/",
+    "側面の角度・現地の記録": "https://tabetainjya.com/archives/nisiku2/screen-x/",
+    "公式": "https://109cinemas.net/hiroshima/establishment.html",
+    "共通演出案内": "https://109cinemas.net/4dx/",
+    "座席 2": {
+      "label": "座席",
+      "url": "https://funtadelei4dx.exblog.jp/30631956/"
+    },
+    "広島体験取材": "https://tabetainjya.com/archives/nisiku2/4dx109/",
+    "4DX導入発表・座席の機能": "https://prtimes.jp/main/html/rd/p/000000255.000001956.html"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "5",
+        "sources": ["座席"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "format": {
+        "value": "ScreenX",
+        "sources": ["座席"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "facility": "https://109cinemas.net/hiroshima/establishment.html",
+      "seatMap": "https://109cinemas.net/hiroshima/seat/theater-5.gif",
+      "references": ["側面スクリーンの導入発表", "座席", "音響", "全国比較"],
+      "seats": {
+        "value": 215,
+        "sources": ["座席"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "ratio": {
+        "value": "シネスコ",
+        "sources": ["全国比較"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "size": {
+        "value": "未確認",
+        "sources": [],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "sideType": {
+        "value": "新型",
+        "sources": ["側面スクリーンの導入発表"],
+        "checkedAt": "2026-12-25",
+        "method": "公式資料の照合"
+      },
+      "sideShape": {
+        "value": "台形",
+        "sources": ["側面の形状・現地の記録"],
+        "description": "側面を横から撮った写真で、下辺が途中から客席の傾斜に沿って上がり、後端にも高さが残っています。",
+        "checkedAt": "2026-12-25",
+        "method": "場内写真・現地記録"
+      },
+      "sideAngle": {
+        "value": "未確認",
+        "sources": ["側面の角度・現地の記録"],
+        "description": "側面の輪郭は写真で確認できますが、上から見た左右の開き方は特定できません。",
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      },
+      "audio": {
+        "value": "5.1ch",
+        "sources": ["音響"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "notes": {
+        "value": "2024年に最新スペック版を導入。車いすスペースは別に2台分。",
+        "sources": ["側面スクリーンの導入発表", "座席", "音響"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      }
+    },
+    {
+      "name": {
+        "value": "2",
+        "sources": ["公式"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "format": {
+        "value": "4DX",
+        "sources": ["公式"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "facility": "https://109cinemas.net/hiroshima/establishment.html",
+      "seatMap": "https://109cinemas.net/hiroshima/seat/theater-2.gif",
+      "references": ["公式", "共通演出案内", "音響", "座席 2", "広島体験取材"],
+      "seats": {
+        "value": 84,
+        "sources": ["公式"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "ratio": {
+        "value": "未確認",
+        "sources": [],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "size": {
+        "value": "未確認",
+        "sources": [],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "effects": {
+        "雨": {
+          "value": "あり",
+          "sources": ["広島体験取材"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "嵐": {
+          "value": "あり",
+          "sources": ["広島体験取材"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "風": {
+          "value": "あり",
+          "sources": ["広島体験取材"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "煙": {
+          "value": "あり",
+          "sources": ["広島体験取材"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "雪": {
+          "value": "あり",
+          "sources": ["広島体験取材"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "ミスト": {
+          "value": "あり",
+          "sources": ["広島体験取材"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "熱風": {
+          "value": "なし",
+          "sources": ["座席 2"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "フラッシュ": {
+          "value": "あり",
+          "sources": ["広島体験取材"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "香り": {
+          "value": "あり",
+          "sources": ["広島体験取材"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "泡": {
+          "value": "あり",
+          "sources": ["広島体験取材"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "顔への噴射": {
+          "value": "あり",
+          "sources": ["4DX導入発表・座席の機能"],
+          "checkedAt": "2026-12-25",
+          "method": "4DX導入発表・座席の機能"
+        },
+        "座面": {
+          "value": "あり",
+          "sources": ["4DX導入発表・座席の機能"],
+          "checkedAt": "2026-12-25",
+          "method": "4DX導入発表・座席の機能"
+        },
+        "振動": {
+          "value": "あり",
+          "sources": ["4DX導入発表・座席の機能"],
+          "checkedAt": "2026-12-25",
+          "method": "4DX導入発表・座席の機能"
+        },
+        "耳・首元": {
+          "value": "あり",
+          "sources": ["4DX導入発表・座席の機能"],
+          "checkedAt": "2026-12-25",
+          "method": "4DX導入発表・座席の機能"
+        },
+        "足元": {
+          "value": "あり",
+          "sources": ["4DX導入発表・座席の機能"],
+          "checkedAt": "2026-12-25",
+          "method": "4DX導入発表・座席の機能"
+        },
+        "背中": {
+          "value": "あり",
+          "sources": ["4DX導入発表・座席の機能"],
+          "checkedAt": "2026-12-25",
+          "method": "4DX導入発表・座席の機能"
+        }
+      },
+      "audio": {
+        "value": "5.1ch",
+        "sources": ["音響"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "notes": {
+        "value": "該当スクリーンの幅・高さや画型を特定できる資料なし。",
+        "sources": ["公式", "音響", "座席 2", "広島体験取材"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      }
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "T・ジョイ蘇我",
+  "prefecture": "千葉県",
+  "group": "T・ジョイ",
+  "url": "https://tjoy.jp/t-joy_soga/",
+  "eiga": "https://eiga.com/theater/12/120104/3155/",
+  "sources": {
+    "座席・音響": "https://tjoy.jp/t-joy_soga/facilities",
+    "鑑賞記": "https://note.com/kaito_tabirou/n/n67b9a82ff0fc",
+    "座席評": "https://www.cinefav.com/user_page/86",
+    "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
+    "側面の形状・現地の記録": "https://nandakke.hatenadiary.com/entry/2026/10/03/201616",
+    "側面の角度・現地の記録": "https://www.cinefav.com/user_page/86"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "6",
+        "sources": ["座席・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "format": {
+        "value": "ScreenX",
+        "sources": ["座席・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "facility": "https://tjoy.jp/t-joy_soga/facilities",
+      "seatMap": "https://tjoy.jp/img/front/images/theater/130/map_06.png",
+      "cinefav": "https://cinefav.com/review/358/2496",
+      "references": ["座席・音響", "鑑賞記", "座席評", "全国比較"],
+      "seats": {
+        "value": 298,
+        "sources": ["座席・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "ratio": {
+        "value": "ビスタ（FLAT）",
+        "sources": ["全国比較"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "size": {
+        "value": "未確認",
+        "sources": [],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "sideType": {
+        "value": "新型",
+        "sources": ["全国比較"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "sideShape": {
+        "value": "未確認",
+        "sources": ["側面の形状・現地の記録"],
+        "description": "前方と右側の非常口付近は確認できますが、側面の後端まで写っていません。",
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      },
+      "sideAngle": {
+        "value": "外開き",
+        "sources": ["側面の角度・現地の記録"],
+        "description": "スクリーン6のM列での鑑賞記に、正面と左右の面が鈍角をなすとの記録があります。",
+        "checkedAt": "2026-12-25",
+        "method": "場内写真・現地記録"
+      },
+      "audio": {
+        "value": "Dolby Atmos",
+        "sources": ["座席・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "notes": {
+        "value": "左右の映像がL列付近まで続くとの記録。車いすスペースは別に2台分。",
+        "sources": ["座席・音響", "鑑賞記"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      }
+    }
+  ]
+}

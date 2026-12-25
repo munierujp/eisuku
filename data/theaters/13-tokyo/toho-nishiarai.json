@@ -1,0 +1,125 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "TOHOシネマズ西新井",
+  "prefecture": "東京都",
+  "group": "TOHOシネマズ",
+  "url": "https://www.tohotheater.jp/theater/040/institution.html",
+  "eiga": "https://eiga.com/theater/13/130706/3076/",
+  "sources": {
+    "施設案内・座席数・寸法・音響": "https://www.tohotheater.jp/theater/040/institution.html",
+    "MX4Dの演出": "https://www.tohotheater.jp/service/mx4d/"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "8",
+        "sources": ["施設案内・座席数・寸法・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "format": {
+        "value": "MX4D",
+        "sources": ["施設案内・座席数・寸法・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "facility": "https://www.tohotheater.jp/theater/040/institution.html",
+      "schedule": "https://hlo.tohotheater.jp/net/schedule/040/TNPI2000J01.do#theater-schedule",
+      "cinefav": "https://cinefav.com/review/13/550",
+      "references": ["施設案内・座席数・寸法・音響", "MX4Dの演出"],
+      "excludedSources": ["MX4Dの演出"],
+      "seats": {
+        "value": 80,
+        "sources": ["施設案内・座席数・寸法・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "ratio": {
+        "value": "シネスコ",
+        "sources": ["施設案内・座席数・寸法・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "公式寸法から算出"
+      },
+      "size": {
+        "value": "9.9×4.1",
+        "sources": ["施設案内・座席数・寸法・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "effects": {
+        "風": {
+          "value": "あり",
+          "sources": ["MX4Dの演出"],
+          "checkedAt": "2026-12-25",
+          "method": "MX4D公式設備案内"
+        },
+        "煙": {
+          "value": "あり",
+          "sources": ["MX4Dの演出"],
+          "checkedAt": "2026-12-25",
+          "method": "MX4D公式設備案内"
+        },
+        "ミスト": {
+          "value": "あり",
+          "sources": ["MX4Dの演出"],
+          "checkedAt": "2026-12-25",
+          "method": "MX4D公式設備案内"
+        },
+        "フラッシュ": {
+          "value": "あり",
+          "sources": ["MX4Dの演出"],
+          "checkedAt": "2026-12-25",
+          "method": "MX4D公式設備案内"
+        },
+        "香り": {
+          "value": "あり",
+          "sources": ["MX4Dの演出"],
+          "checkedAt": "2026-12-25",
+          "method": "MX4D公式設備案内"
+        },
+        "顔への噴射": {
+          "value": "あり",
+          "sources": ["MX4Dの演出"],
+          "checkedAt": "2026-12-25",
+          "method": "MX4D公式設備案内"
+        },
+        "座面": {
+          "value": "あり",
+          "sources": ["MX4Dの演出"],
+          "checkedAt": "2026-12-25",
+          "method": "MX4D公式設備案内"
+        },
+        "振動": {
+          "value": "あり",
+          "sources": ["MX4Dの演出"],
+          "checkedAt": "2026-12-25",
+          "method": "MX4D公式設備案内"
+        },
+        "耳・首元": {
+          "value": "あり",
+          "sources": ["MX4Dの演出"],
+          "checkedAt": "2026-12-25",
+          "method": "MX4D公式設備案内"
+        },
+        "足元": {
+          "value": "あり",
+          "sources": ["MX4Dの演出"],
+          "checkedAt": "2026-12-25",
+          "method": "MX4D公式設備案内"
+        },
+        "背中": {
+          "value": "あり",
+          "sources": ["MX4Dの演出"],
+          "checkedAt": "2026-12-25",
+          "method": "MX4D公式設備案内"
+        }
+      },
+      "audio": {
+        "value": "5.1ch／7.1ch",
+        "sources": ["施設案内・座席数・寸法・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      }
+    }
+  ]
+}

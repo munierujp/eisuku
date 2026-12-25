@@ -1,0 +1,66 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "109シネマズ木場",
+  "prefecture": "東京都",
+  "group": "109シネマズ",
+  "url": "https://109cinemas.net/kiba/",
+  "eiga": "https://eiga.com/theater/13/130701/3072/",
+  "sources": {
+    "施設案内・座席数": "https://109cinemas.net/kiba/establishment.html",
+    "映像方式": "https://109cinemas.net/imax/",
+    "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
+    "音響・映像方式": "https://109cinemas.net/imax/imax-laser.html",
+    "寸法の比較": "https://cinebad.net/entry/location-of-imax/"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "2",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "format": {
+        "value": "IMAX",
+        "sources": ["映像方式", "音響・映像方式"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "facility": "https://109cinemas.net/kiba/establishment.html",
+      "seatMap": "https://109cinemas.net/kiba/seat/theater-2.gif",
+      "schedule": "https://109cinemas.net/kiba/",
+      "cinefav": "https://cinefav.com/review/260/1771",
+      "references": ["施設案内・座席数", "映像方式", "最大上映比率・方式の比較", "音響・映像方式", "寸法の比較"],
+      "seats": {
+        "value": 310,
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "ratio": {
+        "value": "1.90:1",
+        "sources": ["最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "方式別の最大上映比率"
+      },
+      "size": {
+        "value": "18.0×9.1",
+        "sources": ["寸法の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "比較資料"
+      },
+      "audio": {
+        "value": "IMAX 12ch",
+        "sources": ["音響・映像方式"],
+        "checkedAt": "2026-12-25",
+        "method": "設備・方式別資料"
+      },
+      "projection": {
+        "value": "IMAXレーザー",
+        "sources": ["映像方式", "最大上映比率・方式の比較", "音響・映像方式"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場・導入一覧"
+      }
+    }
+  ]
+}

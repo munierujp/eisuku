@@ -1,0 +1,165 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "ユナイテッド・シネマ幕張",
+  "prefecture": "千葉県",
+  "group": "ユナイテッド・シネマ",
+  "url": "https://www.unitedcinemas.jp/makuhari/",
+  "eiga": "https://eiga.com/theater/12/120102/3156/",
+  "sources": {
+    "公式・音響": "https://www.unitedcinemas.jp/makuhari/about_facilities.html",
+    "公式演出一覧": "https://www.unitedcinemas.jp/4dx/index.html",
+    "公式導入資料（2021年）": "https://www.unitedcinemas.jp/img/release/2021/20211014140.pdf",
+    "環境効果": "https://funtadelei4dx.exblog.jp/30077187/",
+    "体感評価": "https://note.com/owlcat291/n/n1ae79dc816e8",
+    "4DX公式演出一覧": "https://www.unitedcinemas.jp/4dx/",
+    "4DXの座席演出・系列案内（2018年）": "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "8",
+        "sources": ["公式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "format": {
+        "value": "4DX",
+        "sources": ["公式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "facility": "https://www.unitedcinemas.jp/makuhari/about_facilities.html",
+      "seatMap": "https://www.unitedcinemas.jp/makuhari/seat/08.html",
+      "cinefav": "https://cinefav.com/review/366/2576",
+      "references": ["公式・音響", "公式演出一覧", "公式導入資料（2021年）", "環境効果", "体感評価"],
+      "seats": {
+        "value": 60,
+        "sources": ["公式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "ratio": {
+        "value": "ビスタ（FLAT）",
+        "sources": ["公式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "size": {
+        "value": "10.2×5.5",
+        "sources": ["公式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "effects": {
+        "雨": {
+          "value": "あり",
+          "sources": ["公式演出一覧"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "嵐": {
+          "value": "あり",
+          "sources": ["公式演出一覧", "公式導入資料（2021年）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "風": {
+          "value": "あり",
+          "sources": ["公式演出一覧"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "煙": {
+          "value": "あり",
+          "sources": ["公式演出一覧", "公式導入資料（2021年）"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "雪": {
+          "value": "なし",
+          "sources": ["公式演出一覧"],
+          "checkedAt": "2026-12-25",
+          "method": "保存資料の照合"
+        },
+        "ミスト": {
+          "value": "あり",
+          "sources": ["公式演出一覧", "公式導入資料（2021年）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "熱風": {
+          "value": "あり",
+          "sources": ["公式演出一覧"],
+          "checkedAt": "2026-12-25",
+          "method": "公式資料の照合"
+        },
+        "フラッシュ": {
+          "value": "あり",
+          "sources": ["公式演出一覧", "公式導入資料（2021年）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "香り": {
+          "value": "あり",
+          "sources": ["公式演出一覧", "公式導入資料（2021年）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "泡": {
+          "value": "なし",
+          "sources": ["公式演出一覧"],
+          "checkedAt": "2026-12-25",
+          "method": "保存資料の照合"
+        },
+        "顔への噴射": {
+          "value": "共通",
+          "sources": ["4DX公式演出一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "座面": {
+          "value": "共通",
+          "sources": ["4DXの座席演出・系列案内（2018年）"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "振動": {
+          "value": "共通",
+          "sources": ["4DXの座席演出・系列案内（2018年）"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "耳・首元": {
+          "value": "共通",
+          "sources": ["4DX公式演出一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "足元": {
+          "value": "共通",
+          "sources": ["4DXの座席演出・系列案内（2018年）"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "背中": {
+          "value": "あり",
+          "sources": ["公式導入資料（2021年）"],
+          "checkedAt": "2026-12-25",
+          "method": "公式導入資料（2021年）"
+        }
+      },
+      "audio": {
+        "value": "5.1ch",
+        "sources": ["公式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "notes": {
+        "value": "前方送風。雪・泡は公式に非対応。OwlCatが紹介した体感評価では、座席の揺れが非常に強い。ストロボは最後方との報告。煙は公式導入資料（2021年）に記載。",
+        "sources": ["公式・音響", "公式演出一覧", "公式導入資料（2021年）", "環境効果", "体感評価"],
+        "recordedAt": "2026-12-25",
+        "method": "掲載記録のみ"
+      }
+    }
+  ]
+}

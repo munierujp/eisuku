@@ -1,0 +1,64 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "福山エーガル8シネマズ",
+  "prefecture": "広島県",
+  "group": "フューレック",
+  "url": "https://www.furec.jp/",
+  "eiga": "https://eiga.com/theater/34/340201/6030/",
+  "sources": {
+    "施設案内": "https://www.furec.jp/theater/",
+    "座席数・国内導入一覧・映像方式・音響": "https://ja.wikipedia.org/wiki/IMAX",
+    "映像方式": "https://imax.furec.jp/",
+    "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
+    "寸法の比較": "https://cinebad.net/entry/location-of-imax/"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "IMAX",
+        "sources": ["施設案内"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "format": {
+        "value": "IMAX",
+        "sources": ["座席数・国内導入一覧・映像方式・音響", "映像方式"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "facility": "https://www.furec.jp/theater/",
+      "schedule": "https://www.furec.jp/",
+      "references": ["施設案内", "座席数・国内導入一覧・映像方式・音響", "映像方式", "最大上映比率・方式の比較", "寸法の比較"],
+      "seats": {
+        "value": 262,
+        "sources": ["座席数・国内導入一覧・映像方式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "国内導入一覧"
+      },
+      "ratio": {
+        "value": "1.90:1",
+        "sources": ["最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "方式別の最大上映比率"
+      },
+      "size": {
+        "value": "16.0×8.6",
+        "sources": ["寸法の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "比較資料"
+      },
+      "audio": {
+        "value": "IMAX 5.1ch",
+        "sources": ["座席数・国内導入一覧・映像方式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "設備・方式別資料"
+      },
+      "projection": {
+        "value": "IMAXデジタルシアター",
+        "sources": ["座席数・国内導入一覧・映像方式・音響", "映像方式", "最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場・導入一覧"
+      }
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "シネマサンシャインららぽーと沼津",
+  "prefecture": "静岡県",
+  "group": "シネマサンシャイン",
+  "url": "https://www.cinemasunshine.co.jp/theater/lalaportnumazu/",
+  "eiga": "https://eiga.com/theater/22/220301/4177/",
+  "sources": {
+    "館別設備・音響・公式寸法": "https://www.cinemasunshine.co.jp/theater/lalaportnumazu/floor-guide/",
+    "共通演出案内": "https://www.cinemasunshine.co.jp/pages/4dx-about/",
+    "鑑賞記": "https://trga.psumega.net/archives/2555",
+    "演出": "https://funtadelei4dx.exblog.jp/30077187/",
+    "熱風比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
+    "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
+    "側面の形状・現地の記録": "https://trga.psumega.net/archives/2555",
+    "側面の角度・現地の記録": "https://higacythm.com/impression/cinema/4dx-screen-experience-at-numazu/",
+    "4DX共通演出案内": "https://www.cinemasunshine.co.jp/pages/4dx-about/",
+    "4DXの機能一覧": "https://www.cj4dplex.com/4dx",
+    "沼津の鑑賞記・耳元と背中": "https://trga.psumega.net/archives/2555",
+    "座席タイプの比較・実地記録": "https://funtadelei4dx.exblog.jp/30631956/",
+    "施設案内・座席数・音響": "https://www.cinemasunshine.co.jp/theater/lalaportnumazu/floor-guide/",
+    "映像方式": "https://www.cinemasunshine.co.jp/pages/imax-about/",
+    "国内導入一覧・映像方式": "https://ja.wikipedia.org/wiki/IMAX",
+    "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "4",
+        "sources": ["館別設備・音響・公式寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "format": {
+        "value": "ULTRA 4DX",
+        "sources": ["館別設備・音響・公式寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "公式資料の照合"
+      },
+      "facility": "https://www.cinemasunshine.co.jp/theater/lalaportnumazu/floor-guide/",
+      "schedule": "https://www.cinemasunshine.co.jp/theater/lalaportnumazu/#schedule",
+      "cinefav": "https://cinefav.com/review/320/2017",
+      "references": ["館別設備・音響・公式寸法", "共通演出案内", "鑑賞記", "演出", "熱風比較", "全国比較"],
+      "seats": {
+        "value": 120,
+        "sources": ["館別設備・音響・公式寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "公式資料の照合"
+      },
+      "ratio": {
+        "value": "ビスタ（FLAT）",
+        "sources": ["館別設備・音響・公式寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "size": {
+        "value": "12.4×6.7",
+        "sources": ["館別設備・音響・公式寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "公式資料の照合"
+      },
+      "sideType": {
+        "value": "旧型",
+        "sources": ["全国比較"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "sideShape": {
+        "value": "未確認",
+        "sources": ["側面の形状・現地の記録"],
+        "description": "右前方の出入口で映像が一部欠けます。座席と重なる下辺の全体は判別できません。",
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      },
+      "sideAngle": {
+        "value": "平行",
+        "sources": ["側面の角度・現地の記録"],
+        "description": "旧称「4DX Screen」での鑑賞記に、左右のスクリーンが直角との記述があります。",
+        "checkedAt": "2026-12-25",
+        "method": "場内写真・現地記録"
+      },
+      "effects": {
+        "雨": {
+          "value": "あり",
+          "sources": ["鑑賞記", "演出"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "嵐": {
+          "value": "あり",
+          "sources": ["演出"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "風": {
+          "value": "あり",
+          "sources": ["鑑賞記", "演出"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "煙": {
+          "value": "あり",
+          "sources": ["館別設備・音響・公式寸法"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "雪": {
+          "value": "あり",
+          "sources": ["鑑賞記", "演出"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "ミスト": {
+          "value": "あり",
+          "sources": ["館別設備・音響・公式寸法"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "熱風": {
+          "value": "なし",
+          "sources": ["鑑賞記", "演出", "熱風比較"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "フラッシュ": {
+          "value": "あり",
+          "sources": ["館別設備・音響・公式寸法"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "香り": {
+          "value": "あり",
+          "sources": ["館別設備・音響・公式寸法"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "泡": {
+          "value": "あり",
+          "sources": ["館別設備・音響・公式寸法"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "顔への噴射": {
+          "value": "共通",
+          "sources": ["4DX共通演出案内"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "座面": {
+          "value": "共通",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "振動": {
+          "value": "共通",
+          "sources": ["4DX共通演出案内"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "耳・首元": {
+          "value": "なし",
+          "sources": ["沼津の鑑賞記・耳元と背中"],
+          "checkedAt": "2026-12-25",
+          "method": "沼津の鑑賞記・耳元と背中"
+        },
+        "足元": {
+          "value": "なし",
+          "sources": ["座席タイプの比較・実地記録"],
+          "checkedAt": "2026-12-25",
+          "method": "座席タイプの比較・実地記録"
+        },
+        "背中": {
+          "value": "なし",
+          "sources": ["沼津の鑑賞記・耳元と背中"],
+          "checkedAt": "2026-12-25",
+          "method": "沼津の鑑賞記・耳元と背中"
+        }
+      },
+      "audio": {
+        "value": "7.1ch",
+        "sources": ["館別設備・音響・公式寸法"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "notes": {
+        "value": "熱風なし。前方送風、雪・泡あり。2026年2月の鑑賞記では背中への打撃と耳元の噴気はなく、右前方の入口で側面映像が一部欠けるとの報告。",
+        "sources": ["館別設備・音響・公式寸法", "鑑賞記", "演出", "熱風比較"],
+        "recordedAt": "2026-12-25",
+        "method": "掲載記録のみ"
+      }
+    },
+    {
+      "name": {
+        "value": "10",
+        "sources": ["施設案内・座席数・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "format": {
+        "value": "IMAX",
+        "sources": ["映像方式", "国内導入一覧・映像方式"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "facility": "https://www.cinemasunshine.co.jp/theater/lalaportnumazu/floor-guide/",
+      "schedule": "https://www.cinemasunshine.co.jp/theater/lalaportnumazu/#schedule",
+      "cinefav": "https://cinefav.com/review/320/2014",
+      "references": ["施設案内・座席数・音響", "映像方式", "国内導入一覧・映像方式", "最大上映比率・方式の比較"],
+      "seats": {
+        "value": 328,
+        "sources": ["施設案内・座席数・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "ratio": {
+        "value": "1.90:1",
+        "sources": ["最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "方式別の最大上映比率"
+      },
+      "size": {
+        "value": "未確認",
+        "sources": ["施設案内・座席数・音響"],
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      },
+      "audio": {
+        "value": "IMAX 12ch",
+        "sources": ["施設案内・座席数・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "設備・方式別資料"
+      },
+      "projection": {
+        "value": "IMAXレーザー",
+        "sources": ["映像方式", "国内導入一覧・映像方式", "最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場・導入一覧"
+      }
+    }
+  ]
+}

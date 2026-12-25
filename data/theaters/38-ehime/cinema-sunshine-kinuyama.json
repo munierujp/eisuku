@@ -1,0 +1,64 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "シネマサンシャイン衣山",
+  "prefecture": "愛媛県",
+  "group": "シネマサンシャイン",
+  "url": "https://www.cinemasunshine.co.jp/theater/kinuyama/",
+  "eiga": "https://eiga.com/theater/38/380101/6056/",
+  "sources": {
+    "施設案内・座席数・音響": "https://www.cinemasunshine.co.jp/theater/kinuyama/floor-guide/",
+    "映像方式": "https://www.cinemasunshine.co.jp/pages/imax-about/",
+    "国内導入一覧・映像方式": "https://ja.wikipedia.org/wiki/IMAX",
+    "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
+    "寸法の比較": "https://cinebad.net/entry/location-of-imax/"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "1",
+        "sources": ["施設案内・座席数・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "format": {
+        "value": "IMAX",
+        "sources": ["映像方式", "国内導入一覧・映像方式"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "facility": "https://www.cinemasunshine.co.jp/theater/kinuyama/floor-guide/",
+      "schedule": "https://www.cinemasunshine.co.jp/theater/kinuyama/#schedule",
+      "references": ["施設案内・座席数・音響", "映像方式", "国内導入一覧・映像方式", "最大上映比率・方式の比較", "寸法の比較"],
+      "seats": {
+        "value": 263,
+        "sources": ["施設案内・座席数・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "ratio": {
+        "value": "1.90:1",
+        "sources": ["最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "方式別の最大上映比率"
+      },
+      "size": {
+        "value": "15.2×8.2",
+        "sources": ["寸法の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "比較資料"
+      },
+      "audio": {
+        "value": "IMAX 12ch",
+        "sources": ["施設案内・座席数・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "設備・方式別資料"
+      },
+      "projection": {
+        "value": "IMAXレーザー",
+        "sources": ["映像方式", "国内導入一覧・映像方式", "最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場・導入一覧"
+      }
+    }
+  ]
+}

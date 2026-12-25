@@ -1,0 +1,223 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "ローソン・ユナイテッドシネマ岸和田",
+  "prefecture": "大阪府",
+  "group": "ユナイテッド・シネマ",
+  "url": "https://www.unitedcinemas.jp/kishiwada/",
+  "eiga": "https://eiga.com/theater/27/270601/5062/",
+  "sources": {
+    "公式・音響": "https://www.unitedcinemas.jp/kishiwada/about_facilities.html",
+    "公式演出一覧": "https://www.unitedcinemas.jp/4dx/index.html",
+    "公式導入資料": "https://prtimes.jp/main/html/rd/p/000000693.000034304.html",
+    "4DX公式演出一覧": "https://www.unitedcinemas.jp/4dx/",
+    "4DXの座席演出・系列案内（2018年）": "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2",
+    "施設案内・座席数": "https://www.unitedcinemas.jp/kishiwada/about_facilities.html",
+    "映像方式": "https://www.unitedcinemas.jp/imax/",
+    "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
+    "音響・映像方式": "https://www.unitedcinemas.jp/imax/imax_laser.html",
+    "寸法の比較": "https://cinebad.net/entry/location-of-imax/"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "8",
+        "sources": ["公式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "format": {
+        "value": "4DX",
+        "sources": ["公式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "facility": "https://www.unitedcinemas.jp/kishiwada/about_facilities.html",
+      "seatMap": "https://www.unitedcinemas.jp/kishiwada/seat/08.html",
+      "cinefav": "https://cinefav.com/review/89/700",
+      "references": ["公式・音響", "公式演出一覧", "公式導入資料"],
+      "seats": {
+        "value": 56,
+        "sources": ["公式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "ratio": {
+        "value": "シネスコ",
+        "sources": ["公式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "size": {
+        "value": "8.0×3.5",
+        "sources": ["公式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "effects": {
+        "雨": {
+          "value": "共通",
+          "sources": ["公式演出一覧"],
+          "recordedAt": "2026-12-25",
+          "method": "掲載記録のみ"
+        },
+        "嵐": {
+          "value": "共通",
+          "sources": ["公式演出一覧"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "風": {
+          "value": "あり",
+          "sources": ["公式演出一覧", "公式導入資料"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "煙": {
+          "value": "あり",
+          "sources": ["公式演出一覧", "公式導入資料"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "雪": {
+          "value": "あり",
+          "sources": ["公式演出一覧"],
+          "checkedAt": "2026-12-25",
+          "method": "保存資料の照合"
+        },
+        "ミスト": {
+          "value": "あり",
+          "sources": ["公式演出一覧", "公式導入資料"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "熱風": {
+          "value": "なし",
+          "sources": ["公式演出一覧"],
+          "checkedAt": "2026-12-25",
+          "method": "公式資料の照合"
+        },
+        "フラッシュ": {
+          "value": "あり",
+          "sources": ["公式演出一覧", "公式導入資料"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "香り": {
+          "value": "あり",
+          "sources": ["公式演出一覧", "公式導入資料"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "泡": {
+          "value": "あり",
+          "sources": ["公式演出一覧"],
+          "checkedAt": "2026-12-25",
+          "method": "保存資料の照合"
+        },
+        "顔への噴射": {
+          "value": "共通",
+          "sources": ["4DX公式演出一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "座面": {
+          "value": "共通",
+          "sources": ["4DXの座席演出・系列案内（2018年）"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "振動": {
+          "value": "あり",
+          "sources": ["公式導入資料"],
+          "checkedAt": "2026-12-25",
+          "method": "公式導入資料"
+        },
+        "耳・首元": {
+          "value": "共通",
+          "sources": ["4DX公式演出一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "足元": {
+          "value": "共通",
+          "sources": ["4DXの座席演出・系列案内（2018年）"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "背中": {
+          "value": "あり",
+          "sources": ["公式導入資料"],
+          "checkedAt": "2026-12-25",
+          "method": "公式導入資料"
+        }
+      },
+      "audio": {
+        "value": "5.1ch",
+        "sources": ["公式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "notes": {
+        "value": "運営会社が列挙する熱風対応11館の対象外。導入発表で水しぶき・風・フラッシュ・香り・煙を紹介。上から降る雨は系列の共通案内のみ。",
+        "sources": ["公式・音響", "公式演出一覧", "公式導入資料"],
+        "recordedAt": "2026-12-25",
+        "method": "掲載記録のみ"
+      }
+    },
+    {
+      "name": {
+        "value": "7",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "format": {
+        "value": "IMAX",
+        "sources": ["映像方式", "音響・映像方式"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "facility": "https://www.unitedcinemas.jp/kishiwada/about_facilities.html",
+      "seatMap": "https://www.unitedcinemas.jp/kishiwada/seat/07.html",
+      "schedule": "https://www.unitedcinemas.jp/kishiwada/",
+      "cinefav": "https://cinefav.com/review/89/699",
+      "references": ["施設案内・座席数", "映像方式", "最大上映比率・方式の比較", "音響・映像方式", "寸法の比較"],
+      "seats": {
+        "value": 291,
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "ratio": {
+        "value": "1.90:1",
+        "sources": ["最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "方式別の最大上映比率"
+      },
+      "size": {
+        "value": "18.1×9.3",
+        "sources": ["寸法の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "比較資料"
+      },
+      "audio": {
+        "value": "IMAX 12ch",
+        "sources": ["音響・映像方式"],
+        "checkedAt": "2026-12-25",
+        "method": "設備・方式別資料"
+      },
+      "projection": {
+        "value": "IMAXレーザー",
+        "sources": ["映像方式", "最大上映比率・方式の比較", "音響・映像方式"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場・導入一覧"
+      },
+      "notes": {
+        "value": "3D上映時は272席。",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      }
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "イオンシネマ みなとみらい",
+  "prefecture": "神奈川県",
+  "group": "イオンシネマ",
+  "url": "https://www.aeoncinema.com/minatomirai/",
+  "eiga": "https://eiga.com/theater/14/140102/3124/",
+  "sources": {
+    "公式寸法・音響　イオンシネマ みなとみらい「施設案内」": "https://www.aeoncinema.com/minatomirai/facility/",
+    "公式4DX機能　イオンシネマ みなとみらい「4DX」": "https://www.aeoncinema.com/minatomirai/facility/4dx/",
+    "共通演出案内　イオンシネマ「4DX」": "https://www.aeoncinema.com/facility/4dx/",
+    "公式導入資料　イオンエンターテイメント「4DX」導入発表（2015年9月7日）": "https://www.aeonentertainment.jp/assets/pdf/news/15/09/0907_1.pdf",
+    "鑑賞記": "https://funtadelei4dx.exblog.jp/30646813/",
+    "みなとみらいの鑑賞記（雪・2025年11月）": "https://note.com/lucid_iris4308/n/n95c316fa8e93",
+    "4DXの機能一覧": "https://www.cj4dplex.com/4dx"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "1",
+        "sources": ["公式寸法・音響　イオンシネマ みなとみらい「施設案内」"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "format": {
+        "value": "4DX",
+        "sources": ["公式4DX機能　イオンシネマ みなとみらい「4DX」"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "facility": "https://www.aeoncinema.com/minatomirai/facility/",
+      "seatMap": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1029/01.gif",
+      "cinefav": "https://cinefav.com/review/98/719",
+      "references": ["公式寸法・音響　イオンシネマ みなとみらい「施設案内」", "公式4DX機能　イオンシネマ みなとみらい「4DX」", "共通演出案内　イオンシネマ「4DX」", "公式導入資料　イオンエンターテイメント「4DX」導入発表（2015年9月7日）", "鑑賞記", "みなとみらいの鑑賞記（雪・2025年11月）"],
+      "seats": {
+        "value": 96,
+        "sources": ["公式寸法・音響　イオンシネマ みなとみらい「施設案内」"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "ratio": {
+        "value": "シネスコ",
+        "sources": ["公式寸法・音響　イオンシネマ みなとみらい「施設案内」"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "size": {
+        "value": "11.3×4.8",
+        "sources": ["公式寸法・音響　イオンシネマ みなとみらい「施設案内」"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "effects": {
+        "雨": {
+          "value": "あり",
+          "sources": ["公式4DX機能　イオンシネマ みなとみらい「4DX」", "公式導入資料　イオンエンターテイメント「4DX」導入発表（2015年9月7日）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "嵐": {
+          "value": "あり",
+          "sources": ["公式4DX機能　イオンシネマ みなとみらい「4DX」", "公式導入資料　イオンエンターテイメント「4DX」導入発表（2015年9月7日）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "風": {
+          "value": "あり",
+          "sources": ["公式4DX機能　イオンシネマ みなとみらい「4DX」", "公式導入資料　イオンエンターテイメント「4DX」導入発表（2015年9月7日）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "煙": {
+          "value": "あり",
+          "sources": ["公式4DX機能　イオンシネマ みなとみらい「4DX」", "公式導入資料　イオンエンターテイメント「4DX」導入発表（2015年9月7日）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "雪": {
+          "value": "あり",
+          "sources": ["鑑賞記", "みなとみらいの鑑賞記（雪・2025年11月）"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "ミスト": {
+          "value": "あり",
+          "sources": ["公式4DX機能　イオンシネマ みなとみらい「4DX」", "公式導入資料　イオンエンターテイメント「4DX」導入発表（2015年9月7日）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "熱風": {
+          "value": "なし",
+          "sources": ["鑑賞記"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "フラッシュ": {
+          "value": "あり",
+          "sources": ["公式4DX機能　イオンシネマ みなとみらい「4DX」", "公式導入資料　イオンエンターテイメント「4DX」導入発表（2015年9月7日）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "香り": {
+          "value": "あり",
+          "sources": ["公式4DX機能　イオンシネマ みなとみらい「4DX」", "公式導入資料　イオンエンターテイメント「4DX」導入発表（2015年9月7日）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "泡": {
+          "value": "あり",
+          "sources": ["公式4DX機能　イオンシネマ みなとみらい「4DX」", "公式導入資料　イオンエンターテイメント「4DX」導入発表（2015年9月7日）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "顔への噴射": {
+          "value": "あり",
+          "sources": ["公式4DX機能　イオンシネマ みなとみらい「4DX」"],
+          "checkedAt": "2026-12-25",
+          "method": "公式4DX機能　イオンシネマ みなとみらい「4DX」"
+        },
+        "座面": {
+          "value": "共通",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "振動": {
+          "value": "あり",
+          "sources": ["公式導入資料　イオンエンターテイメント「4DX」導入発表（2015年9月7日）"],
+          "checkedAt": "2026-12-25",
+          "method": "公式導入資料　イオンエンターテイメント「4DX」導入発表（2015年9月7日）"
+        },
+        "耳・首元": {
+          "value": "共通",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "足元": {
+          "value": "未確認",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "背中": {
+          "value": "共通",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        }
+      },
+      "audio": {
+        "value": "7.1ch",
+        "sources": ["公式寸法・音響　イオンシネマ みなとみらい「施設案内」"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "notes": {
+        "value": "公式の横幅・高さの比は約2.35:1。鑑賞記でもシネスコ時に幕が広がり、熱風は非対応と報告。2025年4月の鑑賞記で雪の不稼働報告あり。2025年11月公開の鑑賞記では雪の作動を確認。",
+        "sources": ["公式寸法・音響　イオンシネマ みなとみらい「施設案内」", "公式4DX機能　イオンシネマ みなとみらい「4DX」", "公式導入資料　イオンエンターテイメント「4DX」導入発表（2015年9月7日）", "鑑賞記", "みなとみらいの鑑賞記（雪・2025年11月）"],
+        "recordedAt": "2026-12-25",
+        "method": "掲載記録のみ"
+      }
+    }
+  ]
+}

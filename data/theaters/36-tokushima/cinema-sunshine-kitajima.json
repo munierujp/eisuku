@@ -1,0 +1,158 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "シネマサンシャイン北島",
+  "prefecture": "徳島県",
+  "group": "シネマサンシャイン",
+  "url": "https://www.cinemasunshine.co.jp/theater/kitajima/",
+  "eiga": "https://eiga.com/theater/36/360101/6051/",
+  "sources": {
+    "館別設備・音響・公式寸法": "https://www.cinemasunshine.co.jp/theater/kitajima/floor-guide/",
+    "共通演出案内": "https://www.cinemasunshine.co.jp/pages/4dx-about/",
+    "公式体験会・熱風の導入発表（2017年）": "https://prtimes.jp/main/html/rd/p/000000006.000024925.html",
+    "スクリーン番号": "https://www.asd-ykmr.online/2173-2/",
+    "4DX共通演出案内": "https://www.cinemasunshine.co.jp/pages/4dx-about/",
+    "4DXの機能一覧": "https://www.cj4dplex.com/4dx"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "2",
+        "sources": ["スクリーン番号"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "format": {
+        "value": "4DX",
+        "sources": ["館別設備・音響・公式寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "公式資料の照合"
+      },
+      "facility": "https://www.cinemasunshine.co.jp/theater/kitajima/floor-guide/",
+      "schedule": "https://www.cinemasunshine.co.jp/theater/kitajima/#schedule",
+      "references": ["館別設備・音響・公式寸法", "共通演出案内", "公式体験会・熱風の導入発表（2017年）", "スクリーン番号"],
+      "seats": {
+        "value": 96,
+        "sources": ["館別設備・音響・公式寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "公式資料の照合"
+      },
+      "ratio": {
+        "value": "ビスタ（FLAT）",
+        "sources": ["館別設備・音響・公式寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "size": {
+        "value": "9.2×5.0",
+        "sources": ["館別設備・音響・公式寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "公式資料の照合"
+      },
+      "effects": {
+        "雨": {
+          "value": "共通",
+          "sources": ["共通演出案内"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "嵐": {
+          "value": "共通",
+          "sources": ["共通演出案内"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "風": {
+          "value": "あり",
+          "sources": ["公式体験会・熱風の導入発表（2017年）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "煙": {
+          "value": "あり",
+          "sources": ["館別設備・音響・公式寸法"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "雪": {
+          "value": "あり",
+          "sources": ["公式体験会・熱風の導入発表（2017年）"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "ミスト": {
+          "value": "あり",
+          "sources": ["館別設備・音響・公式寸法"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "熱風": {
+          "value": "あり",
+          "sources": ["公式体験会・熱風の導入発表（2017年）"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "フラッシュ": {
+          "value": "あり",
+          "sources": ["館別設備・音響・公式寸法"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "香り": {
+          "value": "あり",
+          "sources": ["館別設備・音響・公式寸法"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "泡": {
+          "value": "あり",
+          "sources": ["館別設備・音響・公式寸法"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "顔への噴射": {
+          "value": "共通",
+          "sources": ["4DX共通演出案内"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "座面": {
+          "value": "共通",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "振動": {
+          "value": "共通",
+          "sources": ["4DX共通演出案内"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "耳・首元": {
+          "value": "共通",
+          "sources": ["4DX共通演出案内"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "足元": {
+          "value": "未確認",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "背中": {
+          "value": "共通",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        }
+      },
+      "audio": {
+        "value": "7.1ch",
+        "sources": ["館別設備・音響・公式寸法"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "notes": null
+    }
+  ]
+}

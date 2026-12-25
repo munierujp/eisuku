@@ -1,0 +1,162 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "ユナイテッド・シネマ大津",
+  "prefecture": "滋賀県",
+  "group": "ユナイテッド・シネマ",
+  "url": "https://www.unitedcinemas.jp/otsu/",
+  "eiga": "https://eiga.com/theater/25/250101/5001/",
+  "sources": {
+    "公式・音響": "https://www.unitedcinemas.jp/otsu/about_facilities.html",
+    "公式演出一覧": "https://www.unitedcinemas.jp/4dx/index.html",
+    "公式導入資料": "https://www.unitedcinemas.jp/otsu/image/pre/otsu_4dxopen.pdf",
+    "4DX導入発表・大津": "https://www.unitedcinemas.jp/img/release/2017/20171101115.pdf#page=2"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "5",
+        "sources": ["公式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "format": {
+        "value": "4DX",
+        "sources": ["公式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "facility": "https://www.unitedcinemas.jp/otsu/about_facilities.html",
+      "seatMap": "https://www.unitedcinemas.jp/otsu/seat/05.html",
+      "cinefav": "https://cinefav.com/review/210/1669",
+      "references": ["公式・音響", "公式演出一覧", "公式導入資料"],
+      "seats": {
+        "value": 96,
+        "sources": ["公式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "ratio": {
+        "value": "シネスコ",
+        "sources": ["公式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "size": {
+        "value": "12.0×5.1",
+        "sources": ["公式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "effects": {
+        "雨": {
+          "value": "あり",
+          "sources": ["公式演出一覧"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "嵐": {
+          "value": "あり",
+          "sources": ["公式演出一覧", "公式導入資料"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "風": {
+          "value": "あり",
+          "sources": ["公式演出一覧"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "煙": {
+          "value": "あり",
+          "sources": ["公式演出一覧", "公式導入資料"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "雪": {
+          "value": "あり",
+          "sources": ["公式演出一覧"],
+          "checkedAt": "2026-12-25",
+          "method": "保存資料の照合"
+        },
+        "ミスト": {
+          "value": "あり",
+          "sources": ["公式演出一覧", "公式導入資料"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "熱風": {
+          "value": "あり",
+          "sources": ["公式演出一覧"],
+          "checkedAt": "2026-12-25",
+          "method": "公式資料の照合"
+        },
+        "フラッシュ": {
+          "value": "あり",
+          "sources": ["公式演出一覧", "公式導入資料"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "香り": {
+          "value": "あり",
+          "sources": ["公式演出一覧", "公式導入資料"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "泡": {
+          "value": "あり",
+          "sources": ["公式演出一覧"],
+          "checkedAt": "2026-12-25",
+          "method": "保存資料の照合"
+        },
+        "顔への噴射": {
+          "value": "あり",
+          "sources": ["4DX導入発表・大津"],
+          "checkedAt": "2026-12-25",
+          "method": "4DX導入発表・大津"
+        },
+        "座面": {
+          "value": "あり",
+          "sources": ["4DX導入発表・大津"],
+          "checkedAt": "2026-12-25",
+          "method": "4DX導入発表・大津"
+        },
+        "振動": {
+          "value": "あり",
+          "sources": ["4DX導入発表・大津"],
+          "checkedAt": "2026-12-25",
+          "method": "4DX導入発表・大津"
+        },
+        "耳・首元": {
+          "value": "あり",
+          "sources": ["4DX導入発表・大津"],
+          "checkedAt": "2026-12-25",
+          "method": "4DX導入発表・大津"
+        },
+        "足元": {
+          "value": "あり",
+          "sources": ["4DX導入発表・大津"],
+          "checkedAt": "2026-12-25",
+          "method": "4DX導入発表・大津"
+        },
+        "背中": {
+          "value": "あり",
+          "sources": ["4DX導入発表・大津"],
+          "checkedAt": "2026-12-25",
+          "method": "4DX導入発表・大津"
+        }
+      },
+      "audio": {
+        "value": "5.1ch",
+        "sources": ["公式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "notes": {
+        "value": "嵐・煙・ミスト・フラッシュ・香りは公式導入資料に記載。",
+        "sources": ["公式・音響", "公式演出一覧", "公式導入資料"],
+        "recordedAt": "2026-12-25",
+        "method": "掲載記録のみ"
+      }
+    }
+  ]
+}

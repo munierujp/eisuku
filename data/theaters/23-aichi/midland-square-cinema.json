@@ -1,0 +1,68 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "ミッドランドスクエア シネマ",
+  "prefecture": "愛知県",
+  "group": "中日本興業",
+  "url": "https://www.midland-sq-cinema.jp/top",
+  "eiga": "https://eiga.com/theater/23/230102/4105/",
+  "sources": {
+    "施設案内・座席数": "https://www.midland-sq-cinema.jp/theater/",
+    "映像・音響の技術解説": "https://www.dolby.com/ja/experience/cinema/"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "5",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "format": {
+        "value": "Dolby Cinema",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "facility": "https://www.midland-sq-cinema.jp/theater/",
+      "schedule": "https://www.midland-sq-cinema.jp/ot/check/",
+      "cinefav": "https://cinefav.com/review/350/2418",
+      "references": ["施設案内・座席数", "映像・音響の技術解説"],
+      "seats": {
+        "value": 163,
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "ratio": {
+        "value": "シネスコ",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "公式寸法から算出"
+      },
+      "size": {
+        "value": "11.95×5.0",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "audio": {
+        "value": "Dolby Atmos",
+        "sources": ["映像・音響の技術解説"],
+        "checkedAt": "2026-12-25",
+        "method": "Dolby公式"
+      },
+      "projection": {
+        "value": "Dolby Vision",
+        "sources": ["映像・音響の技術解説"],
+        "checkedAt": "2026-12-25",
+        "method": "Dolby公式"
+      },
+      "notes": {
+        "value": "シネスコ上映時の寸法を掲載。ビスタ上映時は9.25×5.0 m。",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      }
+    }
+  ]
+}

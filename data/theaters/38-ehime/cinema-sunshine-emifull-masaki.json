@@ -1,0 +1,236 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "シネマサンシャイン エミフルMASAKI",
+  "prefecture": "愛媛県",
+  "group": "シネマサンシャイン",
+  "url": "https://www.cinemasunshine.co.jp/theater/masaki/",
+  "eiga": "https://eiga.com/theater/38/380601/6066/",
+  "sources": {
+    "館別設備・音響・公式寸法": "https://www.cinemasunshine.co.jp/theater/masaki/floor-guide/",
+    "報道": "https://emifulunlun.blogspot.com/2024/07/",
+    "側面の形状・現地の記録": "https://s-imanani.com/blog/?p=64864",
+    "側面の角度・現地の記録": "https://s-imanani.com/blog/?p=64864",
+    "共通演出案内": "https://www.cinemasunshine.co.jp/pages/4dx-about/",
+    "スクリーン番号": "https://www.asd-ykmr.online/2173-2/",
+    "全国一覧": "https://cinema.ne.jp/article/detail/45576",
+    "現地取材": "https://s-imanani.com/blog/?p=56696",
+    "エミフルの鑑賞記（2015年）": "https://nobuneko.com/blog/archives/2015/08/emifull_masaki_movie_4dx_mission_impossible_rogue_nation.html",
+    "更新情報": "https://x.com/AIkFbsIkTOWYfN1/status/1953078969051561997",
+    "4DX共通演出案内": "https://www.cinemasunshine.co.jp/pages/4dx-about/",
+    "4DXの機能一覧": "https://www.cj4dplex.com/4dx"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "7",
+        "sources": ["館別設備・音響・公式寸法"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "format": {
+        "value": "ScreenX",
+        "sources": ["館別設備・音響・公式寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "公式資料の照合"
+      },
+      "facility": "https://www.cinemasunshine.co.jp/theater/masaki/floor-guide/",
+      "schedule": "https://www.cinemasunshine.co.jp/theater/masaki/#schedule",
+      "references": ["館別設備・音響・公式寸法", "報道"],
+      "seats": {
+        "value": 338,
+        "sources": ["館別設備・音響・公式寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "公式資料の照合"
+      },
+      "ratio": {
+        "value": "シネスコ",
+        "sources": ["館別設備・音響・公式寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "size": {
+        "value": "13.0×5.4",
+        "sources": ["館別設備・音響・公式寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "公式資料の照合"
+      },
+      "sideType": {
+        "value": "新型",
+        "sources": ["報道"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "sideShape": {
+        "value": "台形",
+        "sources": ["側面の形状・現地の記録"],
+        "description": "取材写真で、下辺は前方でほぼ水平、客席に沿う部分では後ろほど高く、後端にも高さが残っています。",
+        "checkedAt": "2026-12-25",
+        "method": "場内写真・現地記録"
+      },
+      "sideAngle": {
+        "value": "未確認",
+        "sources": ["側面の角度・現地の記録"],
+        "description": "側面の輪郭は写真で確認できますが、上から見た左右の開き方は特定できません。",
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      },
+      "audio": {
+        "value": "7.1ch",
+        "sources": ["館別設備・音響・公式寸法"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "notes": {
+        "value": "地元ラジオが最新スペックと紹介。車いすスペースは別に2台分。",
+        "sources": ["館別設備・音響・公式寸法", "報道"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      }
+    },
+    {
+      "name": {
+        "value": "8",
+        "sources": ["スクリーン番号"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "format": {
+        "value": "4DX",
+        "sources": ["館別設備・音響・公式寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "公式資料の照合"
+      },
+      "facility": "https://www.cinemasunshine.co.jp/theater/masaki/floor-guide/",
+      "schedule": "https://www.cinemasunshine.co.jp/theater/masaki/#schedule",
+      "references": ["館別設備・音響・公式寸法", "共通演出案内", "スクリーン番号", "全国一覧", "現地取材", "エミフルの鑑賞記（2015年）", "更新情報"],
+      "seats": {
+        "value": 128,
+        "sources": ["館別設備・音響・公式寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "公式資料の照合"
+      },
+      "ratio": {
+        "value": "シネスコ",
+        "sources": ["館別設備・音響・公式寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "size": {
+        "value": "11.1×4.6",
+        "sources": ["館別設備・音響・公式寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "公式資料の照合"
+      },
+      "effects": {
+        "雨": {
+          "value": "あり",
+          "sources": ["現地取材"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "嵐": {
+          "value": "あり",
+          "sources": ["現地取材"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "風": {
+          "value": "あり",
+          "sources": ["エミフルの鑑賞記（2015年）"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "煙": {
+          "value": "あり",
+          "sources": ["館別設備・音響・公式寸法"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "雪": {
+          "value": "あり",
+          "sources": ["現地取材"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "ミスト": {
+          "value": "あり",
+          "sources": ["館別設備・音響・公式寸法"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "熱風": {
+          "value": "なし",
+          "sources": ["全国一覧", "更新情報"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "フラッシュ": {
+          "value": "あり",
+          "sources": ["館別設備・音響・公式寸法"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "香り": {
+          "value": "あり",
+          "sources": ["館別設備・音響・公式寸法"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "泡": {
+          "value": "あり",
+          "sources": ["館別設備・音響・公式寸法"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "顔への噴射": {
+          "value": "共通",
+          "sources": ["4DX共通演出案内"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "座面": {
+          "value": "共通",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "振動": {
+          "value": "共通",
+          "sources": ["4DX共通演出案内"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "耳・首元": {
+          "value": "共通",
+          "sources": ["4DX共通演出案内"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "足元": {
+          "value": "未確認",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "背中": {
+          "value": "共通",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        }
+      },
+      "audio": {
+        "value": "7.1ch",
+        "sources": ["館別設備・音響・公式寸法"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "notes": {
+        "value": "全国一覧で熱風の印がなく、更新版の対応館にも掲載なし。風は2015年の鑑賞記に、ミストと香りは公式施設案内に記載。",
+        "sources": ["館別設備・音響・公式寸法", "スクリーン番号", "全国一覧", "現地取材", "エミフルの鑑賞記（2015年）", "更新情報"],
+        "recordedAt": "2026-12-25",
+        "method": "掲載記録のみ"
+      }
+    }
+  ]
+}

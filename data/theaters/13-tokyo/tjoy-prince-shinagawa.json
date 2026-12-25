@@ -1,0 +1,65 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "T・ジョイPRINCE品川",
+  "prefecture": "東京都",
+  "group": "T・ジョイ",
+  "url": "https://tjoy.jp/tjoy-prince-shinagawa/",
+  "eiga": "https://eiga.com/theater/13/130703/3080/",
+  "sources": {
+    "施設案内・座席数": "https://tjoy.jp/tjoy-prince-shinagawa/facilities",
+    "映像方式・音響": "https://tjoy.jp/imax/",
+    "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
+    "寸法の比較": "https://cinebad.net/entry/location-of-imax/"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "11",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "format": {
+        "value": "IMAX",
+        "sources": ["映像方式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "facility": "https://tjoy.jp/tjoy-prince-shinagawa/facilities",
+      "seatMap": "https://tjoy.jp/img/front/images/theater/180/map_11.png",
+      "schedule": "https://tjoy.jp/tjoy-prince-shinagawa/",
+      "cinefav": "https://cinefav.com/review/264/1790",
+      "references": ["施設案内・座席数", "映像方式・音響", "最大上映比率・方式の比較", "寸法の比較"],
+      "seats": {
+        "value": 300,
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "ratio": {
+        "value": "1.90:1",
+        "sources": ["最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "方式別の最大上映比率"
+      },
+      "size": {
+        "value": "20.3×11.4",
+        "sources": ["寸法の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "比較資料"
+      },
+      "audio": {
+        "value": "IMAX 12ch",
+        "sources": ["映像方式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "設備・方式別資料"
+      },
+      "projection": {
+        "value": "IMAXレーザー",
+        "sources": ["映像方式・音響", "最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場・導入一覧"
+      }
+    }
+  ]
+}

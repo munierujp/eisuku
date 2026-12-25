@@ -1,0 +1,168 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "イオンシネマ 京都桂川",
+  "prefecture": "京都府",
+  "group": "イオンシネマ",
+  "url": "https://www.aeoncinema.com/katsuragawa/",
+  "eiga": "https://eiga.com/theater/26/260105/5113/",
+  "sources": {
+    "公式4DX機能　イオンシネマ 京都桂川「4DX」": "https://www.aeoncinema.com/katsuragawa/facility/4dx/",
+    "公式寸法　イオンシネマ 京都桂川「施設案内」": "https://www.aeoncinema.com/katsuragawa/facility/",
+    "共通演出案内　イオンシネマ「4DX」": "https://www.aeoncinema.com/facility/4dx/",
+    "公式導入資料　イオンエンターテイメント「4DX」導入発表（2016年2月19日）": "https://www.aeonentertainment.jp/assets/pdf/news/16/02/0219.pdf",
+    "対応館調査": "https://funtadelei4dx.exblog.jp/30077187/",
+    "4DX鑑賞記": "https://trga.psumega.net/archives/2582",
+    "京都桂川の鑑賞記": "https://ameblo.jp/halu7100/entry-12319911227.html",
+    "京都桂川の鑑賞記（水しぶき・2025年8月）": "https://kanimiso.blog.jp/archives/32724196.html",
+    "京都桂川の鑑賞記（ミスト）": "https://ameblo.jp/kirakirawakuwakuwanwan/entry-12975838465.html",
+    "4DXの機能一覧": "https://www.cj4dplex.com/4dx"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "2",
+        "sources": ["公式寸法　イオンシネマ 京都桂川「施設案内」"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "format": {
+        "value": "4DX",
+        "sources": ["公式4DX機能　イオンシネマ 京都桂川「4DX」"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "facility": "https://www.aeoncinema.com/katsuragawa/facility/",
+      "seatMap": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1074/02.gif",
+      "cinefav": "https://cinefav.com/review/108/804",
+      "references": ["公式4DX機能　イオンシネマ 京都桂川「4DX」", "公式寸法　イオンシネマ 京都桂川「施設案内」", "共通演出案内　イオンシネマ「4DX」", "公式導入資料　イオンエンターテイメント「4DX」導入発表（2016年2月19日）", "対応館調査", "4DX鑑賞記", "京都桂川の鑑賞記", "京都桂川の鑑賞記（水しぶき・2025年8月）", "京都桂川の鑑賞記（ミスト）"],
+      "seats": {
+        "value": 108,
+        "sources": ["公式寸法　イオンシネマ 京都桂川「施設案内」"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "ratio": {
+        "value": "ビスタ（FLAT）",
+        "sources": ["公式寸法　イオンシネマ 京都桂川「施設案内」"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "size": {
+        "value": "13.35×7.22",
+        "sources": ["公式寸法　イオンシネマ 京都桂川「施設案内」"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "effects": {
+        "雨": {
+          "value": "あり",
+          "sources": ["公式4DX機能　イオンシネマ 京都桂川「4DX」", "公式導入資料　イオンエンターテイメント「4DX」導入発表（2016年2月19日）"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "嵐": {
+          "value": "休止情報",
+          "sources": ["公式導入資料　イオンエンターテイメント「4DX」導入発表（2016年2月19日）", "京都桂川の鑑賞記", "京都桂川の鑑賞記（水しぶき・2025年8月）", "京都桂川の鑑賞記（ミスト）"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "風": {
+          "value": "あり",
+          "sources": ["4DX鑑賞記"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "煙": {
+          "value": "あり",
+          "sources": ["公式4DX機能　イオンシネマ 京都桂川「4DX」", "公式導入資料　イオンエンターテイメント「4DX」導入発表（2016年2月19日）"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "雪": {
+          "value": "あり",
+          "sources": ["公式4DX機能　イオンシネマ 京都桂川「4DX」", "公式導入資料　イオンエンターテイメント「4DX」導入発表（2016年2月19日）"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "ミスト": {
+          "value": "あり",
+          "sources": ["公式導入資料　イオンエンターテイメント「4DX」導入発表（2016年2月19日）", "京都桂川の鑑賞記", "京都桂川の鑑賞記（水しぶき・2025年8月）", "京都桂川の鑑賞記（ミスト）"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "熱風": {
+          "value": "なし",
+          "sources": ["4DX鑑賞記"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "フラッシュ": {
+          "value": "あり",
+          "sources": ["公式4DX機能　イオンシネマ 京都桂川「4DX」", "公式導入資料　イオンエンターテイメント「4DX」導入発表（2016年2月19日）"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "香り": {
+          "value": "あり",
+          "sources": ["公式4DX機能　イオンシネマ 京都桂川「4DX」", "公式導入資料　イオンエンターテイメント「4DX」導入発表（2016年2月19日）"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "泡": {
+          "value": "あり",
+          "sources": ["公式4DX機能　イオンシネマ 京都桂川「4DX」", "公式導入資料　イオンエンターテイメント「4DX」導入発表（2016年2月19日）"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "顔への噴射": {
+          "value": "あり",
+          "sources": ["公式4DX機能　イオンシネマ 京都桂川「4DX」"],
+          "checkedAt": "2026-12-25",
+          "method": "公式4DX機能　イオンシネマ 京都桂川「4DX」"
+        },
+        "座面": {
+          "value": "共通",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "振動": {
+          "value": "あり",
+          "sources": ["公式導入資料　イオンエンターテイメント「4DX」導入発表（2016年2月19日）"],
+          "checkedAt": "2026-12-25",
+          "method": "公式導入資料　イオンエンターテイメント「4DX」導入発表（2016年2月19日）"
+        },
+        "耳・首元": {
+          "value": "共通",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "足元": {
+          "value": "未確認",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "背中": {
+          "value": "共通",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        }
+      },
+      "audio": {
+        "value": "未確認",
+        "sources": [],
+        "recordedAt": "2026-12-25",
+        "method": "掲載記録のみ"
+      },
+      "notes": {
+        "value": "公式寸法から約1.85:1。2番の鑑賞記でもビスタと確認。熱風非対応で、送風機は天井に設置。雨・嵐・煙・雪・ミスト・フラッシュ・香り・泡は公式導入資料（2016年）に記載。2017年の鑑賞記に設備調整によるミスト・嵐の停止記録あり。2025年8月以降の鑑賞記では水しぶきやミストの作動を報告。嵐の再開状況は不明。",
+        "sources": ["公式4DX機能　イオンシネマ 京都桂川「4DX」", "公式寸法　イオンシネマ 京都桂川「施設案内」", "公式導入資料　イオンエンターテイメント「4DX」導入発表（2016年2月19日）", "4DX鑑賞記", "京都桂川の鑑賞記", "京都桂川の鑑賞記（水しぶき・2025年8月）", "京都桂川の鑑賞記（ミスト）"],
+        "recordedAt": "2026-12-25",
+        "method": "掲載記録のみ"
+      }
+    }
+  ]
+}

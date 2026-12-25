@@ -1,0 +1,167 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "シネマサンシャイン平和島",
+  "prefecture": "東京都",
+  "group": "シネマサンシャイン",
+  "url": "https://www.cinemasunshine.co.jp/theater/heiwajima/",
+  "eiga": "https://eiga.com/theater/13/130704/3077/",
+  "sources": {
+    "館別設備・音響・公式寸法": "https://www.cinemasunshine.co.jp/theater/heiwajima/floor-guide/",
+    "共通演出案内": "https://www.cinemasunshine.co.jp/pages/4dx-about/",
+    "スクリーン番号": "https://www.asd-ykmr.online/2173-2/",
+    "座席": "https://funtadelei4dx.exblog.jp/30631956/",
+    "環境効果": "https://funtadelei4dx.exblog.jp/30077187/",
+    "導入記事": "https://cinema.eiga.com/news/20140321/10/",
+    "4DX共通演出案内": "https://www.cinemasunshine.co.jp/pages/4dx-about/",
+    "4DXの機能一覧": "https://www.cj4dplex.com/4dx",
+    "座席タイプの比較・実地記録": "https://funtadelei4dx.exblog.jp/30631956/"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "2",
+        "sources": ["スクリーン番号"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "format": {
+        "value": "4DX",
+        "sources": ["館別設備・音響・公式寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "公式資料の照合"
+      },
+      "facility": "https://www.cinemasunshine.co.jp/theater/heiwajima/floor-guide/",
+      "schedule": "https://www.cinemasunshine.co.jp/theater/heiwajima/#schedule",
+      "cinefav": "https://cinefav.com/review/270/1823",
+      "references": ["館別設備・音響・公式寸法", "共通演出案内", "スクリーン番号", "座席", "環境効果", "導入記事"],
+      "seats": {
+        "value": 128,
+        "sources": ["館別設備・音響・公式寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "公式資料の照合"
+      },
+      "ratio": {
+        "value": "シネスコ",
+        "sources": ["館別設備・音響・公式寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "size": {
+        "value": "12.0×5.0",
+        "sources": ["館別設備・音響・公式寸法"],
+        "checkedAt": "2026-12-25",
+        "method": "公式資料の照合"
+      },
+      "effects": {
+        "雨": {
+          "value": "あり",
+          "sources": ["導入記事"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "嵐": {
+          "value": "なし",
+          "sources": ["環境効果"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "風": {
+          "value": "あり",
+          "sources": ["導入記事"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "煙": {
+          "value": "あり",
+          "sources": ["館別設備・音響・公式寸法"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "雪": {
+          "value": "なし",
+          "sources": ["環境効果"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "ミスト": {
+          "value": "あり",
+          "sources": ["館別設備・音響・公式寸法"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "熱風": {
+          "value": "なし",
+          "sources": ["座席", "環境効果"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "フラッシュ": {
+          "value": "あり",
+          "sources": ["館別設備・音響・公式寸法"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "香り": {
+          "value": "あり",
+          "sources": ["館別設備・音響・公式寸法"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "泡": {
+          "value": "あり",
+          "sources": ["館別設備・音響・公式寸法"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "顔への噴射": {
+          "value": "共通",
+          "sources": ["4DX共通演出案内"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "座面": {
+          "value": "共通",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "振動": {
+          "value": "共通",
+          "sources": ["4DX共通演出案内"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "耳・首元": {
+          "value": "あり",
+          "sources": ["座席タイプの比較・実地記録"],
+          "checkedAt": "2026-12-25",
+          "method": "座席タイプの比較・実地記録"
+        },
+        "足元": {
+          "value": "未確認",
+          "sources": ["4DXの機能一覧"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "背中": {
+          "value": "あり",
+          "sources": ["座席タイプの比較・実地記録"],
+          "checkedAt": "2026-12-25",
+          "method": "座席タイプの比較・実地記録"
+        }
+      },
+      "audio": {
+        "value": "6ch",
+        "sources": ["館別設備・音響・公式寸法"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "notes": {
+        "value": "公式施設案内と導入記事にバブルの記載あり。雪・嵐は設備調査で非対応。",
+        "sources": ["館別設備・音響・公式寸法", "スクリーン番号", "座席", "環境効果", "導入記事"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      }
+    }
+  ]
+}

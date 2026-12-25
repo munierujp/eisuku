@@ -61,14 +61,9 @@ export function renderRow(row, meta, stamps, headers) {
   assert(/^[1-9]\d*$/.test(row.座席数), `座席数が不正です ${key}`);
   assert.equal(host(meta.eiga), 'eiga.com', key);
   assert(formats.has(row.上映方式), `未登録の上映方式です ${key}`);
-  if (meta.geometry) {
-    assert.deepEqual(meta.geometry.map(item => item.value), [row.側面スクリーン形状, row.側面スクリーン角度],
-      `側面スクリーンの記載が一致しません ${key}`);
-    for (const item of meta.geometry) host(item.ref[1]);
-  }
-  for (const [, url] of [...meta.refs, ...(meta['seat-effects'] ?? [])]) host(url);
+  for (const [, url] of meta.refs) host(url);
   const attrs = { refs: meta.refs, dates: JSON.stringify(stamps) };
-  for (const name of ['seat-effects', 'schedule', 'cinefav', 'geometry']) {
+  for (const name of ['common', 'citations', 'conflicts', 'descriptions', 'schedule', 'cinefav']) {
     if (!(name in meta)) continue;
     if (name === 'schedule' || name === 'cinefav') host(meta[name]);
     attrs[name] = meta[name];

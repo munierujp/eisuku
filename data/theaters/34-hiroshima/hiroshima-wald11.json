@@ -1,0 +1,178 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "広島バルト11",
+  "prefecture": "広島県",
+  "group": "T・ジョイ",
+  "url": "https://tjoy.jp/hiroshima_wald11/",
+  "eiga": "https://eiga.com/theater/34/340601/6040/",
+  "sources": {
+    "施設案内・座席数": "https://tjoy.jp/hiroshima_wald11/facilities",
+    "映像方式": "https://tjoy.jp/imax/",
+    "国内導入一覧・映像方式・音響": "https://ja.wikipedia.org/wiki/IMAX",
+    "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
+    "寸法の比較": "https://cinebad.net/entry/location-of-imax/",
+    "MX4Dの演出": "https://tjoy.jp/cp/mx4d/",
+    "全国のスクリーン寸法の調査": "https://www.asd-ykmr.online/2173-2/"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "10",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "format": {
+        "value": "IMAX",
+        "sources": ["映像方式", "国内導入一覧・映像方式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "facility": "https://tjoy.jp/hiroshima_wald11/facilities",
+      "seatMap": "https://tjoy.jp/img/front/images/theater/330/map_10.png",
+      "schedule": "https://tjoy.jp/hiroshima_wald11/",
+      "references": ["施設案内・座席数", "映像方式", "国内導入一覧・映像方式・音響", "最大上映比率・方式の比較", "寸法の比較"],
+      "seats": {
+        "value": 297,
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "ratio": {
+        "value": "1.90:1",
+        "sources": ["最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "方式別の最大上映比率"
+      },
+      "size": {
+        "value": "15.2×8.2",
+        "sources": ["寸法の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "比較資料"
+      },
+      "audio": {
+        "value": "IMAX 5.1ch",
+        "sources": ["国内導入一覧・映像方式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "設備・方式別資料"
+      },
+      "projection": {
+        "value": "IMAXデジタルシアター",
+        "sources": ["映像方式", "国内導入一覧・映像方式・音響", "最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場・導入一覧"
+      }
+    },
+    {
+      "name": {
+        "value": "6",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "format": {
+        "value": "MX4D",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "facility": "https://tjoy.jp/hiroshima_wald11/facilities",
+      "seatMap": "https://tjoy.jp/img/front/images/theater/330/map_06.png",
+      "schedule": "https://tjoy.jp/hiroshima_wald11/",
+      "references": ["施設案内・座席数", "MX4Dの演出", "全国のスクリーン寸法の調査"],
+      "excludedSources": ["MX4Dの演出"],
+      "seats": {
+        "value": 68,
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "ratio": {
+        "value": "未確認",
+        "sources": ["施設案内・座席数", "全国のスクリーン寸法の調査"],
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      },
+      "size": {
+        "value": "未確認",
+        "sources": ["施設案内・座席数", "全国のスクリーン寸法の調査"],
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      },
+      "effects": {
+        "風": {
+          "value": "あり",
+          "sources": ["MX4Dの演出"],
+          "checkedAt": "2026-12-25",
+          "method": "MX4D公式設備案内"
+        },
+        "煙": {
+          "value": "あり",
+          "sources": ["MX4Dの演出"],
+          "checkedAt": "2026-12-25",
+          "method": "MX4D公式設備案内"
+        },
+        "ミスト": {
+          "value": "あり",
+          "sources": ["MX4Dの演出"],
+          "checkedAt": "2026-12-25",
+          "method": "MX4D公式設備案内"
+        },
+        "フラッシュ": {
+          "value": "あり",
+          "sources": ["MX4Dの演出"],
+          "checkedAt": "2026-12-25",
+          "method": "MX4D公式設備案内"
+        },
+        "香り": {
+          "value": "あり",
+          "sources": ["MX4Dの演出"],
+          "checkedAt": "2026-12-25",
+          "method": "MX4D公式設備案内"
+        },
+        "顔への噴射": {
+          "value": "あり",
+          "sources": ["MX4Dの演出"],
+          "checkedAt": "2026-12-25",
+          "method": "MX4D公式設備案内"
+        },
+        "座面": {
+          "value": "あり",
+          "sources": ["MX4Dの演出"],
+          "checkedAt": "2026-12-25",
+          "method": "MX4D公式設備案内"
+        },
+        "振動": {
+          "value": "あり",
+          "sources": ["MX4Dの演出"],
+          "checkedAt": "2026-12-25",
+          "method": "MX4D公式設備案内"
+        },
+        "耳・首元": {
+          "value": "あり",
+          "sources": ["MX4Dの演出"],
+          "checkedAt": "2026-12-25",
+          "method": "MX4D公式設備案内"
+        },
+        "足元": {
+          "value": "あり",
+          "sources": ["MX4Dの演出"],
+          "checkedAt": "2026-12-25",
+          "method": "MX4D公式設備案内"
+        },
+        "背中": {
+          "value": "あり",
+          "sources": ["MX4Dの演出"],
+          "checkedAt": "2026-12-25",
+          "method": "MX4D公式設備案内"
+        }
+      },
+      "audio": {
+        "value": "未確認",
+        "sources": ["施設案内・座席数"],
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      }
+    }
+  ]
+}

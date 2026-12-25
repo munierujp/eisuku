@@ -1,0 +1,141 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "109シネマズ名古屋",
+  "prefecture": "愛知県",
+  "group": "109シネマズ",
+  "url": "https://109cinemas.net/nagoya/",
+  "eiga": "https://eiga.com/theater/23/230102/4104/",
+  "sources": {
+    "側面スクリーンの導入発表": "https://109cinemas.net/news/8654.html",
+    "座席": "https://109cinemas.net/nagoya/establishment.html",
+    "音響": "https://movie.jorudan.co.jp/theater/1001770/",
+    "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
+    "側面の形状・現地の記録": "https://meieki.keizai.biz/photoflash/5765/",
+    "側面の角度・現地の記録": "https://meieki.keizai.biz/photoflash/5765/",
+    "施設案内・座席数": "https://109cinemas.net/nagoya/establishment.html",
+    "映像方式": "https://109cinemas.net/imax/",
+    "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
+    "音響・映像方式": "https://109cinemas.net/imax/imax-laser.html",
+    "寸法の比較": "https://cinebad.net/entry/location-of-imax/",
+    "寸法の比較（別資料）": "https://hirofun.com/movie/13840/"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "5",
+        "sources": ["座席"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "format": {
+        "value": "ScreenX",
+        "sources": ["座席"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "facility": "https://109cinemas.net/nagoya/establishment.html",
+      "seatMap": "https://109cinemas.net/nagoya/seat/theater-5.gif",
+      "cinefav": "https://cinefav.com/review/340/2329",
+      "references": ["側面スクリーンの導入発表", "座席", "音響", "全国比較"],
+      "seats": {
+        "value": 253,
+        "sources": ["座席"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "ratio": {
+        "value": "シネスコ",
+        "sources": ["全国比較"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "size": {
+        "value": "未確認",
+        "sources": [],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "sideType": {
+        "value": "新型",
+        "sources": ["側面スクリーンの導入発表"],
+        "checkedAt": "2026-12-25",
+        "method": "公式資料の照合"
+      },
+      "sideShape": {
+        "value": "台形",
+        "sources": ["側面の形状・現地の記録"],
+        "description": "側面を写した取材写真で、下辺が途中から上がり、後方のロゴ横にも高さが残っています。",
+        "checkedAt": "2026-12-25",
+        "method": "場内写真・現地記録"
+      },
+      "sideAngle": {
+        "value": "未確認",
+        "sources": ["側面の角度・現地の記録"],
+        "description": "側面の輪郭は写真で確認できますが、上から見た左右の開き方は特定できません。",
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      },
+      "audio": {
+        "value": "5.1ch",
+        "sources": ["音響"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "notes": {
+        "value": "全国比較でシネスコ。左右にも正面と同様のスクリーン素材を使用し、側面用の投影機も改良。車いすスペースは別に2台分。",
+        "sources": ["側面スクリーンの導入発表", "座席", "音響", "全国比較"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      }
+    },
+    {
+      "name": {
+        "value": "7",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "format": {
+        "value": "IMAX",
+        "sources": ["映像方式", "音響・映像方式"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "facility": "https://109cinemas.net/nagoya/establishment.html",
+      "seatMap": "https://109cinemas.net/nagoya/seat/theater-7.gif",
+      "schedule": "https://109cinemas.net/nagoya/",
+      "cinefav": "https://cinefav.com/review/340/2331",
+      "references": ["施設案内・座席数", "映像方式", "最大上映比率・方式の比較", "音響・映像方式", "寸法の比較", "寸法の比較（別資料）"],
+      "seats": {
+        "value": 403,
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "ratio": {
+        "value": "1.90:1",
+        "sources": ["最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "方式別の最大上映比率"
+      },
+      "size": {
+        "value": "約17.1×8.8",
+        "sources": ["寸法の比較", "寸法の比較（別資料）"],
+        "researchedAt": "2026-12-25",
+        "method": "比較資料"
+      },
+      "audio": {
+        "value": "IMAX 12ch",
+        "sources": ["音響・映像方式"],
+        "checkedAt": "2026-12-25",
+        "method": "設備・方式別資料"
+      },
+      "projection": {
+        "value": "IMAXレーザー",
+        "sources": ["映像方式", "最大上映比率・方式の比較", "音響・映像方式"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場・導入一覧"
+      }
+    }
+  ]
+}

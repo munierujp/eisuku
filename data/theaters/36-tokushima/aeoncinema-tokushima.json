@@ -1,0 +1,127 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "イオンシネマ 徳島",
+  "prefecture": "徳島県",
+  "group": "イオンシネマ",
+  "url": "https://www.aeoncinema.com/tokushima/",
+  "eiga": "https://eiga.com/theater/36/360201/6052/",
+  "sources": {
+    "施設案内・座席数": "https://www.aeoncinema.com/tokushima/facility/",
+    "MX4Dの演出": "https://www.aeoncinema.com/tokushima/facility/mx4d/",
+    "全国のスクリーン寸法の調査": "https://www.asd-ykmr.online/2173-2/"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "2",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "format": {
+        "value": "MX4D",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "facility": "https://www.aeoncinema.com/tokushima/facility/",
+      "seatMap": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1081/02.gif",
+      "schedule": "https://www.aeoncinema.com/tokushima/",
+      "cinefav": "https://cinefav.com/review/143/1098",
+      "references": ["施設案内・座席数", "MX4Dの演出", "全国のスクリーン寸法の調査"],
+      "excludedSources": ["MX4Dの演出"],
+      "seats": {
+        "value": 74,
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "ratio": {
+        "value": "未確認",
+        "sources": ["施設案内・座席数", "全国のスクリーン寸法の調査"],
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      },
+      "size": {
+        "value": "未確認",
+        "sources": ["施設案内・座席数", "全国のスクリーン寸法の調査"],
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      },
+      "effects": {
+        "風": {
+          "value": "あり",
+          "sources": ["MX4Dの演出"],
+          "checkedAt": "2026-12-25",
+          "method": "MX4D公式設備案内"
+        },
+        "煙": {
+          "value": "あり",
+          "sources": ["MX4Dの演出"],
+          "checkedAt": "2026-12-25",
+          "method": "MX4D公式設備案内"
+        },
+        "ミスト": {
+          "value": "あり",
+          "sources": ["MX4Dの演出"],
+          "checkedAt": "2026-12-25",
+          "method": "MX4D公式設備案内"
+        },
+        "フラッシュ": {
+          "value": "あり",
+          "sources": ["MX4Dの演出"],
+          "checkedAt": "2026-12-25",
+          "method": "MX4D公式設備案内"
+        },
+        "香り": {
+          "value": "あり",
+          "sources": ["MX4Dの演出"],
+          "checkedAt": "2026-12-25",
+          "method": "MX4D公式設備案内"
+        },
+        "顔への噴射": {
+          "value": "あり",
+          "sources": ["MX4Dの演出"],
+          "checkedAt": "2026-12-25",
+          "method": "MX4D公式設備案内"
+        },
+        "座面": {
+          "value": "あり",
+          "sources": ["MX4Dの演出"],
+          "checkedAt": "2026-12-25",
+          "method": "MX4D公式設備案内"
+        },
+        "振動": {
+          "value": "あり",
+          "sources": ["MX4Dの演出"],
+          "checkedAt": "2026-12-25",
+          "method": "MX4D公式設備案内"
+        },
+        "耳・首元": {
+          "value": "あり",
+          "sources": ["MX4Dの演出"],
+          "checkedAt": "2026-12-25",
+          "method": "MX4D公式設備案内"
+        },
+        "足元": {
+          "value": "あり",
+          "sources": ["MX4Dの演出"],
+          "checkedAt": "2026-12-25",
+          "method": "MX4D公式設備案内"
+        },
+        "背中": {
+          "value": "あり",
+          "sources": ["MX4Dの演出"],
+          "checkedAt": "2026-12-25",
+          "method": "MX4D公式設備案内"
+        }
+      },
+      "audio": {
+        "value": "未確認",
+        "sources": ["施設案内・座席数"],
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      }
+    }
+  ]
+}

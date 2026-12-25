@@ -1,0 +1,63 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "MOVIXさいたま",
+  "prefecture": "埼玉県",
+  "group": "松竹マルチプレックスシアターズ",
+  "url": "https://www.smt-cinema.com/site/saitama/",
+  "eiga": "https://eiga.com/theater/11/110102/3180/",
+  "sources": {
+    "施設案内・座席数": "https://www.smt-cinema.com/site/saitama/facility.html",
+    "映像・音響の技術解説": "https://www.dolby.com/ja/experience/cinema/"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "Dolby Cinema",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "format": {
+        "value": "Dolby Cinema",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "facility": "https://www.smt-cinema.com/site/saitama/facility.html",
+      "seatMap": "https://www.smt-cinema.com/site/saitama/theater/images/saitama_11_sheet_layout02.jpg",
+      "schedule": "https://www.smt-cinema.com/site/saitama/index.html",
+      "cinefav": "https://cinefav.com/review/325/2054",
+      "references": ["施設案内・座席数", "映像・音響の技術解説"],
+      "seats": {
+        "value": 292,
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "ratio": {
+        "value": "シネスコ",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "公式寸法から算出"
+      },
+      "size": {
+        "value": "13.92×5.80",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "audio": {
+        "value": "Dolby Atmos",
+        "sources": ["映像・音響の技術解説"],
+        "checkedAt": "2026-12-25",
+        "method": "Dolby公式"
+      },
+      "projection": {
+        "value": "Dolby Vision",
+        "sources": ["映像・音響の技術解説"],
+        "checkedAt": "2026-12-25",
+        "method": "Dolby公式"
+      }
+    }
+  ]
+}

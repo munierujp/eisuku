@@ -1,0 +1,68 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "丸の内ピカデリー",
+  "prefecture": "東京都",
+  "group": "松竹マルチプレックスシアターズ",
+  "url": "https://www.smt-cinema.com/site/marunouchi/",
+  "eiga": "https://eiga.com/theater/13/130102/3011/",
+  "sources": {
+    "施設案内・座席数": "https://www.smt-cinema.com/site/marunouchi/facility.html",
+    "映像・音響の技術解説": "https://www.dolby.com/ja/experience/cinema/"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "Dolby Cinema",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "format": {
+        "value": "Dolby Cinema",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "facility": "https://www.smt-cinema.com/site/marunouchi/facility.html",
+      "seatMap": "https://www.smt-cinema.com/site/marunouchi/theater/images/marunouchi_dolby_sheet_layout_1.jpg",
+      "schedule": "https://www.smt-cinema.com/site/marunouchi/index.html",
+      "references": ["施設案内・座席数", "映像・音響の技術解説"],
+      "seats": {
+        "value": 255,
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "ratio": {
+        "value": "2.10:1",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "公式寸法から算出"
+      },
+      "size": {
+        "value": "15.0×7.13",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "audio": {
+        "value": "Dolby Atmos",
+        "sources": ["映像・音響の技術解説"],
+        "checkedAt": "2026-12-25",
+        "method": "Dolby公式"
+      },
+      "projection": {
+        "value": "Dolby Vision",
+        "sources": ["映像・音響の技術解説"],
+        "checkedAt": "2026-12-25",
+        "method": "Dolby公式"
+      },
+      "notes": {
+        "value": "別館5階。",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      }
+    }
+  ]
+}

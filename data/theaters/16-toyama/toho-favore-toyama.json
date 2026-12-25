@@ -1,0 +1,64 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "TOHOシネマズファボーレ富山",
+  "prefecture": "富山県",
+  "group": "TOHOシネマズ",
+  "url": "https://www.tohotheater.jp/theater/053/institution.html",
+  "eiga": "https://eiga.com/theater/16/160101/4015/",
+  "sources": {
+    "施設案内・座席数": "https://www.tohotheater.jp/theater/053/institution.html",
+    "映像方式・音響": "https://www.tohotheater.jp/service/imax/",
+    "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
+    "寸法の比較（概算）": "https://note.com/sakurakee/n/n7d9ae24ebfa7"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "5",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "format": {
+        "value": "IMAX",
+        "sources": ["映像方式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "facility": "https://www.tohotheater.jp/theater/053/institution.html",
+      "schedule": "https://hlo.tohotheater.jp/net/schedule/053/TNPI2000J01.do#theater-schedule",
+      "cinefav": "https://cinefav.com/review/43/134",
+      "references": ["施設案内・座席数", "映像方式・音響", "最大上映比率・方式の比較", "寸法の比較（概算）"],
+      "seats": {
+        "value": 232,
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "ratio": {
+        "value": "1.90:1",
+        "sources": ["最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "方式別の最大上映比率"
+      },
+      "size": {
+        "value": "約15×8",
+        "sources": ["寸法の比較（概算）"],
+        "researchedAt": "2026-12-25",
+        "method": "比較記事の概算"
+      },
+      "audio": {
+        "value": "IMAX 12ch",
+        "sources": ["映像方式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "設備・方式別資料"
+      },
+      "projection": {
+        "value": "IMAXレーザー",
+        "sources": ["映像方式・音響", "最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場・導入一覧"
+      }
+    }
+  ]
+}

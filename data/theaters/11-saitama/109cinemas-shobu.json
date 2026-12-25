@@ -1,0 +1,220 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "109シネマズ菖蒲",
+  "prefecture": "埼玉県",
+  "group": "109シネマズ",
+  "url": "https://109cinemas.net/shobu/",
+  "eiga": "https://eiga.com/theater/11/110201/3184/",
+  "sources": {
+    "公式": "https://109cinemas.net/shobu/establishment.html",
+    "共通演出案内": "https://109cinemas.net/4dx/",
+    "公式導入資料": "https://prtimes.jp/main/html/rd/p/000000252.000001956.html",
+    "画型別寸法・音響": "https://www.ne.jp/asahi/makoto/hobby/109.html",
+    "全国一覧": "https://cinema.ne.jp/article/detail/45576",
+    "更新情報": "https://x.com/AIkFbsIkTOWYfN1/status/1953078969051561997",
+    "4DX導入発表・座席の機能": "https://prtimes.jp/main/html/rd/p/000000252.000001956.html",
+    "施設案内・座席数": "https://109cinemas.net/shobu/establishment.html",
+    "映像方式": "https://109cinemas.net/imax/",
+    "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
+    "音響・映像方式": "https://109cinemas.net/imax/imax-laser.html",
+    "寸法の比較": "https://cinebad.net/entry/location-of-imax/",
+    "寸法の比較（別資料）": "https://hirofun.com/movie/13840/"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "3",
+        "sources": ["公式"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "format": {
+        "value": "4DX",
+        "sources": ["公式"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "facility": "https://109cinemas.net/shobu/establishment.html",
+      "seatMap": "https://109cinemas.net/shobu/seat/theater-3.gif",
+      "cinefav": "https://cinefav.com/review/324/2047",
+      "references": ["公式", "共通演出案内", "公式導入資料", "画型別寸法・音響", "全国一覧", "更新情報"],
+      "seats": {
+        "value": 84,
+        "sources": ["公式"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "ratio": {
+        "value": "シネスコ",
+        "sources": ["画型別寸法・音響"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "size": {
+        "value": "10.10×4.20",
+        "sources": ["画型別寸法・音響"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "effects": {
+        "雨": {
+          "value": "あり",
+          "sources": ["公式導入資料"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "嵐": {
+          "value": "あり",
+          "sources": ["公式導入資料"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "風": {
+          "value": "あり",
+          "sources": ["公式導入資料"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "煙": {
+          "value": "あり",
+          "sources": ["公式導入資料"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "雪": {
+          "value": "あり",
+          "sources": ["公式導入資料"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "ミスト": {
+          "value": "あり",
+          "sources": ["公式導入資料"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "熱風": {
+          "value": "なし",
+          "sources": ["全国一覧", "更新情報"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "フラッシュ": {
+          "value": "あり",
+          "sources": ["公式導入資料"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "香り": {
+          "value": "あり",
+          "sources": ["公式導入資料"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "泡": {
+          "value": "あり",
+          "sources": ["公式導入資料"],
+          "researchedAt": "2026-12-25",
+          "method": "項目別の調査記録"
+        },
+        "顔への噴射": {
+          "value": "あり",
+          "sources": ["4DX導入発表・座席の機能"],
+          "checkedAt": "2026-12-25",
+          "method": "4DX導入発表・座席の機能"
+        },
+        "座面": {
+          "value": "あり",
+          "sources": ["4DX導入発表・座席の機能"],
+          "checkedAt": "2026-12-25",
+          "method": "4DX導入発表・座席の機能"
+        },
+        "振動": {
+          "value": "あり",
+          "sources": ["4DX導入発表・座席の機能"],
+          "checkedAt": "2026-12-25",
+          "method": "4DX導入発表・座席の機能"
+        },
+        "耳・首元": {
+          "value": "あり",
+          "sources": ["4DX導入発表・座席の機能"],
+          "checkedAt": "2026-12-25",
+          "method": "4DX導入発表・座席の機能"
+        },
+        "足元": {
+          "value": "あり",
+          "sources": ["4DX導入発表・座席の機能"],
+          "checkedAt": "2026-12-25",
+          "method": "4DX導入発表・座席の機能"
+        },
+        "背中": {
+          "value": "あり",
+          "sources": ["4DX導入発表・座席の機能"],
+          "checkedAt": "2026-12-25",
+          "method": "4DX導入発表・座席の機能"
+        }
+      },
+      "audio": {
+        "value": "5.1ch",
+        "sources": ["画型別寸法・音響"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "notes": {
+        "value": "全国一覧で熱風の印がなく、更新版の対応館にも掲載なし。3番・84席・4DXのスコープ寸法。原表では予測値を示す斜体なし。2016年の運営会社の導入発表に雪・泡・煙・香りの記載あり。現在の稼働状況は未確認。",
+        "sources": ["公式", "公式導入資料", "画型別寸法・音響", "全国一覧", "更新情報"],
+        "recordedAt": "2026-12-25",
+        "method": "掲載記録のみ"
+      }
+    },
+    {
+      "name": {
+        "value": "11",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "format": {
+        "value": "IMAX",
+        "sources": ["映像方式", "音響・映像方式"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "facility": "https://109cinemas.net/shobu/establishment.html",
+      "seatMap": "https://109cinemas.net/shobu/seat/theater-11.gif",
+      "schedule": "https://109cinemas.net/shobu/",
+      "cinefav": "https://cinefav.com/review/324/2045",
+      "references": ["施設案内・座席数", "映像方式", "最大上映比率・方式の比較", "音響・映像方式", "寸法の比較", "寸法の比較（別資料）"],
+      "seats": {
+        "value": 300,
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "ratio": {
+        "value": "1.90:1",
+        "sources": ["最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "方式別の最大上映比率"
+      },
+      "size": {
+        "value": "約18.4×9.8",
+        "sources": ["寸法の比較", "寸法の比較（別資料）"],
+        "researchedAt": "2026-12-25",
+        "method": "比較資料"
+      },
+      "audio": {
+        "value": "IMAX 12ch",
+        "sources": ["音響・映像方式"],
+        "checkedAt": "2026-12-25",
+        "method": "設備・方式別資料"
+      },
+      "projection": {
+        "value": "IMAXレーザー",
+        "sources": ["映像方式", "最大上映比率・方式の比較", "音響・映像方式"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場・導入一覧"
+      }
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "109シネマズゆめが丘",
+  "prefecture": "神奈川県",
+  "group": "109シネマズ",
+  "url": "https://109cinemas.net/yumegaoka/",
+  "eiga": "https://eiga.com/theater/14/140110/3326/",
+  "sources": {
+    "公式": "https://109cinemas.net/yumegaoka/establishment.html",
+    "側面スクリーンの導入発表": "https://prtimes.jp/main/html/rd/p/000000564.000001956.html",
+    "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
+    "側面の形状・公式施設案内": "https://109cinemas.net/yumegaoka/establishment.html",
+    "側面の角度・公式施設案内": "https://109cinemas.net/yumegaoka/establishment.html",
+    "施設案内・座席数": "https://109cinemas.net/yumegaoka/establishment.html",
+    "映像方式": "https://109cinemas.net/imax/",
+    "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
+    "音響・映像方式": "https://109cinemas.net/imax/imax-laser.html",
+    "寸法の比較（概算）": "https://note.com/sakurakee/n/n846ee0d055fb"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "8",
+        "sources": ["公式"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "format": {
+        "value": "ScreenX",
+        "sources": ["公式"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "facility": "https://109cinemas.net/yumegaoka/establishment.html",
+      "seatMap": "https://109cinemas.net/yumegaoka/seat/theater-8.gif",
+      "cinefav": "https://cinefav.com/review/301/2196",
+      "references": ["公式", "側面スクリーンの導入発表", "全国比較"],
+      "seats": {
+        "value": 202,
+        "sources": ["公式"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "ratio": {
+        "value": "ビスタ（FLAT）",
+        "sources": ["全国比較"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "size": {
+        "value": "未確認",
+        "sources": [],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "sideType": {
+        "value": "新型",
+        "sources": ["側面スクリーンの導入発表"],
+        "checkedAt": "2026-12-25",
+        "method": "公式資料の照合"
+      },
+      "sideShape": {
+        "value": "未確認",
+        "sources": ["側面の形状・公式施設案内"],
+        "description": "劇場の施設写真は前方が中心です。右前方の扉は見えますが、側面の後端や左右の配置は分かりません。",
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      },
+      "sideAngle": {
+        "value": "未確認",
+        "sources": ["側面の角度・公式施設案内"],
+        "description": "劇場の施設写真は前方が中心です。右前方の扉は見えますが、側面の後端や左右の配置は分かりません。",
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      },
+      "audio": {
+        "value": "未確認",
+        "sources": [],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "notes": {
+        "value": "側面の素材・投影機を公式が説明。車いすスペースは別に4台分。",
+        "sources": ["公式", "側面スクリーンの導入発表"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      }
+    },
+    {
+      "name": {
+        "value": "1",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "format": {
+        "value": "IMAX",
+        "sources": ["映像方式", "音響・映像方式"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "facility": "https://109cinemas.net/yumegaoka/establishment.html",
+      "seatMap": "https://109cinemas.net/yumegaoka/seat/theater-1.gif",
+      "schedule": "https://109cinemas.net/yumegaoka/",
+      "cinefav": "https://cinefav.com/review/301/2194",
+      "references": ["施設案内・座席数", "映像方式", "最大上映比率・方式の比較", "音響・映像方式", "寸法の比較（概算）"],
+      "seats": {
+        "value": 282,
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "ratio": {
+        "value": "1.90:1",
+        "sources": ["最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "方式別の最大上映比率"
+      },
+      "size": {
+        "value": "約22〜23×11〜11.5",
+        "sources": ["寸法の比較（概算）"],
+        "researchedAt": "2026-12-25",
+        "method": "比較記事の概算"
+      },
+      "audio": {
+        "value": "IMAX 12ch",
+        "sources": ["音響・映像方式"],
+        "checkedAt": "2026-12-25",
+        "method": "設備・方式別資料"
+      },
+      "projection": {
+        "value": "IMAXレーザー",
+        "sources": ["映像方式", "最大上映比率・方式の比較", "音響・映像方式"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場・導入一覧"
+      }
+    }
+  ]
+}

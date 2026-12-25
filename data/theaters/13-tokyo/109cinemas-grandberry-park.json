@@ -1,0 +1,244 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "109シネマズグランベリーパーク",
+  "prefecture": "東京都",
+  "group": "109シネマズ",
+  "url": "https://109cinemas.net/grandberrypark/",
+  "eiga": "https://eiga.com/theater/13/130801/3294/",
+  "sources": {
+    "座席": "https://109cinemas.net/grandberrypark/establishment.html",
+    "共通演出案内": "https://109cinemas.net/4dx/",
+    "鑑賞記": "https://trga.psumega.net/archives/2555",
+    "鑑賞記 2": {
+      "label": "鑑賞記",
+      "url": "https://funtadelei4dx.exblog.jp/30200793/"
+    },
+    "演出": "https://funtadelei4dx.exblog.jp/30077187/",
+    "熱風比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
+    "シアター8鑑賞記": "https://trga.psumega.net/archives/2565",
+    "全国比較": "https://x.com/pen_oomi/status/2102097779212669084",
+    "側面の形状・公式施設案内": "https://109cinemas.net/grandberrypark/establishment.html",
+    "側面の角度・公式施設案内": "https://109cinemas.net/grandberrypark/establishment.html",
+    "109シネマズの4DX共通演出案内": "https://109cinemas.net/4dx/",
+    "施設案内・座席数": "https://109cinemas.net/grandberrypark/establishment.html",
+    "映像方式": "https://109cinemas.net/imax/",
+    "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
+    "音響・映像方式": "https://109cinemas.net/imax/imax-laser.html",
+    "寸法の比較": "https://cinebad.net/entry/location-of-imax/"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "8",
+        "sources": ["座席"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "format": {
+        "value": "ULTRA 4DX",
+        "sources": ["座席"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "facility": "https://109cinemas.net/grandberrypark/establishment.html",
+      "seatMap": "https://109cinemas.net/grandberrypark/seat/theater-8.gif",
+      "references": ["座席", "共通演出案内", "鑑賞記", "鑑賞記 2", "演出", "熱風比較", "シアター8鑑賞記", "全国比較"],
+      "seats": {
+        "value": 72,
+        "sources": ["座席"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "ratio": {
+        "value": "シネスコ",
+        "sources": ["鑑賞記"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "size": {
+        "value": "未確認",
+        "sources": [],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      },
+      "sideType": {
+        "value": "旧型",
+        "sources": ["全国比較"],
+        "checkedAt": "2026-12-25",
+        "method": "保存資料の照合"
+      },
+      "sideShape": {
+        "value": "未確認",
+        "sources": ["側面の形状・公式施設案内"],
+        "description": "劇場の施設写真では、客席沿いの仕切りが側面映像の一部に重なっています。下辺の全体や開き方は特定できません。",
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      },
+      "sideAngle": {
+        "value": "未確認",
+        "sources": ["側面の角度・公式施設案内"],
+        "description": "劇場の施設写真では、客席沿いの仕切りが側面映像の一部に重なっています。下辺の全体や開き方は特定できません。",
+        "researchedAt": "2026-12-25",
+        "method": "公開資料を調査"
+      },
+      "effects": {
+        "雨": {
+          "value": "あり",
+          "sources": ["鑑賞記", "鑑賞記 2", "演出", "シアター8鑑賞記"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "嵐": {
+          "value": "あり",
+          "sources": ["鑑賞記", "鑑賞記 2", "演出", "シアター8鑑賞記"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "風": {
+          "value": "あり",
+          "sources": ["鑑賞記", "鑑賞記 2", "演出", "シアター8鑑賞記"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "煙": {
+          "value": "なし",
+          "sources": ["鑑賞記", "鑑賞記 2", "演出", "シアター8鑑賞記"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "雪": {
+          "value": "なし",
+          "sources": ["鑑賞記", "鑑賞記 2", "演出", "シアター8鑑賞記"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "ミスト": {
+          "value": "あり",
+          "sources": ["鑑賞記", "鑑賞記 2", "演出", "シアター8鑑賞記"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "熱風": {
+          "value": "あり",
+          "sources": ["鑑賞記", "鑑賞記 2", "演出", "熱風比較", "シアター8鑑賞記"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "フラッシュ": {
+          "value": "あり",
+          "sources": ["鑑賞記", "鑑賞記 2", "演出", "シアター8鑑賞記"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "香り": {
+          "value": "あり",
+          "sources": ["鑑賞記", "鑑賞記 2", "演出", "シアター8鑑賞記"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "泡": {
+          "value": "なし",
+          "sources": ["鑑賞記", "鑑賞記 2", "演出", "シアター8鑑賞記"],
+          "recordedAt": "2026-12-24",
+          "method": "掲載記録のみ"
+        },
+        "顔への噴射": {
+          "value": "共通",
+          "sources": ["109シネマズの4DX共通演出案内"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "座面": {
+          "value": "共通",
+          "sources": ["109シネマズの4DX共通演出案内"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "振動": {
+          "value": "共通",
+          "sources": ["109シネマズの4DX共通演出案内"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "耳・首元": {
+          "value": "共通",
+          "sources": ["109シネマズの4DX共通演出案内"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "足元": {
+          "value": "共通",
+          "sources": ["109シネマズの4DX共通演出案内"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        },
+        "背中": {
+          "value": "共通",
+          "sources": ["109シネマズの4DX共通演出案内"],
+          "researchedAt": "2026-12-25",
+          "method": "公開資料を調査"
+        }
+      },
+      "audio": {
+        "value": "未確認",
+        "sources": [],
+        "recordedAt": "2026-12-25",
+        "method": "掲載記録のみ"
+      },
+      "notes": {
+        "value": "熱風あり。前方送風。煙・雪・泡なし。沼津との写真比較でSCOPEを確認。フラッシュはスクリーン照射式との報告。",
+        "sources": ["座席", "鑑賞記", "鑑賞記 2", "演出", "熱風比較", "シアター8鑑賞記"],
+        "recordedAt": "2026-12-24",
+        "method": "掲載記録のみ"
+      }
+    },
+    {
+      "name": {
+        "value": "9",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "format": {
+        "value": "IMAX",
+        "sources": ["映像方式", "音響・映像方式"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "facility": "https://109cinemas.net/grandberrypark/establishment.html",
+      "seatMap": "https://109cinemas.net/grandberrypark/seat/theater-9.gif",
+      "schedule": "https://109cinemas.net/grandberrypark/",
+      "references": ["施設案内・座席数", "映像方式", "最大上映比率・方式の比較", "音響・映像方式", "寸法の比較"],
+      "seats": {
+        "value": 326,
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "ratio": {
+        "value": "1.90:1",
+        "sources": ["最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "方式別の最大上映比率"
+      },
+      "size": {
+        "value": "16.8×8.6",
+        "sources": ["寸法の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "比較資料"
+      },
+      "audio": {
+        "value": "IMAX 12ch",
+        "sources": ["音響・映像方式"],
+        "checkedAt": "2026-12-25",
+        "method": "設備・方式別資料"
+      },
+      "projection": {
+        "value": "IMAXレーザー",
+        "sources": ["映像方式", "最大上映比率・方式の比較", "音響・映像方式"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場・導入一覧"
+      }
+    }
+  ]
+}

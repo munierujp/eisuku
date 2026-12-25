@@ -1,0 +1,65 @@
+{
+  "$schema": "../../theater.schema.json",
+  "name": "鹿児島ミッテ10",
+  "prefecture": "鹿児島県",
+  "group": "T・ジョイ",
+  "url": "https://tjoy.jp/kagoshima_mitte10/",
+  "eiga": "https://eiga.com/theater/46/460101/7062/",
+  "sources": {
+    "施設案内・座席数": "https://tjoy.jp/kagoshima_mitte10/facilities",
+    "映像方式": "https://tjoy.jp/imax/",
+    "国内導入一覧・映像方式・音響": "https://ja.wikipedia.org/wiki/IMAX",
+    "最大上映比率・方式の比較": "https://note.com/owlcat291/n/n1ae79dc816e8",
+    "寸法の比較": "https://cinebad.net/entry/location-of-imax/"
+  },
+  "screens": [
+    {
+      "name": {
+        "value": "10",
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "format": {
+        "value": "IMAX",
+        "sources": ["映像方式", "国内導入一覧・映像方式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "facility": "https://tjoy.jp/kagoshima_mitte10/facilities",
+      "seatMap": "https://tjoy.jp/img/front/images/theater/530/map_10.png",
+      "schedule": "https://tjoy.jp/kagoshima_mitte10/",
+      "references": ["施設案内・座席数", "映像方式", "国内導入一覧・映像方式・音響", "最大上映比率・方式の比較", "寸法の比較"],
+      "seats": {
+        "value": 259,
+        "sources": ["施設案内・座席数"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場公式"
+      },
+      "ratio": {
+        "value": "1.90:1",
+        "sources": ["最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "方式別の最大上映比率"
+      },
+      "size": {
+        "value": "15.0×8.1",
+        "sources": ["寸法の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "比較資料"
+      },
+      "audio": {
+        "value": "IMAX 5.1ch",
+        "sources": ["国内導入一覧・映像方式・音響"],
+        "checkedAt": "2026-12-25",
+        "method": "設備・方式別資料"
+      },
+      "projection": {
+        "value": "IMAXデジタルシアター",
+        "sources": ["映像方式", "国内導入一覧・映像方式・音響", "最大上映比率・方式の比較"],
+        "checkedAt": "2026-12-25",
+        "method": "劇場・導入一覧"
+      }
+    }
+  ]
+}
