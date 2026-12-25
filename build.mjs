@@ -5,6 +5,7 @@ import { encodeCsv } from './src/data.mjs'
 import { loadTheaters, csvColumns, comparisonEffects, headers } from './src/theaters.mjs'
 import { escapeHtml, formats, inlineJson, standalonePage, renderRow, seatIcon } from './src/render.mjs'
 
+const effectLabels = new Map([['ミスト', '水'], ['泡', 'バブル']])
 const root = import.meta.dirname
 const read = name => readFileSync(nodePath.join(root, name), 'utf8')
 const asset = name => readFileSync(nodePath.join(root, 'assets', name))
@@ -62,7 +63,7 @@ export function comparisonData (saveIcon) {
     CINEFAVICON: asset('cinefav.png').toString('base64'),
     STILLDATA: asset('landscape.jpg').toString('base64'),
     EIGA_FAVICON: asset('eiga.ico').toString('base64'),
-    FXHEAD: comparisonEffects.map(name => `<th>${escapeHtml(name === '泡' ? 'バブル' : name)}</th>`).join(''),
+    FXHEAD: comparisonEffects.map(name => `<th>${escapeHtml(effectLabels.get(name) ?? name)}</th>`).join(''),
     ROWSHERE: rows.join('\n'),
     FORMAT_TOTALS: formats.keys().filter(name => counts.has(name))
       .map(name => `<div><dt>${name}</dt><dd>${counts.get(name)}</dd></div>`).toArray().join('\n'),

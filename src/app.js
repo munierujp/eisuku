@@ -156,7 +156,7 @@ const isEffect = i => i >= firstEffect && i < audioIndex
 const effectColumns = headers.slice(firstEffect, audioIndex).map((name, k) => [firstEffect + k, name])
 const fields = [groupIndex, venueIndex, prefIndex, 4, 6, ...sideColumns, audioIndex, videoIndex].map(i => [i, headers[i]]).concat(effectColumns)
 const is4D = format => ['4DX', 'ULTRA 4DX', 'MX4D'].includes(format)
-const mxNames = { 風: 'ウインド', 煙: 'フォグ', ミスト: 'ウォーターブラスト', フラッシュ: 'ストロボ', 香り: 'セント', 顔への噴射: 'エアーブラスト', 座面: 'シートポッパー', 振動: 'ランブラー', 耳・首元: 'ネックティクラー', 足元: 'レッグティクラー', 背中: 'バックポーカー' }
+const mxNames = { 風: 'ウインド', 煙: 'フォグ', 水: 'ウォーターブラスト', フラッシュ: 'ストロボ', 香り: 'セント', 顔: 'エアーブラスト', 座面: 'シートポッパー', 振動: 'ランブラー', 耳・首元: 'ネックティクラー', 足元: 'レッグティクラー', 背中: 'バックポーカー' }
 // Keep format exclusions distinct from venue records, even though both filter as なし.
 const isExcludedByFormat = (format, i) => format === 'MX4D' && isEffect(i) && !Object.hasOwn(mxNames, headers[i])
 const seatEffects = {
@@ -230,7 +230,7 @@ const effects = {
   嵐: '強い風と水を組み合わせて、暴風雨を表現します。',
   煙: 'スクリーン付近などに煙を出し、霧や爆発を表現します。',
   雪: '雪のような粒が客席に舞い降ります。',
-  ミスト: '顔や体に細かな水しぶきがかかります。',
+  水: '顔や体に水しぶきがかかります。上から降る水滴は「雨」で比較できます。',
   熱風: '温かい風で炎や爆発の熱を表現します。',
   フラッシュ: '強い光を瞬間的に点滅させ、雷や閃光を表現します。',
   香り: '場面に合わせて香りを放ちます。',
@@ -278,7 +278,7 @@ function showEffectNames (dialog, i) {
   if (box.hidden) return
   const name = headers[i]
   const [cj, mx] = box.querySelectorAll('dd')
-  cj.textContent = seatEffects[name]?.name ?? name
+  cj.textContent = seatEffects[name]?.name ?? (name === '水' ? 'ミスト' : name)
   mx.textContent = mxNames[name] ?? '該当なし'
 }
 /**

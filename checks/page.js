@@ -6,7 +6,7 @@ const check = (condition, message) => {
 const effectNames = dialog => Array.from(document.querySelectorAll(dialog + ' .effect-names:not([hidden]) dd'), el => el.textContent).join('・')
 const checkEffectNames = columns => {
   const row = get('tbody tr:not([hidden])')
-  for (const [effect, expected] of [['ミスト', 'ミスト・ウォーターブラスト'], ['足元', 'レッグティックラー・レッグティクラー'], ['熱風', '熱風・該当なし']]) {
+  for (const [effect, expected] of [['水', 'ミスト・ウォーターブラスト'], ['足元', 'レッグティックラー・レッグティクラー'], ['熱風', '熱風・該当なし']]) {
     const index = columns.indexOf(effect)
     get('thead tr').cells[index].querySelector('.hint-key').click()
     check(effectNames('#glossary') === expected, effect + 'の説明に方式別の呼び名を表示')
@@ -93,12 +93,13 @@ document.addEventListener('DOMContentLoaded', () => {
     check(choices.every((value, i) => !value.startsWith('未確認') || i === choices.length - 1), '未確認はフィルターの末尾')
     get('#cancel').click()
     get('button[data-view="fx"]').click()
-    const effects = '雨 嵐 煙 雪 ミスト 熱風 フラッシュ 香り バブル 耳・首元 足元 背中'
+    const effects = '雨 嵐 煙 雪 水 熱風 フラッシュ 香り バブル 耳・首元 足元 背中'
     const columns = Array.from(get('thead tr').cells, cell => cell.textContent)
     check(columns.slice(columns.indexOf('雨'), columns.indexOf('音響')).join(' ') === effects, '4D演出の12列')
     check(Array.from(get('#fx-filters').children, item => item.textContent).join(' ') === effects, '4D演出のフィルター')
     check(hasColumn('熱風') && hasColumn('背中'), '4D演出の列')
     checkEffectNames(columns)
+    check(Array.from(document.querySelectorAll('#guide li b'), b => b.textContent).includes('顔'), '顔への噴射はヘルプで「顔」と表示')
     get('button[data-view="imax"]').click()
     check(hasColumn('映像方式'), 'IMAXの映像方式')
     get('button[data-view="sx"]').click()
