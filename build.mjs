@@ -12,13 +12,14 @@ const asset = name => readFileSync(join(root, 'assets', name));
 
 const json = name => JSON.parse(read('data/' + name));
 
-function groupIcons() {
+function groupIcons () {
   const signatures = [
-    ['\x00\x00\x01\x00', 'x-icon'], ['\x89PNG', 'png'], ['\xff\xd8', 'jpeg'],
+    ['\u{0}\u{0}\u{1}\u{0}', 'x-icon'], ['\u{89}PNG', 'png'], ['\u{FF}\u{D8}', 'jpeg'],
     ['<?xml', 'svg+xml'], ['<svg', 'svg+xml'],
   ];
   const icons = {};
-  for (const [name, key] of Object.entries(json('groups.json'))) {
+  const groups = Object.entries(json('groups.json'));
+  for (const [name, key] of groups) {
     assert(/^[a-z0-9_-]+$/i.test(key), name);
     const data = asset(`groups/${key}.icon`);
     const start = data.toString('latin1', 0, 5);
@@ -29,11 +30,12 @@ function groupIcons() {
   return icons;
 }
 
-export function build(output = join(root, 'build')) {
+export function build (output = join(root, 'build')) {
   const entries = loadTheaters(join(root, 'data/theaters'));
   const screens = entries.map(entry => entry.row);
   const dates = entries.flatMap(entry => entry.dates);
-  const latest = dates.reduce((last, row) => row.最終確認日 > last ? row.最終確認日 : last, '');
+  let latest = '';
+  for (const row of dates) if (row.最終確認日 > latest) latest = row.最終確認日;
   assert(latest, '最終確認日がありません');
   const [year, month, day] = latest.split('-').map(Number);
   const icons = groupIcons();
@@ -45,6 +47,7 @@ export function build(output = join(root, 'build')) {
   });
 
   const values = {
+    CODE_LICENSE: read('LICENSE').trim(),
     GROUP_ICON_DATA: inlineJson(icons),
     SEAT_OFFICIAL_ICON: seatIcon,
     CINEFAVICON: asset('cinefav.png').toString('base64'),
@@ -52,14 +55,17 @@ export function build(output = join(root, 'build')) {
     EIGA_FAVICON: asset('eiga.ico').toString('base64'),
     FXHEAD: effects.map(name => `<th>${escapeHtml(name)}</th>`).join(''),
     ROWSHERE: rows.join('\n'),
-    FORMAT_TOTALS: [...formats.keys()].filter(name => counts.has(name))
-      .map(name => `<div><dt>${name}</dt><dd>${counts.get(name)}</dd></div>`).join('\n'),
+    FORMAT_TOTALS: formats.keys().filter(name => counts.has(name))
+      .map(name => `<div><dt>${name}</dt><dd>${counts.get(name)}</dd></div>`).toArray().join('\n'),
     VENUECOUNT: new Set(screens.map(row => row.劇場)).size,
     SCREENCOUNT: rows.length,
     LASTCHECKISO: latest,
     LASTCHECKDATE: `${year}年${month}月${day}日`,
   };
-  const template = read('src/template.html');
+  const template = read('src/template.html')
+    .replace('SITE_CSS', () => read('src/style.css'))
+    .replace('THEME_JS', () => read('src/theme.js'))
+    .replace('APP_JS', () => read('src/app.js'));
   for (const key of Object.keys(values)) assert(template.includes(key), `テンプレートに ${key} がありません`);
   const page = template.replace(new RegExp(Object.keys(values).join('|'), 'g'), key => values[key]);
   const { files, preview } = publishFiles(page, asset);
