@@ -1,5 +1,5 @@
 <script setup lang="ts">
-defineProps<{ label: string; options: string[] }>()
+defineProps<{ label: string; shortLabel?: string; options: string[] }>()
 const selected = defineModel<string[]>({ required: true })
 </script>
 
@@ -14,6 +14,13 @@ const selected = defineModel<string[]>({ required: true })
     :color="selected.length ? 'primary' : 'neutral'"
     :variant="selected.length ? 'soft' : 'outline'"
   >
-    {{ selected.length === 1 ? selected[0] : label + (selected.length ? ' (' + selected.length + ')' : '') }}
+    <template v-if="selected.length === 1">
+      {{ selected[0] }}
+    </template>
+    <template v-else>
+      <span class="sm:hidden">{{ shortLabel ?? label }}</span>
+      <span class="hidden sm:inline">{{ label }}</span>
+      <span v-if="selected.length"> ({{ selected.length }})</span>
+    </template>
   </USelect>
 </template>

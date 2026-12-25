@@ -29,7 +29,7 @@
     "lint": "npm run lint:lockfile && npm run lint:secrets && npm run lint:eslint && npm run lint:css && npm run lint:html",
     "lint:lockfile": "lockfile-lint --path package-lock.json --allowed-hosts npm --validate-https --validate-package-names --validate-integrity-strict",
     "lint:secrets": "secretlint --no-gitignore \"**/*\"",
-    "lint:eslint": "eslint .",
+    "lint:eslint": "nuxt prepare prototype && eslint .",
     "lint:css": "stylelint \"src/**/*.css\" \"prototype/assets/**/*.css\"",
     "lint:html": "npm run build && markuplint build/site/index.html",
     "lighthouse": "npm run build && npm run lighthouse:mobile && npm run lighthouse:desktop",

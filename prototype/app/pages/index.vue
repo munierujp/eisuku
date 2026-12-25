@@ -137,6 +137,7 @@ function reset() {
         <ScreenFilter
           v-model="ratio"
           label="正面スクリーン比率"
+          short-label="正面比率"
           :options="ratios"
         />
         <UButton
