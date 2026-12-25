@@ -8,7 +8,7 @@ CODE_LICENSE
 SITE_CSS</style>
 <script>
 THEME_JS</script>
-<svg id="groupInkFilters" width="0" height="0" class="svgDefinitions" aria-hidden="true">
+<svg id="groupInkFilters" width="0" height="0" class="svg-definitions" aria-hidden="true">
  <defs color-interpolation-filters="sRGB">
   <filter id="group-paper">
    <!-- 白地が混ざる輪郭では共通の白成分を引き、ロゴの色を残す。 -->
@@ -17,26 +17,26 @@ THEME_JS</script>
    <feColorMatrix in="SourceGraphic" values="0 0 1 0 0  0 0 1 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
    <feBlend in="r" in2="g" mode="darken"/>
    <feBlend in2="b" mode="darken"/>
-   <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.1 0 0 0 -.1" result="white"/>
+   <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1 0 0 0 0"/><feComponentTransfer result="white"><feFuncA type="linear" slope="1.1" intercept="-.1"/></feComponentTransfer>
    <feComposite in="SourceGraphic" in2="white" operator="arithmetic" k2="1" k3="-1"/>
   </filter>
-  <filter id="group-movie"><feColorMatrix values="0 0 0 0 0.94  0 0 0 0 .35  0 0 0 0 0  1.12 0 0 0 -.03"/></filter>
-  <filter id="group-humax"><feColorMatrix values="0 0 0 0 .086  0 0 0 0 .227  0 0 0 0 .392  1.22 0 0 0 -.17"/></filter>
-  <filter id="group-sunshine"><feColorMatrix values="0 0 0 0 0  0 0 0 0 .141  0 0 0 0 .282  1.12 0 0 0 -.03"/></filter>
-  <filter id="group-forum"><feColorMatrix values="0 0 0 0 0  0 0 0 0 .467  0 0 0 0 .216  1.85 0 0 0 -.02"/></filter>
-  <filter id="group-nakanihon"><feColorMatrix values="0 0 0 0 0  0 0 0 0 .118  0 0 0 0 .204  1.05 0 0 0 -.02"/></filter>
+  <filter id="group-movie"><feColorMatrix values="0 0 0 0 0.94  0 0 0 0 .35  0 0 0 0 0  1 0 0 0 0"/><feComponentTransfer><feFuncA type="linear" slope="1.12" intercept="-.03"/></feComponentTransfer></filter>
+  <filter id="group-humax"><feColorMatrix values="0 0 0 0 .086  0 0 0 0 .227  0 0 0 0 .392  1 0 0 0 0"/><feComponentTransfer><feFuncA type="linear" slope="1.22" intercept="-.17"/></feComponentTransfer></filter>
+  <filter id="group-sunshine"><feColorMatrix values="0 0 0 0 0  0 0 0 0 .141  0 0 0 0 .282  1 0 0 0 0"/><feComponentTransfer><feFuncA type="linear" slope="1.12" intercept="-.03"/></feComponentTransfer></filter>
+  <filter id="group-forum"><feColorMatrix values="0 0 0 0 0  0 0 0 0 .467  0 0 0 0 .216  1 0 0 0 0"/><feComponentTransfer><feFuncA type="linear" slope="1.85" intercept="-.02"/></feComponentTransfer></filter>
+  <filter id="group-nakanihon"><feColorMatrix values="0 0 0 0 0  0 0 0 0 .118  0 0 0 0 .204  1 0 0 0 0"/><feComponentTransfer><feFuncA type="linear" slope="1.05" intercept="-.02"/></feComponentTransfer></filter>
  </defs>
 </svg>
 <header>
 <h1>えいすく<span>〜映画館のスクリーン比べてみた〜</span></h1>
-<button type="button" id="coverageButton" aria-haspopup="dialog" aria-controls="coverage">全国VENUECOUNT館・SCREENCOUNTスクリーン<span>内訳</span></button>
-<div class="headerActions">
-<button id="helpButton" type="button" aria-label="ヘルプ" title="ヘルプ" aria-haspopup="dialog" aria-controls="guide">
+<button type="button" id="coverage-button" aria-haspopup="dialog" aria-controls="coverage">全国VENUECOUNT館・SCREENCOUNTスクリーン<span>内訳</span></button>
+<div class="header-actions">
+<button id="help-button" type="button" aria-label="ヘルプ" title="ヘルプ" aria-haspopup="dialog" aria-controls="guide">
 <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.25 9a2.8 2.8 0 1 1 4.32 2.34C12.45 12.08 12 12.46 12 13.8M12 17h.01"/></svg>
 </button>
 <div id="theme">
-<button type="button" id="themeToggle" aria-label="表示テーマを変更" aria-haspopup="menu" aria-expanded="false" aria-controls="themeMenu"></button>
-<div id="themeMenu" role="menu" aria-label="表示テーマ" hidden>
+<button type="button" id="theme-toggle" aria-label="表示テーマを変更" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu"></button>
+<div id="theme-menu" role="menu" aria-label="表示テーマ" hidden>
 <button type="button" role="menuitemradio" tabindex="-1" aria-checked="false" value="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>ライト</button>
 <button type="button" role="menuitemradio" tabindex="-1" aria-checked="false" value="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 13.2A9 9 0 0 1 10.8 3.2a9 9 0 1 0 10 10Z"/></svg>ダーク</button>
 <button type="button" role="menuitemradio" tabindex="-1" aria-checked="false" value="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4m-4 0h8"/></svg>端末に合わせる</button>
@@ -45,11 +45,11 @@ THEME_JS</script>
 
 <main id="content" aria-label="スクリーン比較">
 <aside id="contribute" aria-labelledby="requestTitle" hidden>
-<div class="requestBar">
+<div class="request-bar">
 <h2 id="requestTitle"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 8h5l10-5v16L8 14H3a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1ZM8 8v6m-4 0 2 7h4l-2-7m13-5q2 2 0 4"/></svg>情報提供募集中</h2>
 <p>スクリーンの比率・寸法、側面の形状・角度、4Dの演出、音響などの情報をお寄せください。</p>
-<div class="requestActions">
-<a id="requestPost" href="https://x.com/intent/post?text=%40munieru_jp%20えいすくへの情報提供%0A劇場名・スクリーン番号%EF%BC%9A%0A項目・内容%EF%BC%9A%0A参考URL・確認時期など%EF%BC%9A" target="_blank" rel="noopener noreferrer" aria-label="Xで情報提供（新しいタブで公開投稿の作成画面を開く）">Xで情報提供 <span aria-hidden="true">↗</span></a>
+<div class="request-actions">
+<a id="request-post" href="https://x.com/intent/post?text=%40munieru_jp%20えいすくへの情報提供%0A劇場名・スクリーン番号%EF%BC%9A%0A項目・内容%EF%BC%9A%0A参考URL・確認時期など%EF%BC%9A" target="_blank" rel="noopener noreferrer" aria-label="Xで情報提供（新しいタブで公開投稿の作成画面を開く）">Xで情報提供 <span aria-hidden="true">↗</span></a>
 </div></div>
 </aside>
 <details id="ratios">
@@ -65,33 +65,33 @@ THEME_JS</script>
 <figure class="projection"><figcaption>元映像</figcaption>
 <div class="ratio-stage" aria-hidden="true"><div id="originalFilm"></div></div></figure>
 <figure class="projection"><figcaption>作品全体を映す</figcaption>
-<div class="ratio-stage" aria-hidden="true"><div id="fitScreen"><div id="fitFilm"></div></div></div>
+<div class="ratio-stage" aria-hidden="true"><div id="fit-screen"><div id="fitFilm"></div></div></div>
 <div>灰色の斜線は余白</div>
 <div class="ratio-result" id="fitResult" aria-live="polite" aria-atomic="true"></div></figure>
 <figure class="projection"><figcaption>スクリーンいっぱいに映す</figcaption>
-<div class="ratio-stage" aria-hidden="true"><div id="cropFilm"><div id="cropScreen"></div></div></div>
+<div class="ratio-stage" aria-hidden="true"><div id="crop-film"><div id="crop-screen"></div></div></div>
 <div>オレンジの斜線はカット部分</div>
 <div class="ratio-result" id="fillResult" aria-live="polite" aria-atomic="true"></div></figure>
 </div>
-<button type="button" id="compareList">この作品比率で一覧を比較</button>
+<button type="button" id="compare-list">この作品比率で一覧を比較</button>
 <p><strong>余白率</strong>は正面スクリーンのうち余白（黒帯）が占める割合、<strong>カット率</strong>は元映像のうち画面に収まらない割合です。どちらも左右または上下の合計です。</p>
 <p>比較用に生成した架空の場面を、縦横比を保って中央に映した例です。実際の上映方法は劇場や作品によって異なります。</p>
 <section id="wings" aria-labelledby="wingTitle">
 <h3 id="wingTitle">ScreenX・ULTRA 4DX での見え方</h3>
-<svg width="0" height="0" class="svgDefinitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<svg width="0" height="0" class="svg-definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <image id="sxLandscape" x="-300" y="0" width="600" height="200" href="data:image/jpeg;base64,STILLDATA"/>
 <pattern id="cutStripes" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
 <rect width="12" height="12" fill="#bd390c" opacity=".38"/><rect width="3" height="12" fill="#ffb56f" opacity=".85"/></pattern>
 </defs></svg>
-<div class="sxPair">
-<figure><figcaption>元映像（正面）</figcaption><div id="sxOriginal" aria-hidden="true"></div>
+<div class="sx-pair">
+<figure><figcaption>元映像（正面）</figcaption><div id="sx-original" aria-hidden="true"></div>
 </figure>
-<figure><figcaption>作品全体を映す</figcaption><div class="sxStage" id="sxFit" aria-hidden="true"></div><div class="ratio-result" id="sxFitText"></div></figure>
-<figure><figcaption>正面いっぱいに映す</figcaption><div class="sxStage" id="sxFill" aria-hidden="true"></div><div class="ratio-result" id="sxFillText"></div></figure>
+<figure><figcaption>作品全体を映す</figcaption><div class="sx-stage" id="sxFit" aria-hidden="true"></div><div class="ratio-result" id="sxFitText"></div></figure>
+<figure><figcaption>正面いっぱいに映す</figcaption><div class="sx-stage" id="sxFill" aria-hidden="true"></div><div class="ratio-result" id="sxFillText"></div></figure>
 </div>
 <p>「正面いっぱいに映す」で枠の外に薄く見える部分は、実際には正面スクリーンに映りません。余白率とカット率は、上の図と同じく正面の映像とスクリーンだけで計算しています。側面の角度や幅、映像のつながりは模式的なもので、実際の上映は作品や劇場によって異なります。</p>
-<aside class="sxNote" aria-labelledby="sxNoteTitle">
+<aside class="sx-note" aria-labelledby="sxNoteTitle">
 <h4 id="sxNoteTitle">なぜ左右に黒帯が出る？　『トイ・ストーリー５』の上映例</h4>
 <p>ScreenX・ULTRA 4DXでは、側面に映像が出ている場面でも、正面の映像と左右の映像の間に黒い隙間が見えることがあります。『トイ・ストーリー５』では、<a href="https://www.tohotheater.jp/distributor/006/toy5-screenx.html" target="_blank" rel="noopener noreferrer">TOHOシネマズ</a>と<a href="https://109cinemas.net/news/9796.html" target="_blank" rel="noopener noreferrer">109シネマズ</a>が、通常より広い隙間が生じると案内しました。</p>
 <p>両社がいう「全世界共通のフォーマット」は、この作品の上映用映像の比率は各国で共通でも、映す先のスクリーンの形は劇場によって異なる、という説明だと考えられます。実際に、109シネマズの案内を一覧の正面スクリーン比率と照らし合わせると、次のように分かれます。</p>
@@ -114,48 +114,48 @@ THEME_JS</script>
 <button data-view="dolby" aria-pressed="false">Dolby Cinema</button>
 <button data-view="imax" aria-pressed="false">IMAX</button>
 </div>
-<div id="fxHelp" hidden>
+<div id="fx-help" hidden>
 <p>4DX・ULTRA 4DX・MX4Dの演出を、体感する場所や効果で比較できます。たとえば「耳・首元」は4DXの耳元をかすめる空気とMX4Dの首元への風をまとめた項目です。</p>
 <p>✅ 対応　❌ 非対応　「共通」は方式や系列の案内にあり、劇場ごとの対応は未確認です。項目名横の「？」で方式ごとの違いを確認できます。</p>
 </div>
-<div id="imaxHelp" hidden>
+<div id="imax-help" hidden>
 <p><b>1.43:1の上映に対応するのは池袋と大阪エキスポシティの2館です。</b>「映像方式」でレーザー／GTテクノロジー、レーザー、デジタルシアターを選べます。</p>
 <p>比率欄には設備の最大上映比率（GTは1.43:1、その他は1.90:1）を掲載しています。実寸比とは異なる場合があります。寸法の「約」は概算です。<a href="https://note.com/owlcat291/n/n1ae79dc816e8" target="_blank" rel="noopener noreferrer">IMAXの各方式の違い（OwlCat）</a></p>
 </div>
-<div id="dolbyHelp" hidden>
+<div id="dolby-help" hidden>
 <p><a href="https://www.dolby.com/ja/experience/cinema/" target="_blank" rel="noopener noreferrer">Dolby Cinema</a> は映像・音響に加え、劇場の設計にもドルビーの仕様があります。<br>
 <a href="https://www.cinemasunshine.co.jp/pages/bestia_dolbyvision_atmos/" target="_blank" rel="noopener noreferrer">Dolby Vision+Atmos</a> は劇場独自のシアターに両技術を導入する方式です。三郷の「BESTIA」はこちらに含めます。</p>
 </div>
-<div id="resultBar">
-<div id="compatControls">
-<label for="compareFilm">作品との相性<select id="compareFilm" aria-controls="grid" aria-describedby="compatInfo"><option value="">作品の比率を選択</option></select></label>
-<label class="sortFit" hidden><input type="checkbox" id="closestFirst" aria-controls="grid">比率が近い順</label>
+<div id="result-bar">
+<div id="compat-controls">
+<label for="compareFilm">作品との相性<select id="compareFilm" aria-controls="grid" aria-describedby="compat-info"><option value="">作品の比率を選択</option></select></label>
+<label class="sort-fit" hidden><input type="checkbox" id="closestFirst" aria-controls="grid">比率が近い順</label>
 </div>
 <div id="tools"><input type="search" id="q" aria-label="全体検索" placeholder="劇場名・グループ・設備を検索"><button id="reset">リセット</button></div>
-<div class="resultSummary">
+<div class="result-summary">
 <output id="count" hidden></output>
-<div id="layoutSwitch" role="group" aria-label="表示形式">
+<div id="layout-switch" role="group" aria-label="表示形式">
 <button type="button" data-layout="table" aria-pressed="true" class="active" aria-controls="grid"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="2" width="13" height="12" rx="1.5"/><path d="M2 6h12M2 10h12M6 6v8"/></svg>リスト</button>
 <button type="button" data-layout="cards" aria-pressed="false" aria-controls="grid"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="1.5" width="5" height="5" rx="1"/><rect x="9.5" y="1.5" width="5" height="5" rx="1"/><rect x="1.5" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg>カード</button>
 </div>
 </div>
 </div>
-<div id="compatInfo" role="status" hidden><b id="compatFilmName"></b> の作品を想定。全体を映すときの黒帯と、正面いっぱいに映すときのカットを比較します。<small>数値は左右または上下の合計です。IMAXは最大上映比率を使った試算です。実際の上映方法は作品・劇場によって異なります。</small></div>
-<div id="quickFilters" hidden><div id="fieldFilters"></div><div id="fxFilters" hidden></div></div>
+<div id="compat-info" role="status" hidden><b id="compatFilmName"></b> の作品を想定。全体を映すときの黒帯と、正面いっぱいに映すときのカットを比較します。<small>数値は左右または上下の合計です。IMAXは最大上映比率を使った試算です。実際の上映方法は作品・劇場によって異なります。</small></div>
+<div id="quick-filters" hidden><div id="field-filters"></div><div id="fx-filters" hidden></div></div>
 <div id="chips"></div>
-<button id="unknownRatio" hidden type="button" aria-controls="grid"></button>
+<button id="unknown-ratio" hidden type="button" aria-controls="grid"></button>
 <div id="grid" data-mode="base" role="region" aria-label="スクリーン一覧" tabindex="0"><table><thead><tr><th>グループ</th><th>劇場</th><th>都道府県</th><th>スクリーン</th><th>上映方式</th><th>座席数</th><th>正面スクリーン比率</th><th>正面スクリーンサイズ</th><th>側面スクリーン方式</th><th>側面スクリーン形状</th><th>側面スクリーン角度</th>FXHEAD<th>音響</th><th>映像方式</th><th>備考</th></tr></thead><tbody>ROWSHERE</tbody></table><div id="cards"></div><div id="empty" hidden>該当するスクリーンがありません。条件を変更してください。</div></div>
 </main>
 <section id="panel" tabindex="-1" role="dialog" aria-labelledby="title" hidden>
-<h2 id="title">絞り込み</h2><div id="filmChoices" hidden>
+<h2 id="title">絞り込み</h2><div id="film-choices" hidden>
 <div role="group" aria-label="作品に合わせて一括選択"><button type="button" data-shape="1.85">ビスタ作品向け</button><button type="button" data-shape="2.39">シネスコ作品向け</button></div>
-<small id="ratioHelp"></small></div><input type="search" id="find" placeholder="候補を検索" aria-label="候補を検索">
+<small id="ratio-help"></small></div><input type="search" id="find" placeholder="候補を検索" aria-label="候補を検索">
 <div class="bar"><button id="all">全選択</button><button id="clear">クリア</button><small id="selected"></small></div>
-<div id="list"></div><footer><button type="button" id="removeFilter" hidden>絞り込み解除</button><button id="cancel">キャンセル</button><button id="apply">適用</button></footer></section>
+<div id="list"></div><footer><button type="button" id="remove-filter" hidden>絞り込み解除</button><button id="cancel">キャンセル</button><button id="apply">適用</button></footer></section>
 <dialog id="guide" aria-labelledby="helpTitle" closedby="any">
-<form method="dialog"><h2 id="helpTitle">ヘルプ</h2><button type="submit" autofocus aria-label="閉じる">×</button></form>
+<form method="dialog"><h2 id="helpTitle">ヘルプ</h2><button type="submit" autofocus aria-label="閉じる"><svg viewBox="0 0 16 16" width="14" height="14"><path d="m3 3 10 10M3 13 13 3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></form>
 <section><h2>使い方</h2>
-<h3>一覧の切り替えと絞り込み</h3><div class="helpBody">
+<h3>一覧の切り替えと絞り込み</h3><div class="help-body">
 <p>「すべて」では全方式に共通する項目を比較できます。上映方式のボタンを選ぶと、その方式に特有の項目も表示されます。</p>
 <h4>複数の条件で探す</h4>
 <ol><li>リストでは列名か漏斗アイコン、カードでは一覧上部のフィルターを押します。</li>
@@ -164,22 +164,22 @@ THEME_JS</script>
 <h4>作品の比率で絞り込む</h4>
 <p>「正面スクリーン比率」で「ビスタ作品向け」か「シネスコ作品向け」を選べます。中間の比率は、作品全体を映したときに余白が少ないほうに含めます。</p>
 </div>
-<h3>リンクとアイコン</h3><div class="helpBody">
+<h3>リンクとアイコン</h3><div class="help-body">
 <p>劇場名から公式サイト、スクリーン名・番号から公式の施設案内を開けます。グループのロゴにカーソルを合わせるか、タップするとグループ名が分かります。</p>
 <ul class="mapnote">
-<li><svg class="mapPin" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M12 1.8a8.6 8.6 0 0 0-8.6 8.6c0 5.3 6.1 10.4 7.9 11.8a1.15 1.15 0 0 0 1.4 0c1.8-1.4 7.9-6.5 7.9-11.8A8.6 8.6 0 0 0 12 1.8Zm0 5.1a3.45 3.45 0 1 0 0 6.9 3.45 3.45 0 0 0 0-6.9Z"/></svg><span>Google マップで劇場を表示</span></li>
-<li><span class="eigaMark" aria-hidden="true"></span><span>映画.comで上映スケジュールを確認</span></li>
-<li><span class="seatOfficial">SEAT_OFFICIAL_ICON</span><span>劇場公式の座席表を表示</span></li>
-<li><a class="reviewLegend" href="https://cinefav.com/public_cinema_search" target="_blank" rel="noopener noreferrer"><img class="reviewMark" src="data:image/png;base64,CINEFAVICON" width="19" height="19" alt="シネファボを開く"></a><span>シネファボで座席の口コミを確認</span></li>
-<li><span class="sourceLegend"><svg class="sourceIcon" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M10 1a9 9 0 1 1 0 18 9 9 0 1 1 0-18Zm0 3.5a1.16 1.16 0 1 0 0 2.32 1.16 1.16 0 1 0 0-2.32ZM8 8.5v1.55h1.05v3.63H8v1.55h4v-1.55h-1.05V8.5Z"/></svg></span><span>出典と確認日を表示、訂正を連絡</span></li>
-<li><span class="requestLegend"> <svg class="requestIcon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a3.5 3.5 0 0 1 3.5 3.5v8A3.5 3.5 0 0 1 18 18h-8l-5.5 4v-4.34a3.5 3.5 0 0 1-2-3.16v-8A3.5 3.5 0 0 1 6 3Z" fill="currentColor" fill-opacity=".09"/><path d="M12 7v7m-3.5-3.5h7" stroke-width="2.2"/></svg></span><span>未確認の項目に情報を提供</span></li>
+<li><svg class="map-pin" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M12 1.8a8.6 8.6 0 0 0-8.6 8.6c0 5.3 6.1 10.4 7.9 11.8a1.15 1.15 0 0 0 1.4 0c1.8-1.4 7.9-6.5 7.9-11.8A8.6 8.6 0 0 0 12 1.8Zm0 5.1a3.45 3.45 0 1 0 0 6.9 3.45 3.45 0 0 0 0-6.9Z"/></svg><span>Google マップで劇場を表示</span></li>
+<li><span class="eiga-mark" aria-hidden="true"></span><span>映画.comで上映スケジュールを確認</span></li>
+<li><span class="seat-official">SEAT_OFFICIAL_ICON</span><span>劇場公式の座席表を表示</span></li>
+<li><a class="review-legend" href="https://cinefav.com/public_cinema_search" target="_blank" rel="noopener noreferrer"><img class="review-mark" src="data:image/png;base64,CINEFAVICON" width="19" height="19" alt="シネファボを開く"></a><span>シネファボで座席の口コミを確認</span></li>
+<li><span class="source-legend"><svg class="source-icon" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M10 1a9 9 0 1 1 0 18 9 9 0 1 1 0-18Zm0 3.5a1.16 1.16 0 1 0 0 2.32 1.16 1.16 0 1 0 0-2.32ZM8 8.5v1.55h1.05v3.63H8v1.55h4v-1.55h-1.05V8.5Z"/></svg></span><span>出典と確認日を表示、訂正を連絡</span></li>
+<li><span class="request-legend"> <svg class="request-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a3.5 3.5 0 0 1 3.5 3.5v8A3.5 3.5 0 0 1 18 18h-8l-5.5 4v-4.34a3.5 3.5 0 0 1-2-3.16v-8A3.5 3.5 0 0 1 6 3Z" fill="currentColor" fill-opacity=".09"/><path d="M12 7v7m-3.5-3.5h7" stroke-width="2.2"/></svg></span><span>未確認の項目に情報を提供</span></li>
 </ul>
 <p>項目名の横の「？」を押すと用語の説明が開きます。値にカーソルを合わせると短い説明が出ます。</p>
 <h4>座席表がないとき</h4>
 <p>座席アイコンは公式座席表を直接開ける場合だけ表示します。アイコンがない場合は座席数の横の情報アイコンから公式の上映スケジュールを開き、販売中の上映回を選ぶと座席を確認できることがあります。</p>
 <p>シネファボのアイコンはスクリーン別のページがある場合に表示します。改装前の口コミも含まれることがあります。</p>
 </div>
-<h3>作品との相性・黒帯率とカット率</h3><div class="helpBody">
+<h3>作品との相性・黒帯率とカット率</h3><div class="help-body">
 <p>「作品との相性」で作品の比率を選ぶと、各スクリーンに次の2つの数値を表示します。</p>
 <ul><li><strong>黒帯率</strong>　作品全体を映したときに、正面スクリーンのうち余白になる割合です。</li>
 <li><strong>カット率</strong>　画面いっぱいに映したときに、元の映像のうち画面からはみ出す割合です。</li></ul>
@@ -188,7 +188,7 @@ THEME_JS</script>
 </div>
 </section>
 <section><h2>比較項目</h2>
-<h3>正面スクリーンの比率とサイズ</h3><div class="helpBody">
+<h3>正面スクリーンの比率とサイズ</h3><div class="help-body">
 <p>このサイトの「ビスタ」はアメリカンビスタ（1.85:1）を指します。デジタル上映で同じ比率を表す<a href="https://www.isdcf.com/registry/projectoraspectratios/" target="_blank" rel="noopener noreferrer">FLAT</a>も併記しています。上映用の枠がFLATでも、枠内の映像に黒帯が入る場合があります。</p>
 <h4>サイズの読み方</h4>
 <p>幅 × 高さ（m）で表示します。ビスタとシネスコの両方が分かる場合はシネスコ上映時の寸法を掲載します。上映寸法はスクリーン全体の実寸と異なる場合があります。</p>
@@ -196,14 +196,14 @@ THEME_JS</script>
 <p>ビスタとシネスコの分類には、寸法や正面写真から判断したものも含みます。写真を使った場合は備考に記載し、写真から実寸は推定しません。寸法には公式以外の資料による参考値も含みます。</p>
 <p>4DXとMX4Dは幅を高さで割り、1.85±0.10をビスタ、2.39±0.15をシネスコの目安とします。範囲外は数値で表示します。通常の4DXでは高さを1として小数第2位に丸めます。実際の投影範囲は作品やマスク設定で変わります。</p>
 </div>
-<h3>ScreenX・ULTRA 4DXの側面スクリーン</h3><div class="helpBody">
+<h3>ScreenX・ULTRA 4DXの側面スクリーン</h3><div class="help-body">
 <p>「ScreenX」ではScreenXとULTRA 4DXの側面スクリーンを比較できます。正面の画型は公式寸法を優先し、判別できない場合は比較資料や鑑賞記を参照します。</p>
 <h4>新型と旧型</h4>
 <p>箕面で発表された素材と投影機の改良を新型の基準にしています。所沢と横浜ブルク13は資料によって判定が分かれるため「未確認」です。</p>
 <h4>形状と角度</h4>
 <p>側面スクリーンの形状・角度は当サイト独自の分類です。形状は真横から見た投影面の輪郭、角度は上から見た左右の配置を、座席図のスクリーン線や場内写真、鑑賞記で判定しています。写真の遠近感だけで角度は決めず、判別できない場合は「未確認」としています。</p>
 </div>
-<h3>4Dの演出と対応状況</h3><div class="helpBody">
+<h3>4Dの演出と対応状況</h3><div class="help-body">
 <p>「4D」では4DX・ULTRA 4DX・MX4Dを比較できます。</p>
 <ul><li>✅ 対応　❌ 非対応（方式自体が対応しない場合も含む）</li>
 <li><i class="status neutral">共通</i> 方式や系列の共通案内のみで、劇場ごとの対応は未確認です。</li>
@@ -214,7 +214,7 @@ THEME_JS</script>
 <p>「雨」から「泡」までの環境演出の並びは<a href="https://cj4dplex.com/4dx" target="_blank" rel="noopener noreferrer">CJ 4DPLEXの4DX公式ページ</a>に合わせています。</p>
 <p>MX4Dは<a href="https://www.tohotheater.jp/service/mx4d/" target="_blank" rel="noopener noreferrer">TOHOシネマズ</a>と<a href="https://www.aeoncinema.com/facility/mx4d/" target="_blank" rel="noopener noreferrer">イオンシネマ</a>の案内をもとに、11種類の演出を掲載しています。ウインドは「風」、フォグは「煙」、ウォーターブラストは「ミスト」、ストロボは「フラッシュ」、セントは「香り」の列で比較できます。名称をそろえた演出も、方式によって強さや出る位置は異なります。</p>
 </div>
-<h3>IMAX・Dolby Cinemaと音響</h3><div class="helpBody">
+<h3>IMAX・Dolby Cinemaと音響</h3><div class="help-body">
 <h4>IMAX</h4>
 <p>「IMAX」では「映像方式」でレーザー／GTテクノロジー、レーザー、デジタルシアターを絞り込めます。レーザーのうちCoLaとXTは区別していません。座席数は2D上映時の値を優先しています。</p>
 <p>IMAXの正面スクリーン比率と作品との相性には、設備が対応する最大上映比率を使います。例えば池袋の正面スクリーンは幅25.8 m、高さ18.9 mで、最大1.43:1の映像を上映できます。実際の映像の比率は作品やシーンによって変わります。寸法の「約」は比較記事の概算で、公式の実測値とは差がある場合があります。</p>
@@ -225,7 +225,7 @@ THEME_JS</script>
 </div>
 </section>
 <section><h2>掲載情報</h2>
-<h3>出典・確認日と情報提供</h3><div class="helpBody">
+<h3>出典・確認日と情報提供</h3><div class="help-body">
 <p>値の横の情報アイコンから、出典と日付を確認できます。誤りを見つけたときは同じ画面から、未確認の項目は吹き出しから情報をお寄せください。</p>
 <h4>出典の選び方</h4>
 <p>劇場・運営会社・設備メーカーの公式資料を優先します。公式資料にない情報や導入後の休止報告には、取材記事や鑑賞記、Xの投稿も使います。リンクには資料の種類と発信元を表示し、発信元が不明な場合はドメインを表示します。</p>
@@ -237,7 +237,7 @@ THEME_JS</script>
 </ul>
 <p>「-」は対象外、「未確認」は情報を確認できていない項目です。備考の「—」は特記事項がないことを示します。</p>
 </div>
-<h3>劇場・スクリーン・座席数の数え方</h3><div class="helpBody">
+<h3>劇場・スクリーン・座席数の数え方</h3><div class="help-body">
 <h4>スクリーン数</h4>
 <p>1スクリーンにつきリストでは1行、カードでは1枚です。ULTRA 4DXで通常の4DXを上映する場合も、同じスクリーンとして数えます。</p>
 <h4>グループ</h4>
@@ -249,35 +249,35 @@ THEME_JS</script>
 </section>
 </dialog>
 <dialog id="coverage" aria-labelledby="coverageTitle" closedby="any">
-<form method="dialog"><h2 id="coverageTitle">掲載スクリーンの内訳</h2><button type="submit" autofocus aria-label="閉じる">×</button></form>
+<form method="dialog"><h2 id="coverageTitle">掲載スクリーンの内訳</h2><button type="submit" autofocus aria-label="閉じる"><svg viewBox="0 0 16 16" width="14" height="14"><path d="m3 3 10 10M3 13 13 3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></form>
 <dl>
-<div class="coverageHead"><dt>上映方式</dt><dd>スクリーン数</dd></div>
+<div class="coverage-head"><dt>上映方式</dt><dd>スクリーン数</dd></div>
 FORMAT_TOTALS
-<div class="coverageTotal"><dt>全国VENUECOUNT館</dt><dd>SCREENCOUNT</dd></div>
+<div class="coverage-total"><dt>全国VENUECOUNT館</dt><dd>SCREENCOUNT</dd></div>
 </dl>
 <time datetime="LASTCHECKISO">最終確認日　LASTCHECKDATE</time>
 </dialog>
 <dialog id="glossary" aria-labelledby="glossTitle" closedby="any">
-<form method="dialog"><h2 id="glossTitle">用語の説明</h2><button type="submit" autofocus aria-label="閉じる">×</button></form>
-<div id="explain"></div></dialog><div id="briefTip" hidden></div>
-<dialog id="reportBox" aria-labelledby="reportTitle" aria-describedby="reportPlace reportStatus reportHelp">
-<div class="reportTop"><h2 id="reportTitle">情報提供</h2><button type="button" id="reportClose" aria-label="閉じる" autofocus>×</button></div>
-<p id="reportPlace"></p>
-<p id="reportStatus"></p>
-<label for="reportDraft">投稿文</label>
-<textarea id="reportDraft" rows="6" spellcheck="false"></textarea>
-<p id="reportHelp">分かる範囲で内容や確認時期、参考URLをご記入ください。Xの投稿画面で公開するまでは投稿されません。</p>
-<div class="reportActions"><button type="button" id="reportCopy">投稿文をコピー</button><a id="reportPost" href="https://x.com/intent/post" target="_blank" rel="noopener noreferrer">Xで投稿を作成 ↗</a></div>
-<div role="status" id="reportFeedback"></div>
+<form method="dialog"><h2 id="glossTitle">用語の説明</h2><button type="submit" autofocus aria-label="閉じる"><svg viewBox="0 0 16 16" width="14" height="14"><path d="m3 3 10 10M3 13 13 3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></form>
+<div id="explain"></div></dialog><div id="brief-tip" hidden></div>
+<dialog id="report-box" aria-labelledby="reportTitle" aria-describedby="report-place report-status report-help">
+<div class="report-top"><h2 id="reportTitle">情報提供</h2><button type="button" id="report-close" aria-label="閉じる" autofocus><svg viewBox="0 0 16 16" width="14" height="14"><path d="m3 3 10 10M3 13 13 3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
+<p id="report-place"></p>
+<p id="report-status"></p>
+<label for="report-draft">投稿文</label>
+<textarea id="report-draft" rows="6" spellcheck="false"></textarea>
+<p id="report-help">分かる範囲で内容や確認時期、参考URLをご記入ください。Xの投稿画面で公開するまでは投稿されません。</p>
+<div class="report-actions"><button type="button" id="reportCopy">投稿文をコピー</button><a id="report-post" href="https://x.com/intent/post" target="_blank" rel="noopener noreferrer">Xで投稿を作成 ↗</a></div>
+<div role="status" id="report-feedback"></div>
 </dialog>
-<dialog id="proofBox" aria-labelledby="proofTitle" aria-describedby="proofPlace proofDate">
-<div class="proofTop"><small id="proofPlace"></small><button id="proofClose" type="button" aria-label="閉じる" autofocus>×</button></div>
+<dialog id="proof-box" aria-labelledby="proofTitle" aria-describedby="proofPlace proof-date">
+<div class="proof-top"><small id="proofPlace"></small><button id="proof-close" type="button" aria-label="閉じる" autofocus><svg viewBox="0 0 16 16" width="14" height="14"><path d="m3 3 10 10M3 13 13 3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
 <h2 id="proofTitle">掲載内容</h2>
-<div class="proofMeta"><p id="proofDate"></p>
-<button id="proofReport" type="button" aria-haspopup="dialog" aria-controls="reportBox">
+<div class="proof-meta"><p id="proof-date"></p>
+<button id="proof-report" type="button" aria-haspopup="dialog" aria-controls="report-box">
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5 4 4M4 16 17 3a2.83 2.83 0 0 1 4 4L8 20l-5 1 1-5ZM13 21h8"/></svg>
 <span id="proofReportText">訂正を知らせる</span></button></div>
-<div id="seatAccess" hidden></div>
+<div id="seat-access" hidden></div>
 <p id="proofContext"></p>
 <section id="proofMain"><h3 id="proofHeading">出典</h3><div class="refs" id="proofLinks"></div></section>
 <details id="proofMore"><summary>この劇場のその他の公式資料</summary><div class="refs" id="moreLinks"></div></details>

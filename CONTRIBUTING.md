@@ -46,8 +46,8 @@ npm run check
 npm exec -- eslint --prune-suppressions
 ```
 
-- ESLint の JSDoc 必須ルールはエクスポートする関数を対象にしています。ブラウザー上で実行するコードは `src/*.js` と `checks/page.js` に分け、DOM のグローバル変数をこれらにだけ許可します。
+- ESLint は共有設定を使い、内部関数を含めて JSDoc を検査します。ブラウザーのグローバル変数は、ページ内で動く `src/*.js` と `checks/page.js` だけで有効にします。
 - TypeScript の型検査は `eslint.config.ts` が対象です。ブラウザー用の CSS と JavaScript は埋め込み前のソースを検査します。
-- Stylelint は標準設定を基に、HTML と JavaScript からも参照するクラス名と ID の命名規則に合わせています。テーマと画面幅ごとの上書きがあるため、セレクターの詳細度の降順については `src/style.css` だけ検査を除外します。
-- Markuplint は生成後の HTML を検査します。スクリーン番号と「×」だけではリンク先や操作を説明できないため、読み上げ用の `aria-label` を優先しています。ロゴの背景を透過させる SVG の色変換行列は、Markuplint が 0〜1 の範囲外の係数をエラーにするため、該当する6個の行列に限って値の検査を除外しています。
+- Stylelint は `stylelint-config-standard` を使います。`src/style.css` のみ、異なる領域や別のプロパティを対象とするセレクター同士も比較されるため、`no-descending-specificity` を除外しています。
+- Markuplint は `markuplint:recommended` を使い、生成後の HTML を検査します。
 - `eslint-plugin-tsdoc` の間接依存を `overrides` で他の ESLint プラグインと同じ系列にそろえています。更新時はこの指定を外せるか、`npm ci`、`npm audit`、`npm run check` で確認してください。

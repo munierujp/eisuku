@@ -20,6 +20,10 @@ test('CSV の BOM、改行、引用符、空欄を保持する', () => {
   }
 })
 
+/**
+ * 各テストで独立した劇場データを読み込む。
+ * @returns {object} つくばの劇場データ
+ */
 function fixture () {
   return JSON.parse(readFileSync(new URL('../data/theaters/08-ibaraki/us-cinemas-tsukuba.json', import.meta.url), 'utf8'))
 }

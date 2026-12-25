@@ -12,6 +12,10 @@ const asset = name => readFileSync(nodePath.join(root, 'assets', name))
 
 const json = name => JSON.parse(read('data/' + name))
 
+/**
+ * グループごとの画像形式を検証してHTMLに埋め込む。
+ * @returns {Record<string, string>} グループ名ごとのデータURL
+ */
 function groupIcons () {
   const signatures = [
     ['\u{0}\u{0}\u{1}\u{0}', 'x-icon'], ['\u{89}PNG', 'png'], ['\u{FF}\u{D8}', 'jpeg'],

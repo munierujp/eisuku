@@ -45,6 +45,11 @@ export function host (url) {
   return parsed.hostname
 }
 
+/**
+ * 区切り文字などを含むフィールドをCSV用に引用する。
+ * @param {string} value - 項目の値
+ * @returns {string} CSVの1フィールド
+ */
 function quote (value) {
   assert.equal(typeof value, 'string')
   return /[",\r\n]/.test(value) ? '"' + value.replaceAll('"', '""') + '"' : value

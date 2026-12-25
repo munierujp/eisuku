@@ -31,11 +31,22 @@ const unresolved = new Set(['未確認', '共通', '休止情報', 'デジタル
 const screenKeys = ['facility', 'seatMap', 'schedule', 'cinefav', 'references', 'excludedSources', 'effects',
   ...Object.keys(labels).filter(k => !effects.includes(k))]
 
+/**
+ * 入力に定義外の項目が混ざっていないか調べる。
+ * @param {object} object - 確認するデータ
+ * @param {string[]} allowed - 許可する項目名
+ */
 function checkKeys (object, allowed) {
   assert.ok(object && typeof object === 'object' && !Array.isArray(object), 'オブジェクトを指定してください')
   for (const key of Object.keys(object)) assert.ok(allowed.includes(key), `項目名が不正です ${key}`)
 }
 
+/**
+ * 掲載値の種類に応じて出典や日付の組み合わせを検証する。
+ * @param {string} key - 項目のキー
+ * @param {object} fact - 掲載値と根拠
+ * @returns {string} 日付を格納したキー
+ */
 function validateFact (key, fact) {
   const label = labels[key]
   checkKeys(fact, ['value', 'sources', 'method', 'description', 'conflicting', ...Object.keys(dateFields)])
@@ -68,7 +79,13 @@ function validateFact (key, fact) {
   return dateKey
 }
 
-function applies (key, format) {
+/**
+ * 上映方式が該当する設備や演出に対応しているか調べる。
+ * @param {string} key - 項目のキー
+ * @param {string} format - 上映方式
+ * @returns {boolean} 記録対象なら真
+ */
+function isApplicable (key, format) {
   if (side.has(key)) return ['ScreenX', 'ULTRA 4DX'].includes(format)
   if (key === 'projection') return ['IMAX', 'Dolby Cinema', 'Dolby Vision+Atmos'].includes(format)
   if (effects.includes(key)) return format === 'MX4D' ? !mxExcluded.has(key) : ['4DX', 'ULTRA 4DX'].includes(format)
@@ -101,9 +118,20 @@ export function screenRecord (theater, screen) {
   return { row, meta, stamps, dates }
 }
 
+/**
+ * スクリーンの共通資料を先に登録し、個別資料を参照できるようにする。
+ * @param {object} theater - 劇場データ
+ * @param {object} screen - スクリーンデータ
+ * @returns {object} 出典情報と登録関数
+ */
 function screenSources (theater, screen) {
   const refs = []
   const indices = new Map()
+  /**
+   * 同じ資料に同じ番号を割り当てる。
+   * @param {string} id - 資料の識別子
+   * @returns {number} 資料の表示位置
+   */
   function register (id) {
     assert.ok(typeof id === 'string' && Object.hasOwn(theater.sources, id), `未定義の出典です ${id}`)
     if (!indices.has(id)) {
@@ -121,6 +149,13 @@ function screenSources (theater, screen) {
   return { meta, register }
 }
 
+/**
+ * 項目別の出典、補足、資料間の相違を記録する。
+ * @param {object} meta - 出典と補足情報の格納先
+ * @param {number} index - 列番号
+ * @param {object} fact - 掲載値と根拠
+ * @param {(id: string) => number} register - 出典の登録関数
+ */
 function addEvidence (meta, index, fact, register) {
   meta.citations[index] = fact.sources.map(id => register(id))
   if (fact.description) { meta.descriptions ??= {}; meta.descriptions[index] = fact.description }
@@ -131,6 +166,14 @@ function addEvidence (meta, index, fact, register) {
   meta.conflicts ??= []; meta.conflicts.push(index)
 }
 
+/**
+ * 各項目を検証し、一覧の行と日付の記録に振り分ける。
+ * @param {object} screen - スクリーンデータ
+ * @param {object} row - 掲載行
+ * @param {object} meta - 出典と補足情報の格納先
+ * @param {(id: string) => number} register - 出典の登録関数
+ * @returns {object} セル別の日付とCSV用の記録
+ */
 function collectFacts (screen, row, meta, register) {
   const format = screen.format.value
   const stamps = {}
@@ -138,7 +181,7 @@ function collectFacts (screen, row, meta, register) {
   for (const [key, label] of Object.entries(labels)) {
     const fact = effects.includes(key) ? screen.effects?.[key] : screen[key]
     const index = headers.indexOf(label)
-    if (!applies(key, format) || (key === 'notes' && (fact === undefined || fact === null))) {
+    if (!isApplicable(key, format) || (key === 'notes' && (fact === undefined || fact === null))) {
       assert.ok(fact === undefined || (key === 'notes' && fact === null), `${format} に対象外の項目があります ${label}`)
       row[label] = fact === null ? '—' : '-'
       if (format === 'MX4D' && mxExcluded.has(key)) meta.citations[index] = screen.excludedSources.map(id => register(id))
@@ -168,6 +211,10 @@ function collectFacts (screen, row, meta, register) {
   return { stamps, dates }
 }
 
+/**
+ * 劇場が参照する資料の名称とURLを検証する。
+ * @param {object} theater - 劇場データ
+ */
 function validateSources (theater) {
   for (const [name, ref] of Object.entries(theater.sources)) {
     assert.ok(name.trim(), '出典名が空です')

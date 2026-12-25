@@ -1,13 +1,3 @@
 {
-  "extends": ["markuplint:recommended"],
-  "nodeRules": [
-    {
-      "selector": "a.screenLink[aria-label], button[aria-label='閉じる']",
-      "rules": { "no-redundant-accessible-name": false }
-    },
-    {
-      "selector": "#groupInkFilters feColorMatrix[values*='-']",
-      "rules": { "no-invalid-attr-value": false }
-    }
-  ]
+  "extends": ["markuplint:recommended"]
 }

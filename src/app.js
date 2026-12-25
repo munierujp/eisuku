@@ -2,7 +2,18 @@
 const screenPanel = (cls, start, width, content) =>
     `<svg class="${cls}" viewBox="${start} 0 ${width} 200" preserveAspectRatio="none">${content}</svg>`
 const ratioBox = (a, b, color) => '<rect x="' + (14 - a / 2) + '" y="' + (11 - b / 2) + '" width="' + a + '" height="' + b + '" rx=".8" fill="' + color + '"/>'
+/**
+ * 正面の比率差から余白率またはカット率を計算する。
+ * @param {number} screen - 正面スクリーンの比率
+ * @param {number} film - 作品の比率
+ * @returns {number} 面積に占める割合
+ */
 function unusedArea (screen, film) { return 1 - Math.min(film / screen, screen / film) }
+/**
+ * 割合を小数第1位までのパーセントで表示する。
+ * @param {number} x - 0から1までの割合
+ * @returns {string} 末尾のゼロを省いた表示
+ */
 function ratioPercent (x) { return (x * 100).toFixed(1).replace(/\.0$/, '') + '%' }
 {
   const el = id => document.getElementById(id)
@@ -13,10 +24,17 @@ function ratioPercent (x) { return (x * 100).toFixed(1).replace(/\.0$/, '') + '%
     screen.add(new Option(name, v))
   }
   film.value = '1.85'; screen.value = '2.39'
-  const original = el('sxOriginal')
+  const original = el('sx-original')
+  /** 作品と正面スクリーンの選択に合わせて比較図を描き直す。 */
   function draw () {
     const f = Number(film.value); const s = Number(screen.value)
     const pct = ratioPercent
+    /**
+     * 比較図の枠の寸法を親要素に対する割合で指定する。
+     * @param {string} id - 要素のID
+     * @param {number} w - 幅の割合
+     * @param {number} h - 高さの割合
+     */
     function box (id, w, h) {
       const style = el(id).style
       style.width = w * 100 + '%'; style.height = h * 100 + '%'
@@ -24,15 +42,15 @@ function ratioPercent (x) { return (x * 100).toFixed(1).replace(/\.0$/, '') + '%
     box('originalFilm', Math.min(1, f / 2), Math.min(1, 2 / f))
     // Keep the screen at the same scale in both projections, including overscan.
     const h = Math.min(1, 2 / Math.max(f, s), f / s); const w = h * s / 2
-    box('fitScreen', w, h); box('fitFilm', Math.min(1, f / s), Math.min(1, s / f))
-    box('cropFilm', w * Math.max(1, f / s), h * Math.max(1, s / f))
-    box('cropScreen', Math.min(1, s / f), Math.min(1, f / s))
+    box('fit-screen', w, h); box('fitFilm', Math.min(1, f / s), Math.min(1, s / f))
+    box('crop-film', w * Math.max(1, f / s), h * Math.max(1, s / f))
+    box('crop-screen', Math.min(1, s / f), Math.min(1, f / s))
     const fw = 100 * f; const cw = Math.min(fw, 100 * s); const ch = Math.min(100, 100 * f / s)
     const mask = `<path class="cutMask" fill="url(#cutStripes)" fill-rule="evenodd" d="M${-fw} 0H${fw}V200H${-fw}Z M${-cw} ${100 - ch}H${cw}V${100 + ch}H${-cw}Z"/>`
     const still = (marked) => `<svg class="still" viewBox="${-fw} 0 ${2 * fw} 200"><use href="#sxLandscape"/>${marked && f !== s ? mask : ''}</svg>`
     el('originalFilm').innerHTML = el('fitFilm').innerHTML = still(false)
-    el('cropFilm').querySelector('svg')?.remove()
-    el('cropFilm').insertAdjacentHTML('afterbegin', still(true))
+    el('crop-film').querySelector('svg')?.remove()
+    el('crop-film').insertAdjacentHTML('afterbegin', still(true))
     original.style.aspectRatio = f
     original.innerHTML = still(false)
 
@@ -64,11 +82,11 @@ function ratioPercent (x) { return (x * 100).toFixed(1).replace(/\.0$/, '') + '%
         : ''
       const front = `<defs><clipPath id="${clip}"><rect x="${-x}" y="${100 - y}" width="${2 * x}" height="${2 * y}"/></clipPath></defs>
     <g clip-path="url(#${clip})">${art()}</g>${spill}`
-      root.innerHTML = `<div class="sxScene" style="aspect-ratio:${2 * (edge + band)} / ${height};--panel-height:${20000 / height}%">
+      root.innerHTML = `<div class="sx-scene" style="aspect-ratio:${2 * (edge + band)} / ${height};--panel-height:${20000 / height}%">
     ${screenPanel('wing left', -300 * sideZoom, sideWidth, art(sideZoom))}
     ${screenPanel('front', -edge, 2 * edge, front)}
     ${screenPanel('wing right', fw * sideZoom, sideWidth, art(sideZoom))}
-    </div><div class="sxLabels"><span>左側面</span><span>正面スクリーン</span><span>右側面</span></div>`
+    </div><div class="sx-labels"><span>左側面</span><span>正面スクリーン</span><span>右側面</span></div>`
     }
   }
   film.addEventListener('change', draw)
@@ -103,7 +121,12 @@ const seatEffects = {
   足元: ['脚の周りで何かが動いたり、触れたりする感覚です。', 'レッグティックラーが足元に刺激を与えます。', 'レッグティクラーが脚に何かが触れる感覚を作ります。'],
   背中: ['背もたれから背中に直接伝わる刺激です。', 'バックシェイカーによる振動や、バックティックラーなどによる打撃を含みます。', 'バックポーカーが背中をつつきます。']
 }
-const glossary = $('glossary'); const tip = $('briefTip')
+const glossary = $('glossary'); const tip = $('brief-tip')
+/**
+ * 幅をそろえてスクリーンの形を描く。
+ * @param {number} ratio - スクリーンの比率
+ * @returns {string} 輪郭を表すSVGパス
+ */
 function screenDiagram (ratio) {
   const width = 82; const height = width / ratio
   return 'M15 ' + (33 - height / 2) + 'h' + width + 'v' + height + 'H15Z'
@@ -166,12 +189,25 @@ for (let i = firstEffect; i < audioIndex; i++) {
   const comparison = seat ? [['4DX・ULTRA 4DX', seat[1]], ['MX4D', seat[2]]] : []
   definitions[i] = [effects[name], [...comparison, ['✅ あり ／ ❌ なし', '❌ には上映方式自体が対応していない場合も含みます。'], ['共通', meanings['共通']], ['休止情報', meanings['休止情報']], ['未確認', meanings['未確認']]], '演出の有無や強さは作品や設備の稼働状況によって異なります。']
 }
+/**
+ * 列の用語説明を開くボタンを作る。
+ * @param {number} i - 列番号
+ * @returns {HTMLButtonElement} 説明ボタン
+ */
 function hintKey (i) {
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'hintKey'
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'hint-key'
   b.setAttribute('aria-label', headers[i] + 'の説明'); b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-controls', 'glossary')
   b.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8.3"/><path d="M7.4 7.7a2.63 2.63 0 1 1 4.1 2.25C10.4 10.7 10 11 10 12"/><circle cx="10" cy="14.65" r=".65" fill="currentColor"/></svg>'
   b.addEventListener('click', () => openDefinition(i)); return b
 }
+/**
+ * 側面の形状や角度を表す図を作る。
+ * @param {number} i - 列番号
+ * @param {string} name - 表示名
+ * @param {string} d - SVGのパス
+ * @param {boolean} [isCompact] - 小さな図を使うか
+ * @returns {string} SVGのマークアップ
+ */
 function diagramSvg (i, name, d, isCompact = false) {
   const isPlan = i === 10
   const normalStroke = isPlan ? 3.2 : 2
@@ -182,6 +218,10 @@ function diagramSvg (i, name, d, isCompact = false) {
   if (name === '下辺に傾斜')extra = '<path d="M68 12H102M68 35L102 21" fill="none" stroke-dasharray="5 6"/>'
   return '<svg viewBox="0 0 112 66" aria-hidden="true" stroke="currentColor" stroke-width="' + stroke + '" stroke-linejoin="round" stroke-linecap="round"><path d="' + d + '" fill="currentColor" fill-opacity="' + (isPlan ? 0 : 0.2) + '"/>' + extra + '</svg>'
 }
+/**
+ * 列に対応する用語の一覧と図を表示する。
+ * @param {number} i - 列番号
+ */
 function openDefinition (i) {
   hideTip(); closePanel(false)
   const [lead, items, foot] = definitions[i]
@@ -194,11 +234,11 @@ function openDefinition (i) {
   glossary.showModal(); glossary.scrollTop = 0
 }
 const coverage = $('coverage')
-$('coverageButton').addEventListener('click', () => {
+$('coverage-button').addEventListener('click', () => {
   closePanel(false); hideTip(); coverage.showModal(); coverage.scrollTop = 0
 })
 const helpDialog = $('guide')
-$('helpButton').addEventListener('click', () => {
+$('help-button').addEventListener('click', () => {
   closePanel(false); hideTip()
   helpDialog.showModal(); helpDialog.scrollTop = 0
 })
@@ -209,6 +249,12 @@ for (const dialog of [glossary, coverage, helpDialog]) {
     })
   }
 }
+/**
+ * セルの値に対応する短い説明を選ぶ。
+ * @param {number} i - 列番号
+ * @param {string} v - 候補の値
+ * @returns {string} 読み上げとヒントに使う説明
+ */
 function brief (i, v) {
   if (isEffect(i)) return headers[i] + '\u{3000}' + (['あり', 'なし'].includes(v) ? meanings[v] + '。' : meanings[v] || v) + ' ' + effects[headers[i]]
   if (v === '未確認') return headers[i] + 'は未確認です。吹き出しから調査内容の確認や情報提供ができます。'
@@ -223,6 +269,12 @@ function brief (i, v) {
   return definitions[i][0]
 }
 const tips = new Map()
+/**
+ * 同じ説明を共有する要素とボタンを関連付ける。
+ * @param {HTMLElement} btn - ヒントの対象
+ * @param {number} i - 列番号
+ * @param {string} v - 候補の値
+ */
 function describe (btn, i, v) {
   if (!Object.hasOwn(definitions, i)) return
   btn.removeAttribute('title'); btn.querySelectorAll('.symbol[title]').forEach(el => el.removeAttribute('title'))
@@ -234,7 +286,13 @@ function describe (btn, i, v) {
   btn.dataset.brief = tips.get(msg).id; btn.setAttribute('aria-describedby', btn.dataset.brief)
 }
 let pointing; let delay
+/** 表示予約を解除し、ヒントを閉じる。 */
 function hideTip () { clearTimeout(delay); tip.hidden = true; pointing = undefined }
+/**
+ * ボタンの位置を確認してヒントの表示を予約する。
+ * @param {HTMLElement} btn - ヒントの対象
+ * @param {number} [wait] - 表示までのミリ秒
+ */
 function scheduleTip (btn, wait = 300) {
   if (pointing === btn && !tip.hidden) { clearTimeout(delay); return }
   hideTip(); pointing = btn
@@ -246,6 +304,10 @@ function scheduleTip (btn, wait = 300) {
     tip.style.top = (r.top >= tip.offsetHeight + 9 ? r.top - tip.offsetHeight - 5 : r.bottom + 5) + 'px'
   }, wait)
 }
+/**
+ * ボタンからヒントへの移動中は表示を維持する。
+ * @param {Event} [e] - ポインターの移動イベント
+ */
 function leaveTip (e) {
   if (pointing?.contains(e.relatedTarget) || tip.contains(e.relatedTarget)) return
   clearTimeout(delay); delay = setTimeout(hideTip, 140)
@@ -260,10 +322,16 @@ document.addEventListener('scroll', hideTip, { capture: true }); window.addEvent
 document.addEventListener('pointerdown', hideTip, { capture: true })
 for (const [i, th] of Array.from(document.querySelector('thead tr').cells).entries()) {
   if (!Object.hasOwn(definitions, i)) continue
-  if (i >= 8 && i <= 10)th.innerHTML = '<span class="headTerm"><span class="prefix">側面スクリーン</span>' + headers[i].slice(7) + '</span>'
+  if (i >= 8 && i <= 10)th.innerHTML = '<span class="head-term"><span class="prefix">側面スクリーン</span>' + headers[i].slice(7) + '</span>'
   th.append(hintKey(i))
 }
 
+/**
+ * 4D演出の対応状況を記号に変換する。
+ * @param {number} i - 列番号
+ * @param {string} v - 候補の値
+ * @returns {string} 表示する記号または元の値
+ */
 function effectLabel (i, v) {
   if (i < 11) return v
   if (v === 'あり') return '✅'
@@ -287,11 +355,16 @@ const prefColors = new Map([
   ['福岡県', [344, 3]], ['佐賀県', [125, 2]], ['長崎県', [211, 2]], ['熊本県', [7, 4]],
   ['大分県', [84, 2]], ['宮崎県', [35, 4]], ['鹿児島県', [300, 2]], ['沖縄県', [177, 4]]
 ])
+/**
+ * 都道府県に対応する配色を使う。
+ * @param {string} name - 表示名
+ * @returns {Node} バッジまたは地名のテキスト
+ */
 function prefectureBadge (name) {
   const palette = prefColors.get(name)
   if (!palette) return document.createTextNode(name)
   const badge = document.createElement('span')
-  badge.className = 'prefBadge'
+  badge.className = 'pref-badge'
   badge.textContent = name
   badge.style.setProperty('--hue', palette[0])
   badge.style.setProperty('--tone', palette[1] + '%')
@@ -336,9 +409,14 @@ const groupInks = new Map([
   ['HUMAXシネマズ', 'humax'], ['MOVIE ON', 'movie'], ['中日本興業', 'nakanihon'],
   ['シネマサンシャイン', 'sunshine'], ['フォーラム', 'forum']
 ])
+/**
+ * グループ名を代替テキストにしたロゴを作る。
+ * @param {string} group - グループ名
+ * @returns {HTMLImageElement} ロゴ画像
+ */
 function groupIcon (group) {
   const img = document.createElement('img')
-  img.className = 'groupIcon'; img.alt = ''; img.src = groupIcons[group]
+  img.className = 'group-icon'; img.alt = ''; img.src = groupIcons[group]
   const ink = groupInks.get(group)
   if (ink) {
     img.dataset.ink = ink
@@ -346,20 +424,30 @@ function groupIcon (group) {
   }
   return img
 }
+/**
+ * グループ名を確認できるボタンを作る。
+ * @param {string} group - グループ名
+ * @returns {HTMLButtonElement} ロゴのボタン
+ */
 function groupButton (group) {
   const btn = document.createElement('button')
-  btn.type = 'button'; btn.className = 'groupButton'; btn.dataset.brief = ''; btn.dataset.group = group
+  btn.type = 'button'; btn.className = 'group-button'; btn.dataset.brief = ''; btn.dataset.group = group
   btn.setAttribute('aria-label', 'グループ名を表示\u{3000}' + group)
   btn.append(groupIcon(group))
   btn.addEventListener('click', () => scheduleTip(btn, 0))
   return btn
 }
+/**
+ * グループの配色を使って名前を表示する。
+ * @param {string} group - グループ名
+ * @returns {Node} バッジまたはグループ名
+ */
 function groupBadge (group) {
   const colors = chainColors.get(group)
   if (!colors) return document.createTextNode(group)
   const [mark, light, dark] = colors
   const badge = document.createElement('span')
-  badge.className = 'chainBadge'
+  badge.className = 'chain-badge'
   badge.textContent = group
   badge.style.setProperty('--chain-light', light)
   badge.style.setProperty('--chain-dark', dark)
@@ -367,20 +455,26 @@ function groupBadge (group) {
   badge.style.setProperty('--chain-mark', mark.length === 1 ? mark[0] : 'linear-gradient(to bottom,' + stops.join(',') + ')')
   return badge
 }
+/**
+ * 項目に応じて比率図、バッジ、テキストを選ぶ。
+ * @param {number} i - 列番号
+ * @param {string} value - 項目の値
+ * @returns {Node} 一覧とフィルターの表示要素
+ */
 function statusLabel (i, value) {
   if (i === 6) return ratioFigures(value)
   if (i === 9 || i === 10) {
     const path = definitions[i][1].find(([label]) => label === value)?.[2]
     if (!path) return document.createTextNode(value)
     const label = document.createElement('span')
-    label.className = 'sideDiagram'
+    label.className = 'side-diagram'
     label.innerHTML = diagramSvg(i, value, path, true)
     label.append(value)
     return label
   }
   if (i === formatIndex && formatBadges.has(value)) return formatBadges.get(value).cloneNode(true)
   if (i === groupIndex) {
-    const label = document.createElement('span'); label.className = 'groupChoice'
+    const label = document.createElement('span'); label.className = 'group-choice'
     label.append(groupIcon(value), groupBadge(value)); return label
   }
   if (i === prefIndex) return prefectureBadge(value)
@@ -403,7 +497,7 @@ function statusLabel (i, value) {
 const visionFormat = 'Dolby Vision+Atmos'
 const isDolby = format => format === 'Dolby Cinema' || format === visionFormat
 const rows = Array.from(document.querySelectorAll('tbody tr'), el => {
-  const cells = Array.from(el.cells, c => c.textContent)
+  const cells = Array.from(el.cells, (cell, i) => i === 3 ? cell.querySelector('.room-name').textContent : cell.textContent)
   for (const [i] of effectColumns) {
     if (cells[i] !== '-' || !isExcludedByFormat(cells[4], i)) continue
     cells[i] = 'なし'
@@ -440,15 +534,25 @@ const rows = Array.from(document.querySelectorAll('tbody tr'), el => {
   const text = norm(terms.join(' '))
   return { el, cells, text, screenId }
 })
-const proof = $('proofBox')
-$('proofClose').addEventListener('click', () => proof.close())
+const proof = $('proof-box')
+const proofTarget = {}
+$('proof-report').addEventListener('click', () => {
+  const { row, index } = proofTarget
+  openReport(row.el.cells[index], row.cells, index, row.cells[index] !== '未確認')
+})
+$('proof-close').addEventListener('click', () => proof.close())
 proof.addEventListener('click', e => {
   const r = proof.getBoundingClientRect()
   if (e.target === proof && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom))proof.close()
 })
 const dateLabels = { checked: '最終確認日', research: '最終調査日', record: '掲載記録日' }
+/**
+ * 出典ダイアログに確認日、調査日、記録日のいずれかを表示する。
+ * @param {object} r - 表示するスクリーンの行
+ * @param {number} i - 列番号
+ */
 function showFieldDate (r, i) {
-  const box = $('proofDate'); const stamp = JSON.parse(r.el.dataset.dates || '{}')[i]
+  const box = $('proof-date'); const stamp = JSON.parse(r.el.dataset.dates || '{}')[i]
   box.replaceChildren()
   if (Object.hasOwn(r.el.cells[i].dataset, 'excluded')) { box.textContent = '上映方式による判定'; return }
   if (!stamp) { box.textContent = '確認日未記録'; return }
@@ -543,7 +647,13 @@ const outsideSites = {
   'ehimedia.jp': ['劇場紹介'],
   'cinematograph.jp': ['劇場紹介']
 }
-function sourceInfo ([label, href]) {
+/**
+ * 出典のラベルとURLから発信元と資料の種類を読み取る。
+ * @param {string[]} source - 資料名とURLの組
+ * @returns {object} 出典の表示情報
+ */
+function sourceInfo (source) {
+  const [label, href] = source
   const url = new URL(href); const host = url.hostname.replace(/^www\./, ''); const path = url.pathname
   const account = path.split('/', 2)[1]
   const official = sourceSites[host]
@@ -608,6 +718,11 @@ function sourceInfo ([label, href]) {
   if (path.endsWith('.pdf') && !topic.includes('PDF'))topic += '（PDF）'
   return { label, href, host, path, kind, publisher, topic }
 }
+/**
+ * 資料の種類と発信元を示すリンクを作る。
+ * @param {object} s - 資料の表示情報
+ * @returns {HTMLAnchorElement} 出典へのリンク
+ */
 function sourceLink (s) {
   const a = document.createElement('a')
   a.dataset.label = s.label; a.href = s.href; a.target = '_blank'; a.rel = 'noopener noreferrer'
@@ -620,18 +735,29 @@ function sourceLink (s) {
   a.append(arrow)
   return a
 }
+/**
+ * スクリーンと座席数の項目で劇場公式の案内を表示する。
+ * @param {object} r - 表示するスクリーンの行
+ * @param {number} i - 列番号
+ */
 function showSeatAccess (r, i) {
-  const box = $('seatAccess')
+  const box = $('seat-access')
   box.replaceChildren()
   box.hidden = true
   if (i !== 3 && i !== 5) return
-  const screen = r.el.cells[3].querySelector('a.screenLink')
+  const screen = r.el.cells[3].querySelector('a.screen-link')
   const seat = r.el.cells[3].querySelector('a.seatmap')
   const schedule = r.el.dataset.schedule
+  /**
+   * 公式案内を別タブで開くリンクを追加する。
+   * @param {string} url - 公式ページのURL
+   * @param {string} label - 表示名
+   * @param {boolean} [isSecondary] - 補助リンクか
+   */
   function addLink (url, label, isSecondary = false) {
     const link = document.createElement('a')
     link.href = url; link.textContent = label; link.target = '_blank'; link.rel = 'noopener noreferrer'
-    if (isSecondary)link.className = 'secondaryMap'
+    if (isSecondary)link.className = 'secondary-map'
     box.append(link)
   }
   addLink(screen.href, '劇場公式の施設案内を見る')
@@ -651,6 +777,11 @@ function showSeatAccess (r, i) {
   }
   box.hidden = !box.childElementCount
 }
+/**
+ * 対象セルの資料と確認日、情報提供先を表示する。
+ * @param {object} r - 表示するスクリーンの行
+ * @param {number} i - 列番号
+ */
 function showProof (r, i) {
   hideTip(); closePanel(false)
   const v = r.cells[i]; const col = i === 5 ? '座席数' : document.querySelector('thead tr').cells[i].textContent
@@ -660,8 +791,8 @@ function showProof (r, i) {
   const isPartial = !isMissing && isIncomplete(i, v)
   const correctionLabel = isPartial ? '情報を追加・訂正する' : '訂正を知らせる'
   $('proofReportText').textContent = isMissing ? '情報を提供する' : correctionLabel
-  // eslint-disable-next-line unicorn/prefer-add-event-listener -- 開くたびに対象セルが変わるので以前の処理を置き換える。
-  $('proofReport').onclick = () => openReport(cell, r.cells, i, !isMissing)
+  proofTarget.row = r
+  proofTarget.index = i
   $('proofPlace').textContent = place
   $('proofTitle').textContent = col + '\u{3000}' + v + (i === 7 && v.includes('×') ? ' m' : '')
   showFieldDate(r, i)
@@ -727,19 +858,25 @@ function showProof (r, i) {
   proof.showModal(); proof.scrollTop = 0
 }
 const requestStatuses = new Set(['未確認', '共通', '休止情報', 'デジタル（詳細不明）'])
+/**
+ * 追加情報を募る項目か判定する。
+ * @param {number} index - 列番号
+ * @param {string} value - 項目の値
+ * @returns {boolean} 情報提供の対象なら真
+ */
 function isIncomplete (index, value) {
   return index >= 6 && index <= audioIndex && requestStatuses.has(value)
 }
-const sourceIcon = document.querySelector('.sourceLegend svg'); const requestIcon = document.querySelector('.requestLegend svg')
+const sourceIcon = document.querySelector('.source-legend svg'); const requestIcon = document.querySelector('.request-legend svg')
 for (const r of rows) {
   for (let i = 3; i < headers.length; i++) {
     const cell = r.el.cells[i]; const v = r.cells[i]
     if (i === formatIndex || v === '-' || (i === notesIndex && v === '—') || cell.querySelector('a')) continue
     const fact = document.createElement('span'); const value = document.createElement('span')
-    fact.className = 'fact'; value.className = 'cellValue'
+    fact.className = 'fact'; value.className = 'cell-value'
     value.append(...cell.childNodes)
     if (i === 7 && v.includes('／')) {
-      value.classList.add('dualSize')
+      value.classList.add('dual-size')
       value.replaceChildren(...v.split('／').map((part, n) => {
         const size = document.createElement('span'); size.textContent = (n ? '／' : '') + part; return size
       }))
@@ -749,7 +886,7 @@ for (const r of rows) {
     b.type = 'button'; b.className = pending ? 'proof needsInfo' : 'proof'
     const info = Object.hasOwn(cell.dataset, 'excluded') ? '上映方式による判定と出典' : '出典・確認日'
     b.title = pending ? '出典・確認日を確認して情報を提供する' : info + 'を見る'
-    b.setAttribute('aria-controls', 'proofBox'); b.setAttribute('aria-haspopup', 'dialog')
+    b.setAttribute('aria-controls', 'proof-box'); b.setAttribute('aria-haspopup', 'dialog')
     b.setAttribute('aria-label', r.cells[venueIndex] + '（' + r.cells[3] + '）' + headers[i] + 'の' + info + (pending ? '・情報提供' : ''))
     if (value.dataset.brief)b.setAttribute('aria-describedby', value.dataset.brief)
     b.append((pending ? requestIcon : sourceIcon).cloneNode(true))
@@ -759,48 +896,55 @@ for (const r of rows) {
 }
 $('contribute').hidden = !viewGrid.querySelector('.needsInfo')
 for (const { el, cells } of rows) {
-  if (cells[3].length > 7)el.cells[3].querySelector('.screenLink').classList.add('longRoom')
+  if (cells[3].length > 7)el.cells[3].querySelector('.screen-link').classList.add('long-room')
   if (!el.dataset.cinefav) continue
   const a = document.createElement('a')
-  a.href = el.dataset.cinefav; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.className = 'reviewLink'
+  a.href = el.dataset.cinefav; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.className = 'review-link'
   a.title = 'シネファボで' + cells[venueIndex] + '（' + cells[3] + '）の座席口コミページを開く（別タブ）'
   a.setAttribute('aria-label', a.title)
-  const icon = document.querySelector('.reviewLegend .reviewMark').cloneNode(true)
+  const icon = document.querySelector('.review-legend .review-mark').cloneNode(true)
   icon.alt = 'シネファボ'
   a.append(icon)
-  el.cells[3].querySelector('.roomLinks').append(a)
+  el.cells[3].querySelector('.room-links').append(a)
 }
-const reportBox = $('reportBox'); const reportDraft = $('reportDraft'); const reportPost = $('reportPost')
+const reportBox = $('report-box'); const reportDraft = $('report-draft'); const reportPost = $('report-post')
 const draftByCell = new WeakMap()
 let activeCell
+/** 入力中の文面をセルごとに保存し、投稿用リンクを更新する。 */
 function updateReport () {
   const text = reportDraft.value
   draftByCell.set(activeCell, text)
-  $('reportFeedback').textContent = ''
+  $('report-feedback').textContent = ''
   if (!text.trim()) {
     reportPost.removeAttribute('href')
     reportPost.setAttribute('aria-disabled', 'true')
     return
   }
-  const post = new URL($('requestPost').href)
+  const post = new URL($('request-post').href)
   post.searchParams.set('text', text)
   reportPost.href = post.href
   reportPost.removeAttribute('aria-disabled')
 }
 reportDraft.addEventListener('input', updateReport)
-$('reportClose').addEventListener('click', () => reportBox.close())
+$('report-close').addEventListener('click', () => reportBox.close())
 $('reportCopy').addEventListener('click', async () => {
   const cell = activeCell; const text = reportDraft.value
   if (!text.trim()) { reportDraft.focus(); return }
   try {
     await navigator.clipboard.writeText(text)
-    if (activeCell === cell && reportDraft.value === text)$('reportFeedback').textContent = '投稿文をコピーしました。'
+    if (activeCell === cell && reportDraft.value === text)$('report-feedback').textContent = '投稿文をコピーしました。'
   } catch {
     if (activeCell !== cell || !reportBox.open) return
     reportDraft.select()
-    $('reportFeedback').textContent = '選択した投稿文を端末のコピー機能でコピーしてください。'
+    $('report-feedback').textContent = '選択した投稿文を端末のコピー機能でコピーしてください。'
   }
 })
+/**
+ * 情報提供の対象を特定できるよう劇場名と項目名を組み立てる。
+ * @param {string[]} cells - 掲載値の一覧
+ * @param {number} index - 列番号
+ * @returns {object} 掲載場所と項目名
+ */
 function reportDetails (cells, index) {
   const room = /^\d+$/.test(cells[3]) ? 'スクリーン' + cells[3] : cells[3]
   const place = cells[venueIndex] + '\u{3000}' + room + (room === cells[4] ? '' : '（' + cells[4] + '）')
@@ -808,7 +952,14 @@ function reportDetails (cells, index) {
   const topic = isEffect(index) ? cells[4] + 'の演出「' + field + '」' : field
   return { place, topic }
 }
-function openReport (cell, cells, index, correction) {
+/**
+ * セルに応じた下書きで情報提供のダイアログを開く。
+ * @param {HTMLElement} cell - 情報提供の対象セル
+ * @param {string[]} cells - 掲載値の一覧
+ * @param {number} index - 列番号
+ * @param {boolean} isCorrection - 訂正として開くか
+ */
+function openReport (cell, cells, index, isCorrection) {
   closePanel(false)
   const { place, topic } = reportDetails(cells, index)
   const value = cells[index]
@@ -818,15 +969,15 @@ function openReport (cell, cells, index, correction) {
   else if (index === 7 && value.includes('×')) status += ' m'
   const prompt = index === 7 ? '正面スクリーンサイズ（幅×高さ、m）' : topic
   const excerpt = status.length > 35 ? status.slice(0, 34) + '…' : status
-  const isPartial = correction && isIncomplete(index, value)
+  const isPartial = isCorrection && isIncomplete(index, value)
   const correctionField = isPartial ? '追加・訂正内容' : '訂正内容'
-  const draft = (correction ? '@munieru_jp えいすくの掲載内容について\n' + place + '\n' + topic + '（掲載中）：' + excerpt + '\n' + correctionField : '@munieru_jp えいすくへの情報提供\n' + place + '\n' + prompt) + '：\n確認時期・参考URL：'
+  const draft = (isCorrection ? '@munieru_jp えいすくの掲載内容について\n' + place + '\n' + topic + '（掲載中）：' + excerpt + '\n' + correctionField : '@munieru_jp えいすくへの情報提供\n' + place + '\n' + prompt) + '：\n確認時期・参考URL：'
   activeCell = cell
-  const reportTitle = correction ? '掲載内容の訂正を知らせる' : '情報提供'
+  const reportTitle = isCorrection ? '掲載内容の訂正を知らせる' : '情報提供'
   $('reportTitle').textContent = isPartial ? '情報の追加・訂正' : reportTitle
-  $('reportPlace').textContent = place
-  $('reportStatus').textContent = topic + ' ／ ' + status
-  $('reportHelp').textContent = (correction && !isPartial ? '正しい内容と、分かれば確認時期や参考URLをご記入ください。' : '分かる範囲で内容や確認時期、参考URLをご記入ください。') + 'Xの投稿画面で公開するまでは投稿されません。'
+  $('report-place').textContent = place
+  $('report-status').textContent = topic + ' ／ ' + status
+  $('report-help').textContent = (isCorrection && !isPartial ? '正しい内容と、分かれば確認時期や参考URLをご記入ください。' : '分かる範囲で内容や確認時期、参考URLをご記入ください。') + 'Xの投稿画面で公開するまでは投稿されません。'
   reportDraft.value = draftByCell.get(cell) ?? draft
   updateReport()
   reportBox.showModal(); reportBox.scrollTop = 0
@@ -837,8 +988,21 @@ const compactScreen = matchMedia('(max-width: 700px)')
 let savedLayout
 try { savedLayout = localStorage.getItem('screenx-layout') } catch {}
 if (!['table', 'cards'].includes(savedLayout))savedLayout = undefined
+/**
+ * リストの値やリンクを利用してカードを組み立てる。
+ * @param {object} r - 表示するスクリーンの行
+ * @returns {HTMLElement} 1スクリーンのカード
+ */
 function makeCard (r) {
   const card = document.createElement('article')
+  /**
+   * カードに要素を追加する。
+   * @param {HTMLElement} parent - 追加先
+   * @param {string} tag - タグ名
+   * @param {string} [className] - CSSクラス
+   * @param {string} [text] - 表示テキスト
+   * @returns {HTMLElement} 追加した要素
+   */
   function part (parent, tag, className, text) {
     const node = document.createElement(tag)
     if (className)node.className = className
@@ -847,24 +1011,31 @@ function makeCard (r) {
     return node
   }
   // Reuse the table's links, status symbols, and source information.
+  /**
+   * リストのリンクや出典ボタンをカードの項目に引き継ぐ。
+   * @param {HTMLElement} parent - 追加先
+   * @param {number} i - 列番号
+   * @param {string} label - 表示名
+   * @param {string} [extra] - 追加するCSSクラス
+   */
   function field (parent, i, label, extra = '') {
-    const cell = r.el.cells[i]; const link = cell.querySelector('a.screenLink')
+    const cell = r.el.cells[i]; const link = cell.querySelector('a.screen-link')
     const item = link ? link.cloneNode(false) : document.createElement('div')
-    item.classList.add('cardField')
+    item.classList.add('card-field')
     if (extra)item.classList.add(extra)
-    if (Object.hasOwn(cell.dataset, 'excluded'))item.classList.add('formatExcluded')
+    if (Object.hasOwn(cell.dataset, 'excluded'))item.classList.add('format-excluded')
     if (label) {
-      const term = part(item, 'span', 'cardLabel', label)
+      const term = part(item, 'span', 'card-label', label)
       if (Object.hasOwn(definitions, i)) {
-        item.classList.add('withKey')
+        item.classList.add('with-key')
         term.append(hintKey(i))
       }
     }
-    const value = part(item, 'span', 'cardValue'); const fact = cell.querySelector('.fact')
+    const value = part(item, 'span', 'card-value'); const fact = cell.querySelector('.fact')
     if (fact) {
       const copy = fact.cloneNode(true)
       copy.querySelector('.proof').addEventListener('click', () => showProof(r, i))
-      if (i === 7 && r.cells[i].includes('×'))copy.querySelector('.cellValue').textContent = r.cells[i] + ' m'
+      if (i === 7 && r.cells[i].includes('×'))copy.querySelector('.cell-value').textContent = r.cells[i] + ' m'
       value.append(copy)
     } else {
       const { childNodes } = link || cell
@@ -872,17 +1043,17 @@ function makeCard (r) {
     }
     parent.append(item)
   }
-  const top = part(card, 'div', 'cardTop')
-  const location = part(top, 'span', 'cardLocation')
+  const top = part(card, 'div', 'card-top')
+  const location = part(top, 'span', 'card-location')
   location.append(groupButton(r.cells[groupIndex]), prefectureBadge(r.cells[prefIndex]))
   field(top, 4)
-  const venue = r.el.cells[venueIndex].querySelector('.venueLinks').cloneNode(true)
-  venue.querySelector('.theater').classList.replace('theater', 'cardTheater')
+  const venue = r.el.cells[venueIndex].querySelector('.venue-links').cloneNode(true)
+  venue.querySelector('.theater').classList.replace('theater', 'card-theater')
   part(card, 'h2').append(venue)
-  const meta = part(card, 'div', 'cardMeta')
-  const room = part(meta, 'div', 'roomLinks')
+  const meta = part(card, 'div', 'card-meta')
+  const room = part(meta, 'div', 'room-links')
   field(room, 3, 'スクリーン')
-  const roomLinks = r.el.cells[3].querySelectorAll('.seatmap,.reviewLink')
+  const roomLinks = r.el.cells[3].querySelectorAll('.seatmap,.review-link')
   for (const link of roomLinks)room.append(link.cloneNode(true))
   field(meta, 5, '座席数')
   field(card, 6, '正面スクリーン比率')
@@ -890,13 +1061,13 @@ function makeCard (r) {
   if (compat) card.append(compat.cloneNode(true))
   else part(card, 'div', 'compat')
   field(card, 7, '正面スクリーンサイズ')
-  if (r.cells[8] !== '-') for (const i of [8, 9, 10])field(card, i, headers[i], 'cardSide')
+  if (r.cells[8] !== '-') for (const i of [8, 9, 10])field(card, i, headers[i], 'card-side')
   field(card, audioIndex, '音響')
-  if (isDolby(r.cells[4]) || r.cells[4] === 'IMAX')field(card, videoIndex, headers[videoIndex], 'cardDolby')
+  if (isDolby(r.cells[4]) || r.cells[4] === 'IMAX')field(card, videoIndex, headers[videoIndex], 'card-dolby')
   if (is4D(r.cells[4])) {
-    const effects = part(card, 'div', 'cardEffects')
+    const effects = part(card, 'div', 'card-effects')
     part(effects, 'h3', '', r.cells[4] + 'の演出')
-    const list = part(effects, 'div', 'effectsGrid')
+    const list = part(effects, 'div', 'effects-grid')
     for (const [i, name] of effectColumns) if (r.cells[i] !== '-')field(list, i, name)
   }
   if (!['-', '—', ''].includes(r.cells[notesIndex])) {
@@ -906,6 +1077,7 @@ function makeCard (r) {
   }
   return card
 }
+/** 絞り込み後の表示順に合わせてカードを更新する。 */
 function syncCards () {
   if (viewGrid.dataset.layout !== 'cards') return
   const visible = []
@@ -916,12 +1088,16 @@ function syncCards () {
   }
   $('cards').replaceChildren(...visible)
 }
+/**
+ * 画面幅とユーザーの選択からリストとカードを切り替える。
+ * @param {boolean} [isInitial] - 初回表示か
+ */
 function applyLayout (isInitial = false) {
   const layout = savedLayout || (compactScreen.matches ? 'cards' : 'table')
   closePanel(false); viewGrid.dataset.layout = layout
-  $('quickFilters').hidden = layout !== 'cards'
+  $('quick-filters').hidden = layout !== 'cards'
   viewGrid.tabIndex = layout === 'table' ? 0 : -1
-  for (const b of document.querySelectorAll('#layoutSwitch button')) {
+  for (const b of document.querySelectorAll('#layout-switch button')) {
     const isOn = b.dataset.layout === layout
     b.classList.toggle('active', isOn); b.setAttribute('aria-pressed', String(isOn))
   }
@@ -929,7 +1105,7 @@ function applyLayout (isInitial = false) {
   if (layout === 'cards')syncCards()
   else $('cards').replaceChildren()
 }
-for (const b of document.querySelectorAll('#layoutSwitch button')) {
+for (const b of document.querySelectorAll('#layout-switch button')) {
   b.addEventListener('click', () => {
     savedLayout = b.dataset.layout
     try { localStorage.setItem('screenx-layout', savedLayout) } catch {}
@@ -939,9 +1115,26 @@ for (const b of document.querySelectorAll('#layoutSwitch button')) {
 compactScreen.addEventListener('change', () => { if (!savedLayout)applyLayout() })
 const state = new Map(); const buttons = new Map(); const options = new Map()
 let current; let draft; let panelOptions; let initialDraft
+/**
+ * フィルターを操作するボタンを作る。
+ * @param {string} [text] - 表示テキスト
+ * @param {(event: MouseEvent) => void} run - クリック時の処理
+ * @returns {HTMLButtonElement} 操作ボタン
+ */
 function button (text, run) { const b = document.createElement('button'); b.textContent = text; b.addEventListener('click', run); return b }
+/**
+ * 音響のように複数選べる値を分割する。
+ * @param {object} r - 表示するスクリーンの行
+ * @param {number} i - 列番号
+ * @returns {string[]} 行が持つ選択肢
+ */
 function choices (r, i) { return i === audioIndex ? r.cells[i].split('／') : [r.cells[i]] }
-function inMode (r) {
+/**
+ * 現在の上映方式の表示対象か調べる。
+ * @param {object} r - 表示するスクリーンの行
+ * @returns {boolean} 対象のスクリーンなら真
+ */
+function isInMode (r) {
   const mode = viewGrid.dataset.mode; const format = r.cells[4]
   if (mode === 'sx') return format === 'ScreenX' || format === 'ULTRA 4DX'
   if (mode === 'fx') return is4D(format)
@@ -949,18 +1142,25 @@ function inMode (r) {
   if (mode === 'dolby') return isDolby(format)
   return true
 }
-function match (r, exclude) {
-  return inMode(r) ? r.text.includes(norm(q.value)) && fields.every(([i]) => i === exclude || !state.has(i) || choices(r, i).some(v => state.get(i).has(v))) : false
+/**
+ * 検索語と選択中のフィルターを照合する。
+ * @param {object} r - 表示するスクリーンの行
+ * @param {number} [exclude] - 集計から除く列番号
+ * @returns {boolean} すべての条件に一致すれば真
+ */
+function isMatch (r, exclude) {
+  return isInMode(r) ? r.text.includes(norm(q.value)) && fields.every(([i]) => i === exclude || !state.has(i) || choices(r, i).some(v => state.get(i).has(v))) : false
 }
-const unknownRatio = $('unknownRatio')
+const unknownRatio = $('unknown-ratio')
 unknownRatio.addEventListener('click', () => {
   const values = new Set(state.get(6))
   if (values.has('未確認'))values.delete('未確認'); else values.add('未確認')
   if (values.size === options.get(6).length)state.delete(6)
   else state.set(6, values)
   update()
-  if (unknownRatio.hidden)($('quickFilters').hidden ? headerButtons : buttons).get(6).focus()
+  if (unknownRatio.hidden)($('quick-filters').hidden ? headerButtons : buttons).get(6).focus()
 })
+/** 表示中の4D方式に合わせて演出の列を切り替える。 */
 function updateEffectColumns () {
   const selected = state.get(4)
   const mx = !selected || selected.has('MX4D')
@@ -972,11 +1172,12 @@ function updateEffectColumns () {
     buttons.get(i).hidden = !active && !state.has(i)
   }
 }
+/** 現在の条件に合う行を表示し、館数とスクリーン数を集計する。 */
 function update () {
   if (viewGrid.dataset.mode === 'fx')updateEffectColumns()
   const sites = new Set(); const screens = new Set(); let visibleRows = 0
   for (const r of rows) {
-    r.el.hidden = !match(r)
+    r.el.hidden = !isMatch(r)
     if (r.el.hidden) {
       continue
     }
@@ -987,7 +1188,7 @@ function update () {
   $('count').hidden = visibleRows === rows.length
   $('count').textContent = sites.size + '館・' + n + 'スクリーン'; $('empty').hidden = n !== 0; syncCards()
   const ratios = state.get(6)
-  const unknownCount = ratios?.size ? rows.filter(r => r.cells[6] === '未確認' && match(r, 6)).length : 0
+  const unknownCount = ratios?.size ? rows.filter(r => r.cells[6] === '未確認' && isMatch(r, 6)).length : 0
   const included = ratios?.has('未確認')
   unknownRatio.hidden = !unknownCount || (included && ratios.size === 1)
   unknownRatio.textContent = '正面比率が未確認の' + unknownCount + '件' + (included ? 'を除く' : 'も表示')
@@ -995,7 +1196,7 @@ function update () {
   for (const [i, name] of fields) {
     const b = buttons.get(i); const set = state.get(i); b.classList.toggle('active', !!set); b.textContent = name + (set ? ' (' + set.size + ')' : '')
     const head = headerButtons.get(i)
-    head.classList.toggle('isFiltered', !!set)
+    head.classList.toggle('is-filtered', !!set)
     const description = name + 'で絞り込み' + (set ? '（' + set.size + '件選択中）' : '')
     head.setAttribute('aria-label', description); head.title = description
     if (!set) continue
@@ -1005,15 +1206,25 @@ function update () {
     const chip = button(name + '\u{3000}' + msg + ' ×', () => { state.delete(i); update() }); chip.title = vals.join('、') + ' ／ 条件を解除'; $('chips').append(chip)
   }
 }
+/**
+ * 表示対象と選択済みの条件からフィルター候補を作る。
+ * @param {number} i - 列番号
+ * @returns {string[]} 表示する候補
+ */
 function filterOptions (i) {
   if (i !== 6 && i !== videoIndex && viewGrid.dataset.mode === 'base') return options.get(i)
-  const scope = rows.filter(r => inMode(r) && ((i !== 6 && i !== videoIndex && !isEffect(i)) ||
+  const scope = rows.filter(r => isInMode(r) && ((i !== 6 && i !== videoIndex && !isEffect(i)) ||
   !state.get(4)?.size || state.get(4).has(r.cells[4])))
   const available = new Set(scope.flatMap(r => choices(r, i)))
   return options.get(i).filter(v => available.has(v) || state.get(i)?.has(v))
 }
 const vista = 'ビスタ（FLAT）'; const scopeLabel = 'シネスコ'
 let filmShape
+/**
+ * 比率の名称または幅と高さの表記を数値に変換する。
+ * @param {string} v - 候補の値
+ * @returns {number|undefined} 幅を高さで割った値。判定できない場合は未定義
+ */
 function screenRatio (v) {
   if (v === vista) return 1.85
   if (v === scopeLabel) return 2.39
@@ -1021,19 +1232,24 @@ function screenRatio (v) {
   return parts.length === 2 && parts.every(x => Number.isFinite(x) && x > 0) ? parts[0] / parts[1] : undefined
 }
 
+/**
+ * 比率ごとにラベルと縮尺図を作る。
+ * @param {string} value - 項目の値
+ * @returns {Node} 比率図または元のテキスト
+ */
 function ratioFigures (value) {
   const parts = value.split('／')
   const ratios = parts.map(value => screenRatio(value))
   if (ratios.some(r => !r)) return document.createTextNode(value)
   const figures = document.createElement('span')
-  figures.className = 'ratioFigures'
+  figures.className = 'ratio-figures'
   parts.forEach((label, i) => {
     if (i) {
       const divider = document.createElement('span')
-      divider.className = 'ratioDivider'; divider.textContent = '／'; figures.append(divider)
+      divider.className = 'ratio-divider'; divider.textContent = '／'; figures.append(divider)
     }
     const line = document.createElement('span'); const shape = document.createElement('span')
-    line.className = 'ratioLine'; shape.className = 'ratioFigure'
+    line.className = 'ratio-line'; shape.className = 'ratio-figure'
     shape.setAttribute('aria-hidden', 'true')
     shape.style.setProperty('--aspect', ratios[i])
     line.append(shape, label); figures.append(line)
@@ -1041,48 +1257,62 @@ function ratioFigures (value) {
   return figures
 }
 for (const r of rows) {
-  const value = r.el.cells[6].querySelector('.cellValue')
+  const value = r.el.cells[6].querySelector('.cell-value')
   if (value)value.replaceChildren(ratioFigures(r.cells[6]))
 }
 const compareFilm = $('compareFilm'); const closestFirst = $('closestFirst')
 for (const opt of $('filmRatio').options)compareFilm.add(opt.cloneNode(true))
 compareFilm.value = ''
 let displayRows = rows
-function projectionIcon (f, s, fill) {
+/**
+ * 作品とスクリーンの重なりを描く。
+ * @param {number} f - 作品の比率
+ * @param {number} s - 正面スクリーンの比率
+ * @param {boolean} isFill - スクリーン全体を使うか
+ * @returns {string} 重ね合わせた図のSVG
+ */
+function projectionIcon (f, s, isFill) {
   const w = 26; const h = w / s
-  const iw = fill ? Math.max(w, h * f) : Math.min(w, h * f)
+  const iw = isFill ? Math.max(w, h * f) : Math.min(w, h * f)
   const ih = iw / f
   const scale = Math.min(1, 26 / iw, 20 / ih)
-  const full = ratioBox(w, h, fill ? 'var(--fit-bar)' : '#0d1924')
-  const film = ratioBox(iw, ih, fill ? 'var(--fit-clip)' : 'var(--fit-bar)')
-  return '<svg viewBox="0 0 28 22" aria-hidden="true"><g transform="translate(14 11) scale(' + scale + ') translate(-14 -11)">' + (fill ? film + full : full + film) + '</g></svg>'
+  const full = ratioBox(w, h, isFill ? 'var(--fit-bar)' : '#0d1924')
+  const film = ratioBox(iw, ih, isFill ? 'var(--fit-clip)' : 'var(--fit-bar)')
+  return '<svg viewBox="0 0 28 22" aria-hidden="true"><g transform="translate(14 11) scale(' + scale + ') translate(-14 -11)">' + (isFill ? film + full : full + film) + '</g></svg>'
 }
+/**
+ * 上映時の余白率とカット率を比率別に示す。
+ * @param {number[]} screen - 正面スクリーンの各比率
+ * @param {number} film - 作品の比率
+ * @returns {string} 相性欄のHTML
+ */
 function projectionStats (screen, film) {
   if (!film) return ''
-  if (screen.length === 0) return '<div class="compatItem unknown">比率不明のため計算できません</div>'
+  if (screen.length === 0) return '<div class="compat-item unknown">比率不明のため計算できません</div>'
   return screen.map(s => {
-    const label = screen.length > 1 ? '<span class="ratioName">' + s.toFixed(2) + ':1 の場合</span>' : ''
+    const label = screen.length > 1 ? '<span class="ratio-name">' + s.toFixed(2) + ':1 の場合</span>' : ''
     const diff = unusedArea(s, film)
-    if (!diff) return '<div class="compatItem exact">' + label + '<span class="projectionStat">比率一致<b>黒帯・カット 0%</b></span></div>'
+    if (!diff) return '<div class="compat-item exact">' + label + '<span class="projection-stat">比率一致<b>黒帯・カット 0%</b></span></div>'
     const pct = ratioPercent(diff)
     const line = fill => {
       const isNarrower = film < s
       const axis = isNarrower === fill ? '上下' : '左右'
       const title = axis + (fill ? 'カット' : 'に黒帯')
-      return '<span class="projectionStat" title="' + (fill ? '正面いっぱいに映した場合のカット率' : '作品全体を映した場合の黒帯率') + '">' + projectionIcon(film, s, fill) + title + '<b>' + pct + '</b></span>'
+      return '<span class="projection-stat" title="' + (fill ? '正面いっぱいに映した場合のカット率' : '作品全体を映した場合の黒帯率') + '">' + projectionIcon(film, s, fill) + title + '<b>' + pct + '</b></span>'
     }
-    return '<div class="compatItem">' + label + line(false) + line(true) + '</div>'
+    return '<div class="compat-item">' + label + line(false) + line(true) + '</div>'
   }).join('')
 }
+/** 選択した作品との相性を計算し、一覧とカードの順序を更新する。 */
 function updateCompatibility () {
   const f = Number(compareFilm.value)
-  viewGrid.classList.toggle('showFilm', !!f)
+  viewGrid.classList.toggle('show-film', !!f)
   if (f)viewGrid.style.setProperty('--film', f)
   else viewGrid.style.removeProperty('--film')
   compareFilm.options[0].textContent = f ? '相性を表示しない' : '作品の比率を選択'
   if (!f)closestFirst.checked = false
   closestFirst.parentElement.hidden = !f
-  $('compatInfo').hidden = !f
+  $('compat-info').hidden = !f
   $('compatFilmName').textContent = compareFilm.selectedOptions[0].textContent
   const resultByRatio = new Map()
   for (const r of rows) {
@@ -1123,38 +1353,59 @@ $('filmRatio').addEventListener('change', () => {
   compareFilm.value = $('filmRatio').value
   updateCompatibility()
 })
-$('compareList').addEventListener('click', () => {
+$('compare-list').addEventListener('click', () => {
   compareFilm.value = $('filmRatio').value
   updateCompatibility()
   compareFilm.focus({ preventScroll: true })
-  $('resultBar').scrollIntoView({ block: 'start' })
+  $('result-bar').scrollIntoView({ block: 'start' })
 })
 // 一括選択の候補はビスタ（1.85）とシネスコ（2.39）の2種類。
-function fitsFilm (v, shape) {
+/**
+ * ビスタとシネスコのうち余白が少ない側を判定し、同率なら両方に含める。
+ * @param {string} v - 候補の値
+ * @param {number} shape - 一括選択の基準となる比率
+ * @returns {boolean} 一括選択に含める場合は真
+ */
+function isFilmMatch (v, shape) {
   const ratio = screenRatio(v)
   if (!ratio) return false
   return unusedArea(ratio, shape) <= unusedArea(ratio, shape < 2 ? 2.39 : 1.85) + 1e-10
 }
+/**
+ * 作品の比率に対して余白が生じる位置と割合を説明する。
+ * @param {string} v - 候補の値
+ * @returns {string} 比率の補足文
+ */
 function ratioNote (v) {
   const ratio = screenRatio(v)
   if (!filmShape || !ratio || v === vista || v === scopeLabel) return ''
   if (ratio === filmShape) return '作品と同じ比率'
   return (ratio > filmShape ? '左右' : '上下') + 'に各約' + (50 * unusedArea(ratio, filmShape)).toFixed(1) + '％の余白'
 }
+/**
+ * 作品の比率に合うフィルター候補を一括選択する。
+ * @param {number} shape - 一括選択の基準となる比率
+ */
 function pickFilm (shape) {
   filmShape = shape
-  draft = new Set(panelOptions.filter(v => fitsFilm(v, shape)))
+  draft = new Set(panelOptions.filter(v => isFilmMatch(v, shape)))
   find.value = ''
-  $('ratioHelp').textContent = (shape < 2 ? 'ビスタ作品（1.85:1）' : 'シネスコ作品（2.39:1）') + 'の上映を想定。' + (panelOptions.some(v => v.includes(':')) ? '中間の比率は作品全体を映したときに余白が少ないほうに含めます。' : '') + '選択を調整して「適用」を押してください。'
+  $('ratio-help').textContent = (shape < 2 ? 'ビスタ作品（1.85:1）' : 'シネスコ作品（2.39:1）') + 'の上映を想定。' + (panelOptions.some(v => v.includes(':')) ? '中間の比率は作品全体を映したときに余白が少ないほうに含めます。' : '') + '選択を調整して「適用」を押してください。'
   render(); $('list').scrollTop = 0; position()
 }
-for (const b of $('filmChoices').querySelectorAll('button'))b.addEventListener('click', () => pickFilm(Number(b.dataset.shape)))
+for (const b of $('film-choices').querySelectorAll('button'))b.addEventListener('click', () => pickFilm(Number(b.dataset.shape)))
+/**
+ * 候補内の検索語に一致する項目を抽出する。
+ * @returns {string[]} 表示中の候補
+ */
 function visible () { return panelOptions.filter(x => norm(x).includes(norm(find.value))) }
+/** 選択数と候補の総数を表示する。 */
 function summary () { $('selected').textContent = draft.size + ' / ' + panelOptions.length + ' 選択' }
+/** フィルター候補ごとに該当件数を数え、チェックボックスを描画する。 */
 function render () {
   const list = $('list'); list.replaceChildren(); const counts = new Map()
   for (const r of rows) {
-    if (match(r, current)) {
+    if (isMatch(r, current)) {
       for (const v of choices(r, current)) {
         if (!counts.has(v))counts.set(v, new Set())
         counts.get(v).add(r.screenId)
@@ -1174,16 +1425,21 @@ function render () {
 const headerButtons = new Map()
 let panelTrigger; let panelAbove
 const funnelIcon = '<svg class="funnel" width="17" height="17" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><path d="M2.4 4h15.2L12 10.6v4.7l-4 1.9v-6.6Z"/></svg>'
+/**
+ * 列見出しとカード用の両方に絞り込み操作を登録する。
+ * @param {number} i - 列番号
+ * @param {string} name - 表示名
+ */
 function addFilters (i, name) {
   const toolbar = button(name, () => openPanel(i, name, toolbar))
   toolbar.className = 'filter'
   buttons.set(i, toolbar)
-  $(isEffect(i) ? 'fxFilters' : 'fieldFilters').append(toolbar)
-  const th = document.querySelector('thead tr').cells[i]; const hint = th.querySelector('.hintKey')
+  $(isEffect(i) ? 'fx-filters' : 'field-filters').append(toolbar)
+  const th = document.querySelector('thead tr').cells[i]; const hint = th.querySelector('.hint-key')
   th.scope = 'col'; th.classList.add('filterable')
-  const group = document.createElement('span'); group.className = 'colActions'
+  const group = document.createElement('span'); group.className = 'col-actions'
   const header = button('', () => openPanel(i, name, header))
-  header.className = 'filter columnFilter'
+  header.className = 'filter column-filter'
   if (hint)hint.remove()
   header.append(...th.childNodes)
   header.insertAdjacentHTML('beforeend', funnelIcon)
@@ -1194,6 +1450,10 @@ function addFilters (i, name) {
     b.type = 'button'; b.setAttribute('aria-controls', 'panel'); b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-expanded', 'false')
   }
 }
+/**
+ * フィルターを閉じ、一時的な選択状態を破棄する。
+ * @param {boolean} [shouldRestore] - 操作元にフォーカスを戻すか
+ */
 function closePanel (shouldRestore = true) {
   if (current === undefined) return
   const trigger = panelTrigger
@@ -1201,6 +1461,7 @@ function closePanel (shouldRestore = true) {
   panel.hidden = true; current = undefined; panelTrigger = undefined; panelAbove = undefined
   if (shouldRestore)trigger.focus({ preventScroll: true })
 }
+/** ボタン周辺の空き領域に合わせてフィルターの位置と高さを決める。 */
 function position () {
   if (current === undefined) return
   const viewport = window.visualViewport; const top = viewport?.offsetTop || 0; const left = viewport?.offsetLeft || 0
@@ -1225,16 +1486,22 @@ function position () {
   const y = up ? r.top - panel.offsetHeight - gap : r.bottom + gap
   panel.style.top = Math.max(top + pad, Math.min(y, top + height - panel.offsetHeight - pad)) + 'px'
 }
+/**
+ * 現在の選択をコピーしてフィルターを開く。
+ * @param {number} i - 列番号
+ * @param {string} name - 表示名
+ * @param {HTMLElement} [trigger] - 操作元のボタン
+ */
 function openPanel (i, name, trigger = buttons.get(i)) {
   const isSame = panelTrigger === trigger; closePanel(false); hideTip(); if (isSame) return
   current = i; panelTrigger = trigger; trigger.setAttribute('aria-expanded', 'true'); panelOptions = filterOptions(i)
   draft = new Set(panelOptions.filter(v => !state.has(i) || state.get(i).has(v)))
   initialDraft = new Set(draft)
   filmShape = undefined
-  panel.classList.toggle('ratioMenu', i === 6)
-  $('filmChoices').hidden = i !== 6
-  $('removeFilter').hidden = !state.has(i)
-  $('ratioHelp').textContent = '作品の比率に合わせて一括選択できます。' + (panelOptions.includes('2.10:1') ? '中間の比率は余白が少ないほうに含めます。未確認は手動で追加できます。' : 'ビスタは1.85:1、シネスコは2.39:1が目安です。')
+  panel.classList.toggle('ratio-menu', i === 6)
+  $('film-choices').hidden = i !== 6
+  $('remove-filter').hidden = !state.has(i)
+  $('ratio-help').textContent = '作品の比率に合わせて一括選択できます。' + (panelOptions.includes('2.10:1') ? '中間の比率は余白が少ないほうに含めます。未確認は手動で追加できます。' : 'ビスタは1.85:1、シネスコは2.39:1が目安です。')
   $('title').textContent = name; find.value = ''; panel.hidden = false; render(); panel.scrollTop = 0; $('list').scrollTop = 0; position();
   (matchMedia('(pointer:coarse)').matches ? panel : find).focus({ preventScroll: true })
 }
@@ -1248,9 +1515,9 @@ for (const [i, name] of fields) {
   }
   options.set(i, opts); addFilters(i, name)
 }
-$('removeFilter').addEventListener('click', () => { state.delete(current); closePanel(); update() })
+$('remove-filter').addEventListener('click', () => { state.delete(current); closePanel(); update() })
 viewGrid.addEventListener('scroll', () => {
-  if (current === undefined || !panelTrigger.classList.contains('columnFilter')) return
+  if (current === undefined || !panelTrigger.classList.contains('column-filter')) return
   const r = panelTrigger.getBoundingClientRect(); const box = viewGrid.getBoundingClientRect()
   const start = current > venueIndex ? document.querySelector('thead tr').cells[venueIndex].getBoundingClientRect().right : box.left
   if (r.right <= start || r.left >= box.right)closePanel(false); else position()
@@ -1273,13 +1540,17 @@ $('apply').addEventListener('click', () => {
   closePanel(); update()
 })
 $('cancel').addEventListener('click', () => closePanel()); $('reset').addEventListener('click', () => { closePanel(false); state.clear(); q.value = ''; compareFilm.value = ''; updateCompatibility(); update() })
+/**
+ * 上映方式に合わせて表示する列とフィルターを切り替える。
+ * @param {string} mode - 表示する上映方式の区分
+ */
 function setView (mode) {
   closePanel(false); viewGrid.dataset.mode = mode
-  $('dolbyHelp').hidden = mode !== 'dolby'
-  $('imaxHelp').hidden = mode !== 'imax'
+  $('dolby-help').hidden = mode !== 'dolby'
+  $('imax-help').hidden = mode !== 'imax'
   buttons.get(videoIndex).hidden = mode !== 'imax'
-  $('fxFilters').hidden = mode !== 'fx'
-  $('fxHelp').hidden = mode !== 'fx'
+  $('fx-filters').hidden = mode !== 'fx'
+  $('fx-help').hidden = mode !== 'fx'
   for (const btn of document.querySelectorAll('[data-view]')) {
     const isOn = btn.dataset.view === mode; btn.classList.toggle('active', isOn); btn.setAttribute('aria-pressed', String(isOn))
   }

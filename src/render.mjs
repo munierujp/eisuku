@@ -35,6 +35,12 @@ export function inlineJson (value) {
     token.length === 1 ? token + ' ' : token)
 }
 
+/**
+ * 劇場の公式情報と地図、上映予定へのリンクを作る。
+ * @param {object} row - 掲載行
+ * @param {string} schedule - 上映予定ページのURL
+ * @returns {string} 劇場欄のHTML
+ */
 function theaterLinks (row, schedule) {
   const name = escapeHtml(row.劇場)
   const official = `<a class="theater" href="${escapeHtml(row.公式サイト)}" target="_blank" rel="noopener noreferrer">${name}</a>`
@@ -42,27 +48,33 @@ function theaterLinks (row, schedule) {
   const label = name + 'をGoogle マップで開く（別タブ）'
   const location = `<a href="https://www.google.com/maps/search/?${escapeHtml(query.toString())}" target="_blank" rel="noopener noreferrer" class="mapLink" title="${label}" aria-label="${label}">${mapIcon}</a>`
   const movieLabel = name + 'の上映スケジュールを映画.comで開く（別タブ）'
-  const movie = `<a href="${escapeHtml(schedule)}" target="_blank" rel="noopener noreferrer" class="eigaLink" title="${movieLabel}" aria-label="${movieLabel}"><span class="eigaMark" aria-hidden="true"></span></a>`
-  return `<span class="venueLinks">${official}<span class="venueActions">${location}${movie}</span></span>`
+  const movie = `<a href="${escapeHtml(schedule)}" target="_blank" rel="noopener noreferrer" class="eigaLink" title="${movieLabel}" aria-label="${movieLabel}"><span class="eiga-mark" aria-hidden="true"></span></a>`
+  return `<span class="venue-links">${official}<span class="venue-actions">${location}${movie}</span></span>`
 }
 
+/**
+ * 公式施設案内と座席表のリンク先を検証する。
+ * @param {object} row - 掲載行
+ * @param {string} facility - 施設案内のURL
+ * @returns {string} スクリーン欄のHTML
+ */
 function screenLink (row, facility) {
   const site = host(row.公式サイト)
   assert.equal(host(facility), site, `施設案内のドメインを確認してください ${facility}`)
   const room = escapeHtml(row.スクリーン)
   const name = `${escapeHtml(row.劇場)}（${room}）`
-  function link (cls, url, label, content) {
-    return `<a class="${cls}" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" title="${label}" aria-label="${label}">${content}</a>`
-  }
-  let result = link('screenLink', facility, name + 'の公式施設案内を別タブで開く', room)
+  const hint = 'の公式施設案内を別タブで開く'
+  const label = `<span class="visually-hidden">${escapeHtml(row.劇場)}（</span><span class="room-name">${room}</span><span class="visually-hidden">）${hint}</span>`
+  let result = `<a class="screen-link" href="${escapeHtml(facility)}" target="_blank" rel="noopener noreferrer" title="${name}${hint}">${label}</a>`
   const seat = row.座席表URL
   if (seat) {
     const allowed = new Set([site])
     if (site === 'www.aeoncinema.com') allowed.add('theater.aeoncinema.com')
     assert.ok(allowed.has(host(seat)) && row.座席表出典 === '劇場公式', `公式座席表を確認してください ${seat}`)
-    result += link('seatmap', seat, name + 'の座席表を開く（劇場公式・別タブ）', seatIcon)
+    const seatLabel = name + 'の座席表を開く（劇場公式・別タブ）'
+    result += `<a class="seatmap" href="${escapeHtml(seat)}" target="_blank" rel="noopener noreferrer" title="${seatLabel}" aria-label="${seatLabel}">${seatIcon}</a>`
   }
-  return `<span class="roomLinks">${result}</span>`
+  return `<span class="room-links">${result}</span>`
 }
 
 /**
@@ -142,13 +154,18 @@ export function publishFiles (page, asset) {
     'twitter:image:alt': alt,
     'twitter:title': title,
   }
-  function render (offline) {
+  /**
+   * 画像を参照または埋め込んだHTMLを生成する。
+   * @param {boolean} isOffline - 画像を埋め込むか
+   * @returns {Buffer} HTMLファイルの内容
+   */
+  function render (isOffline) {
     const head = Object.entries(tags).map(([key, value]) => {
       const attr = key.startsWith('og:') ? 'property' : 'name'
       return `<meta ${attr}="${key}" content="${escapeHtml(value)}">`
     })
     for (const [rel, mime, sizes, name] of icons) {
-      const href = offline ? `data:${mime};base64,${asset('site/' + name).toString('base64')}` : name
+      const href = isOffline ? `data:${mime};base64,${asset('site/' + name).toString('base64')}` : name
       head.push(`<link rel="${rel}" type="${mime}" sizes="${sizes}" href="${href}">`)
     }
     const result = page.replace(marker, () => head.join('\n'))
