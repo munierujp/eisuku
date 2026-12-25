@@ -124,21 +124,18 @@ function enableBackdropClose (dialog) {
   })
 }
 
-/** 各ページで共通のヘルプと内訳を開く。 */
-function mountSiteDialogs () {
-  for (const id of ['coverage-button', 'help-button']) {
-    const button = el(id)
-    const dialog = el(button.getAttribute('aria-controls'))
-    enableBackdropClose(dialog)
-    button.addEventListener('click', () => {
-      dialog.showModal()
-      dialog.scrollTop = 0
-    })
-  }
+/** 各ページで共通のヘルプを開く。 */
+function mountGuide () {
+  const guide = el('guide')
+  enableBackdropClose(guide)
+  el('help-button').addEventListener('click', () => {
+    guide.showModal()
+    guide.scrollTop = 0
+  })
 }
 
 mountRatios()
-mountSiteDialogs()
+mountGuide()
 
 const $ = id => document.getElementById(id); const panel = $('panel'); const find = $('find'); const q = $('q')
 const norm = x => x.normalize('NFKC').replaceAll('✅', 'あり').replaceAll('❌', 'なし').toLowerCase().trim()
@@ -1216,17 +1213,16 @@ function update () {
   paging.limit = pageSize
   if (deferred)viewGrid.scrollTop = 0
   if (viewGrid.dataset.mode === 'fx')updateEffectColumns()
-  const sites = new Set(); const screens = new Set(); let visibleRows = 0
+  const sites = new Set(); const screens = new Set()
   for (const r of rows) {
     r.el.hidden = !isMatch(r)
     if (r.el.hidden) {
       continue
     }
 
-    visibleRows++; sites.add(r.cells[venueIndex]); screens.add(r.screenId)
+    sites.add(r.cells[venueIndex]); screens.add(r.screenId)
   }
   const n = screens.size
-  $('count').hidden = visibleRows === rows.length
   $('count').textContent = sites.size + '館・' + n + 'スクリーン'; $('empty').hidden = n !== 0; syncRows()
   const ratios = state.get(6)
   const unknownCount = ratios?.size ? rows.filter(r => r.cells[6] === '未確認' && isMatch(r, 6)).length : 0

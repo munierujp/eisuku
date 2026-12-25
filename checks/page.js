@@ -3,10 +3,21 @@ const check = (condition, message) => {
   if (!condition) throw new Error(message)
 }
 
+const checkCounts = () => {
+  const total = get('#count')
+  const coverage = get('#guide #coverage')
+  const screens = Array.from(coverage.querySelectorAll('dd'), el => Number(el.textContent))
+  check(!get('header').textContent.includes(total.textContent), 'ヘッダーに掲載件数を表示しない')
+  check(total.offsetWidth > 0 && coverage.querySelector('.coverage-summary').textContent.includes(total.textContent), '一覧の初期件数とヘルプの合計が一致')
+  check(screens.reduce((sum, n) => sum + n, 0) === get('tbody').rows.length, '上映方式別の内訳が掲載スクリーン数と一致')
+  check(coverage.querySelector('time[datetime]').textContent.includes('最終確認日'), '内訳に最終確認日を表示')
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   try {
     const layout = value => get(`#layout-switch [data-layout="${value}"]`).click()
     const query = get('#q')
+    checkCounts()
     get('#theme-toggle').click()
     check(!get('#theme-menu').hidden, 'テーマメニューを開く')
     get('#theme-menu button[value="dark"]').click()
@@ -58,6 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
     query.dispatchEvent(new Event('input', { bubbles: true }))
     const rows = document.querySelectorAll('tbody tr:not([hidden])')
     check(rows.length === 1 && rows[0].textContent.includes('ADMIX'), 'ScreenXでの劇場検索')
+    check(get('#count').textContent === '1館・1スクリーン', '劇場検索後の件数')
     const room = rows[0].cells[3].querySelector('.screen-link')
     check(room.querySelector('.room-name').textContent === 'ADMIX' && room.textContent === room.title, '施設案内の表示名と読み上げ用の説明')
     rows[0].cells[6].querySelector('.proof').click()

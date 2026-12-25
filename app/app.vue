@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import counts from '../generated/counts.json'
 import site from '../generated/site.html?raw'
-import { mountSiteDialogs } from '../generated/shared.mjs'
+import { mountGuide } from '../generated/shared.mjs'
 import '../generated/comparison.css'
 
-onMounted(mountSiteDialogs)
+onMounted(mountGuide)
 </script>
 
 <template>
@@ -13,14 +12,6 @@ onMounted(mountSiteDialogs)
     <div class="comparison-page">
       <header>
         <h1>えいすく<span>〜映画館のスクリーン比べてみた〜</span></h1>
-        <button
-          id="coverage-button"
-          type="button"
-          aria-haspopup="dialog"
-          aria-controls="coverage"
-        >
-          全国{{ counts.theaters }}館・{{ counts.screens }}スクリーン<span>内訳</span>
-        </button>
         <div class="header-actions">
           <button
             id="help-button"
@@ -60,7 +51,7 @@ onMounted(mountSiteDialogs)
       </nav>
       <!-- 比較図を見て戻ったときに検索条件・表示形式・表示済みの行を維持する。 -->
       <NuxtPage :keepalive="{ include: 'ScreenList' }" />
-      <!-- 共通のヘルプ、内訳、フッターはビルド時に生成したHTMLだけを使用する。 -->
+      <!-- 共通のヘルプとフッターはビルド時に生成したHTMLだけを使用する。 -->
       <!-- eslint-disable vue/no-v-html -->
       <div
         v-once

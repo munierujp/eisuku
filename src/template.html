@@ -29,7 +29,6 @@ THEME_JS</script>
 </svg>
 <header>
 <h1>えいすく<span>〜映画館のスクリーン比べてみた〜</span></h1>
-<button type="button" id="coverage-button" aria-haspopup="dialog" aria-controls="coverage">全国VENUECOUNT館・SCREENCOUNTスクリーン<span>内訳</span></button>
 <div class="header-actions">
 <button id="help-button" type="button" aria-label="ヘルプ" title="ヘルプ" aria-haspopup="dialog" aria-controls="guide">
 <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.25 9a2.8 2.8 0 1 1 4.32 2.34C12.45 12.08 12 12.46 12 13.8M12 17h.01"/></svg>
@@ -133,7 +132,7 @@ THEME_JS</script>
 </div>
 <div id="tools"><input type="search" id="q" aria-label="全体検索" placeholder="劇場名・グループ・設備を検索"><button id="reset">リセット</button></div>
 <div class="result-summary">
-<output id="count" hidden></output>
+<output id="count" aria-label="該当件数">VENUECOUNT館・SCREENCOUNTスクリーン</output>
 <div id="layout-switch" role="group" aria-label="表示形式">
 <button type="button" data-layout="table" aria-pressed="true" class="active" aria-controls="grid"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="2" width="13" height="12" rx="1.5"/><path d="M2 6h12M2 10h12M6 6v8"/></svg>リスト</button>
 <button type="button" data-layout="cards" aria-pressed="false" aria-controls="grid"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="1.5" width="5" height="5" rx="1"/><rect x="9.5" y="1.5" width="5" height="5" rx="1"/><rect x="1.5" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg>カード</button>
@@ -154,6 +153,13 @@ THEME_JS</script>
 <div id="list"></div><footer><button type="button" id="remove-filter" hidden>絞り込み解除</button><button id="cancel">キャンセル</button><button id="apply">適用</button></footer></section>
 <dialog id="guide" aria-labelledby="helpTitle" closedby="any">
 <form method="dialog"><h2 id="helpTitle">ヘルプ</h2><button type="submit" autofocus aria-label="閉じる"><svg viewBox="0 0 16 16" width="14" height="14"><path d="m3 3 10 10M3 13 13 3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></form>
+<section id="coverage">
+<h2>上映方式別のスクリーン数</h2>
+<div class="coverage-summary"><b>全国VENUECOUNT館・SCREENCOUNTスクリーン</b><time datetime="LASTCHECKISO">最終確認日　LASTCHECKDATE</time></div>
+<dl>
+FORMAT_TOTALS
+</dl>
+</section>
 <section><h2>使い方</h2>
 <h3>一覧の切り替えと絞り込み</h3><div class="help-body">
 <p>「すべて」では全方式に共通する項目を比較できます。上映方式のボタンを選ぶと、その方式に特有の項目も表示されます。</p>
@@ -232,7 +238,7 @@ THEME_JS</script>
 <p>劇場・運営会社・設備メーカーの公式資料を優先します。公式資料にない情報や導入後の休止報告には、取材記事や鑑賞記、Xの投稿も使います。リンクには資料の種類と発信元を表示し、発信元が不明な場合はドメインを表示します。</p>
 <h4>日付の違い</h4>
 <ul>
-<li><b>最終確認日</b>は、掲載内容を資料と照合した日です。保存した資料も使っているため、当日の稼働状況は保証できません。ヘッダーの「内訳」には全項目のうち最も新しい確認日を表示します。</li>
+<li><b>最終確認日</b>は、掲載内容を資料と照合した日です。保存した資料も使っているため、当日の稼働状況は保証できません。ヘルプ冒頭の日付は、全項目のうち最も新しい確認日です。</li>
 <li><b>最終調査日</b>は、確認日の記録がなく、個別に調べた日が分かる場合に表示します。未確認の項目も含みます。</li>
 <li><b>掲載記録日</b>は、過去の一覧にその内容が残っている日です。確認日も調査日も分からない場合に表示します。</li>
 </ul>
@@ -248,15 +254,6 @@ THEME_JS</script>
 <p>USシネマの館別案内は、劇場名から公式サイトを開き、同じブラウザで「劇場案内」を選んでください。劇場を選ぶ前は別の劇場の表が表示される場合があります。</p>
 </div>
 </section>
-</dialog>
-<dialog id="coverage" aria-labelledby="coverageTitle" closedby="any">
-<form method="dialog"><h2 id="coverageTitle">掲載スクリーンの内訳</h2><button type="submit" autofocus aria-label="閉じる"><svg viewBox="0 0 16 16" width="14" height="14"><path d="m3 3 10 10M3 13 13 3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></form>
-<dl>
-<div class="coverage-head"><dt>上映方式</dt><dd>スクリーン数</dd></div>
-FORMAT_TOTALS
-<div class="coverage-total"><dt>全国VENUECOUNT館</dt><dd>SCREENCOUNT</dd></div>
-</dl>
-<time datetime="LASTCHECKISO">最終確認日　LASTCHECKDATE</time>
 </dialog>
 <dialog id="glossary" aria-labelledby="glossTitle" closedby="any">
 <form method="dialog"><h2 id="glossTitle">用語の説明</h2><button type="submit" autofocus aria-label="閉じる"><svg viewBox="0 0 16 16" width="14" height="14"><path d="m3 3 10 10M3 13 13 3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></form>
