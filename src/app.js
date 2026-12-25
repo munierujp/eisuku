@@ -160,9 +160,24 @@ const mxNames = { 風: 'ウインド', 煙: 'フォグ', ミスト: 'ウォー�
 // Keep format exclusions distinct from venue records, even though both filter as なし.
 const isExcludedByFormat = (format, i) => format === 'MX4D' && isEffect(i) && !Object.hasOwn(mxNames, headers[i])
 const seatEffects = {
-  耳・首元: ['頭の横や首の近くに空気を送ります。熱を伴う演出は「熱風」で比較できます。', 'サイドエアー（エアーショット）が頬や耳元をかすめます。', 'ネックティクラーが首元に風を当てます。'],
-  足元: ['脚の周りで何かが動いたり、触れたりする感覚です。', 'レッグティックラーが足元に刺激を与えます。', 'レッグティクラーが脚に何かが触れる感覚を作ります。'],
-  背中: ['背もたれから背中に直接伝わる刺激です。', 'バックシェイカーによる振動や、バックティックラーなどによる打撃を含みます。', 'バックポーカーが背中をつつきます。']
+  耳・首元: {
+    name: 'サイドエアー（エアーショット）',
+    description: '4DXでは頬や耳元を空気がかすめ、MX4Dでは首元に風が当たります。熱を伴う演出は「熱風」で比較できます。',
+    cj: '頬や耳元を空気がかすめます。',
+    mx: '首元に風を当てます。'
+  },
+  足元: {
+    name: 'レッグティックラー',
+    description: '脚の周りで何かが動いたり、触れたりする感覚です。',
+    cj: '足元に刺激を与えます。',
+    mx: '脚に何かが触れる感覚を作ります。'
+  },
+  背中: {
+    name: 'バックシェイカー／バックティックラー',
+    description: '4DXでは背もたれからの振動や打撃、MX4Dでは背中をつつく刺激を指します。',
+    cj: '背もたれからの振動や打撃を含みます。',
+    mx: '背中をつつきます。'
+  }
 }
 const isSeatEffect = i => Object.hasOwn(seatEffects, headers[i])
 const glossary = $('glossary'); const tip = $('brief-tip')
@@ -210,7 +225,7 @@ const definitions = {
   ]]
 }
 const effects = {
-  ...Object.fromEntries(Object.entries(seatEffects).map(([name, lines]) => [name, lines[0]])),
+  ...Object.fromEntries(Object.entries(seatEffects).map(([name, seat]) => [name, seat.description])),
   雨: '上から水滴が降り、雨に打たれる感覚を再現します。',
   嵐: '強い風と水を組み合わせて、暴風雨を表現します。',
   煙: 'スクリーン付近などに煙を出し、霧や爆発を表現します。',
@@ -223,9 +238,7 @@ const effects = {
 }
 const meanings = { あり: '対応', なし: '非対応', 未確認: 'この館での対応は未確認です。', 休止情報: '休止の報告があり、再開を確認できていません。', 共通: '方式または系列の案内に掲載されていますが、館別の対応は未確認です。' }
 for (let i = firstEffect; i < audioIndex; i++) {
-  const name = headers[i]; const seat = seatEffects[name]
-  const comparison = seat ? [['4DX・ULTRA 4DX', seat[1]], ['MX4D', seat[2]]] : []
-  definitions[i] = [effects[name], [...comparison, ['✅ あり ／ ❌ なし', '❌ には上映方式自体が対応していない場合も含みます。'], ['共通', meanings['共通']], ['休止情報', meanings['休止情報']], ['未確認', meanings['未確認']]], '演出の有無や強さは作品や設備の稼働状況によって異なります。']
+  definitions[i] = [effects[headers[i]], [['✅ あり ／ ❌ なし', '❌ には上映方式自体が対応していない場合も含みます。'], ['共通', meanings['共通']], ['休止情報', meanings['休止情報']], ['未確認', meanings['未確認']]], '演出の有無や強さは作品や設備の稼働状況によって異なります。']
 }
 /**
  * 列の用語説明を開くボタンを作る。
@@ -255,6 +268,20 @@ function diagramSvg (i, d, isCompact = false) {
   return '<svg viewBox="0 0 112 66" aria-hidden="true" stroke="currentColor" stroke-width="' + stroke + '" stroke-linejoin="round" stroke-linecap="round"><path d="' + d + '" fill="currentColor" fill-opacity="' + (isPlan ? 0 : 0.2) + '"/>' + extra + '</svg>'
 }
 /**
+ * 4Dの共通項目に対応する国内の劇場案内での呼び名を並べる。
+ * @param {globalThis.HTMLDialogElement} dialog - 説明または出典ダイアログ
+ * @param {number} i - 列番号
+ */
+function showEffectNames (dialog, i) {
+  const box = dialog.querySelector('.effect-names')
+  box.hidden = !isEffect(i)
+  if (box.hidden) return
+  const name = headers[i]
+  const [cj, mx] = box.querySelectorAll('dd')
+  cj.textContent = seatEffects[name]?.name ?? name
+  mx.textContent = mxNames[name] ?? '該当なし'
+}
+/**
  * 列に対応する用語の一覧と図を表示する。
  * @param {number} i - 列番号
  */
@@ -267,6 +294,7 @@ function openDefinition (i) {
     return '<div class="def' + (d ? ' illustrated' : '') + '"><dt>' + diagram + '<span>' + name + '</span></dt><dd>' + desc + '</dd></div>'
   }).join('')
   $('explain').innerHTML = '<p>' + lead + '</p><dl>' + html + '</dl>' + (foot ? '<p class="foot">' + foot + '</p>' : '')
+  showEffectNames(glossary, i)
   glossary.showModal(); glossary.scrollTop = 0
 }
 enableBackdropClose(glossary)
@@ -491,7 +519,7 @@ const rows = rowElements.map(el => {
   } else if (is4D(cells[4])) {
     terms.push('フェイスエアー ボトムシェイカー ボトムティックラー シェイカー')
     for (const [name, effect] of Object.entries(seatEffects)) {
-      if (['あり', '共通'].includes(cells[headers.indexOf(name)])) terms.push(effect[1])
+      if (['あり', '共通'].includes(cells[headers.indexOf(name)])) terms.push(effect.name, effect.cj)
     }
   }
   if (cells[4] === 'IMAX') {
@@ -781,6 +809,7 @@ function showProof (r, i) {
   $('proofTitle').textContent = col + '\u{3000}' + v + (i === 7 && v.includes('×') ? ' m' : '')
   if (Object.hasOwn(cell.dataset, 'excluded')) $('proof-date').textContent = '上映方式による判定'
   else showFieldDate($('proof-date'), JSON.parse(r.el.dataset.dates || '{}')[i])
+  showEffectNames(proof, i)
   showSeatAccess(r, i)
   let context = i === 3 ? '座席数\u{3000}' + r.cells[5] : ''
   if (i === 6 && r.cells[7].includes('×')) {
@@ -804,10 +833,11 @@ function showProof (r, i) {
   if (isEffect(i))context = v === '共通' ? '方式または系列の共通案内に記載があります。この館での対応は未確認です。' : '実際の演出は作品や設備の状態によって変わります。'
   if (Object.hasOwn(cell.dataset, 'excluded'))context = 'MX4Dの演出一覧に「' + headers[i] + '」は含まれていないため、この表では「なし」としています。'
   else if (isSeatEffect(i)) {
-    const desc = seatEffects[headers[i]][r.cells[4] === 'MX4D' ? 2 : 1]
+    const seat = seatEffects[headers[i]]
+    const desc = r.cells[4] === 'MX4D' ? seat.mx : seat.cj
     const stateText = ({ なし: 'この館では非対応との報告があります。', 未確認: 'この館の対応を確認できませんでした。', 共通: meanings['共通'] })[v] ?? 'この館での対応を示す資料があります。実際の演出は作品や上映回によって異なります。'
-    context = r.cells[4] + 'の演出\u{3000}' + desc + ' ' + stateText
-  } else if (r.cells[4] === 'MX4D' && isEffect(i))context = mxNames[headers[i]] + '。' + effects[headers[i]] + ' 実際に使われる演出は作品や設備の状態で変わります。'
+    context = desc + ' ' + stateText
+  } else if (r.cells[4] === 'MX4D' && isEffect(i))context = effects[headers[i]] + ' 実際に使われる演出は作品や設備の状態で変わります。'
   else if (v === '未確認')context = 'この項目は確認できていません。以下はスクリーン全体の参考資料です。'
   const conflicts = JSON.parse(r.el.dataset.conflicts || '[]')
   const conflict = conflicts.includes(i)

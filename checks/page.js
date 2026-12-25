@@ -3,8 +3,26 @@ const check = (condition, message) => {
   if (!condition) throw new Error(message)
 }
 
+const effectNames = dialog => Array.from(document.querySelectorAll(dialog + ' .effect-names:not([hidden]) dd'), el => el.textContent).join('・')
+const checkEffectNames = columns => {
+  const row = get('tbody tr:not([hidden])')
+  for (const [effect, expected] of [['ミスト', 'ミスト・ウォーターブラスト'], ['足元', 'レッグティックラー・レッグティクラー'], ['熱風', '熱風・該当なし']]) {
+    const index = columns.indexOf(effect)
+    get('thead tr').cells[index].querySelector('.hint-key').click()
+    check(effectNames('#glossary') === expected, effect + 'の説明に方式別の呼び名を表示')
+    get('#glossary form button').click()
+    row.cells[index].querySelector('.proof').click()
+    check(effectNames('#proof-box') === expected, effect + 'の出典に方式別の呼び名を表示')
+    get('#proof-close').click()
+  }
+  get('thead tr').cells[6].querySelector('.hint-key').click()
+  check(!effectNames('#glossary'), '比率の説明に演出名を残さない')
+  get('#glossary form button').click()
+}
+
 const checkProof = (row, columns) => {
   row.cells[columns.indexOf('側面スクリーン方式')].querySelector('.proof').click()
+  check(get('#proof-box .effect-names').hidden, '側面の出典に演出名を残さない')
   check(!get('#proof-shape').hidden && get('#shape-links a') && get('#shape-date time'), '側面の方式に形状の調査資料を補足')
   get('#proof-close').click()
   row.cells[6].querySelector('.proof').click()
@@ -75,6 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
     check(columns.slice(columns.indexOf('雨'), columns.indexOf('音響')).join(' ') === effects, '4D演出の12列')
     check(Array.from(get('#fx-filters').children, item => item.textContent).join(' ') === effects, '4D演出のフィルター')
     check(hasColumn('熱風') && hasColumn('背中'), '4D演出の列')
+    checkEffectNames(columns)
     get('button[data-view="imax"]').click()
     check(hasColumn('映像方式'), 'IMAXの映像方式')
     get('button[data-view="sx"]').click()
