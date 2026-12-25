@@ -129,7 +129,7 @@ THEME_JS</script>
 <div id="result-bar">
 <div id="compat-controls">
 <label for="compareFilm">作品との相性<select id="compareFilm" aria-controls="grid" aria-describedby="compat-info"><option value="">作品の比率を選択</option></select></label>
-<label class="sort-fit" hidden><input type="checkbox" id="closestFirst" aria-controls="grid">比率が近い順</label>
+<label class="sort-fit" hidden><input type="checkbox" id="closestFirst" aria-controls="grid">相性が高い順</label>
 </div>
 <div id="tools"><input type="search" id="q" aria-label="全体検索" placeholder="劇場名・グループ・設備を検索"><button id="reset">リセット</button></div>
 <div class="result-summary">
@@ -140,7 +140,7 @@ THEME_JS</script>
 </div>
 </div>
 </div>
-<div id="compat-info" role="status" hidden><b id="compatFilmName"></b> の作品を想定。全体を映すときの黒帯と、正面いっぱいに映すときのカットを比較します。<small>数値は左右または上下の合計です。IMAXは最大上映比率を使った試算です。実際の上映方法は作品・劇場によって異なります。</small></div>
+<div id="compat-info" role="status" hidden><b id="compatFilmName"></b> の作品全体を映したとき、正面スクリーンの何％を使えるかを「相性」で示します。<small>黒帯率は作品全体を映した場合、カット率は正面いっぱいに映した場合の値です。IMAXは最大上映比率で計算しています。実際の上映方法は作品・劇場によって異なります。</small></div>
 <div id="quick-filters" hidden><div id="field-filters"></div><div id="fx-filters" hidden></div></div>
 <div id="chips"></div>
 <button id="unknown-ratio" hidden type="button" aria-controls="grid"></button>
@@ -180,11 +180,12 @@ THEME_JS</script>
 <p>シネファボのアイコンはスクリーン別のページがある場合に表示します。改装前の口コミも含まれることがあります。</p>
 </div>
 <h3>作品との相性・黒帯率とカット率</h3><div class="help-body">
-<p>「作品との相性」で作品の比率を選ぶと、各スクリーンに次の2つの数値を表示します。</p>
-<ul><li><strong>黒帯率</strong>　作品全体を映したときに、正面スクリーンのうち余白になる割合です。</li>
+<p>「作品との相性」で作品の比率を選ぶと、各スクリーンに次の3つの数値を表示します。</p>
+<ul><li><strong>相性</strong>　作品全体を映したときに映像が占める正面スクリーンの面積の割合です。作品とスクリーンの比率が同じなら100%です。</li>
+<li><strong>黒帯率</strong>　作品全体を映したときに、正面スクリーンのうち余白になる割合です。</li>
 <li><strong>カット率</strong>　画面いっぱいに映したときに、元の映像のうち画面からはみ出す割合です。</li></ul>
-<p>縦横比を保って中央に映す計算では、両方の数値は同じになります。ビスタは1.85:1、シネスコは2.39:1、IMAXは設備の最大上映比率を使います。側面映像は含みません。</p>
-<p>「比率が近い順」を選ぶと、差の小さいスクリーンから順に並びます。比率が未確認のスクリーンは末尾に残ります。</p>
+<p>相性は100%から黒帯率を引いた値です。例えばビスタ作品（1.85:1）をシネスコのスクリーン（2.39:1）に映すと、相性は77.4%です。作品全体を映すと左右の黒帯が合計22.6%、正面いっぱいに映すと上下のカットが合計22.6%になります。</p>
+<p>「相性が高い順」を選ぶと、作品と比率が近いスクリーンから順に並びます。比率が未確認のスクリーンは相性を計算せず、末尾に残します。IMAXは設備の最大上映比率を使います。側面映像は含みません。</p>
 </div>
 </section>
 <section><h2>比較項目</h2>

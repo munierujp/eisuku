@@ -1314,7 +1314,7 @@ function projectionIcon (f, s, isFill) {
   return '<svg viewBox="0 0 28 22" aria-hidden="true"><g transform="translate(14 11) scale(' + scale + ') translate(-14 -11)">' + (isFill ? film + full : full + film) + '</g></svg>'
 }
 /**
- * 上映時の余白率とカット率を比率別に示す。
+ * 正面スクリーンとの相性、余白率、カット率を比率別に示す。
  * @param {number[]} screen - 正面スクリーンの各比率
  * @param {number} film - 作品の比率
  * @returns {string} 相性欄のHTML
@@ -1325,7 +1325,9 @@ function projectionStats (screen, film) {
   return screen.map(s => {
     const label = screen.length > 1 ? '<span class="ratio-name">' + s.toFixed(2) + ':1 の場合</span>' : ''
     const diff = unusedArea(s, film)
-    if (!diff) return '<div class="compat-item exact">' + label + '<span class="projection-stat">比率一致<b>黒帯・カット 0%</b></span></div>'
+    const match = ratioPercent(1 - diff)
+    const score = `<div class="compat-score">相性 <span class="compat-bar" aria-hidden="true" style="--match:${match}"></span><span class="compat-value">${match}</span></div>`
+    if (!diff) return '<div class="compat-item exact">' + label + score + '<span class="projection-stat">比率一致<b>黒帯・カット 0%</b></span></div>'
     const pct = ratioPercent(diff)
     const line = fill => {
       const isNarrower = film < s
@@ -1333,7 +1335,7 @@ function projectionStats (screen, film) {
       const title = axis + (fill ? 'カット' : 'に黒帯')
       return '<span class="projection-stat" title="' + (fill ? '正面いっぱいに映した場合のカット率' : '作品全体を映した場合の黒帯率') + '">' + projectionIcon(film, s, fill) + title + '<b>' + pct + '</b></span>'
     }
-    return '<div class="compat-item">' + label + line(false) + line(true) + '</div>'
+    return '<div class="compat-item">' + label + score + line(false) + line(true) + '</div>'
   }).join('')
 }
 /**

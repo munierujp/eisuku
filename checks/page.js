@@ -30,6 +30,9 @@ document.addEventListener('DOMContentLoaded', () => {
     get('#filmRatio').dispatchEvent(new Event('change'))
     check(compare.value === '1.85', '比率比較から一覧へ反映')
     layout('table')
+    const scope = Array.from(document.querySelectorAll('tbody .ratio-line')).find(line => line.textContent === 'シネスコ')
+    check(scope.closest('td').querySelector('.compat-value').textContent === '77.4%', 'ビスタ作品とシネスコの相性')
+    check(get('tbody .exact .compat-value').textContent === '100%', '比率が一致する場合の相性')
     const footerBottom = get('.site-footer').getBoundingClientRect().bottom + globalThis.scrollY
     const bottomPadding = Number(globalThis.getComputedStyle(document.body).paddingBottom.replace('px', ''))
     check(document.documentElement.scrollHeight <= Math.ceil(footerBottom + bottomPadding), 'フッターの下に余分なスクロール領域がない')
@@ -62,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
     get('#proof-close').click()
     layout('cards')
     check(document.querySelectorAll('#cards article').length === 1 && get('#cards').textContent.includes('ADMIX'), 'カードへの切り替え')
-    check(get('#cards .compat').textContent.trim(), 'カードに作品との相性を表示')
+    check(get('#cards .compat-value').textContent.endsWith('%'), 'カードに作品との相性をパーセントで表示')
     get('#help-button').click()
     check(get('#guide').open && get('#guide').textContent.includes('最終確認日'), 'ヘルプの本文')
     check(get('#guide').scrollWidth === get('#guide').clientWidth, 'ヘルプの横幅')

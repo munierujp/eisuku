@@ -520,6 +520,9 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 .compat{display:grid;gap:4px;margin:5px 0 0;font-size:12px;font-weight:500;line-height:1.55;font-variant-numeric:tabular-nums}
 #compat-controls [hidden],.compat:empty{display:none}
 .compat-item{background:var(--fit-bg);border-radius:6px;display:grid;gap:2px;padding:5px 8px;color:var(--fit-text)}
+.compat-score{display:flex;grid-column:1/-1;align-items:center;gap:8px;font-weight:600;white-space:nowrap}
+.compat-value{font-size:15px;font-weight:700}
+.compat-bar{flex:1;height:5px;border-radius:4px;background:linear-gradient(to right,currentcolor var(--match),color-mix(in srgb,currentcolor 15%,transparent) var(--match))}
 .compat-item .projection-stat{display:flex;align-items:center;gap:6px;white-space:nowrap}
 .compat-item.unknown{display:block;color:inherit;opacity:.8}
 #cards .compat{margin:0 0 5px}
