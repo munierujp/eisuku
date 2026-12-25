@@ -1,4 +1,4 @@
-import { icons, tags, title, PUBLIC_BASE } from './src/metadata.mjs'
+import { icons, tags, siteName, PUBLIC_BASE } from './src/metadata.mjs'
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-11-12',
@@ -20,7 +20,7 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'ja' },
-      title,
+      title: siteName,
       link: [
         { rel: 'canonical', href: PUBLIC_BASE },
         ...icons.map(([rel, type, sizes, file]) => ({ rel, type, sizes, href: '/' + file })),

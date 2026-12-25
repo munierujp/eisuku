@@ -36,7 +36,8 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
         assert.deepEqual(await page.$$eval('link[rel="canonical"]', links => links.map(el => el.href)), [expected])
         const title = await page.title()
         const description = await page.$eval('meta[name="description"]', el => el.content)
-        assert.match(title, path ? /アスペクト比を図で比較｜スクエラ/ : /スクエラ｜.*PLF/)
+        assert.equal(title, path ? 'アスペクト比を図で比較｜スクエラ' : 'スクエラ')
+        assert.equal(await page.$eval('header h1', el => el.textContent.trim()), 'スクエラ')
         assert.match(description, path ? /黒帯/ : /IMAX.*PLF/)
         const checkMeta = async (selector, value) => {
           assert.deepEqual(await page.$$eval(selector, els => els.map(el => el.content)), [value])

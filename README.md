@@ -10,7 +10,7 @@
 [![actionlint](https://github.com/munierujp/eisuku/actions/workflows/actionlint.yml/badge.svg)](https://github.com/munierujp/eisuku/actions/workflows/actionlint.yml)
 [![lighthouse](https://github.com/munierujp/eisuku/actions/workflows/lighthouse.yml/badge.svg)](https://github.com/munierujp/eisuku/actions/workflows/lighthouse.yml)
 
-# スクエラ 〜映画館のスクリーン比べてみた〜
+# スクエラ
 
 IMAXやDolby CinemaなどのPLF（プレミアム・ラージ・フォーマット）を中心に、全国の映画館のスクリーンを比較できるサイトです。ScreenX、4DX、ULTRA 4DX、MX4D、Dolby Cinema、Dolby Vision+Atmos、IMAXを掲載しています。
 
