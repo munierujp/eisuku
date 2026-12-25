@@ -5,7 +5,10 @@ import { encodeCsv } from './src/data.mjs'
 import { loadTheaters, csvColumns, comparisonEffects, headers } from './src/theaters.mjs'
 import { escapeHtml, formats, inlineJson, standalonePage, renderRow, seatIcon } from './src/render.mjs'
 
-const effectLabels = new Map([['ミスト', '水'], ['泡', 'バブル']])
+const effectLabels = new Map([
+  ['ミスト', '水'], ['泡', 'バブル'],
+  ['耳・首元', '耳・首元への風'], ['足元', '足元への刺激'], ['背中', '背中への刺激'],
+])
 const root = import.meta.dirname
 const read = name => readFileSync(nodePath.join(root, name), 'utf8')
 const asset = name => readFileSync(nodePath.join(root, 'assets', name))

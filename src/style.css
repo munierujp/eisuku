@@ -582,6 +582,8 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 #cards .effects-grid .with-key:has(.request-icon){grid-column:1/-1}
 
 @container (max-width:323px){#cards .effects-grid{grid-template-columns:1fr}}
+
+@container (width < 324px) or (width >= 440px){#cards .seat-term br{display:none}}
 :is(#glossary,#guide){width:min(500px,94vw);max-height:92vh;max-height:92dvh;padding:0;border:1px solid var(--edge);border-radius:16px;color:inherit;background:var(--paper);box-shadow:0 20px 60px #0003;overscroll-behavior:contain;--paper:#fff;--edge:#d8e1ec;--muted:#485e75;--illustration:#2267ab;--canvas:#eff5fc}
 :root[data-theme="dark"] :is(#glossary,#guide){--paper:#222;--edge:#474747;--muted:#cbcbcb;--illustration:#9bcaff;--canvas:#2a313a;color:#eee}
 :is(#glossary,#guide) form button{flex:none;border-radius:50%;width:34px;height:34px;font-size:23px;line-height:1;padding:0;background:transparent;color:inherit;border:1px solid var(--edge)}

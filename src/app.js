@@ -156,23 +156,23 @@ const isEffect = i => i >= firstEffect && i < audioIndex
 const effectColumns = headers.slice(firstEffect, audioIndex).map((name, k) => [firstEffect + k, name])
 const fields = [groupIndex, venueIndex, prefIndex, 4, 6, ...sideColumns, audioIndex, videoIndex].map(i => [i, headers[i]]).concat(effectColumns)
 const is4D = format => ['4DX', 'ULTRA 4DX', 'MX4D'].includes(format)
-const mxNames = { 風: 'ウインド', 煙: 'フォグ', 水: 'ウォーターブラスト', フラッシュ: 'ストロボ', 香り: 'セント', 顔: 'エアーブラスト', 座面: 'シートポッパー', 振動: 'ランブラー', 耳・首元: 'ネックティクラー', 足元: 'レッグティクラー', 背中: 'バックポーカー' }
+const mxNames = { 風: 'ウインド', 煙: 'フォグ', 水: 'ウォーターブラスト', フラッシュ: 'ストロボ', 香り: 'セント', 顔への風: 'エアーブラスト', 座面への刺激: 'シートポッパー', 振動: 'ランブラー', 耳・首元への風: 'ネックティクラー', 足元への刺激: 'レッグティクラー', 背中への刺激: 'バックポーカー' }
 // Keep format exclusions distinct from venue records, even though both filter as なし.
 const isExcludedByFormat = (format, i) => format === 'MX4D' && isEffect(i) && !Object.hasOwn(mxNames, headers[i])
 const seatEffects = {
-  耳・首元: {
+  耳・首元への風: {
     name: 'サイドエアー（エアーショット）',
     description: '4DXでは頬や耳元を空気がかすめ、MX4Dでは首元に風が当たります。熱を伴う演出は「熱風」で比較できます。',
     cj: '頬や耳元を空気がかすめます。',
     mx: '首元に風を当てます。'
   },
-  足元: {
+  足元への刺激: {
     name: 'レッグティックラー',
     description: '脚の周りで何かが動いたり、触れたりする感覚です。',
     cj: '足元に刺激を与えます。',
     mx: '脚に何かが触れる感覚を作ります。'
   },
-  背中: {
+  背中への刺激: {
     name: 'バックシェイカー／バックティックラー',
     description: '4DXでは背もたれからの振動や打撃、MX4Dでは背中をつつく刺激を指します。',
     cj: '背もたれからの振動や打撃を含みます。',
@@ -180,6 +180,18 @@ const seatEffects = {
   }
 }
 const isSeatEffect = i => Object.hasOwn(seatEffects, headers[i])
+/**
+ * 座席演出の見出しを部位と刺激の種類に分ける。
+ * @param {string} label - 演出の共通名
+ * @returns {globalThis.HTMLSpanElement} 見出し
+ */
+function seatTerm (label) {
+  const term = document.createElement('span')
+  term.className = 'head-term seat-term'
+  const split = label.indexOf('への')
+  term.append(label.slice(0, split), document.createElement('br'), label.slice(split))
+  return term
+}
 const glossary = $('glossary'); const tip = $('brief-tip')
 /**
  * 幅をそろえてスクリーンの形を描く。
@@ -372,6 +384,7 @@ document.addEventListener('pointerdown', hideTip, { capture: true, signal: lifet
 for (const [i, th] of Array.from(document.querySelector('thead tr').cells).entries()) {
   if (!Object.hasOwn(definitions, i)) continue
   if (sideColumns.includes(i))th.innerHTML = '<span class="head-term"><span class="prefix">側面スクリーン</span>' + headers[i].slice(7) + '</span>'
+  if (isSeatEffect(i))th.replaceChildren(seatTerm(headers[i]))
   if (isExcludedByFormat('MX4D', i))th.dataset.excluded = ''
   th.append(hintKey(i))
 }
@@ -1057,6 +1070,7 @@ function makeCard (r) {
     if (Object.hasOwn(cell.dataset, 'excluded'))item.classList.add('format-excluded')
     if (label) {
       const term = part(item, 'span', 'card-label', label)
+      if (isSeatEffect(i))term.replaceChildren(seatTerm(label))
       if (Object.hasOwn(definitions, i)) {
         item.classList.add('with-key')
         term.append(hintKey(i))
