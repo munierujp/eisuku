@@ -46,8 +46,8 @@ npm run check
 npm exec -- eslint --prune-suppressions
 ```
 
-- ESLint は共有設定を使い、内部関数を含めて JSDoc を検査します。ブラウザーのグローバル変数は、ページ内で動く `src/*.js` と `checks/page.js` だけで有効にします。
+- ESLint は共有設定を使い、内部関数を含めて JSDoc を検査します。共有設定に含まれないブラウザー固有の API や型は `globalThis` を使って明示します。
 - TypeScript の型検査は `eslint.config.ts` が対象です。ブラウザー用の CSS と JavaScript は埋め込み前のソースを検査します。
-- Stylelint は `stylelint-config-standard` を使います。`src/style.css` のみ、異なる領域や別のプロパティを対象とするセレクター同士も比較されるため、`no-descending-specificity` を除外しています。
+- Stylelint は `stylelint-config-standard` を使います。詳細度が異なるセレクターを同じ要素に適用する場合は、詳細度の低いものから順に記述します。
 - Markuplint は `markuplint:recommended` を使い、生成後の HTML を検査します。
 - `eslint-plugin-tsdoc` の間接依存を `overrides` で他の ESLint プラグインと同じ系列にそろえています。更新時はこの指定を外せるか、`npm ci`、`npm audit`、`npm run check` で確認してください。
