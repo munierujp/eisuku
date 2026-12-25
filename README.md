@@ -27,7 +27,9 @@ npm ci
 npm run dev
 ```
 
-ターミナルに表示された URL を開きます。開発サーバーの起動時に [scripts/prepare.mjs](scripts/prepare.mjs) が劇場データ、比較画面の HTML、CSS、JavaScript と画像を準備します。`src/`、`data/` や劇場画像を変更したときは開発サーバーを再起動してください。`generated/` と `public/comparison/` は自動生成されます。
+ターミナルに表示された URL を開きます。一覧は `/`、アスペクト比比較は `/aspect-ratio` です。タブで行き来すると、一覧の検索条件を維持できます。単体 HTML では同じページで比較できます。
+
+開発サーバーの起動時に [scripts/prepare.mjs](scripts/prepare.mjs) が劇場データ、比較画面の HTML、CSS、JavaScript と画像を準備します。`src/`、`data/` や劇場画像を変更したときは開発サーバーを再起動してください。`generated/` と `public/comparison/` は自動生成されます。
 
 ## ビルドと配布
 

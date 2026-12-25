@@ -1,3 +1,4 @@
+const el = id => document.getElementById(id)
 // Each wing pivots around its shared edge with the front screen.
 const screenPanel = (cls, start, width, content) =>
     `<svg class="${cls}" viewBox="${start} 0 ${width} 200" preserveAspectRatio="none">${content}</svg>`
@@ -15,15 +16,27 @@ function unusedArea (screen, film) { return 1 - Math.min(film / screen, screen /
  * @returns {string} 末尾のゼロを省いた表示
  */
 function ratioPercent (x) { return (x * 100).toFixed(1).replace(/\.0$/, '') + '%' }
-{
-  const el = id => document.getElementById(id)
-  const film = el('filmRatio'); const screen = el('screenRatio')
+
+/**
+ * 図と一覧で同じ比率を選べるようにする。
+ * @param {globalThis.HTMLSelectElement} select - 比率の選択欄
+ */
+function addRatioOptions (select) {
   const ratios = [[4 / 3, '4:3'], [1.43, '1.43:1\u{3000}IMAX GT'], [1.66, '1.66:1'], [16 / 9, '16:9'], [1.85, '1.85:1\u{3000}ビスタ（FLAT）'], [1.9, '1.90:1\u{3000}IMAX'], [2, '2:1'], [2.08, '2.08:1'], [2.1, '2.10:1'], [2.12, '2.12:1'], [2.13, '2.13:1'], [2.2, '2.20:1'], [2.35, '2.35:1'], [2.39, '2.39:1\u{3000}シネスコ'], [2.4, '2.40:1'], [2.59, '2.59:1']]
-  for (const [v, name] of ratios) {
-    film.add(new globalThis.Option(name, v))
-    screen.add(new globalThis.Option(name, v))
-  }
-  film.value = '1.85'; screen.value = '2.39'
+  for (const [v, name] of ratios)select.add(new globalThis.Option(name, v))
+}
+
+/**
+ * 正面と側面の比較図を初期化する。
+ * @param {string} [initialFilm] - 作品の比率
+ * @param {string} [initialScreen] - スクリーンの比率
+ * @returns {{film: globalThis.HTMLSelectElement, screen: globalThis.HTMLSelectElement}} 比率の選択欄
+ */
+function mountRatios (initialFilm = '1.85', initialScreen = '2.39') {
+  const film = el('filmRatio'); const screen = el('screenRatio')
+  addRatioOptions(film)
+  addRatioOptions(screen)
+  film.value = initialFilm; screen.value = initialScreen
   const original = el('sx-original')
   /** 作品と正面スクリーンの選択に合わせて比較図を描き直す。 */
   function draw () {
@@ -92,7 +105,36 @@ function ratioPercent (x) { return (x * 100).toFixed(1).replace(/\.0$/, '') + '%
   film.addEventListener('change', draw)
   screen.addEventListener('change', draw)
   draw()
+  return { film, screen }
 }
+
+/**
+ * closedby に未対応のブラウザーでも背景クリックで閉じる。
+ * @param {globalThis.HTMLDialogElement} dialog - 対象のダイアログ
+ */
+function enableBackdropClose (dialog) {
+  if ('closedBy' in dialog) return
+  dialog.addEventListener('click', e => {
+    const b = dialog.getBoundingClientRect()
+    if (e.target === dialog && (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom))dialog.close()
+  })
+}
+
+/** 各ページで共通のヘルプと内訳を開く。 */
+function mountSiteDialogs () {
+  for (const id of ['coverage-button', 'help-button']) {
+    const button = el(id)
+    const dialog = el(button.getAttribute('aria-controls'))
+    enableBackdropClose(dialog)
+    button.addEventListener('click', () => {
+      dialog.showModal()
+      dialog.scrollTop = 0
+    })
+  }
+}
+
+mountRatios()
+mountSiteDialogs()
 
 const $ = id => document.getElementById(id); const panel = $('panel'); const find = $('find'); const q = $('q')
 const norm = x => x.normalize('NFKC').replaceAll('✅', 'あり').replaceAll('❌', 'なし').toLowerCase().trim()
@@ -234,22 +276,7 @@ function openDefinition (i) {
   $('explain').innerHTML = '<p>' + lead + '</p><dl>' + html + '</dl>' + (foot ? '<p class="foot">' + foot + '</p>' : '')
   glossary.showModal(); glossary.scrollTop = 0
 }
-const coverage = $('coverage')
-$('coverage-button').addEventListener('click', () => {
-  closePanel(false); hideTip(); coverage.showModal(); coverage.scrollTop = 0
-})
-const helpDialog = $('guide')
-$('help-button').addEventListener('click', () => {
-  closePanel(false); hideTip()
-  helpDialog.showModal(); helpDialog.scrollTop = 0
-})
-for (const dialog of [glossary, coverage, helpDialog]) {
-  if (!('closedBy' in dialog)) {
-    dialog.addEventListener('click', e => {
-      const b = dialog.getBoundingClientRect(); if (e.target === dialog && (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom))dialog.close()
-    })
-  }
-}
+enableBackdropClose(glossary)
 /**
  * セルの値に対応する短い説明を選ぶ。
  * @param {number} i - 列番号
@@ -1152,6 +1179,7 @@ function syncRows (start = 0) {
  */
 function applyLayout (isInitial = false) {
   const layout = savedLayout || (compactScreen.matches ? 'cards' : 'table')
+  if (!isInitial && viewGrid.dataset.layout === layout) return
   closePanel(false); viewGrid.dataset.layout = layout
   $('quick-filters').hidden = layout !== 'cards'
   viewGrid.tabIndex = layout === 'table' ? 0 : -1
@@ -1169,7 +1197,7 @@ for (const b of document.querySelectorAll('#layout-switch button')) {
     applyLayout()
   })
 }
-compactScreen.addEventListener('change', () => { if (!savedLayout)applyLayout() }, { signal: lifetime.signal })
+compactScreen.addEventListener('change', () => { if (!savedLayout && viewGrid.isConnected)applyLayout() }, { signal: lifetime.signal })
 const state = new Map(); const buttons = new Map(); const options = new Map()
 let current; let draft; let panelOptions; let initialDraft
 /**
@@ -1316,7 +1344,7 @@ function ratioFigures (value) {
   return figures
 }
 const compareFilm = $('compareFilm'); const closestFirst = $('closestFirst')
-for (const opt of $('filmRatio').options)compareFilm.add(opt.cloneNode(true))
+addRatioOptions(compareFilm)
 compareFilm.value = ''
 let displayRows = rows
 /**
@@ -1402,14 +1430,14 @@ function updateCompatibility () {
   viewGrid.scrollTop = 0
 }
 compareFilm.addEventListener('change', () => {
-  if (compareFilm.value) {
+  if (compareFilm.value && $('filmRatio')) {
     $('filmRatio').value = compareFilm.value
     $('filmRatio').dispatchEvent(new Event('change'))
   }
   updateCompatibility()
 })
 closestFirst.addEventListener('change', updateCompatibility)
-$('filmRatio').addEventListener('change', () => {
+$('filmRatio')?.addEventListener('change', () => {
   if (!compareFilm.value || compareFilm.value === $('filmRatio').value) {
     return
   }
@@ -1417,7 +1445,7 @@ $('filmRatio').addEventListener('change', () => {
   compareFilm.value = $('filmRatio').value
   updateCompatibility()
 })
-$('compare-list').addEventListener('click', () => {
+$('compare-list')?.addEventListener('click', () => {
   compareFilm.value = $('filmRatio').value
   updateCompatibility()
   compareFilm.focus({ preventScroll: true })
