@@ -1,0 +1,2336 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>えいすく〜映画館のスクリーン比べてみた〜</title>
+<!--SITE_METADATA-->
+<style>
+*{box-sizing:border-box}body{font:14px/1.55 system-ui,sans-serif;margin:0;background:#f4f7fa;color:#192f44;padding:clamp(12px,2.4vw,44px)}h1{font-size:clamp(21px,2.2vw,32px);letter-spacing:.01em;line-height:1.35;margin:0}a,b,summary{color:#00695f}a{text-underline-offset:3px}a:hover{color:#153b89}small{color:#43677b;font-weight:650;letter-spacing:.05em}details{margin:8px 0;color:#42576a;max-width:990px}summary,button,label{cursor:pointer}p{margin:6px 0}#tools,#panel footer,.bar{display:flex;align-items:center;gap:7px;flex-wrap:wrap}button,input,select{color:inherit;font:inherit;background:white;border:1px solid #bfced8;border-radius:7px;padding:7px 11px}button:hover,label:hover{background:#eff7f6}button.active,#apply{background:#00695f;color:white;border-color:#00695f}button.filter:after{content:" ▾";font-size:12px}#q{width:min(230px,100%)}#count{margin-left:auto;font-weight:700;white-space:nowrap}#grid{border:1px solid #d8e1e6;border-radius:10px;overflow:auto;max-height:70vh;background:white}table{border-spacing:0;width:100%;font-size:13px}td,th{padding:10px 9px;text-align:left;border-bottom:1px solid #e2e9ef;white-space:nowrap}th{position:sticky;top:0;background:#17334a;color:white;z-index:2}td:nth-child(2),td:last-child{white-space:normal;min-width:146px}td:nth-child(2){width:16%;font-weight:650}td:last-child{min-width:205px;width:21%}td:nth-child(7),td:nth-child(8){font-variant-numeric:tabular-nums}tr:hover td{background:#f0f8f7}td.na{color:#768593}strong{display:inline-block;border-radius:4px;background:#e2f4f0;color:#106360;padding:3px 7px}#panel{position:fixed;z-index:9;background:white;border:1px solid #cad7de;box-shadow:0 7px 30px #12385226;padding:14px;width:min(330px,calc(100vw - 20px));border-radius:10px;max-height:min(480px,90dvh);overflow:auto}#panel:not([hidden]){display:flex;flex-direction:column;gap:8px}#panel input[type=search]{width:100%}#list{overflow:auto;min-height:50px}label{display:flex;align-items:center;gap:8px;padding:6px 4px;border-radius:5px}label span{margin-left:auto;color:#617588;font-size:12px}input[type=checkbox]{accent-color:#00695f;width:16px;height:16px;flex-shrink:0}#panel footer{justify-content:flex-end;padding-top:10px;border-top:1px solid #dae3e8}.bar button,#reset{color:#00695f;background:transparent;border:0;padding:4px;text-decoration:underline}#empty{text-align:center;padding:28px}#chips button{font-size:12px;margin:0 6px 8px 0;background:#e4f2ef;border:0;color:#035951}#chips:empty{display:none}
+@media(max-width:640px){body{font-size:13px}button{padding:6px 8px}#q{width:100%}#tools{gap:5px}#count{margin:0}td,th{padding:8px 6px}td:nth-child(2),th:nth-child(2){position:sticky;left:0;min-width:118px;max-width:118px}td:nth-child(2){background:#f6fafb;z-index:1}th:nth-child(2){z-index:3}}
+@media print{#tools,#chips,#panel{display:none!important}#grid{overflow:visible;max-height:none}table{font-size:8px}td,th{position:static!important;white-space:normal;min-width:0!important;padding:3px}tr{break-inside:avoid}th{color:#123}}
+td:nth-child(6){font-weight:650;text-align:right;font-variant-numeric:tabular-nums}
+i.status{display:inline-block;padding:3px 8px;border-radius:5px;font-style:normal;font-weight:650;line-height:1.5;print-color-adjust:exact}
+.positive{color:#08613e;background:#def5e8}
+.negative{color:#9c2636;background:#fde7e9}
+.caution{color:#854800;background:#fff1cc}
+.neutral{color:#4a586a;background:#edf1f5}
+h1 span{display:inline-block;font-size:.72em;font-weight:600;white-space:nowrap}
+header{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:5px 12px}
+.headerActions{grid-column:3;grid-row:1;display:flex;gap:7px;align-items:center}
+#coverageButton{display:inline-flex;align-items:center;gap:10px;min-height:36px;padding:4px 6px;border:0;background:transparent;color:inherit;font-size:13px;white-space:nowrap;justify-self:start}
+#coverageButton span{font-size:12px;font-weight:600;color:#00695f;text-decoration:underline;text-underline-offset:3px}
+#coverageButton:hover span{text-decoration-thickness:2px}
+:root[data-theme=dark] #coverageButton span{color:#d3d9df}
+@media(max-width:900px){
+ header{grid-template-columns:minmax(0,1fr) auto}
+ .headerActions{grid-column:2;grid-row:1/3;align-self:center}
+ #coverageButton{grid-column:1;grid-row:2;min-height:30px;padding:2px 0;font-size:12px}
+}
+@media(max-width:760px){
+ header h1{grid-column:1;grid-row:1;font-size:clamp(20px,6.4vw,24px);line-height:46px}
+ header h1 span{display:block;line-height:1.4;font-size:clamp(12px,4vw,17px);white-space:normal}
+
+}
+#theme{position:relative;justify-self:end}
+#theme svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#helpButton,#themeToggle{display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:50%}
+#themeToggle[aria-expanded=true]{background:#e5edf4}
+#themeMenu{position:absolute;right:0;top:calc(100% + 6px);z-index:15;width:max-content;max-width:calc(100vw - 24px);padding:5px;border:1px solid #ccd6df;border-radius:11px;background:white;box-shadow:0 5px 20px #18364d22}
+#themeMenu button{display:grid;grid-template-columns:20px 1fr 16px;align-items:center;gap:10px;width:100%;min-height:40px;text-align:left;padding:7px 11px;border:0;background:transparent}
+#themeMenu button[aria-checked=true]{font-weight:650;color:#00695f}
+#themeMenu button[aria-checked=true]::after{content:"";width:10px;height:5px;transform:rotate(-45deg);border:solid currentColor;border-width:0 0 2px 2px;justify-self:center}
+#themeMenu button:is(:hover,:focus-visible){background:#eef4f8}
+#theme button:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+:root[data-theme=dark] #themeMenu{background:#222;border-color:#505050;box-shadow:0 6px 20px #0005}
+:root[data-theme=dark] #themeMenu button[aria-checked=true]{color:#fff}
+:root[data-theme=dark] #themeMenu button:is(:hover,:focus-visible),:root[data-theme=dark] #themeToggle[aria-expanded=true]{background:#393939}
+@media(pointer:coarse){#helpButton,#themeToggle{width:44px;height:44px}#themeMenu button{min-height:44px}}
+@media print{.headerActions,#guide{display:none}}
+@media screen{
+ html[data-theme=dark]{color-scheme:dark;background:#151515}
+ html[data-theme=dark] body{background:#151515;color:#e6e6e6}
+ :root[data-theme=dark] :is(button,input,select,#panel,#grid){background:#1e1e1e;border-color:#484848}
+ :root[data-theme=dark] #panel{background:#242424;box-shadow:none;border-color:#606060}
+ :root[data-theme=dark] :is(td,th,footer){border-color:#363636}
+ :root[data-theme=dark] th{background:#2c2c2c;color:#fafafa}
+ :root[data-theme=dark] :is(a,b,summary,.bar button,#reset){color:#dedede}
+ :root[data-theme=dark] a{text-decoration-color:#818181}
+ :root[data-theme=dark] a:hover{color:white;text-decoration-color:currentColor}
+ :root[data-theme=dark] :is(small,details,label span,td.na){color:#bcbcbc}
+ :root[data-theme=dark] input::placeholder{color:#ababab}
+ :root[data-theme=dark] input{accent-color:#dedede}
+ :root[data-theme=dark] :focus-visible{outline:2px solid #ddd;outline-offset:2px}
+ :root[data-theme=dark] td:nth-child(2){background:#1e1e1e}
+ :root[data-theme=dark] :is(button:hover,label:hover,tr:hover td){background:#303030}
+ :root[data-theme=dark] :is(button.active,#apply){background:#e4e4e4;color:#191919;border-color:#e4e4e4}
+ :root[data-theme=dark] #chips button{background:#353535;color:#eee}
+ :root[data-theme=dark] .status{background:transparent;padding-inline:0}
+ :root[data-theme=dark] .positive{color:#9dccaa}
+ :root[data-theme=dark] .negative{color:#e6a3a3}
+ :root[data-theme=dark] .caution{color:#e0c38c}
+ :root[data-theme=dark] .neutral{color:#bcbcbc}
+}
+#ratios{--outline:#254b69;--ink:#284566;--tint:#94c4ef;--stroke:#cbd8e4;--paper:white;max-width:none;border:1px solid var(--stroke);background:var(--paper);padding:12px 16px;border-radius:10px;margin:14px 0;color:inherit}
+#ratios{margin:8px 0;padding:0}
+#ratios[open]{padding:0 14px 12px}
+#ratios>summary{font-weight:650;padding:10px 14px}
+#ratios[open]>summary{margin:0 -14px}
+#ratios>h3{font-size:15px;margin:10px 0 5px}
+#ratios>p{font-size:13px;line-height:1.7;margin:6px 0}
+.ratio-layout{display:grid;grid-template-columns:minmax(190px,1fr) repeat(3,minmax(155px,1.2fr));align-items:center;gap:18px;margin:8px 0;max-width:1260px}
+.ratio-controls label{display:block;font-size:12px;font-weight:600;padding:4px 0;background:none}
+.ratio-controls select{width:100%;padding:5px 8px;font-size:13px;cursor:pointer}
+.ratio-layout figure{margin:0;text-align:center;font-size:12px}
+.ratio-layout figcaption{font-weight:650;margin-bottom:8px}
+.ratio-stage{position:relative;aspect-ratio:2;margin:0 auto 7px;width:96%;max-width:254px}
+.ratio-stage div{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.still{display:block;width:100%;height:100%;overflow:hidden}
+
+#sxOriginal{display:grid;place-items:center;background:#10121a;outline:1px solid var(--stroke)}
+#sxOriginal .still{height:auto;overflow:hidden}
+
+#fitScreen{background:repeating-linear-gradient(135deg,#242934 0 4px,#4b5361 4px 6px);outline:1px solid var(--outline)}
+
+
+.ratio-result{max-width:254px;margin:7px auto 0;font-size:13px;font-variant-numeric:tabular-nums}
+.ratio-result dl{display:grid;grid-template-columns:1fr 1fr;margin:0 0 4px;padding-top:7px;border-top:1px solid var(--stroke)}
+.ratio-result dl>div+div{border-left:1px solid var(--stroke)}
+.ratio-result dt{font-size:12px;font-weight:600}
+.ratio-result dd{margin:0;font-size:18px;font-weight:700;line-height:1.35;color:var(--ink)}
+.ratio-result dd.zero{font-weight:500;color:inherit;opacity:.72}
+
+#cropFilm{overflow:hidden}
+#cropScreen{box-shadow:inset 0 0 0 1px #fff9}
+
+#ratios .projection figcaption{font-size:14px}
+#ratios .projection{align-self:start}
+#ratios .ratio-controls select{min-width:0}
+@media(max-width:880px){
+ .ratio-layout figure:first-of-type{grid-column:1/-1}
+ #ratios .projection figcaption{font-size:12px}
+}
+@media(max-width:520px){
+ .ratio-layout .ratio-result{font-size:11px}
+ .ratio-layout .ratio-result dd{font-size:16px}
+ #ratios .ratio-controls{display:block}
+}
+@media(max-width:359px){#ratios .projection{grid-column:1/-1}}
+#ratios p{font-size:12px;opacity:.86;margin:7px 0 0}
+@media screen{html[data-theme=dark] #ratios{--outline:#efefef;--ink:#bed9f9;--tint:#517ba6;--stroke:#414141;--paper:#1e1e1e}}
+@media(max-width:880px){.ratio-layout{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}.ratio-controls{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}.ratio-controls label{grid-row:1}.ratio-layout figure{font-size:11px}}
+@media print{#ratios{break-inside:avoid;print-color-adjust:exact}}
+#views{display:flex;gap:4px;flex-wrap:wrap;margin:16px 0 8px}
+#views button{font-weight:600;font-size:13px;white-space:nowrap}
+#tools{flex-wrap:nowrap;min-width:0;width:310px}
+#tools #q{flex:1 1 auto;min-width:0}
+#tools #reset{flex:none}
+#fxFilters{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+#fxFilters[hidden]{display:none}
+
+#grid:is([data-mode=base],[data-mode=fx],[data-mode=dolby],[data-mode=imax]) tr>:nth-child(n+9):nth-child(-n+11),
+#grid:is([data-mode=base],[data-mode=sx],[data-mode=dolby],[data-mode=imax]) tr>:nth-child(n+12):nth-child(-n+27),
+#grid[data-mode=fx] tr>:nth-child(8){display:none}
+#grid[data-mode=fx][data-family=mx] tr>:is(:nth-child(12),:nth-child(13),:nth-child(16),:nth-child(18),:nth-child(21)){display:none}
+#grid[data-mode=fx]:is([data-family=mx],[data-family=cj]) #cards .cardField.formatExcluded{display:none}
+#grid[data-mode=fx] tr>:nth-child(22){border-left:2px solid var(--rule)}
+#grid tr>:nth-child(n+12):nth-child(-n+27){text-align:center;padding-inline:7px}
+#grid td:nth-child(2){position:sticky;left:0;background:white;z-index:1}
+#grid th:nth-child(2){left:0;z-index:3}
+:root[data-theme=dark] #grid td:nth-child(2){background:#1e1e1e}
+#grid tr:hover td:nth-child(2){background:#f0f8f7}
+:root[data-theme=dark] #grid tr:hover td:nth-child(2){background:#303030}
+#grid[data-mode=fx] td:nth-child(2){width:14%}
+#grid:is([data-mode=base],[data-mode=sx],[data-mode=fx]) tr>:nth-child(29),
+#grid:is([data-mode=base],[data-mode=sx],[data-mode=fx]) .cardDolby{display:none}
+#grid tr>:nth-child(29){text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+#grid td:nth-child(29){white-space:normal;min-width:134px;max-width:190px;text-wrap:balance;overflow-wrap:anywhere}
+#grid[data-mode=imax] td:last-child{min-width:110px}
+#grid[data-mode=imax] tr>:nth-child(n+3){padding-inline:6px}
+
+
+/* 上映方式の基準色
+ ScreenX・4DX・ULTRA 4DX：シネマサンシャイン各特設ページの見出し（.type-scx / .type-4dx / .type-4dxwscx）
+ https://www.cinemasunshine.co.jp/pages/css/common.css?v=20191028
+ IMAX Blue：https://brand.imax.com/ と上記 .type-imax
+ MX4D：https://www.tohotheater.jp/service/mx4d/img/index/title_mx4d.png
+ Dolby：https://www.dolby.com/ja/experience/cinema/ の白黒表現。白黒の反転は当サイトの区別。 */
+.f0{--format-bg:#ff4d00;--format-ink:#15100b} /* ScreenX */
+.f1{--format-bg:#ce0000;--format-ink:#fff} /* 4DX */
+.f2{--format-bg:#fec20d;--format-ink:#17130a} /* ULTRA 4DX */
+.f3{--format-bg:#090909;--format-ink:#fff;box-shadow:inset 0 0 0 1px #696969} /* Dolby Cinema */
+.f4{--format-bg:#fff;--format-ink:#111;box-shadow:inset 0 0 0 1px #999} /* Dolby Vision+Atmos */
+.f5{--format-bg:#0072ce;--format-ink:#fff} /* IMAX */
+.f6{--format-bg:#0095d5;--format-ink:#001018} /* MX4D */
+:is(#grid,#list) strong{background:var(--format-bg);color:var(--format-ink)}
+#list strong{min-width:0;overflow-wrap:anywhere;text-wrap:balance}
+#fxHelp,#imaxHelp{font-size:13px;line-height:1.8;margin:8px 0 12px}
+#fxHelp p,#imaxHelp p{margin:.3em 0}
+#dolbyHelp{font-size:13px;margin:8px 0 12px;line-height:1.8}
+#dolbyHelp p{margin:.3em 0}#dolbyHelp a{display:inline-block;font-weight:600}
+#grid td .f4{white-space:normal;max-width:9.6em;text-align:center;line-height:1.4}
+#grid[data-mode=dolby] tr>:is(:nth-child(28),:nth-child(29)){display:none}
+#grid[data-mode=dolby] td:last-child{min-width:138px;width:13%}
+#grid[data-mode=dolby] td:nth-child(5){white-space:nowrap}
+#grid[data-mode=dolby] td .f4{max-width:8.4em}
+#grid td:nth-child(4) .roomLinks:has(.longRoom){display:flex;flex-wrap:wrap;max-width:104px;row-gap:0}
+#grid td .roomLinks .screenLink.longRoom{flex-basis:100%;justify-content:flex-start}
+#grid[data-mode=dolby] tr>:nth-child(n+3){padding-inline:5px}
+#grid[data-mode=fx] td:last-child{width:16%}
+@media print{#views,#fxFilters{display:none}#grid td:nth-child(2){position:static;background:white!important}}
+#grid a.screenLink{text-decoration-line:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+#grid td a.screenLink{display:inline-block;min-width:3em;padding:4px 0}
+#cards a.screenLink{display:inline-flex;text-decoration:none}
+#cards a.screenLink .cardValue{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+#cards .cardLocation{display:flex;align-items:center;flex-wrap:wrap;gap:3px 7px;min-width:0}
+#grid .groupButton{
+ display:inline-grid;place-items:center;vertical-align:middle;flex:none;width:36px;height:36px;
+ padding:0;border:0;border-radius:8px;cursor:help;background:transparent
+}
+#grid .groupButton:is(:hover,:focus-visible){outline:2px solid currentColor;outline-offset:-1px}
+.groupIcon{
+ display:block;flex:none;width:26px;height:26px;object-fit:contain;background:transparent
+}
+/* 元のアイコンに地色が含まれる系列だけ、描画時に背景を透過する。 */
+.groupIcon[data-ink]{filter:var(--ink-filter)}
+:root[data-theme=dark] .groupIcon[data-ink=paper]{filter:var(--ink-filter) contrast(.56) brightness(2.1)}
+:root[data-theme=dark] .groupIcon:is([data-ink=humax],[data-ink=sunshine],[data-ink=forum],[data-ink=nakanihon]){
+ filter:var(--ink-filter) brightness(0) invert(1)
+}
+#cards .groupButton{margin:-2px -1px -2px -4px}
+#panel .groupIcon{width:22px;height:22px}
+#panel .groupChoice{display:flex;align-items:center;min-width:0;gap:7px}
+#panel #list label .groupChoice{margin:0;flex:0 1 auto}
+@media print{#grid .groupButton{display:none}#grid td:first-child::after{content:attr(data-group);white-space:normal}}
+span.prefBadge{
+ display:inline-block;white-space:nowrap;margin:0;padding:2px 7px;border-radius:5px;
+ font-size:12px;line-height:1.55;font-weight:600;
+ background:hsl(var(--hue) 80% calc(93% - var(--tone)));
+ color:hsl(var(--hue) 78% 26%);
+ print-color-adjust:exact
+}
+:root[data-theme=dark] span.prefBadge{
+ background:hsl(var(--hue) 46% calc(18% + var(--tone)));
+ color:hsl(var(--hue) 94% 83%)
+}
+@media(max-width:410px){
+ #cards .roomLinks a.screenLink.longRoom{flex-direction:column;align-items:flex-start;gap:0}
+}
+.seatIcon{vertical-align:middle;flex:none}
+#grid a.seatmap{display:inline-flex;align-items:center;justify-content:center;border-radius:6px;min-width:32px;min-height:34px;text-decoration:none}
+#grid a.seatmap:is(:hover,:focus-visible){background:var(--hover);outline:2px solid currentColor;outline-offset:0}
+.mapnote .seatIcon{vertical-align:-4px}
+.mapnote .seatKey{white-space:nowrap}
+.mapnote .seatOfficial .seatIcon{color:#00695f}
+:root[data-theme=dark] .mapnote .seatOfficial .seatIcon{color:#8cdbce}
+#cards .roomLinks :is(.seatmap,.reviewLink){min-width:38px;min-height:38px}
+#cards .roomLinks .seatIcon{width:22px;height:22px}
+#grid a.screenLink:hover{text-decoration-thickness:3px}
+#seatAccess a::after{content:'↗';font-size:12px}
+.mapPin{display:inline-block;vertical-align:-4px;flex:none}
+/* 系列色はグループ名のバッジに集約する。 */
+span.chainBadge{
+ display:inline-block;position:relative;max-width:100%;min-width:0;margin:0;
+ padding:2px 7px 2px 10px;border-radius:5px;font-size:12px;font-weight:600;line-height:1.55;
+ white-space:normal;overflow-wrap:anywhere;text-wrap:balance;print-color-adjust:exact;
+ color:var(--chain-light);background:#edf0f4;
+ background:color-mix(in srgb,var(--chain-light) 10%,white)
+}
+:root[data-theme=dark] span.chainBadge{
+ color:var(--chain-dark);background:#333;
+ background:color-mix(in srgb,var(--chain-dark) 14%,#1c1c1c)
+}
+.chainBadge::before{
+ content:"";position:absolute;inset:0 auto 0 0;width:4px;border-radius:5px 0 0 5px;
+ background:var(--chain-mark)
+}
+#panel #list label .chainBadge{flex:0 1 auto}
+#grid .venueLinks{display:flex;align-items:center;gap:4px;justify-content:space-between}
+#grid .venueLinks .theater,#cards .venueLinks .cardTheater{min-width:0;overflow-wrap:anywhere}
+@media screen and (min-width:641px){
+ #grid td:nth-child(2){min-width:194px}
+}
+#grid .venueActions{display:inline-flex;flex:none;align-items:center}
+.eigaMark{display:inline-block;width:19px;height:19px;flex:none;background:url('data:image/x-icon;base64,EIGA_FAVICON') center/contain no-repeat;vertical-align:middle}
+#grid .venueActions a{display:inline-flex;align-items:center;justify-content:center;width:32px;height:34px;flex:none;border-radius:8px;color:#00695f}
+:root[data-theme=dark] #grid .venueActions a{color:#8cdbce}
+#grid .venueActions a:is(:hover,:focus-visible){outline:2px solid currentColor;outline-offset:-2px;background:var(--hover)}
+#grid #cards .venueActions a{width:38px;height:38px}
+#cards .mapPin{width:21px;height:21px}
+.mapnote .mapPin{width:16px;height:16px;vertical-align:-3px}
+#cards .eigaMark{width:21px;height:21px}
+.mapnote .eigaMark{width:16px;height:16px;margin:0 4px;vertical-align:-3px}
+@media(max-width:640px){
+ #grid table .venueLinks{flex-direction:column;align-items:flex-start;gap:2px}
+}
+@media print{#grid .venueActions{display:none}}
+.reviewMark{display:block;flex:none;width:19px;height:19px;border-radius:4px;box-shadow:0 0 0 1px #8996a560}
+.reviewLegend{display:inline-flex;align-items:center;gap:6px;vertical-align:middle;margin:3px 4px 3px 0}
+#grid .roomLinks{display:inline-flex;align-items:center;gap:2px;vertical-align:middle;white-space:nowrap}
+#grid td .roomLinks .screenLink{margin:0;min-width:24px;width:auto;display:inline-flex;align-items:center;justify-content:center;min-height:32px}
+#grid .reviewLink{display:inline-flex;align-items:center;gap:5px;justify-content:center;min-width:32px;min-height:32px;text-decoration:none;border-radius:6px;line-height:1.5}
+#grid .reviewLink:hover,#grid .reviewLink:focus-visible{background:var(--hover);outline:2px solid #638eba;outline-offset:1px}
+#cards .roomLinks{max-width:100%;flex-wrap:wrap}
+#cards .roomLinks .cardField{flex:none}
+#cards .cardMeta>.cardField{margin-left:auto}
+#seatAccess{margin:6px 0 12px;padding:8px 12px;border-radius:8px;background:#f1f6f9}
+#seatAccess a{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:34px;font-weight:650}
+#seatAccess a.secondaryMap{font-weight:400;font-size:13px;border-top:1px solid #869caf55}
+#proofBox #seatAccess p{margin:0 0 6px;line-height:1.55}
+:root[data-theme=dark] #seatAccess{background:#343434;color:#e6e6e6}
+i.status.symbol{background:transparent;font-size:16px;line-height:1.25;padding:2px 0}
+tbody td:nth-child(n+12):nth-child(-n+27){text-align:center}
+#grid td:nth-child(28){white-space:normal;min-width:95px;max-width:155px;text-align:center;word-break:keep-all;overflow-wrap:anywhere}
+.film-examples{display:flex;flex-wrap:wrap;gap:4px 24px;text-wrap:pretty}
+#grid .fact{display:inline-flex;align-items:center;gap:1px;max-width:100%;vertical-align:middle}
+#grid .cellValue{min-width:0;user-select:text}
+.ratioFigures{--ratio-width:38px;display:inline-grid;gap:3px;vertical-align:middle}
+.ratioLine{display:grid;grid-template-columns:var(--ratio-width) auto;align-items:center;gap:6px;white-space:nowrap;text-align:left}
+.ratioFigure{display:grid;place-items:center;justify-self:center;width:var(--ratio-width);height:calc(var(--ratio-width) / var(--aspect));border-radius:1px;background:#dce1e6;box-shadow:inset 0 0 0 1px #75808b}
+:root[data-theme=dark] .ratioFigure{background:#494e54;box-shadow:inset 0 0 0 1px #b5bdc6}
+#grid.showFilm .ratioFigure{background:#0d1924;outline:1px solid #8593a080;box-shadow:none}
+#grid.showFilm .ratioFigure::after{content:"";width:min(100%,calc(100% * var(--film) / var(--aspect)));height:min(100%,calc(100% * var(--aspect) / var(--film)));background:var(--fitBar)}
+.ratioDivider{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#panel .ratioFigures{--ratio-width:32px}
+#panel .ratioFigures,#panel .ratioFigures span{margin:0;color:inherit;font-size:inherit}
+@media(max-width:359px){
+ #panel .ratioFigures{--ratio-width:28px;font-size:12px}
+ #panel .ratioLine{gap:3px}
+}
+@container(max-width:328px){
+ #cards .ratioFigures{--ratio-width:32px}
+ #cards .cardField:has(.ratioFigures){flex-wrap:wrap}
+ #cards .cardField:has(.ratioFigures) .cardValue{margin-left:auto}
+}
+#grid .proof{display:inline-grid;place-items:center;flex:none;width:26px;height:28px;vertical-align:middle;border:0;border-radius:6px;background:transparent;padding:0;cursor:pointer}
+#grid .proof,.sourceLegend{color:#60778e}
+:root[data-theme=dark] :is(#grid .proof,.sourceLegend){color:#adb6c2}
+#grid .proof svg{display:block}
+.sourceIcon{vertical-align:-3px;width:15px;height:15px}
+#grid .proof:is(:hover,:focus-visible){background:var(--hover,#8197b126);color:var(--accent,#184c76);outline:1px solid currentColor;outline-offset:-2px}
+#cards details .fact{align-items:flex-start;gap:2px}
+#grid td:last-child .fact{display:inline;vertical-align:baseline}
+#grid td:last-child .proof{margin-block:-4px}
+#grid td:nth-child(8) .dualSize{display:flex;flex-wrap:wrap;max-width:11em}
+#grid td:has(.fact){padding-right:4px}
+#grid td:nth-child(28){min-width:116px}
+#grid .proof:active{transform:scale(.95)}
+#grid #cards .proof{width:30px;height:32px}
+#cards .cardValue .fact{max-width:100%}
+#cards .cardValue .cellValue{overflow-wrap:anywhere}
+#cards details .cardValue{width:100%}
+#cards details .fact{width:100%;justify-content:space-between}
+#cards details .proof{margin-top:-5px}
+@media(pointer:coarse){#grid .proof{width:32px;height:34px}#grid .sourceIcon{width:17px;height:17px}}
+@media print{#grid .proof,.sourceLegend{display:none}}
+#proofBox{color:inherit;background:white;width:min(460px,94vw);max-height:85dvh;padding:20px;border:1px solid #c1ced8;border-radius:14px;box-shadow:0 14px 54px #0003;overflow-wrap:anywhere}
+#proofBox::backdrop{background:#08121d80}
+#proofBox h2{font-size:19px;margin:8px 0 3px}
+#proofBox h3{font-size:14px;margin:14px 0 5px}
+#proofBox p{margin:6px 0;font-size:13px}
+#proofBox .proofMeta{display:flex;gap:0 10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:8px}
+#proofBox #proofDate{font-size:13px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+#proofDate time{white-space:nowrap;font-variant-numeric:tabular-nums}
+#proofDate small{font-size:12px;flex-basis:100%;color:inherit;opacity:.8}
+#proofBox #proofReport{display:inline-flex;gap:5px;align-items:center;padding:6px 8px;min-height:34px;font-size:13px;font-weight:650;color:#215c95;border:1px solid #bdd5ee;background:#eaf4ff}
+:root[data-theme=dark] #proofBox #proofReport{background:#202e3d;color:#b6d6ff;border-color:#415b77}
+#proofBox #proofReport:is(:hover,:focus-visible){outline:1px solid currentColor}
+#reportBox[open] ~ #proofBox,#reportBox[open] ~ #proofBox::backdrop{opacity:0}
+#proofBox .proofTop{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#proofClose{font-size:22px;width:34px;height:34px;flex:none;line-height:1;padding:0}
+#proofBox .refs a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:2px 10px;padding:10px 0;border-top:1px solid #8b99a344;text-decoration:none}
+#proofBox .refs .topic{grid-area:1/2;font-size:14px;font-weight:600;line-height:1.45}
+#proofBox .refs a:hover .topic,#proofBox .refs a:focus-visible .topic{text-decoration:underline;text-underline-offset:3px}
+#proofBox .refs .kind{grid-area:1/1/3/2;justify-self:start;min-width:5em;text-align:center;font-size:12px;font-weight:600;padding:3px 6px;border-radius:5px;color:#37546d;background:#edf2f7}
+#proofBox .refs .publisher{grid-area:2/2;color:#50667a;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+#proofBox .refs .out{grid-area:1/3/3/4;font-size:16px}
+:root[data-theme=dark] #proofBox .kind{background:#393939;color:#efefef}
+:root[data-theme=dark] #proofBox .publisher{color:#bdbdbd}
+@media(max-width:400px){
+ #proofBox .refs a{column-gap:7px}
+ #proofBox .refs .kind{font-size:11px}
+ #proofBox .refs .topic{font-size:13px}
+}
+#proofBox details{font-size:13px;margin-top:14px}
+:root[data-theme=dark] #proofBox{background:#242424;border-color:#555;color:#eee}
+@media print{#proofBox{display:none}}
+#wings{max-width:1260px;border-top:1px solid var(--stroke);padding-top:12px;margin-top:14px}
+#wings h3{font-size:15px;margin:0 0 9px}
+.sxNote{margin-top:16px;padding:14px 16px;border:1px solid var(--stroke);border-radius:10px}
+.sxNote h4{font-size:15px;margin:0}
+#ratios .sxNote p{font-size:13px;opacity:1;line-height:1.7}
+.sxNote dl{display:grid;grid-template-columns:max-content 1fr;gap:5px 14px;margin:12px 0;font-size:13px}
+.sxNote dt{font-weight:650}
+.sxNote dd{margin:0}
+@media(max-width:640px){.sxNote dl{grid-template-columns:1fr}.sxNote dt:not(:first-child){margin-top:6px}}
+.sxPair{display:grid;grid-template-columns:minmax(0,1.35fr) repeat(2,minmax(0,2fr));gap:18px}
+.sxPair figure{margin:0;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
+.sxPair figcaption{font-weight:650;margin-bottom:6px}
+.sxStage{container-type:inline-size}
+.sxScene,.sxLabels{display:grid;grid-template-columns:2fr 5fr 2fr}
+.sxScene{align-items:center;overflow:hidden;background:#10121a;outline:1px solid var(--stroke)}
+.sxScene svg{display:block;width:100%;height:var(--panel-height);background:#050609;overflow:hidden}
+.sxScene .wing{transform:perspective(50cqw) rotateY(48deg);transform-origin:right center;filter:brightness(.82)}
+.sxScene .right{transform:perspective(50cqw) rotateY(-48deg);transform-origin:left center}
+.sxScene .front{position:relative;overflow:visible;z-index:1;outline:1px solid #ffffff85}
+.sxLabels{font-size:11px;opacity:.85;margin:4px 0 6px}
+.sxStage span:nth-child(2){border-inline:1px solid var(--stroke)}
+@media(max-width:960px){
+ .sxPair{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sxPair figure:first-child{grid-column:1/-1;width:min(100%,290px);justify-self:center}
+}
+@media(max-width:639px){.sxPair{grid-template-columns:1fr}}
+footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top:1px solid #dae3e8;font-size:13px}
+
+.site-footer nav{display:flex;justify-content:center;gap:4px;margin-bottom:4px}
+.site-footer nav a{display:grid;place-items:center;color:inherit;width:44px;height:44px;border-radius:50%}
+.site-footer nav a:is(:hover,:focus-visible){background:color-mix(in srgb,currentColor 10%,transparent)}
+.site-footer nav a:focus-visible{outline:2px solid currentColor}
+#panel.ratioMenu{width:min(380px,calc(100vw - 20px));max-height:min(630px,94dvh)}
+#filmChoices>div{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#filmChoices button{padding:7px 2px;font-size:13px}
+#ratioHelp{display:block;margin-top:7px;line-height:1.5}
+.ratioMenu #list label{display:grid;grid-template-columns:auto 1fr auto;gap:1px 6px}
+.ratioMenu #list small{grid-column:2/-1;font-size:12px}
+.ratioMenu #list input{grid-row:1;grid-column:1}
+.ratioMenu #list span{white-space:nowrap}
+#unknownRatio{margin:3px 0 6px;padding:6px 10px;font-size:13px}
+@media print{#unknownRatio{display:none}}
+#contribute{--accent:#20558e;--line:#bdd5ee;background:#eaf4ff;border:1px solid var(--line);border-radius:10px;margin:12px 0;padding:8px 14px}
+:root[data-theme=dark] #contribute{--accent:#b6d6ff;--line:#405168;background:#1d252f}
+.requestBar,.requestBar h2,.requestActions{display:flex;align-items:center;gap:4px 15px;flex-wrap:wrap}
+.requestBar h2{color:var(--accent);font-size:15px;gap:8px;margin:0}
+.requestBar p{margin:0}
+.requestActions{margin-left:auto;font-size:13px}
+#contribute #requestPost{display:inline-flex;align-items:center;gap:5px;color:var(--accent);background:transparent;border:none;padding:6px 0;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+#contribute #requestPost:hover{text-decoration-thickness:2px}
+@media(max-width:960px){.requestBar{display:grid;gap:4px}.requestActions{margin-left:0}}
+@media(max-width:480px){#contribute{padding:10px 12px 6px}.requestActions{gap:4px 12px}}
+@media print{#contribute{display:none}}
+.requestIcon{width:16px;height:16px;vertical-align:-3px;flex:none;color:#24639e}
+:root[data-theme=dark] .requestIcon{color:#a8cfff}
+#reportBox{color:inherit;background:white;width:min(460px,94vw);max-height:90dvh;padding:20px;border:1px solid #c1ced8;border-radius:14px;box-shadow:0 14px 54px #0003;overflow-wrap:anywhere}
+#reportBox::backdrop{background:#08121d80}
+:root[data-theme=dark] #reportBox{background:#242424;border-color:#555}
+#reportBox h2{font-size:18px;margin:0}
+.reportTop,.reportActions{display:flex;gap:10px;align-items:center;justify-content:space-between}
+#reportClose{font-size:22px;line-height:1;width:36px;height:36px;padding:0;flex:none}
+#reportPlace{font-weight:650;margin:10px 0 4px}
+#reportStatus,#reportHelp{font-size:13px;opacity:.85}
+#reportBox label{padding:0;margin:16px 0 6px;font-weight:650;cursor:text;background:none}
+#reportDraft{display:block;width:100%;border-radius:8px;border:1px solid #8899a9;color:inherit;background:transparent;font:inherit;line-height:1.6;padding:10px;resize:vertical}
+.reportActions{justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
+#reportPost{font-weight:650;background:#20558e;color:white;border-radius:7px;padding:9px 14px;text-decoration:none}
+:root[data-theme=dark] #reportPost{background:#b6d6ff;color:#152234}
+#reportPost:hover{text-decoration:underline}
+#reportPost[aria-disabled=true]{opacity:.55}
+#reportFeedback{font-size:13px}
+@media(pointer:coarse){#reportDraft{font-size:16px}}
+@media(max-width:480px){#reportBox{padding:14px}.reportActions{gap:8px}}
+@media print{#reportBox,.requestIcon,.requestLegend{display:none}}
+#resultBar,.resultSummary,#layoutSwitch,#layoutSwitch button{display:flex;align-items:center}
+#resultBar{gap:8px 18px;flex-wrap:wrap;margin:8px 0}
+.resultSummary{gap:8px;margin-left:auto;flex-wrap:wrap}
+#resultBar #count{margin:0}
+#layoutSwitch{margin-left:auto}
+#layoutSwitch button{gap:5px;padding:6px 12px;min-height:36px;font-weight:600}
+#layoutSwitch button:first-child{border-radius:8px 0 0 8px}
+#layoutSwitch button:last-child{border-radius:0 8px 8px 0;margin-left:-1px}
+#layoutSwitch button:focus-visible{z-index:1}
+#cards{display:none;--card-bg:white;--rule:#dce5ea;--muted:#50667a;--hover:#edf6f7;--tint:#f3f7fa}
+:root[data-theme=dark] #cards{--card-bg:#1e1e1e;--rule:#393939;--muted:#bdbdbd;--hover:#343434;--tint:#282828}
+@media screen{
+ #grid[data-layout=cards]{background:transparent!important;border:none;overflow:visible;max-height:none}
+ #grid[data-layout=cards]>table{display:none}
+ #grid[data-layout=cards] #cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,336px),1fr));gap:14px;align-items:start}
+}
+@media print{#resultBar{display:none}}
+@media(max-width:480px){
+ #resultBar{gap:6px;font-size:12px}
+ #layoutSwitch button{padding-inline:7px;font-size:12px}
+ #views button{flex:1 0 auto;padding-inline:5px}
+}
+@media(max-width:374px){
+ #views{gap:3px}
+ #views button{font-size:12px;padding-inline:3px;min-height:34px}
+}
+#cards article{container-type:inline-size;background:var(--card-bg);border:1px solid var(--rule);border-radius:12px;padding:12px 16px 8px;overflow-wrap:anywhere;font-size:14px}
+#cards .cardTop,#cards .cardMeta,#cards .cardField,#cards .cardValue{display:flex;align-items:center;gap:6px}
+#cards .cardTop,#cards .cardField,#cards .cardMeta{justify-content:space-between}
+#cards .cardTop,.cardLabel{font-size:13px;color:var(--muted)}
+#cards h2{margin:4px 0;font-size:18px;line-height:1.45;text-wrap:pretty}
+#cards h2 a{color:inherit;text-decoration-thickness:1px;text-decoration-color:var(--muted);text-underline-offset:4px}
+#cards h2 a:hover{text-decoration-color:currentColor}
+#grid .venueLinks :is(.theater,.cardTheater){color:#00695f;text-decoration:underline;text-underline-offset:3px}
+:root[data-theme=dark] #grid .venueLinks :is(.theater,.cardTheater){color:#dedede}
+#grid .venueLinks :is(.theater,.cardTheater):is(:hover,:focus-visible){text-decoration-thickness:2px}
+#cards .cardMeta{flex-wrap:wrap;border-bottom:1px solid var(--rule);margin-bottom:4px;padding-bottom:6px}
+#cards .cardMeta .cardField{width:auto;gap:8px}
+#cards .cardField{width:100%;margin:0;padding:5px 0;min-height:36px;border:0;background:transparent;font:inherit;border-radius:5px;text-align:left}
+#cards a.cardField:hover,#cards a.cardField:focus-visible{background:var(--hover)}
+#cards .cardField:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+#cards .cardField .cardLabel{flex-shrink:0}
+#cards .cardValue{justify-content:flex-end;text-align:right;font-weight:600;font-variant-numeric:tabular-nums;min-width:0}
+#cards .cardTop .cardField{flex:none;width:auto;min-height:32px;padding:0}
+#cards .cardTop strong{white-space:nowrap}
+#cards .cardEffects{margin:6px 0 8px;background:var(--tint);border-radius:8px;padding:5px 10px}
+#cards h3{font-size:13px;margin:4px 0}
+#cards .effectsGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+#cards .effectsGrid .cardField{font-size:13px;border-top:1px solid var(--rule);border-radius:0;gap:2px}
+#cards .effectsGrid .cardLabel{color:inherit}
+#cards details{border-top:1px solid var(--rule);margin:5px 0 0;font-size:13px}
+#cards details summary{padding:8px 0 4px}
+#cards details .cardValue{text-align:left;font-weight:400;line-height:1.7}
+#grid:is([data-mode=base],[data-mode=fx],[data-mode=dolby],[data-mode=imax]) .cardSide,
+#grid:is([data-mode=base],[data-mode=sx],[data-mode=dolby],[data-mode=imax]) .cardEffects{display:none}
+@container (max-width:305px){
+ #cards .cardLabel,#cards .cardTop{font-size:12px}
+ #cards .effectsGrid{column-gap:12px}
+ #cards .effectsGrid .cardField:has(.requestIcon){grid-column:1/-1}
+ #cards .cardField:not(.cardMeta *, .cardTop *){flex-wrap:wrap}
+ #cards .cardValue{margin-left:auto}
+}
+#compatControls{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:13px}
+#compatControls label{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+#compatControls select{max-width:220px;padding:6px 8px;min-height:36px;cursor:pointer}
+#compatControls input{width:16px;height:16px;margin:0}
+#compatControls [hidden],.compat:empty{display:none}
+#compatControls .sortFit{font-weight:400;cursor:pointer;min-height:32px}
+#compatInfo{font-size:13px;margin:0 0 10px;line-height:1.65}
+#compatInfo small{font-size:12px;display:block;opacity:.85}
+#compareList{margin-top:9px;padding:5px 10px;font-size:13px}
+#grid{--fitBg:#eff5fb;--fitText:#194e78;--fitBar:#3979aa;--fitClip:#b55b24;--fitOk:#08613e;--fitOkBg:#e0f5eb}
+:root[data-theme=dark] #grid{--fitBg:#292e35;--fitText:#cee5ff;--fitBar:#8fc7f9;--fitClip:#ffb27e;--fitOk:#b1ead2;--fitOkBg:#203b32}
+.compat{display:grid;gap:4px;margin:5px 0 0;font-size:12px;font-weight:500;line-height:1.55;font-variant-numeric:tabular-nums}
+.compatItem{background:var(--fitBg);border-radius:6px;display:grid;gap:2px;padding:5px 8px;color:var(--fitText)}
+.compatItem .projectionStat{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.compatItem b{font-weight:700;margin-left:auto;color:inherit}
+.compatItem svg{width:27px;height:17px;flex:none}
+.compatItem .ratioName{font-weight:650;font-size:11px}
+.compatItem.exact{background:var(--fitOkBg);color:var(--fitOk)}
+.compatItem.unknown{display:block;color:inherit;opacity:.8}
+#cards .compat{margin:0 0 5px}
+#cards .compatItem:not(.exact):not(.unknown){grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+#cards .compatItem .ratioName{grid-column:1/-1}
+#cards .compatItem .projectionStat{gap:4px}
+#cards .compatItem.exact .projectionStat{justify-content:center}
+#cards .compatItem.exact b{margin-left:4px}
+@container (max-width:330px){
+ #cards .compatItem:not(.exact):not(.unknown){grid-template-columns:1fr}
+}
+@media(max-width:740px){
+ #compatControls,#tools,.resultSummary{width:100%}
+ .resultSummary{justify-content:space-between;gap:4px}
+ #tools #q{font-size:14px}
+}
+@media(max-width:520px){
+ #compatControls>label:first-child{width:100%}
+ #compatControls select{min-width:0;flex:1;width:0;max-width:none}
+ #compatControls{row-gap:2px}
+ #compatInfo{font-size:12px}
+}
+@media print{#compatInfo{break-after:avoid}#compareList{display:none}.compatItem{break-inside:avoid}}
+:root #grid .hintKey{padding:0;display:inline-grid;place-items:center;width:28px;height:28px;vertical-align:middle;flex:none;background:none;color:inherit;border:0;border-radius:50%;cursor:help}
+#grid .hintKey svg{display:block;width:17px;height:17px}
+#grid .hintKey:is(:hover,:focus-visible){background:#8197b142;outline:1px solid currentColor;outline-offset:-2px}
+#grid th:has(.hintKey){padding-block:5px;padding-right:3px}
+:root #grid th .hintKey{margin-left:1px;background:transparent;color:inherit}
+:root #grid th .hintKey:hover{background:#ffffff22}
+#grid th:nth-child(n+9):nth-child(-n+11){white-space:nowrap;min-width:8.5em;line-height:1.35}
+#grid th .headTerm{display:inline-block;vertical-align:middle;white-space:nowrap}
+#grid th .headTerm .prefix{display:block;font-size:.88em;font-weight:500;opacity:.84}
+#grid th .headTerm{min-width:6.2em}
+:root #grid th .headTerm+.hintKey{margin-left:0}
+#grid th:nth-child(n+12):nth-child(-n+27){padding-inline:4px}
+#grid td:nth-child(10),#grid td:nth-child(11){text-align:left}
+.sideDiagram,#panel label .sideDiagram{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle;margin:0;color:inherit;font-size:inherit}
+.sideDiagram svg{width:42px;height:25px;flex:none;color:#657481}
+:root[data-theme=dark] .sideDiagram svg{color:#c0c8d0}
+#panel .sideDiagram svg{width:36px;height:22px}
+#cards .cardSide:has(.sideDiagram){flex-wrap:wrap}
+#cards .cardSide .cardValue{margin-left:auto}
+@container(max-width:328px){
+ #cards .sideDiagram svg{width:36px;height:22px}
+}
+#cards .withKey .cardLabel{display:inline-flex;align-items:center;white-space:nowrap;gap:1px}
+#cards .withKey{padding-block:2px}
+#cards .withKey .cardValue{font-weight:600}
+#cards .withKey .cardValue .requestIcon{margin-left:0}
+#cards .effectsGrid .withKey:has(.requestIcon){grid-column:1/-1}
+@container (max-width:323px){#cards .effectsGrid{grid-template-columns:1fr}}
+:is(#glossary,#coverage,#guide){width:min(500px,94vw);max-height:92vh;max-height:92dvh;padding:0;border:1px solid var(--edge);border-radius:16px;color:inherit;background:var(--paper);box-shadow:0 20px 60px #0003;overscroll-behavior:contain;--paper:#fff;--edge:#d8e1ec;--muted:#485e75;--illustration:#2267ab;--canvas:#eff5fc}
+:is(#glossary,#coverage,#guide)::backdrop{background:#0d172a88}
+:root[data-theme=dark] :is(#glossary,#coverage,#guide){--paper:#222;--edge:#474747;--muted:#cbcbcb;--illustration:#9bcaff;--canvas:#2a313a;color:#eee}
+:is(#glossary,#coverage,#guide) form{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;margin:0;padding:13px 18px 10px;background:var(--paper);border-bottom:1px solid var(--edge);gap:8px}
+:is(#glossary,#coverage,#guide) :is(h1,h2){font-size:18px;line-height:1.4;margin:0}
+:is(#glossary,#coverage,#guide) form button{flex:none;border-radius:50%;width:34px;height:34px;font-size:23px;line-height:1;padding:0;background:transparent;color:inherit;border:1px solid var(--edge)}
+:is(#glossary,#coverage,#guide) form button:hover{background:var(--canvas)}
+#coverage{width:min(390px,94vw);font-variant-numeric:tabular-nums}
+#coverage dl{margin:0;padding:0 20px}
+#coverage dl>div{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 0}
+#coverage dd{margin:0;font-weight:650}
+#coverage .coverageHead{font-size:12px;color:var(--muted);padding-top:12px;border-bottom:1px solid var(--edge)}
+#coverage .coverageTotal{font-weight:700;border-top:1px solid var(--edge);margin-top:4px;padding-top:10px}
+#coverage time{display:block;padding:6px 20px 16px;font-size:12px;color:var(--muted)}
+@media print{#coverageButton span,#coverage{display:none}}
+#explain{padding:16px 20px 19px;font-size:14px;line-height:1.65}
+#explain p{margin:0}
+#explain dl{margin:12px 0 0}
+#explain .def{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:2px;padding:11px 0;border-top:1px solid var(--edge)}
+#explain .def:last-child{padding-bottom:0}
+#explain .illustrated{grid-template-columns:clamp(74px,22vw,110px) minmax(0,1fr);column-gap:14px}
+#explain svg{display:block;width:100%;background:var(--canvas);border-radius:9px;color:var(--illustration);grid-row:span 2}
+#explain dt{font-size:15px;font-weight:700;display:contents}
+#explain dt span{align-self:end}
+#explain dd{margin:0;color:var(--muted);align-self:start;font-size:13px}
+#explain .foot{margin:16px 0 0;background:var(--canvas);padding:10px 12px;border-radius:8px;font-size:13px}
+#briefTip{position:fixed;inset:auto;z-index:1200;width:max-content;max-width:min(300px,90vw);padding:8px 11px;background:#14263c;color:white;border:1px solid #8498ae;border-radius:8px;font-size:13px;line-height:1.5;box-shadow:0 3px 14px #0003;overflow-wrap:anywhere}
+:root[data-theme=dark] #briefTip{background:#f0f0f0;color:#1b1b1b}
+@media print{#grid .hintKey,#glossary,#briefTip{display:none}}
+#fieldFilters{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:8px 0}
+#grid th.filterable{padding:3px 4px;white-space:nowrap}
+#grid th .colActions{display:flex;align-items:center;gap:0}
+#grid th .columnFilter{display:inline-flex;align-items:center;justify-content:space-between;gap:5px;min-height:36px;flex:1;color:inherit;background:transparent;font:inherit;text-align:left;border:0;padding:4px 5px;white-space:nowrap;border-radius:5px;line-height:1.3}
+#grid .columnFilter:after{content:none}
+#grid .columnFilter .funnel{width:17px;height:17px;flex:none;opacity:.85}
+#grid .columnFilter:is(:hover,:focus-visible,[aria-expanded=true]){background:#ffffff21}
+#grid .columnFilter:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+#grid .columnFilter[aria-expanded=true] .funnel,#grid .columnFilter:hover .funnel{opacity:1}
+#grid .columnFilter.isFiltered{color:#143759;background:#d6ebff}
+#grid .columnFilter.isFiltered .funnel{fill:currentColor;opacity:1}
+#grid .columnFilter.isFiltered:hover{background:#b5dafd}
+:root[data-theme=dark] #grid .columnFilter.isFiltered{background:#344f6c;color:#d9eaff}
+:root[data-theme=dark] #grid .columnFilter.isFiltered:hover{background:#405e7e}
+#grid th .colActions .hintKey{margin-left:0}
+#grid th:nth-child(n+12):nth-child(-n+27) .columnFilter{justify-content:center;gap:4px}
+#grid th .headTerm{min-width:auto}
+#grid th.filterable .headTerm .prefix{line-height:1.25}
+#panel{overscroll-behavior:contain}
+#panel #list{overscroll-behavior:contain;scrollbar-gutter:stable}
+#panel #list label span{flex:none}
+#panel #list label{overflow-wrap:anywhere}
+#panel .bar{gap:3px 8px}
+#panel .bar small{margin-left:auto;white-space:nowrap;letter-spacing:0}
+#panel footer{position:sticky;bottom:-1px;background:inherit}
+#panel #title{line-height:1.35}
+#panel #removeFilter{margin-right:auto;border:0;padding:6px 3px;background:transparent;color:inherit;text-decoration:underline;text-underline-offset:3px;font-size:13px}
+#panel #removeFilter:hover{background:#8093a71c}
+#panel footer button{white-space:nowrap}
+@media (max-width:480px){
+ #panel{padding:12px}
+ #panel input[type=search]{font-size:16px}
+ #grid th .colActions .hintKey{width:32px;height:36px}
+ #grid th .columnFilter{min-height:40px}
+ #panel footer{gap:6px}
+}
+@media(max-height:490px){#panel:not([hidden]){gap:4px}#panel{padding-block:8px}#panel #find{padding-block:4px}}
+@media print{#quickFilters,#grid .funnel{display:none!important}#grid .columnFilter{background:none!important;color:inherit!important}}
+:root[data-theme=dark] #grid th .columnFilter:not(.isFiltered){background:transparent}
+:root[data-theme=dark] #grid th .columnFilter:not(.isFiltered):is(:hover,:focus-visible,[aria-expanded=true]){background:#ffffff1b}
+#grid th.filterable .columnFilter{scroll-margin-inline-start:150px}
+#grid th.filterable:nth-child(-n+2) .columnFilter{scroll-margin-inline-start:0}
+#grid tr>:first-child{padding-inline:3px;text-align:center;width:84px;min-width:84px;max-width:84px}
+#grid th:first-child .columnFilter{font-size:12px;padding-inline:4px;gap:3px}
+#grid th:first-child .funnel{width:15px}
+@media screen and (min-width:760px){
+ #grid td:first-child{position:sticky;left:0;z-index:1;background:#fff}
+ #grid th:first-child{left:0;z-index:3}
+ #grid tr:hover td:first-child{background:#f0f8f7}
+ :root[data-theme=dark] #grid td:first-child{background:#1e1e1e}
+ :root[data-theme=dark] #grid tr:hover td:first-child{background:#303030}
+ #grid tr>:nth-child(2){left:84px}
+ #grid th.filterable:nth-child(n+3) .columnFilter{scroll-margin-inline-start:280px}
+}
+
+@media screen and (max-width:760px){
+ header h1{line-height:1.35}
+ header h1 span{font-size:clamp(12px,3.4vw,15px)}
+}
+#guide{width:min(570px,94vw);scroll-padding-top:66px;overflow-wrap:anywhere;font-size:14px}
+#guide::backdrop{overflow:hidden;overscroll-behavior:contain}
+#guide form{z-index:1;padding:9px 16px 9px 20px}
+#guide form button{width:40px;height:40px}
+#guide section{padding:0 20px}
+#guide section:last-child{padding-bottom:10px}
+#guide section h2{font-size:18px;font-weight:700;color:var(--illustration);padding:20px 0 9px;border-bottom:2px solid var(--edge)}
+#guide h3{font-size:16px;line-height:1.5;margin:0;padding:16px 0 8px}
+#guide .helpBody+h3{border-top:1px solid var(--edge)}
+#helpButton:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+#guide .helpBody{padding-bottom:18px;line-height:1.75}
+#guide h4{font-size:14px;margin:14px 0 4px}
+#guide p,#guide ul,#guide ol{margin:0 0 9px}
+#guide h4:first-child{margin-top:0}
+#guide .helpBody>:last-child{margin-bottom:0}
+#guide ul,#guide ol{padding-left:1.5em}
+#guide li+li{margin-top:4px}
+#guide .mapnote{list-style:none;padding:0}
+#guide .mapnote li{display:grid;grid-template-columns:24px 1fr;gap:6px;align-items:start}
+#guide .mapnote li>:first-child{display:grid;place-items:center;height:24px;margin:0;justify-self:center}
+#guide .mapnote :is(.sourceIcon,.requestIcon,.seatIcon){width:18px;height:18px}
+@media(max-width:760px){
+ .headerActions{grid-row:1;align-self:start;gap:5px}
+ #coverageButton{grid-column:1/-1}
+ header h1{grid-column:1/-1;pointer-events:none}
+ header h1 span{margin-top:14px}
+}
+@media(max-width:480px){
+ #guide section{padding-inline:14px}
+ #guide form{padding:7px 12px 7px 16px}
+}
+</style>
+<script>
+const scheme=matchMedia('(prefers-color-scheme: dark)');
+let preference='auto';
+try{const saved=localStorage.getItem('screenx-theme');if(['light','dark'].includes(saved))preference=saved}catch{}
+function applyTheme(){
+ document.documentElement.dataset.theme=preference==='auto'?(scheme.matches?'dark':'light'):preference;
+}
+applyTheme();
+scheme.addEventListener('change',applyTheme);
+</script>
+<svg id="groupInkFilters" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+ <defs color-interpolation-filters="sRGB">
+  <filter id="group-paper">
+   <!-- 白地が混ざる輪郭では共通の白成分を引き、ロゴの色を残す。 -->
+   <feColorMatrix in="SourceGraphic" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 1 0" result="r"/>
+   <feColorMatrix in="SourceGraphic" values="0 1 0 0 0  0 1 0 0 0  0 1 0 0 0  0 0 0 1 0" result="g"/>
+   <feColorMatrix in="SourceGraphic" values="0 0 1 0 0  0 0 1 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
+   <feBlend in="r" in2="g" mode="darken"/>
+   <feBlend in2="b" mode="darken"/>
+   <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.1 0 0 0 -.1" result="white"/>
+   <feComposite in="SourceGraphic" in2="white" operator="arithmetic" k2="1" k3="-1"/>
+  </filter>
+  <filter id="group-movie"><feColorMatrix values="0 0 0 0 0.94  0 0 0 0 .35  0 0 0 0 0  1.12 0 0 0 -.03"/></filter>
+  <filter id="group-humax"><feColorMatrix values="0 0 0 0 .086  0 0 0 0 .227  0 0 0 0 .392  1.22 0 0 0 -.17"/></filter>
+  <filter id="group-sunshine"><feColorMatrix values="0 0 0 0 0  0 0 0 0 .141  0 0 0 0 .282  1.12 0 0 0 -.03"/></filter>
+  <filter id="group-forum"><feColorMatrix values="0 0 0 0 0  0 0 0 0 .467  0 0 0 0 .216  1.85 0 0 0 -.02"/></filter>
+  <filter id="group-nakanihon"><feColorMatrix values="0 0 0 0 0  0 0 0 0 .118  0 0 0 0 .204  1.05 0 0 0 -.02"/></filter>
+ </defs>
+</svg>
+<header>
+<h1>えいすく<span>〜映画館のスクリーン比べてみた〜</span></h1>
+<button type="button" id="coverageButton" aria-haspopup="dialog" aria-controls="coverage">全国VENUECOUNT館・SCREENCOUNTスクリーン<span>内訳</span></button>
+<div class="headerActions">
+<button id="helpButton" type="button" aria-label="ヘルプ" title="ヘルプ" aria-haspopup="dialog" aria-controls="guide">
+<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.25 9a2.8 2.8 0 1 1 4.32 2.34C12.45 12.08 12 12.46 12 13.8M12 17h.01"/></svg>
+</button>
+<div id="theme">
+<button type="button" id="themeToggle" aria-label="表示テーマを変更" aria-haspopup="menu" aria-expanded="false" aria-controls="themeMenu"></button>
+<div id="themeMenu" role="menu" aria-label="表示テーマ" hidden>
+<button type="button" role="menuitemradio" tabindex="-1" aria-checked="false" value="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>ライト</button>
+<button type="button" role="menuitemradio" tabindex="-1" aria-checked="false" value="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 13.2A9 9 0 0 1 10.8 3.2a9 9 0 1 0 10 10Z"/></svg>ダーク</button>
+<button type="button" role="menuitemradio" tabindex="-1" aria-checked="false" value="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4m-4 0h8"/></svg>端末に合わせる</button>
+</div>
+</div></div></header>
+<script>
+(()=>{
+ const root=document.getElementById('theme');
+ const toggle=document.getElementById('themeToggle');
+ const menu=document.getElementById('themeMenu');
+ const items=Array.from(menu.querySelectorAll('button'));
+ function sync(){
+  const current=items.find(item=>item.value===preference);
+  for(const item of items)item.setAttribute('aria-checked',String(item===current));
+  toggle.replaceChildren(current.querySelector('svg').cloneNode(true));
+  toggle.title='表示テーマを変更（現在は'+current.textContent+'）';
+  toggle.setAttribute('aria-label',toggle.title);
+ }
+ function open(target){
+  menu.hidden=false;
+  toggle.setAttribute('aria-expanded','true');
+  target.focus({preventScroll:true});
+ }
+ function close(restore=false){
+  if(menu.hidden)return;
+  menu.hidden=true;
+  toggle.setAttribute('aria-expanded','false');
+  if(restore)toggle.focus({preventScroll:true});
+ }
+ toggle.onclick=()=>menu.hidden?open(items.find(item=>item.value===preference)):close(true);
+ toggle.onkeydown=e=>{
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+   e.preventDefault();
+   open(e.key==='ArrowDown'?items[0]:items[items.length-1]);
+  }
+ };
+ menu.onkeydown=e=>{
+  const i=items.indexOf(e.target);
+  const next={ArrowDown:(i+1)%items.length,ArrowUp:(i+items.length-1)%items.length,Home:0,End:items.length-1}[e.key];
+  if(next!==undefined){e.preventDefault();items[next].focus()}
+ };
+ for(const item of items)item.onclick=()=>{
+  preference=item.value;
+  applyTheme();
+  try{localStorage.setItem('screenx-theme',preference)}catch{}
+  sync();
+  close(true);
+ };
+ root.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!menu.hidden){e.preventDefault();close(true)}
+ });
+ root.addEventListener('focusout',e=>{if(e.relatedTarget&&!root.contains(e.relatedTarget))close()});
+ document.addEventListener('click',e=>{if(!root.contains(e.target))close()});
+ sync();
+})();
+</script>
+<main id="content" aria-label="スクリーン比較">
+<aside id="contribute" aria-labelledby="requestTitle" hidden>
+<div class="requestBar">
+<h2 id="requestTitle"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 8h5l10-5v16L8 14H3a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1ZM8 8v6m-4 0 2 7h4l-2-7m13-5q2 2 0 4"/></svg>情報提供募集中</h2>
+<p>スクリーンの比率・寸法、側面の形状・角度、4Dの演出、音響などの情報をお寄せください。</p>
+<div class="requestActions">
+<a id="requestPost" href="https://x.com/intent/post?text=%40munieru_jp%20えいすくへの情報提供%0A劇場名・スクリーン番号%EF%BC%9A%0A項目・内容%EF%BC%9A%0A参考URL・確認時期など%EF%BC%9A" target="_blank" rel="noopener noreferrer" aria-label="Xで情報提供（新しいタブで公開投稿の作成画面を開く）">Xで情報提供 <span aria-hidden="true">↗</span></a>
+</div></div>
+</aside>
+<details id="ratios">
+<summary>アスペクト比について</summary>
+<p>作品のアスペクト比は、<a href="https://www.imdb.com/" target="_blank" rel="noopener noreferrer">IMDb</a>で作品名を検索し、「Technical specifications」の「Aspect ratio」欄で確認できます。</p>
+<p class="film-examples"><span>16:9（約1.78:1）<a href="https://www.imdb.com/title/tt38872297/technical/" target="_blank" rel="noopener noreferrer">『超かぐや姫！』</a>（2026年）</span><span>ビスタ（FLAT） 1.85:1　<a href="https://www.imdb.com/title/tt29355505/technical/" target="_blank" rel="noopener noreferrer">『トイ・ストーリー５』</a>（2026年）</span><span>シネスコ（2.39:1）<a href="https://www.imdb.com/title/tt26443597/technical/" target="_blank" rel="noopener noreferrer">『ズートピア２』</a>（2025年）</span></p>
+<h3>アスペクト比を図で比較</h3>
+<div class="ratio-layout">
+<div class="ratio-controls">
+<label for="filmRatio">作品の比率</label><select id="filmRatio"></select>
+<label for="screenRatio">正面スクリーンの比率</label><select id="screenRatio"></select>
+</div>
+<figure class="projection"><figcaption>元映像</figcaption>
+<div class="ratio-stage" aria-hidden="true"><div id="originalFilm"></div></div></figure>
+<figure class="projection"><figcaption>作品全体を映す</figcaption>
+<div class="ratio-stage" aria-hidden="true"><div id="fitScreen"><div id="fitFilm"></div></div></div>
+<div>灰色の斜線は余白</div>
+<div class="ratio-result" id="fitResult" aria-live="polite" aria-atomic="true"></div></figure>
+<figure class="projection"><figcaption>スクリーンいっぱいに映す</figcaption>
+<div class="ratio-stage" aria-hidden="true"><div id="cropFilm"><div id="cropScreen"></div></div></div>
+<div>オレンジの斜線はカット部分</div>
+<div class="ratio-result" id="fillResult" aria-live="polite" aria-atomic="true"></div></figure>
+</div>
+<button type="button" id="compareList">この作品比率で一覧を比較</button>
+<p><strong>余白率</strong>は正面スクリーンのうち余白（黒帯）が占める割合、<strong>カット率</strong>は元映像のうち画面に収まらない割合です。どちらも左右または上下の合計です。</p>
+<p>比較用に生成した架空の場面を、縦横比を保って中央に映した例です。実際の上映方法は劇場や作品によって異なります。</p>
+<section id="wings" aria-labelledby="wingTitle">
+<h3 id="wingTitle">ScreenX・ULTRA 4DX での見え方</h3>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<image id="sxLandscape" x="-300" y="0" width="600" height="200" href="data:image/jpeg;base64,STILLDATA"/>
+<pattern id="cutStripes" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<rect width="12" height="12" fill="#bd390c" opacity=".38"/><rect width="3" height="12" fill="#ffb56f" opacity=".85"/></pattern>
+</defs></svg>
+<div class="sxPair">
+<figure><figcaption>元映像（正面）</figcaption><div id="sxOriginal" aria-hidden="true"></div>
+</figure>
+<figure><figcaption>作品全体を映す</figcaption><div class="sxStage" id="sxFit" aria-hidden="true"></div><div class="ratio-result" id="sxFitText"></div></figure>
+<figure><figcaption>正面いっぱいに映す</figcaption><div class="sxStage" id="sxFill" aria-hidden="true"></div><div class="ratio-result" id="sxFillText"></div></figure>
+</div>
+<p>「正面いっぱいに映す」で枠の外に薄く見える部分は、実際には正面スクリーンに映りません。余白率とカット率は、上の図と同じく正面の映像とスクリーンだけで計算しています。側面の角度や幅、映像のつながりは模式的なもので、実際の上映は作品や劇場によって異なります。</p>
+<aside class="sxNote" aria-labelledby="sxNoteTitle">
+<h4 id="sxNoteTitle">なぜ左右に黒帯が出る？　『トイ・ストーリー５』の上映例</h4>
+<p>ScreenX・ULTRA 4DXでは、側面に映像が出ている場面でも、正面の映像と左右の映像の間に黒い隙間が見えることがあります。『トイ・ストーリー５』では、<a href="https://www.tohotheater.jp/distributor/006/toy5-screenx.html" target="_blank" rel="noopener noreferrer">TOHOシネマズ</a>と<a href="https://109cinemas.net/news/9796.html" target="_blank" rel="noopener noreferrer">109シネマズ</a>が、通常より広い隙間が生じると案内しました。</p>
+<p>両社がいう「全世界共通のフォーマット」は、この作品の上映用映像の比率は各国で共通でも、映す先のスクリーンの形は劇場によって異なる、という説明だと考えられます。実際に、109シネマズの案内を一覧の正面スクリーン比率と照らし合わせると、次のように分かれます。</p>
+<dl>
+<dt>隙間が通常より広い（シネスコ）</dt><dd>富谷、グランベリーパーク、名古屋、明和、箕面、広島</dd>
+<dt>隙間なし（ビスタ／FLAT）</dt><dd>プレミアム新宿、川崎、ゆめが丘</dd>
+</dl>
+<p>たとえば、正面映像が<a href="https://www.kinenote.com/sp/public/cinema/detail.aspx?cinema_id=102261" target="_blank" rel="noopener noreferrer">本作のビスタ比率（1.85:1）</a>のままなら、高さを1としたときの映像の幅は1.85、シネスコのスクリーンの幅は2.39です。映像全体を中央に収めると、左右にそれぞれ<strong>正面スクリーン幅の約11.3％</strong>の余白ができます。側面映像はその外側から始まるため、両端の余白が黒帯に見えます。ビスタのスクリーンなら幅が一致します。</p>
+<p>この数値は比率から計算した例です。両社の告知には、専用版の正面映像の正確な比率や、各館での黒帯の実測値は記載されていません。</p>
+<p>一方、『超かぐや姫！』をグランドシネマサンシャイン池袋（シネスコ）で鑑賞したときは、上の図の「正面いっぱいに映す」と同じように、<strong>正面映像の上下がトリミングされ、左右に黒帯はありませんでした。</strong>同じ作品をT・ジョイ蘇我（ビスタ）で観たときは、上下の見切れはほとんど感じませんでした。</p>
+</aside>
+</section>
+
+</details>
+<script>
+function unusedArea(screen,film){return 1-Math.min(film/screen,screen/film)}
+function ratioPercent(x){return (x*100).toFixed(1).replace(/\.0$/,'')+'%'}
+(()=>{
+ const el=id=>document.getElementById(id);
+ const film=el('filmRatio'),screen=el('screenRatio');
+ const ratios=[[4/3,'4:3'],[1.43,'1.43:1　IMAX GT'],[1.66,'1.66:1'],[16/9,'16:9'],[1.85,'1.85:1　ビスタ（FLAT）'],[1.90,'1.90:1　IMAX'],[2,'2:1'],[2.08,'2.08:1'],[2.10,'2.10:1'],[2.12,'2.12:1'],[2.13,'2.13:1'],[2.2,'2.20:1'],[2.35,'2.35:1'],[2.39,'2.39:1　シネスコ'],[2.4,'2.40:1'],[2.59,'2.59:1']];
+ for(const [v,name] of ratios){
+  film.add(new Option(name,v));
+  screen.add(new Option(name,v));
+ }
+ film.value='1.85';screen.value='2.39';
+ const original=el('sxOriginal');
+ function draw(){
+  const f=Number(film.value),s=Number(screen.value);
+  const pct=ratioPercent;
+  function box(id,w,h){
+   const style=el(id).style;
+   style.width=w*100+'%';style.height=h*100+'%';
+  }
+  box('originalFilm',Math.min(1,f/2),Math.min(1,2/f));
+  // Keep the screen at the same scale in both projections, including overscan.
+  const h=Math.min(1,2/Math.max(f,s),f/s),w=h*s/2;
+  box('fitScreen',w,h);box('fitFilm',Math.min(1,f/s),Math.min(1,s/f));
+  box('cropFilm',w*Math.max(1,f/s),h*Math.max(1,s/f));
+  box('cropScreen',Math.min(1,s/f),Math.min(1,f/s));
+  const fw=100*f,cw=Math.min(fw,100*s),ch=Math.min(100,100*f/s);
+  const mask=`<path class="cutMask" fill="url(#cutStripes)" fill-rule="evenodd" d="M${-fw} 0H${fw}V200H${-fw}Z M${-cw} ${100-ch}H${cw}V${100+ch}H${-cw}Z"/>`;
+  const still=(marked)=>`<svg class="still" viewBox="${-fw} 0 ${2*fw} 200"><use href="#sxLandscape"/>${marked&&f!==s?mask:''}</svg>`;
+  el('originalFilm').innerHTML=el('fitFilm').innerHTML=still(false);
+  el('cropFilm').querySelector('svg')?.remove();
+  el('cropFilm').insertAdjacentHTML('afterbegin',still(true));
+  original.style.aspectRatio=f;
+  original.innerHTML=still(false);
+
+  const difference=unusedArea(s,f),half=pct(difference/2);
+  const metric=(label,value)=>`<div><dt>${label}</dt><dd class="${value===0?'zero':''}">${pct(value)}</dd></div>`;
+  for(const mode of ['Fit','Fill']){
+   const fill=mode==='Fill',root=el('sx'+mode);
+   const detail=f===s?'余白・カットなし':fill
+    ?(f<s?'上下':'左右')+'を各 '+half+' カット'
+    :(f<s?'左右':'上下')+'に各 '+half+' の余白';
+   const result=`<dl>${metric('余白率',fill?0:difference)}${metric('カット率',fill?difference:0)}</dl><div>${detail}</div>`;
+   el(fill?'fillResult':'fitResult').innerHTML=result;
+   el('sx'+mode+'Text').innerHTML=result;
+   const zoom=fill?Math.max(1,s/f):Math.min(1,s/f);
+   const edge=100*s,band=edge*.8;
+   const x=Math.min(edge,100*f*zoom),y=Math.min(100,100*zoom);
+   const art=(offset,scale=zoom)=>'<use href="#sxLandscape" transform="translate('+offset+' '+(100-100*scale)+') scale('+scale+')"/>';
+   const sideZoom=Math.max(1,zoom),sideWidth=(300-fw)*sideZoom;
+   const clip='sxClip'+mode;
+   // Each wing pivots around its shared edge with the front screen.
+   const panel=(cls,start,width,content)=>
+    `<svg class="${cls}" viewBox="${start} 0 ${width} 200" preserveAspectRatio="none">${content}</svg>`;
+   const height=Math.max(300,200*s/f);
+   const mx=fw*zoom,my=100*zoom;
+   const spill=fill&&f!==s?`<defs><clipPath id="spill">
+    <path clip-rule="evenodd" d="M${-mx} ${100-my}H${mx}V${100+my}H${-mx}Z M${-edge} 0H${edge}V200H${-edge}Z"/>
+    </clipPath></defs><g clip-path="url(#spill)"><rect x="${-mx}" y="${100-my}" width="${2*mx}" height="${2*my}" fill="#10121a"/><g opacity=".47">${art(0)}</g></g>`:'';
+   const front=`<defs><clipPath id="${clip}"><rect x="${-x}" y="${100-y}" width="${2*x}" height="${2*y}"/></clipPath></defs>
+    <g clip-path="url(#${clip})">${art(0)}</g>${spill}`;
+   root.innerHTML=`<div class="sxScene" style="aspect-ratio:${2*(edge+band)} / ${height};--panel-height:${20000/height}%">
+    ${panel('wing left',-300*sideZoom,sideWidth,art(0,sideZoom))}
+    ${panel('front',-edge,2*edge,front)}
+    ${panel('wing right',fw*sideZoom,sideWidth,art(0,sideZoom))}
+    </div><div class="sxLabels"><span>左側面</span><span>正面スクリーン</span><span>右側面</span></div>`;
+  }
+ }
+ film.onchange=screen.onchange=draw;draw();
+})();
+</script>
+<div id="views" role="group" aria-label="比較する上映方式">
+<button data-view="base" aria-pressed="true" class="active">すべて</button>
+<button data-view="sx" aria-pressed="false">ScreenX</button>
+<button data-view="fx" aria-pressed="false">4D</button>
+<button data-view="dolby" aria-pressed="false">Dolby Cinema</button>
+<button data-view="imax" aria-pressed="false">IMAX</button>
+</div>
+<div id="fxHelp" hidden>
+<p>4DX・ULTRA 4DX・MX4Dの演出を、体感する場所や効果で比較できます。たとえば「耳・首元」は4DXの耳元をかすめる空気とMX4Dの首元への風をまとめた項目です。</p>
+<p>✅ 対応　❌ 非対応　「共通」は方式や系列の案内にあり、劇場ごとの対応は未確認です。項目名横の「？」で方式ごとの違いを確認できます。</p>
+</div>
+<div id="imaxHelp" hidden>
+<p><b>1.43:1の上映に対応するのは池袋と大阪エキスポシティの2館です。</b>「映像方式」でレーザー／GTテクノロジー、レーザー、デジタルシアターを選べます。</p>
+<p>比率欄には設備の最大上映比率（GTは1.43:1、その他は1.90:1）を掲載しています。実寸比とは異なる場合があります。寸法の「約」は概算です。<a href="https://note.com/owlcat291/n/n1ae79dc816e8" target="_blank" rel="noopener noreferrer">IMAXの各方式の違い（OwlCat）</a></p>
+</div>
+<div id="dolbyHelp" hidden>
+<p><a href="https://www.dolby.com/ja/experience/cinema/" target="_blank" rel="noopener noreferrer">Dolby Cinema</a> は映像・音響に加え、劇場の設計にもドルビーの仕様があります。<br>
+<a href="https://www.cinemasunshine.co.jp/pages/bestia_dolbyvision_atmos/" target="_blank" rel="noopener noreferrer">Dolby Vision+Atmos</a> は劇場独自のシアターに両技術を導入する方式です。三郷の「BESTIA」はこちらに含めます。</p>
+</div>
+<div id="resultBar">
+<div id="compatControls">
+<label for="compareFilm">作品との相性<select id="compareFilm" aria-controls="grid" aria-describedby="compatInfo"><option value="">作品の比率を選択</option></select></label>
+<label class="sortFit" hidden><input type="checkbox" id="closestFirst" aria-controls="grid">比率が近い順</label>
+</div>
+<div id="tools"><input type="search" id="q" aria-label="全体検索" placeholder="劇場名・グループ・設備を検索"><button id="reset">リセット</button></div>
+<div class="resultSummary">
+<output id="count" aria-live="polite" hidden></output>
+<div id="layoutSwitch" role="group" aria-label="表示形式">
+<button type="button" data-layout="table" aria-pressed="true" class="active" aria-controls="grid"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="2" width="13" height="12" rx="1.5"/><path d="M2 6h12M2 10h12M6 6v8"/></svg>リスト</button>
+<button type="button" data-layout="cards" aria-pressed="false" aria-controls="grid"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="1.5" width="5" height="5" rx="1"/><rect x="9.5" y="1.5" width="5" height="5" rx="1"/><rect x="1.5" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg>カード</button>
+</div>
+</div>
+</div>
+<div id="compatInfo" role="status" hidden><b id="compatFilmName"></b> の作品を想定。全体を映すときの黒帯と、正面いっぱいに映すときのカットを比較します。<small>数値は左右または上下の合計です。IMAXは最大上映比率を使った試算です。実際の上映方法は作品・劇場によって異なります。</small></div>
+<div id="quickFilters" hidden><div id="fieldFilters"></div><div id="fxFilters" hidden></div></div>
+<div id="chips"></div>
+<button id="unknownRatio" hidden type="button" aria-controls="grid"></button>
+<div id="grid" data-mode="base" role="region" aria-label="スクリーン一覧" tabindex="0"><table><thead><tr><th>グループ</th><th>劇場</th><th>都道府県</th><th>スクリーン</th><th>上映方式</th><th>座席数</th><th>正面スクリーン比率</th><th>正面スクリーンサイズ</th><th>側面スクリーン方式</th><th>側面スクリーン形状</th><th>側面スクリーン角度</th>FXHEAD<th>音響</th><th>映像方式</th><th>備考</th></tr></thead><tbody>ROWSHERE</tbody></table><div id="cards"></div><div id="empty" hidden>該当するスクリーンがありません。条件を変更してください。</div></div>
+</main>
+<section id="panel" tabindex="-1" role="dialog" aria-labelledby="title" hidden>
+<b id="title"></b><div id="filmChoices" hidden>
+<div role="group" aria-label="作品に合わせて一括選択"><button type="button" data-shape="1.85">ビスタ作品向け</button><button type="button" data-shape="2.39">シネスコ作品向け</button></div>
+<small id="ratioHelp"></small></div><input type="search" id="find" placeholder="候補を検索" aria-label="候補を検索">
+<div class="bar"><button id="all">全選択</button><button id="clear">クリア</button><small id="selected"></small></div>
+<div id="list"></div><footer><button type="button" id="removeFilter" hidden>絞り込み解除</button><button id="cancel">キャンセル</button><button id="apply">適用</button></footer></section>
+<dialog id="guide" aria-labelledby="helpTitle" closedby="any">
+<form method="dialog"><h1 id="helpTitle">ヘルプ</h1><button type="submit" autofocus aria-label="閉じる">×</button></form>
+<section><h2>使い方</h2>
+<h3>一覧の切り替えと絞り込み</h3><div class="helpBody">
+<p>「すべて」では全方式に共通する項目を比較できます。上映方式のボタンを選ぶと、その方式に特有の項目も表示されます。</p>
+<h4>複数の条件で探す</h4>
+<ol><li>リストでは列名か漏斗アイコン、カードでは一覧上部のフィルターを押します。</li>
+<li>候補を選んで「適用」を押します。リストとカードを切り替えても条件は残ります。</li></ol>
+<p>同じ項目の候補はどれかに、別の項目の条件はすべてに一致するスクリーンを表示します。たとえば東京都と千葉県を選び、上映方式でScreenXを選ぶと、両都県のScreenXを探せます。</p>
+<h4>作品の比率で絞り込む</h4>
+<p>「正面スクリーン比率」で「ビスタ作品向け」か「シネスコ作品向け」を選べます。中間の比率は、作品全体を映したときに余白が少ないほうに含めます。</p>
+</div>
+<h3>リンクとアイコン</h3><div class="helpBody">
+<p>劇場名から公式サイト、スクリーン名・番号から公式の施設案内を開けます。グループのロゴにカーソルを合わせるか、タップするとグループ名が分かります。</p>
+<ul class="mapnote">
+<li><svg class="mapPin" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M12 1.8a8.6 8.6 0 0 0-8.6 8.6c0 5.3 6.1 10.4 7.9 11.8a1.15 1.15 0 0 0 1.4 0c1.8-1.4 7.9-6.5 7.9-11.8A8.6 8.6 0 0 0 12 1.8Zm0 5.1a3.45 3.45 0 1 0 0 6.9 3.45 3.45 0 0 0 0-6.9Z"/></svg><span>Google マップで劇場を表示</span></li>
+<li><span class="eigaMark" aria-hidden="true"></span><span>映画.comで上映スケジュールを確認</span></li>
+<li><span class="seatOfficial">SEAT_OFFICIAL_ICON</span><span>劇場公式の座席表を表示</span></li>
+<li><a class="reviewLegend" href="https://cinefav.com/public_cinema_search" target="_blank" rel="noopener noreferrer"><img class="reviewMark" src="data:image/png;base64,CINEFAVICON" width="19" height="19" alt="シネファボを開く"></a><span>シネファボで座席の口コミを確認</span></li>
+<li><span class="sourceLegend"><svg class="sourceIcon" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M10 1a9 9 0 1 1 0 18 9 9 0 1 1 0-18Zm0 3.5a1.16 1.16 0 1 0 0 2.32 1.16 1.16 0 1 0 0-2.32ZM8 8.5v1.55h1.05v3.63H8v1.55h4v-1.55h-1.05V8.5Z"/></svg></span><span>出典と確認日を表示、訂正を連絡</span></li>
+<li><span class="requestLegend"> <svg class="requestIcon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a3.5 3.5 0 0 1 3.5 3.5v8A3.5 3.5 0 0 1 18 18h-8l-5.5 4v-4.34a3.5 3.5 0 0 1-2-3.16v-8A3.5 3.5 0 0 1 6 3Z" fill="currentColor" fill-opacity=".09"/><path d="M12 7v7m-3.5-3.5h7" stroke-width="2.2"/></svg></span><span>未確認の項目に情報を提供</span></li>
+</ul>
+<p>項目名の横の「？」を押すと用語の説明が開きます。値にカーソルを合わせると短い説明が出ます。</p>
+<h4>座席表がないとき</h4>
+<p>座席アイコンは公式座席表を直接開ける場合だけ表示します。アイコンがない場合は座席数の横の情報アイコンから公式の上映スケジュールを開き、販売中の上映回を選ぶと座席を確認できることがあります。</p>
+<p>シネファボのアイコンはスクリーン別のページがある場合に表示します。改装前の口コミも含まれることがあります。</p>
+</div>
+<h3>作品との相性・黒帯率とカット率</h3><div class="helpBody">
+<p>「作品との相性」で作品の比率を選ぶと、各スクリーンに次の2つの数値を表示します。</p>
+<ul><li><strong>黒帯率</strong>　作品全体を映したときに、正面スクリーンのうち余白になる割合です。</li>
+<li><strong>カット率</strong>　画面いっぱいに映したときに、元の映像のうち画面からはみ出す割合です。</li></ul>
+<p>縦横比を保って中央に映す計算では、両方の数値は同じになります。ビスタは1.85:1、シネスコは2.39:1、IMAXは設備の最大上映比率を使います。側面映像は含みません。</p>
+<p>「比率が近い順」を選ぶと、差の小さいスクリーンから順に並びます。比率が未確認のスクリーンは末尾に残ります。</p>
+</div>
+</section>
+<section><h2>比較項目</h2>
+<h3>正面スクリーンの比率とサイズ</h3><div class="helpBody">
+<p>このサイトの「ビスタ」はアメリカンビスタ（1.85:1）を指します。デジタル上映で同じ比率を表す<a href="https://www.isdcf.com/registry/projectoraspectratios/" target="_blank" rel="noopener noreferrer">FLAT</a>も併記しています。上映用の枠がFLATでも、枠内の映像に黒帯が入る場合があります。</p>
+<h4>サイズの読み方</h4>
+<p>幅 × 高さ（m）で表示します。ビスタとシネスコの両方が分かる場合はシネスコ上映時の寸法を掲載します。上映寸法はスクリーン全体の実寸と異なる場合があります。</p>
+<h4>比率の判定方法</h4>
+<p>ビスタとシネスコの分類には、寸法や正面写真から判断したものも含みます。写真を使った場合は備考に記載し、写真から実寸は推定しません。寸法には公式以外の資料による参考値も含みます。</p>
+<p>4DXとMX4Dは幅を高さで割り、1.85±0.10をビスタ、2.39±0.15をシネスコの目安とします。範囲外は数値で表示します。通常の4DXでは高さを1として小数第2位に丸めます。実際の投影範囲は作品やマスク設定で変わります。</p>
+</div>
+<h3>ScreenX・ULTRA 4DXの側面スクリーン</h3><div class="helpBody">
+<p>「ScreenX」ではScreenXとULTRA 4DXの側面スクリーンを比較できます。正面の画型は公式寸法を優先し、判別できない場合は比較資料や鑑賞記を参照します。</p>
+<h4>新型と旧型</h4>
+<p>箕面で発表された素材と投影機の改良を新型の基準にしています。所沢と横浜ブルク13は資料によって判定が分かれるため「未確認」です。</p>
+<h4>形状と角度</h4>
+<p>側面スクリーンの形状・角度は当サイト独自の分類です。形状は真横から見た投影面の輪郭、角度は上から見た左右の配置を、座席図のスクリーン線や場内写真、鑑賞記で判定しています。写真の遠近感だけで角度は決めず、判別できない場合は「未確認」としています。</p>
+</div>
+<h3>4Dの演出と対応状況</h3><div class="helpBody">
+<p>「4D」では4DX・ULTRA 4DX・MX4Dを比較できます。</p>
+<ul><li>✅ 対応　❌ 非対応（方式自体が対応しない場合も含む）</li>
+<li><i class="status neutral">共通</i> 方式や系列の共通案内のみで、劇場ごとの対応は未確認です。</li>
+<li><i class="status caution">休止情報</i> 休止の報告後に再開を確認できていません。</li></ul>
+<p>館別の案内、導入資料、取材記事や鑑賞記を参照します。資料が食い違う場合は「未確認」とします。ユナイテッド・シネマの雪と泡には公式の例外一覧を反映しています。導入時の仕様も含むため、現在の稼働状況は劇場にご確認ください。</p>
+<h4>演出名の読み替え</h4>
+<p>雨は上から降る水、ミストは顔や体への水しぶき、嵐は風と水を組み合わせた演出です。泡はシャボン玉を指します。</p>
+<p>「雨」から「泡」までの環境演出の並びは<a href="https://cj4dplex.com/4dx" target="_blank" rel="noopener noreferrer">CJ 4DPLEXの4DX公式ページ</a>に合わせています。</p>
+<p>MX4Dは<a href="https://www.tohotheater.jp/service/mx4d/" target="_blank" rel="noopener noreferrer">TOHOシネマズ</a>と<a href="https://www.aeoncinema.com/facility/mx4d/" target="_blank" rel="noopener noreferrer">イオンシネマ</a>の案内をもとに、11種類の演出を掲載しています。ウインドは「風」、フォグは「煙」、ウォーターブラストは「ミスト」、ストロボは「フラッシュ」、セントは「香り」の列で比較できます。名称をそろえた演出も、方式によって強さや出る位置は異なります。</p>
+</div>
+<h3>IMAX・Dolby Cinemaと音響</h3><div class="helpBody">
+<h4>IMAX</h4>
+<p>「IMAX」では「映像方式」でレーザー／GTテクノロジー、レーザー、デジタルシアターを絞り込めます。レーザーのうちCoLaとXTは区別していません。座席数は2D上映時の値を優先しています。</p>
+<p>IMAXの正面スクリーン比率と作品との相性には、設備が対応する最大上映比率を使います。例えば池袋の正面スクリーンは幅25.8 m、高さ18.9 mで、最大1.43:1の映像を上映できます。実際の映像の比率は作品やシーンによって変わります。寸法の「約」は比較記事の概算で、公式の実測値とは差がある場合があります。</p>
+<h4>Dolby CinemaとDolby Vision+Atmos</h4>
+<p>「Dolby Cinema」では、Dolby Visionの映像とDolby Atmosの立体音響を組み合わせた2つの上映方式を比較できます。<a href="https://www.phileweb.com/sp/review/column/202610/09/3200.html" target="_blank" rel="noopener noreferrer">ドルビージャパンの担当者による解説</a>によると、Dolby Cinemaには劇場の設計にもドルビーの仕様があり、Dolby Vision+Atmosでは劇場側が客席や内装を設計します。集計は上映方式ごとに分けています。</p>
+<h4>音響</h4>
+<p>音響は各スクリーンの設備情報です。公式の施設案内を優先し、映画情報サイトの記載も参照しています。チャンネル数、音声方式、独自の音響システム名を掲載し、複数の記載は「／」で区切っています。6chは出典の表記通りです。SR・SRD・SRD-EX・DTSは資料に掲載された音声方式で、現在のデジタル上映のチャンネル数を示すものではありません。Dolby Atmosなどの利用は作品・上映回によって異なります。</p>
+</div>
+</section>
+<section><h2>掲載情報</h2>
+<h3>出典・確認日と情報提供</h3><div class="helpBody">
+<p>値の横の情報アイコンから、出典と日付を確認できます。誤りを見つけたときは同じ画面から、未確認の項目は吹き出しから情報をお寄せください。</p>
+<h4>出典の選び方</h4>
+<p>劇場・運営会社・設備メーカーの公式資料を優先します。公式資料にない情報や導入後の休止報告には、取材記事や鑑賞記、Xの投稿も使います。リンクには資料の種類と発信元を表示し、発信元が不明な場合はドメインを表示します。</p>
+<h4>日付の違い</h4>
+<ul>
+<li><b>最終確認日</b>は、掲載内容を資料と照合した日です。保存した資料も使っているため、当日の稼働状況は保証できません。ヘッダーの「内訳」には全項目のうち最も新しい確認日を表示します。</li>
+<li><b>最終調査日</b>は、確認日の記録がなく、個別に調べた日が分かる場合に表示します。未確認の項目も含みます。</li>
+<li><b>掲載記録日</b>は、過去の一覧にその内容が残っている日です。確認日も調査日も分からない場合に表示します。</li>
+</ul>
+<p>「-」は対象外、「未確認」は情報を確認できていない項目です。備考の「—」は特記事項がないことを示します。</p>
+</div>
+<h3>劇場・スクリーン・座席数の数え方</h3><div class="helpBody">
+<h4>スクリーン数</h4>
+<p>1スクリーンにつきリストでは1行、カードでは1枚です。ULTRA 4DXで通常の4DXを上映する場合も、同じスクリーンとして数えます。</p>
+<h4>グループ</h4>
+<p>グループは公式サイトの系列で分類します。ローソン・ユナイテッドシネマとシネプレックスは「ユナイテッド・シネマ」、横浜ブルク13は「T・ジョイ」に含めます。</p>
+<h4>座席数</h4>
+<p>特別席を含み、車いすスペースを別掲する劇場ではその分を除きます。内訳がない場合は公表収容人数を使用します。</p>
+<p>USシネマの館別案内は、劇場名から公式サイトを開き、同じブラウザで「劇場案内」を選んでください。劇場を選ぶ前は別の劇場の表が表示される場合があります。</p>
+</div>
+</section>
+</dialog>
+<dialog id="coverage" aria-labelledby="coverageTitle" closedby="any">
+<form method="dialog"><h2 id="coverageTitle">掲載スクリーンの内訳</h2><button type="submit" autofocus aria-label="閉じる">×</button></form>
+<dl>
+<div class="coverageHead"><dt>上映方式</dt><dd>スクリーン数</dd></div>
+FORMAT_TOTALS
+<div class="coverageTotal"><dt>全国VENUECOUNT館</dt><dd>SCREENCOUNT</dd></div>
+</dl>
+<time datetime="LASTCHECKISO">最終確認日　LASTCHECKDATE</time>
+</dialog>
+<dialog id="glossary" aria-labelledby="glossTitle" closedby="any">
+<form method="dialog"><h1 id="glossTitle"></h1><button type="submit" autofocus aria-label="閉じる">×</button></form>
+<div id="explain"></div></dialog><div id="briefTip" aria-hidden="true" hidden></div>
+<dialog id="reportBox" aria-labelledby="reportTitle" aria-describedby="reportPlace reportStatus reportHelp">
+<div class="reportTop"><h2 id="reportTitle">情報提供</h2><button type="button" id="reportClose" aria-label="閉じる" autofocus>×</button></div>
+<p id="reportPlace"></p>
+<p id="reportStatus"></p>
+<label for="reportDraft">投稿文</label>
+<textarea id="reportDraft" rows="6" spellcheck="false"></textarea>
+<p id="reportHelp">分かる範囲で内容や確認時期、参考URLをご記入ください。Xの投稿画面で公開するまでは投稿されません。</p>
+<div class="reportActions"><button type="button" id="reportCopy">投稿文をコピー</button><a id="reportPost" target="_blank" rel="noopener noreferrer">Xで投稿を作成 ↗</a></div>
+<div role="status" id="reportFeedback"></div>
+</dialog>
+<dialog id="proofBox" aria-labelledby="proofTitle" aria-describedby="proofPlace proofDate">
+<div class="proofTop"><small id="proofPlace"></small><button id="proofClose" type="button" aria-label="閉じる" autofocus>×</button></div>
+<h2 id="proofTitle"></h2>
+<div class="proofMeta"><p id="proofDate"></p>
+<button id="proofReport" type="button" aria-haspopup="dialog" aria-controls="reportBox">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5 4 4M4 16 17 3a2.83 2.83 0 0 1 4 4L8 20l-5 1 1-5ZM13 21h8"/></svg>
+<span id="proofReportText">訂正を知らせる</span></button></div>
+<div id="seatAccess" hidden></div>
+<p id="proofContext"></p>
+<section id="proofMain"><h3 id="proofHeading"></h3><div class="refs" id="proofLinks"></div></section>
+<details id="proofMore"><summary>この劇場のその他の公式資料</summary><div class="refs" id="moreLinks"></div></details>
+</dialog>
+<script>
+const $=id=>document.getElementById(id),panel=$('panel'),find=$('find'),q=$('q');
+const norm=x=>x.normalize('NFKC').replaceAll('✅','あり').replaceAll('❌','なし').toLowerCase().trim();
+const viewGrid=$('grid');
+const headers=Array.from(document.querySelector('thead tr').cells,th=>th.textContent);
+const venueIndex=headers.indexOf('劇場'),prefIndex=headers.indexOf('都道府県');
+const formatIndex=headers.indexOf('上映方式');
+const formatBadges=new Map();
+const groupIndex=headers.indexOf('グループ');
+const notesIndex=headers.indexOf('備考');
+const audioIndex=headers.indexOf('音響'),videoIndex=headers.indexOf('映像方式');
+const firstEffect=headers.indexOf('雨'),firstSeat=headers.indexOf('顔への噴射');
+const isEffect=i=>i>=firstEffect&&i<audioIndex;
+const effectColumns=headers.slice(firstEffect,audioIndex).map((name,k)=>[firstEffect+k,name]);
+const fields=[groupIndex,venueIndex,prefIndex,4,6,8,9,10,audioIndex,videoIndex].map(i=>[i,headers[i]]).concat(effectColumns);
+const is4D=format=>['4DX','ULTRA 4DX','MX4D'].includes(format);
+const mxNames={'風':'ウインド','煙':'フォグ','ミスト':'ウォーターブラスト','フラッシュ':'ストロボ','香り':'セント','顔への噴射':'エアーブラスト','座面':'シートポッパー','振動':'ランブラー','耳・首元':'ネックティクラー','足元':'レッグティクラー','背中':'バックポーカー'};
+// Keep format exclusions distinct from venue records, even though both filter as なし.
+const formatExcludes=(format,i)=>format==='MX4D'&&isEffect(i)&&!Object.hasOwn(mxNames,headers[i]);
+const isSeatEffect=i=>i>=firstSeat&&i<audioIndex;
+const seatEffects={
+ '顔への噴射':['顔に向けて空気を吹き付けます。場内のファンによる「風」とは別の演出です。','フェイスエアーなどで顔に風を送ります。','エアーブラストで顔に突風を送ります。'],
+ '座面':['座面からお尻に直接伝わる刺激です。座席全体の上下動は含めません。','ボトムシェイカーやボトムティックラーで座面に振動や刺激を伝えます。','シートポッパーで下から突き上げる感覚を出します。'],
+ '振動':['車の走行や地響きなどを座席の細かな揺れで表します。座面や背中の装置が振動を兼ねる場合があります。','シェイカーなどが座席を振動させます。','ランブラーで地響きを再現します。'],
+ '耳・首元':['頭の横や首の近くに空気を送ります。熱を伴う演出は「熱風」で比較できます。','サイドエアー（エアーショット）が頬や耳元をかすめます。','ネックティクラーが首元に風を当てます。'],
+ '足元':['脚の周りで何かが動いたり、触れたりする感覚です。','レッグティックラーが足元に刺激を与えます。','レッグティクラーが脚に何かが触れる感覚を作ります。'],
+ '背中':['背もたれから背中に直接伝わる刺激です。','バックシェイカーによる振動や、バックティックラーなどによる打撃を含みます。','バックポーカーが背中をつつきます。']
+};
+const glossary=$('glossary'),tip=$('briefTip');
+function screenDiagram(ratio){
+ const width=82,height=width/ratio;
+ return 'M15 '+(33-height/2)+'h'+width+'v'+height+'H15Z'
+}
+const definitions={
+ 6:['正面スクリーンの幅と高さの比率です。IMAXは設備が対応する最大上映比率を示します。長方形は横幅をそろえて形を比較したもので、実際の大きさは「正面スクリーンサイズ」で確認できます。',[
+ ['ビスタ（FLAT）','約1.85:1。シネスコより縦方向に余裕があります。',screenDiagram(1.85)],
+ ['シネスコ','約2.39:1。ビスタより横長です。',screenDiagram(2.39)],
+ ['その他の比率','数値は高さを1としたときの幅です。'],
+ ['1.43:1','IMAXレーザー／GTテクノロジーで上映できる最大の画角です。対応作品では1.90:1より上下に映像が広がります。',screenDiagram(1.43)],
+ ['1.90:1','IMAXレーザーとIMAXデジタルシアターで上映できる最大の画角です。GTでも上映できます。',screenDiagram(1.9)]
+ ],'「作品との相性」を選ぶと、作品全体を映した場合の映像を青、黒帯を黒で示します。'],
+ 7:['正面のスクリーンを幅 × 高さの順にメートルで表示しています。左右の投影面は含みません。',[
+ ['幅 × 高さ','例えば 16.0×8.6 は幅16.0 m、高さ8.6 mです。作品によって実際に映像が出る範囲は変わります。']
+ ]],
+ 8:['側面の素材と投影機による、えいすく独自の分類です。',[
+ ['旧型','左右の壁面に映像を投影する従来の方式です。'],
+ ['新型','左右にも正面と同様のスクリーン素材を使い、側面用の投影機も改良した方式です。'],
+ ['未確認','仕様が公表されていないか、資料によって判定が分かれています。']
+ ],'導入年だけでは判定できません。側面の形状や設置角度は別の項目で比較できます。'],
+ 9:['片側の投影面を真横から見た図です。左が正面スクリーン側、右が客席後方です。',[
+ ['長方形','後方までほぼ同じ高さが続きます。','M10 12H102V54H10Z'],
+ ['台形','後方ほど高さが小さくなり、後端にも高さが残ります。下辺が途中から上がる形も含みます。','M10 12H102V29L41 54H10Z'],
+ ['三角形','後方に向かって細くなり、上下の辺がほぼ一点で合わさります。','M10 12H102L10 54Z'],
+ ['下辺に傾斜','下辺の傾きは分かりますが、後端まで確認できず、台形か三角形かを絞れません。破線は形状が未確認の部分です。','M67 35L22 54H10V12H67']
+ ],'場内写真や取材記事をもとにした概形です。扉などによる局所的な欠けは分類に含めません。'],
+ 10:['劇場を上から見た図です。上が正面スクリーン、下が客席後方です。左右の投影面の間隔を比べます。',[
+ ['平行','正面から後ろまで、左右の間隔がほぼ一定です。','M24 55V11H88V55'],
+ ['外開き','客席後方に向かって、左右の間隔が広がります。','M10 55L30 11H82L102 55'],
+ ['内開き','客席後方に向かって、左右の間隔が狭まります。','M30 55L10 11H102L82 55']
+ ],'公式座席図のスクリーン線や鑑賞記から読み取った配置の目安です。「270度」は視界の広がりを示す表現で、設置角度の実測値ではありません。'],
+ [videoIndex]:['IMAXとDolbyの映像方式を示します。',[
+ ['IMAXレーザー／GTテクノロジー','2台の4Kレーザー映写機を使い、最大1.43:1に対応します。'],
+ ['IMAXレーザー','4Kレーザー映写機を使い、最大1.90:1に対応します。CoLaとXTをまとめています。'],
+ ['IMAXデジタルシアター','2Kのデジタル映写機を使い、最大1.90:1に対応します。'],
+ ['Dolby Vision','明るい部分と暗い部分の差や、豊かな色彩を表現する映像技術です。']]],
+ [audioIndex]:['各スクリーンに導入されている音響設備や対応方式です。作品・上映回によって、実際に使われる方式は変わります。',[
+ ['5.1ch・7.1ch','数字は音声のチャンネル構成です。「.1」は低音効果用です。6chは資料の表記をそのまま掲載しています。'],
+ ['Dolby Atmos','音の位置や移動を、頭上を含む立体的な空間で表現します。'],
+ ['SAION・HDCS','劇場独自の音響システム名です。'],
+ ['SR・SRD・SRD-EX・DTS','施設資料に記載された音声方式です。現在の上映チャンネル数はこの表記だけでは分かりません。']
+ ]]
+};
+const effects={
+ ...Object.fromEntries(Object.entries(seatEffects).map(([name,lines])=>[name,lines[0]])),
+ '雨':'上から水滴が降り、雨に打たれる感覚を再現します。','嵐':'強い風と水を組み合わせて、暴風雨を表現します。','風':'送風機で風を起こし、移動の速さや風の強さを伝えます。','煙':'スクリーン付近などに煙を出し、霧や爆発を表現します。','雪':'雪のような粒が客席に舞い降ります。','ミスト':'顔や体に細かな水しぶきがかかります。','熱風':'温かい風で炎や爆発の熱を表現します。','フラッシュ':'強い光を瞬間的に点滅させ、雷や閃光を表現します。','香り':'場面に合わせて香りを放ちます。','泡':'客席にシャボン玉を飛ばします。'
+};
+const meanings={'あり':'対応','なし':'非対応','未確認':'この館での対応は未確認です。','休止情報':'休止の報告があり、再開を確認できていません。','共通':'方式または系列の案内に掲載されていますが、館別の対応は未確認です。'};
+for(let i=firstEffect;i<audioIndex;i++){
+ const name=headers[i],seat=seatEffects[name];
+ const comparison=seat?[['4DX・ULTRA 4DX',seat[1]],['MX4D',seat[2]]]:[];
+ definitions[i]=[effects[name],[...comparison,['✅ あり ／ ❌ なし','❌ には上映方式自体が対応していない場合も含みます。'],['共通',meanings['共通']],['休止情報',meanings['休止情報']],['未確認',meanings['未確認']]],'演出の有無や強さは作品や設備の稼働状況によって異なります。']
+}
+function hintKey(i){
+ const b=document.createElement('button');b.type='button';b.className='hintKey';
+ b.setAttribute('aria-label',headers[i]+'の説明');b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls','glossary');
+ b.innerHTML='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8.3"/><path d="M7.4 7.7a2.63 2.63 0 1 1 4.1 2.25C10.4 10.7 10 11 10 12"/><circle cx="10" cy="14.65" r=".65" fill="currentColor"/></svg>';
+ b.onclick=()=>openDefinition(i);return b
+}
+function diagramSvg(i,name,d,compact=false){
+ const plan=i===10;
+ const stroke=compact?(plan?5:3):(plan?3.2:2);
+ let extra='';
+ if(plan)extra='<path d="M56 49V26m-8 8 8-8 8 8" stroke-width="'+(compact?3.6:2)+'" fill="none"/>';
+ if(name==='下辺に傾斜')extra='<path d="M68 12H102M68 35L102 21" fill="none" stroke-dasharray="5 6"/>';
+ return '<svg viewBox="0 0 112 66" aria-hidden="true" stroke="currentColor" stroke-width="'+stroke+'" stroke-linejoin="round" stroke-linecap="round"><path d="'+d+'" fill="currentColor" fill-opacity="'+(plan?0:.20)+'"/>'+extra+'</svg>'
+}
+function openDefinition(i){
+ hideTip();closePanel(false);
+ const [lead,items,foot]=definitions[i];
+ $('glossTitle').textContent=(isEffect(i)?'4D演出　':'')+headers[i];
+ const html=items.map(([name,desc,d])=>{
+  const diagram=d?diagramSvg(i,name,d):'';
+  return '<div class="def'+(d?' illustrated':'')+'"><dt>'+diagram+'<span>'+name+'</span></dt><dd>'+desc+'</dd></div>'
+ }).join('');
+ $('explain').innerHTML='<p>'+lead+'</p><dl>'+html+'</dl>'+(foot?'<p class="foot">'+foot+'</p>':'');
+ glossary.showModal();glossary.scrollTop=0
+}
+const coverage=$('coverage');
+$('coverageButton').onclick=()=>{
+ closePanel(false);hideTip();coverage.showModal();coverage.scrollTop=0
+};
+const helpDialog=$('guide');
+$('helpButton').onclick=()=>{
+ closePanel(false);hideTip();
+ helpDialog.showModal();helpDialog.scrollTop=0
+};
+for(const dialog of [glossary,coverage,helpDialog])if(!('closedBy' in dialog))dialog.addEventListener('click',e=>{
+ const b=dialog.getBoundingClientRect();if(e.target===dialog&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))dialog.close()
+});
+function brief(i,v){
+ if(isEffect(i))return headers[i]+'　'+(['あり','なし'].includes(v)?meanings[v]+'。':meanings[v]||v)+' '+effects[headers[i]];
+ if(v==='未確認')return headers[i]+'は未確認です。吹き出しから調査内容の確認や情報提供ができます。';
+ if(i===audioIndex&&v==='SAION -SR EDITION-')return '109シネマズプレミアム新宿の音響システムです。';
+ const def=definitions[i][1].find(([label])=>label===v||label.split('・').includes(v));
+ if(def&&(i===9||i===10))return definitions[i][0]+' '+def[1];
+ if(def)return def[1];
+ if(i===6)return definitions[6][1][2][1];
+ if(i===7)return definitions[7][0];
+ if(i===audioIndex&&v==='6ch')return 'チャンネル数が6と公表されています。音の配置は資料の表記だけでは分かりません。';
+ if(i===audioIndex)return v.split('／').length>1?'複数の対応方式を「／」で区切っています。上映回ごとの音響は劇場でご確認ください。':definitions[audioIndex][0];
+ return definitions[i][0]
+}
+const tips=new Map();
+function describe(btn,i,v){
+ if(!definitions[i])return;
+ btn.removeAttribute('title');btn.querySelectorAll('.symbol[title]').forEach(el=>el.removeAttribute('title'));
+ const msg=brief(i,v);
+ if(!tips.has(msg)){
+  const el=document.createElement('span');el.id='definition-'+tips.size;el.hidden=true;el.textContent=msg;el.setAttribute('role','tooltip');
+  tips.set(msg,el);document.body.append(el)
+ }
+ btn.dataset.brief=tips.get(msg).id;btn.setAttribute('aria-describedby',btn.dataset.brief)
+}
+let pointing=null,delay;
+function hideTip(){clearTimeout(delay);tip.hidden=true;pointing=null}
+function scheduleTip(btn,wait=300){
+ if(pointing===btn&&!tip.hidden){clearTimeout(delay);return}
+ hideTip();pointing=btn;
+ delay=setTimeout(()=>{
+  if(!btn.isConnected||!btn.getClientRects().length||document.querySelector('dialog[open]'))return hideTip();
+  const r=btn.getBoundingClientRect();
+  tip.textContent=btn.dataset.group||$(btn.dataset.brief).textContent;tip.hidden=false;
+  tip.style.left=Math.max(6,Math.min(innerWidth-tip.offsetWidth-6,(r.left+r.right-tip.offsetWidth)/2))+'px';
+  tip.style.top=(r.top>=tip.offsetHeight+9?r.top-tip.offsetHeight-5:r.bottom+5)+'px'
+ },wait)
+}
+function leaveTip(e){
+ if(pointing?.contains(e.relatedTarget)||tip.contains(e.relatedTarget))return;
+ clearTimeout(delay);delay=setTimeout(hideTip,140)
+}
+viewGrid.addEventListener('pointerover',e=>{const b=e.target.closest('[data-brief]');if(b&&e.pointerType!=='touch')scheduleTip(b)});
+viewGrid.addEventListener('pointerout',e=>{if(e.target.closest('[data-brief]'))leaveTip(e)});
+viewGrid.addEventListener('focusin',e=>{if(e.target.matches('[data-brief]:focus-visible'))scheduleTip(e.target)});
+viewGrid.addEventListener('focusout',hideTip);
+tip.onpointerenter=()=>clearTimeout(delay);tip.onpointerleave=leaveTip;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()});
+document.addEventListener('scroll',hideTip,true);window.addEventListener('resize',hideTip);
+document.addEventListener('pointerdown',hideTip,true);
+for(const [i,th] of Array.from(document.querySelector('thead tr').cells).entries()){
+ if(!definitions[i])continue;
+ if(i>=8&&i<=10)th.innerHTML='<span class="headTerm"><span class="prefix">側面スクリーン</span>'+headers[i].slice(7)+'</span>';
+ th.append(hintKey(i))
+}
+
+const effectLabel=(i,v)=>i>=11&&v==='あり'?'✅':i>=11&&v==='なし'?'❌':v;
+// 県旗や土地をイメージした配色。値は色相と背景の濃さの補正値。
+const prefColors=new Map([
+ ['北海道',[195,2]], // 雪と氷
+ ['青森県',[356,4]], ['岩手県',[168,3]], ['宮城県',[148,1]],
+ ['秋田県',[44,2]], ['山形県',[347,4]], ['福島県',[327,2]],
+ ['茨城県',[229,3]], ['栃木県',[98,3]], ['群馬県',[275,2]],
+ ['埼玉県',[0,3]], ['千葉県',[215,3]], ['東京都',[136,3]], ['神奈川県',[189,2]],
+ ['新潟県',[339,1]], ['富山県',[202,2]], ['石川県',[41,4]],
+ ['福井県',[218,1]], ['山梨県',[285,3]], ['長野県',[25,2]],
+ ['岐阜県',[172,1]], ['静岡県',[88,4]], ['愛知県',[46,4]], // お茶・金のしゃちほこ
+ ['三重県',[158,2]], ['滋賀県',[205,4]], ['京都府',[268,4]],
+ ['大阪府',[226,4]], ['兵庫県',[191,4]], ['奈良県',[21,3]], ['和歌山県',[32,1]],
+ ['鳥取県',[48,2]], ['島根県',[346,2]], ['岡山県',[333,2]],
+ ['広島県',[357,3]], ['山口県',[38,3]],
+ ['徳島県',[235,4]], ['香川県',[62,2]], ['愛媛県',[31,4]], ['高知県',[198,4]],
+ ['福岡県',[344,3]], ['佐賀県',[125,2]], ['長崎県',[211,2]], ['熊本県',[7,4]],
+ ['大分県',[84,2]], ['宮崎県',[35,4]], ['鹿児島県',[300,2]], ['沖縄県',[177,4]]
+]);
+function prefectureBadge(name){
+ const palette=prefColors.get(name);
+ if(!palette)return document.createTextNode(name);
+ const badge=document.createElement('span');
+ badge.className='prefBadge';
+ badge.textContent=name;
+ badge.style.setProperty('--hue',palette[0]);
+ badge.style.setProperty('--tone',palette[1]+'%');
+ return badge
+}
+// グループごとに、公式サイトから採った帯の色、明るい背景用の文字色、暗い背景用の文字色の順。
+const chainColors=new Map([
+ // ロゴ https://www.tohotheater.jp/responsive/images/module/logo-tohocinemas-01.png
+ ['TOHOシネマズ',[['#cf001b','#727171'],'#bc0019','#ff909f']],
+ // ロゴ https://img.unitedcinemas.jp/image/home/logo4.gif
+ ['ユナイテッド・シネマ',[['#1f2c5c','#f39938','#1eade5','#b863a4','#31b370','#eb6d8e'],'#1f2c5c','#abbdf7']],
+ // ロゴのSVG https://www.aeoncinema.com/
+ ['イオンシネマ',[['#b50080'],'#a70076','#ff91df']],
+ // 公式アイコンの4色と文字色 https://109cinemas.net/icon.svg
+ ['109シネマズ',[['#e83817','#ffe000','#0074be','#ec75a2'],'#231815','#ffede7']],
+ // ヘッダーとロゴ https://movieon.jp/test/wp-content/themes/wp-theme-movieon-renewal/assets/css/header-area.css
+ ['MOVIE ON',[['#c41230','#231815'],'#b0112b','#ff93a5']],
+ // ロゴ https://uscinemas.jp/wp-content/themes/cinemax_bootstrap/images/footer_logo.png
+ ['USシネマ',[['#000000','#ffffff'],'#111111','#f6f6f6']],
+ // 公式アプリアイコン https://portal.cinemasunshine.smart-spoke.com/uploads/appli_logo_53acec3e8f.png
+ ['シネマサンシャイン',[['#002448','#000b1d'],'#002448','#9eceff']],
+ // ロゴ https://www.forum-movie.net/images/common/portal/header-logo.svg
+ ['フォーラム',[['#007737'],'#006c31','#75d9a4']],
+ // ロゴ https://www.smt-cinema.com/assets/img/img_sidelogo.png
+ ['松竹マルチプレックスシアターズ',[['#46529d','#d74622','#46a196','#efbe62'],'#414c94','#b8c0ff']],
+ // https://tjoy.jp/img/common/fav/130_favicon.ico と tjoy.jp の theme-color
+ ['T・ジョイ',[['#e60070','#fdbf00','#547bb7'],'#ba000e','#ff978d']],
+ // primary / secondary https://humax-cinema.co.jp/wp-content/themes/original/assets/css/common.css
+ ['HUMAXシネマズ',[['#163a64','#cba373'],'#163a64','#aacbf1']],
+ // 公式アイコン https://cinema.korona.co.jp/uploads/favicon_e9ae7a91c5.png
+ ['コロナシネマワールド',[['#c30e23','#132b88'],'#b00c20','#ff929f']],
+ // 見出しと白抜きロゴ https://www.nakanihonkogyo.co.jp/css/style.css
+ ['中日本興業',[['#001e34','#ffffff'],'#001e34','#a8d4f4']],
+ // ロゴ https://earthcinemas.co.jp/wp-content/uploads/2019/10/EarthCinemas_logo.png
+ ['アースシネマズ',[['#0054a6'],'#0054a6','#90c6ff']],
+ // ロゴ https://www.furec.jp/_asset2019/img/logo.png
+ ['フューレック',[['#4c413c','#abcd03'],'#4c413c','#ddcfc8']],
+]);
+const groupIcons=GROUP_ICON_DATA;
+const groupInks=new Map([
+ ['TOHOシネマズ','paper'],['イオンシネマ','paper'],['フューレック','paper'],
+ ['HUMAXシネマズ','humax'],['MOVIE ON','movie'],['中日本興業','nakanihon'],
+ ['シネマサンシャイン','sunshine'],['フォーラム','forum']
+]);
+function groupIcon(group){
+ const img=document.createElement('img');
+ img.className='groupIcon';img.alt='';img.src=groupIcons[group];
+ const ink=groupInks.get(group);
+ if(ink){
+  img.dataset.ink=ink;
+  img.style.setProperty('--ink-filter','url(#group-'+ink+')')
+ }
+ return img
+}
+function groupButton(group){
+ const btn=document.createElement('button');
+ btn.type='button';btn.className='groupButton';btn.dataset.brief='';btn.dataset.group=group;
+ btn.setAttribute('aria-label','グループ名を表示　'+group);
+ btn.append(groupIcon(group));
+ btn.onclick=()=>scheduleTip(btn,0);
+ return btn
+}
+function groupBadge(group){
+ const colors=chainColors.get(group);
+ if(!colors)return document.createTextNode(group);
+ const [mark,light,dark]=colors;
+ const badge=document.createElement('span');
+ badge.className='chainBadge';
+ badge.textContent=group;
+ badge.style.setProperty('--chain-light',light);
+ badge.style.setProperty('--chain-dark',dark);
+ const stops=mark.map((color,i)=>color+' '+(100*i/mark.length)+'% '+(100*(i+1)/mark.length)+'%');
+ badge.style.setProperty('--chain-mark',mark.length===1?mark[0]:'linear-gradient(to bottom,'+stops.join(',')+')');
+ return badge
+}
+function statusLabel(i,value){
+ if(i===6)return ratioFigures(value);
+ if(i===9||i===10){
+  const path=definitions[i][1].find(([label])=>label===value)?.[2];
+  if(!path)return document.createTextNode(value);
+  const label=document.createElement('span');
+  label.className='sideDiagram';
+  label.innerHTML=diagramSvg(i,value,path,true);
+  label.append(value);
+  return label
+ }
+ if(i===formatIndex&&formatBadges.has(value))return formatBadges.get(value).cloneNode(true);
+ if(i===groupIndex){
+  const label=document.createElement('span');label.className='groupChoice';
+  label.append(groupIcon(value),groupBadge(value));return label
+ }
+ if(i===prefIndex)return prefectureBadge(value);
+ const key=value;
+ const style=i===8?({'新型':'positive','旧型':'negative','未確認':'neutral'})[key]:
+ i>=11?({'共通':'neutral','あり':'positive','なし':'negative','休止情報':'caution','終了報告':'negative','未確認':'neutral'})[key]:null;
+ if(i===videoIndex&&value.includes('／GT')){
+  const label=document.createElement('span');
+  label.style.textWrap='balance';label.append('IMAXレーザー／',document.createElement('wbr'),'GTテクノロジー');
+  return label
+ }
+ if(!style)return document.createTextNode(value);
+ const tag=document.createElement('i');tag.className='status '+style;tag.textContent=effectLabel(i,value);
+ if(tag.textContent!==value){
+  tag.classList.add('symbol');tag.title=value;tag.setAttribute('role','img');tag.setAttribute('aria-label',value)
+ }
+ return tag
+}
+const visionFormat='Dolby Vision+Atmos';
+const isDolby=format=>format==='Dolby Cinema'||format===visionFormat;
+const seatSources=new WeakMap();
+const rows=Array.from(document.querySelectorAll('tbody tr'),el=>{
+ const cells=Array.from(el.cells,c=>c.textContent);
+ if(el.dataset.seatEffects)seatSources.set(cells,JSON.parse(el.dataset.seatEffects));
+ for(const [i] of effectColumns){
+  if(cells[i]!=='-'||!formatExcludes(cells[4],i))continue;
+  cells[i]='なし';
+  el.cells[i].classList.remove('na');
+  el.cells[i].dataset.excluded='';
+ }
+ const format=cells[formatIndex];
+ if(!formatBadges.has(format))formatBadges.set(format,el.cells[formatIndex].querySelector('strong'));
+ el.cells[groupIndex].dataset.group=cells[groupIndex];
+ el.cells[groupIndex].replaceChildren(groupButton(cells[groupIndex]));
+ el.cells[prefIndex].replaceChildren(prefectureBadge(cells[prefIndex]));
+ for(let i=8;i<audioIndex;i++)el.cells[i].replaceChildren(statusLabel(i,cells[i]));
+ const seats=Number(cells[5]);
+ const dolby=isDolby(cells[4]);
+ if(dolby)el.dataset.dolby='';
+ const screenId=el.cells[venueIndex].querySelector('.theater').href+'|'+cells[3];
+ const text=norm(cells.join(' ')+(cells[4]==='MX4D'?' '+Object.values(mxNames).join(' ')+' 水しぶき 突き上げ 地響き':is4D(cells[4])?' '+Object.entries(seatEffects).filter(([name])=>['あり','共通'].includes(cells[headers.indexOf(name)])).map(([,v])=>v[1]).join(' '):'')+(cells[4]==='IMAX'?' アイマックス '+(cells[videoIndex].includes('GT')?'レーザーGT GTレーザー 4K':cells[videoIndex].includes('レーザー')?'4K':'2K'):'')+' '+seats+'席'+(dolby?' ドルビービジョン ドルビーアトモス':'')+(cells[4]==='Dolby Cinema'?' ドルビーシネマ':cells[4]===visionFormat?' ベスティア BESTIA IN Dolby Vision+Atmos Dolby Vision + Atmos':''));
+ return {el,cells,text,screenId};
+});
+const proof=$('proofBox');
+$('proofClose').onclick=()=>proof.close();
+proof.addEventListener('click',e=>{
+ const r=proof.getBoundingClientRect();
+ if(e.target===proof&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))proof.close()
+});
+function conflictingSources(i,row){
+ if(row[i]!=='未確認')return null;
+ if(i===8&&row[notesIndex].includes('全国比較で新型、関東比較で旧型'))return /全国比較|関東比較/;
+ if(row[venueIndex]==='109シネマズ富谷'&&i===15)return /富谷紹介|名取と富谷/;
+ if(row[venueIndex]==='109シネマズ富谷'&&i===20)return /富谷紹介|名取と富谷|富谷の体験取材/;
+ if(row[venueIndex]==='グランドシネマサンシャイン池袋'&&i===20)return /共通演出案内|館別設備|鑑賞記|池袋と豊洲|^演出$/;
+ return null
+}
+function sourceGroup(i,value,row){
+ const conflicting=conflictingSources(i,row);
+ if(conflicting)return conflicting;
+ if(value==='未確認')return null;
+ if(i===audioIndex)return /音響/;
+ if(i===3||i===5)return /座席|スクリーン番号|館別案内|館別集計|館別設備|^公式($|・)/;
+ if(i===4)return /導入|全国比較|^公式($|・)|^一覧$/;
+ if(i===8)return /全国比較|関東比較|導入発表|新旧/;
+ if(i===6&&row[4]!=='4DX')return /全国比較|関東比較|ビスタ|寸法|画型|館別案内/;
+ if(i===6&&row[notesIndex].includes("館内写真"))return /正面写真/;
+ if((i===6||i===7)&&row[notesIndex].includes("シネマ・デ・アモ"))return /画型別寸法/;
+ if(i===6||i===7)return /寸法|館別案内|館別設備|画型|^公式($|・)|鑑賞記/;
+ if(i===17)return /熱風|公式演出一覧|公式効果表|対応館調査|更新|全国一覧|導入館|鑑賞記/;
+ if(isEffect(i)){
+  if(value==='共通')return /共通演出案内|公式演出一覧/;
+  if(i===12&&row[venueIndex].includes('シアタス調布'))return /調布の停止告知/;
+  if(i===20&&row[venueIndex].includes('シアタス調布'))return /調布の鑑賞記/;
+  if(i===15&&row[venueIndex].includes('みなとみらい'))return /鑑賞記/;
+  if(i===14&&row[venueIndex].includes('浦添'))return /浦添の劇場紹介/;
+  if(i===16&&row[venueIndex].includes('浦添'))return /浦添の施設案内/;
+  if([14,16].includes(i)&&row[venueIndex].includes('松戸'))return /松戸の鑑賞記/;
+  if(i===14&&row[venueIndex].includes('シアタス調布'))return /調布体験記/;
+  if([13,16,19].includes(i)&&row[venueIndex].includes('名取'))return /公式4DX機能|公式導入資料/;
+  if(row[venueIndex].includes('ららぽーと沼津')){
+   if(i===12)return /前方装置|^演出$/;
+   if([11,13,15].includes(i))return /鑑賞記|^演出$/;
+   return /館別設備|鑑賞記/;
+  }
+  if(row[groupIndex]==='ユナイテッド・シネマ'&&[15,20].includes(i))return /公式演出一覧|雪と泡/;
+  return /千葉興行|公式館内ポスター|公式効果表|公式演出一覧|公式機能図|公式4DX機能|演出の鑑賞記|公式導入資料|体験|鑑賞記|取材|導入記事|劇場告知|環境効果|館別設備|名取と富谷|富谷紹介|池袋と豊洲|対応館調査|前方装置|^演出$/;
+ }
+ return null
+}
+const dateLabels={checked:'最終確認日',research:'最終調査日',record:'掲載記録日'};
+function showFieldDate(r,i){
+ const box=$('proofDate'),stamp=JSON.parse(r.el.dataset.dates||'{}')[i];
+ box.replaceChildren();
+ if(r.el.cells[i].hasAttribute('data-excluded')){box.textContent='上映方式による判定';return}
+ if(!stamp){box.textContent='確認日未記録';return}
+ const [kind,iso]=stamp,[y,m,d]=iso.split('-').map(Number);
+ const time=document.createElement('time');
+ time.dateTime=iso;time.textContent=y+'年'+m+'月'+d+'日';
+ box.append(dateLabels[kind],time);
+ const hint=document.createElement('small');
+ hint.textContent=kind==='checked'?'掲載内容を資料と照合':kind==='research'?'個別に調べた日の記録です。':'この項目の確認日は未記録です。';
+ box.append(hint)
+}
+// Identify the specific publisher or contributor, including on posting platforms.
+const sourceSites={
+ 'cj4dplex.com':'CJ 4DPLEX','movieon.jp':'ムービーオンやまがた',
+ 'humax-cinema.co.jp':'HUMAXシネマズ','furec.jp':'フューレック','imax.furec.jp':'福山エーガル8シネマズ',
+ 'smt-cinema.com':'松竹マルチプレックスシアターズ','midland-sq-cinema.jp':'ミッドランドスクエア シネマ',
+ 'tohocinemas.co.jp':'TOHOシネマズ','dolby.com':'Dolby',
+ '109cinemas.net':'109シネマズ','tjoy.jp':'T・ジョイ','earthcinemas.co.jp':'アースシネマズ',
+ 'unitedcinemas.jp':'ユナイテッド・シネマ','img.unitedcinemas.jp':'ユナイテッド・シネマ',
+ 'aeoncinema.com':'イオンシネマ','aeonentertainment.jp':'イオンエンターテイメント',
+ 'cinema.korona.co.jp':'コロナシネマワールド','cinemasunshine.co.jp':'シネマサンシャイン',
+ 'uscinemas.jp':'USシネマ','forum-movie.net':'フォーラム','image.forum-movie.net':'フォーラム',
+ 'tohotheater.jp':'TOHOシネマズ'
+};
+const outsideSites={
+ 'eiga.com':['個人投稿','映画.com · 菊千代'],'cinebad.net':['比較記事','cinebad.net'],'hirofun.com':['比較資料','hirofun.com'],
+ 'idomizu.dev':['比較記事','idomizu.dev'],
+ 's-style.machico.mu':['取材記事','S-style Web'],'snr.co.jp':['取材記事','サンライズ社'],
+ 'filmarks.com':['鑑賞記','Filmarks'],'av.watch.impress.co.jp':['取材記事','AV Watch'],
+ 'meieki.keizai.biz':['報道写真','名駅経済新聞'],'cinra.net':['取材記事','CINRA'],
+ 'gigazine.net':['取材記事','GIGAZINE'],'higacythm.com':['鑑賞記','ヒガシィズム'],
+ 'phileweb.com':['取材記事','PHILE WEB'],'ride-on-movie.com':['鑑賞記','映画館紹介'],
+ 'buminchan.net':['鑑賞記'],'fukuoka-times.jp':['取材記事'],'tanamon.hatenablog.jp':['鑑賞記'],
+ 'movie.jorudan.co.jp':['施設情報','映画の時間'],
+ 'livewalker.com':['施設情報','LiveWalker'],'cinefav.com':['座席評','シネファボ'],
+ 'ja.wikipedia.org':['百科事典','Wikipedia'],'detail.chiebukuro.yahoo.co.jp':['Q&A','Yahoo!知恵袋'],
+ 'cinema.eiga.com':['報道記事','映画.com'],'cinema.ne.jp':['比較記事','cinema.ne.jp'],
+ 'mart-magazine.com':['体験記事','Mart'],'cinemadeamo.com':['施設情報','シネマ・デ・アモ'],
+ 'iko-yo.net':['施設情報','いこーよ'],'asoview.com':['施設情報','アソビュー！'],
+ 'lmaga.jp':['取材記事','Lmaga.jp'],'narakko.jp':['取材記事','Narakko'],
+ 'expydoc.com':['資料転載','expydoc.com'],'chikushino.aeonmall.jp':['施設公式','イオンモール筑紫野'],
+ 'parcocity.jp':['施設公式','PARCO CITY'],'zest-system.com':['鑑賞記','ゼストシステム'],
+ 'freetherock.com':['施設情報'],'donohako.com':['施設情報'],'art-filmfest.com':['施設情報'],
+ 'asd-ykmr.online':['比較資料'],'kozutsumi.net':['比較資料'],'ne.jp':['比較資料'],
+ 'nire.com':['現地記録'],'trga.psumega.net':['鑑賞記'],'emifulunlun.blogspot.com':['ブログ'],
+ 'tabetainjya.com':['取材記事'],'s-imanani.com':['取材記事'],'tohto.ne.jp':['体験記事'],
+ 'tokujin.jp':['体験記事'],'nobuneko.com':['鑑賞記'],'kanimiso.blog.jp':['鑑賞記'],
+ 'nandakke.hatenadiary.com':['鑑賞記'],'ryukyu.link':['劇場紹介'],'localtomiya.com':['劇場紹介'],
+ 'kagoshima-sunday.com':['劇場紹介'],'ehimedia.jp':['劇場紹介'],'cinematograph.jp':['劇場紹介']
+};
+function sourceInfo([label,href]){
+ const url=new URL(href),host=url.hostname.replace(/^www\./,''),path=url.pathname;
+ const account=path.split('/')[1];
+ const official=sourceSites[host];
+ let [kind,publisher=host]=outsideSites[host]||['参考資料'];
+ if(official){
+  publisher=official;
+  if(host==='dolby.com'||host==='cj4dplex.com')kind='メーカー公式';
+  else if(host==='aeonentertainment.jp'||path.startsWith('/news/')||path.includes('/release/')||/公式導入資料/.test(label))kind='公式発表';
+  else if(/共通演出案内|公式演出一覧/.test(label))kind='系列公式';
+  else kind='劇場公式'
+ }else if(host==='prtimes.jp'){
+  kind='公式発表';
+  const company={'000023468':'CJ 4DPLEX','000001956':'109シネマズ','000034304':'ユナイテッド・シネマ','000024925':'シネマサンシャイン'}[path.split('.').at(-2)];
+  publisher=company?company+' · PR TIMES':'PR TIMES'
+ }else if(host==='x.com'||host==='note.com'){
+  publisher=(host==='x.com'?'X':'note')+' · @'+account;
+  kind=host==='x.com'?(/比較|ビスタ6館/.test(label)?'比較資料':'個人投稿'):(/比較|OwlCat|体感評価|池袋と豊洲/.test(label)?'比較記事':'鑑賞記')
+ }else if(host==='funtadelei4dx.exblog.jp'){
+  kind=label.includes('鑑賞記')?'鑑賞記':'比較資料'
+ }else if(host==='ameblo.jp'){
+  kind=label.includes('取材')?'体験記事':'鑑賞記';publisher='Amebaブログ · '+account
+ }
+ let topic=label;
+ if(label==='公式')topic=kind==='公式発表'?'公式発表・導入情報':path.includes('screenx')?'公式サイト・ScreenXの紹介':'公式サイト・施設案内';
+ if(label==='資料')topic=host==='cinema.ne.jp'?'4DX全国一覧':'スクリーン情報';
+ if(label==='一覧'&&host==='ja.wikipedia.org')topic='一覧・'+decodeURIComponent(path.split('/').pop());
+ if(label==='更新'||label==='更新情報')topic=label+'・熱風の対応状況';
+ if(label==='全国比較'||label==='関東比較')topic=label+'・ScreenX';
+ if(label==='館別設備・音響・公式寸法')topic='館別設備・座席数・寸法・音響';
+ if(label==='公式施設案内・寸法')topic='施設案内・座席数・寸法';
+ if(label==='座席・寸法')topic=label+'（4DX）';
+ if(label==='公式・音響')topic=kind==='公式発表'?'音響設備の導入発表':'施設案内・音響設備';
+ if(label==='座席'&&kind==='劇場公式')topic='施設案内・座席数';
+ if(label==='音響'&&kind==='劇場公式')topic='施設案内・音響設備';
+ if(label==='公式演出一覧')topic='公式演出一覧・劇場ごとの違い';
+ if(label==='公式効果表')topic='公式効果表・4DXの対応演出';
+ if(label.startsWith('公式導入資料　'))topic=label.replace('公式導入資料　イオンエンターテイメント「4DX」導入発表','公式導入資料・4DX');
+ if(label.startsWith('公式・音響　'))topic='施設紹介・音響設備';
+ if(label.startsWith('公式寸法・音響　'))topic='施設案内・スクリーン寸法と音響';
+ if(label.startsWith('公式寸法　'))topic='施設案内・スクリーン寸法';
+ if(label.startsWith('公式4DX機能　'))topic='公式4DX機能・対応演出';
+ if(label.startsWith('座席　'))topic='座席数・施設案内';
+ if(label.startsWith('共通演出案内　'))topic='共通演出案内・4DX';
+ if(label==='座席'&&host==='funtadelei4dx.exblog.jp')topic='座席・4DX設備の比較';
+ if(path.endsWith('.pdf')&&!topic.includes('PDF'))topic+='（PDF）';
+ return {label,href,host,path,kind,publisher,topic}
+}
+function sourceLink(s){
+ const a=document.createElement('a');
+ a.dataset.label=s.label;a.href=s.href;a.target='_blank';a.rel='noopener noreferrer';
+ a.title=s.publisher+'（'+s.host+'）';
+ for(const [cls,text] of [['topic',s.topic],['kind',s.kind],['publisher',s.publisher]]){
+  const span=document.createElement('span');
+  span.className=cls;span.textContent=text;a.append(span)
+ }
+ const arrow=document.createElement('span');arrow.className='out';arrow.setAttribute('aria-hidden','true');arrow.textContent='↗';
+ a.append(arrow);
+ return a
+}
+function itemSources(refs,i,v,row){
+ if(isSeatEffect(i)&&seatSources.has(row))return [sourceInfo(seatSources.get(row)[i-firstSeat])];
+ if(row[4]==='MX4D'){
+  if(isEffect(i))return refs.filter(s=>s.label==='MX4Dの演出');
+  if(i===6||i===7)return refs.filter(s=>s.label.includes('寸法')||s.label.includes('施設案内'));
+  return refs.filter(s=>s.label.includes('施設案内'))
+ }
+ if(row[4]==='IMAX'){
+  const which=({4:/映像方式/,5:/座席数/,6:/最大上映比率/,7:v==='未確認'?/施設案内/:/寸法/,[audioIndex]:/音響/,[videoIndex]:/映像方式|方式の比較/,[notesIndex]:/施設案内|旧番号|寸法$|公式発表/})[i]||/施設案内/;
+  return refs.filter(s=>which.test(s.label))
+ }
+ if(row[4]===visionFormat){
+  const key=({4:/導入発表|上映方式/,[videoIndex]:/上映方式/,[notesIndex]:/導入発表|3D上映/})[i]||/施設案内/;
+  return refs.filter(s=>key.test(s.label))
+ }
+ if(row[4]==='Dolby Cinema'){
+  const select=pattern=>refs.filter(s=>pattern.test(s.label));
+  if(i===audioIndex||i===videoIndex)return select(/技術解説/);
+  if(i===6||i===7){
+   if(v==='未確認')return select(/施設案内|比率の比較/);
+   if(row[7]==='未確認')return select(/比率の比較/);
+   if(select(/公式寸法/).length)return select(/公式寸法/)
+  }
+  if(i===notesIndex&&row[6]==='未確認')return select(/比率の比較/);
+  return select(/施設案内/)
+ }
+ const pattern=sourceGroup(i,v,row);
+ const matched=refs.filter(s=>pattern?.test(s.label));
+ if(conflictingSources(i,row)){
+  if(i===8)for(const s of matched)s.topic=s.label+'（'+(s.label==='全国比較'?'新型':'旧型')+'と記載）';
+  return matched
+ }
+ if(i===notesIndex){
+  const cited=new Set();
+  for(let col=3;col<videoIndex;col++)if(row[col]!=='-')for(const source of itemSources(refs,col,row[col],row))cited.add(source);
+  if(v.includes('前方送風'))for(const s of refs)if(s.label==='環境効果')cited.add(s);
+  if(v.includes('OwlCat'))for(const s of refs)if(s.label==='体感評価')cited.add(s);
+  if(v.includes('映画の時間'))for(const s of refs)if(s.host==='movie.jorudan.co.jp')cited.add(s);
+  if(v.includes('鑑賞記')||v.includes('左右の映像'))for(const s of refs)if(/鑑賞記|寸法と画型/.test(s.label))cited.add(s);
+  return refs.filter(s=>cited.has(s)&&(s.host!=='x.com'||/全国比較|関東比較|更新版|休止|終了の報告/.test(v)))
+ }
+ if(v==='未確認'||v==='共通')return matched;
+ const name=row[venueIndex],group=row[groupIndex],format=row[4];
+ const pick=test=>refs.filter(test);
+ const choose=test=>{const found=pick(test);return found.length?found:matched};
+ const byTitle=re=>choose(s=>re.test(s.label));
+ const byHost=host=>choose(s=>s.host===host);
+ const floor=pick(s=>s.path.endsWith('/floor-guide/'));
+ if(i===audioIndex)return matched;
+ if(i===3&&refs.some(s=>s.label==='スクリーン番号'))return byTitle(/スクリーン番号/);
+ if(i>=3&&i<=7&&floor.length){
+  if(i===6&&name.includes('かほく'))return floor.concat(pick(s=>s.label==='全国比較'));
+  return floor
+ }
+ if(i===3||i===4||i===5){
+  if(i===4&&format==='ScreenX'&&name==='USシネマつくば')return choose(s=>s.path.includes('admixscreenx'));
+  if(i===3&&group==='USシネマ'&&row[3]==='4')return byTitle(/館別座席|座席表/);
+  if(i===4&&format==='ULTRA 4DX'&&group==='アースシネマズ')return byTitle(/^公式・音響$|公式4DX機能/);
+  if(i===4&&group==='イオンシネマ')return byTitle(/公式4DX機能/);
+  const venue=pick(s=>s.kind==='劇場公式'&&/座席|館別案内|^公式($|・|寸法)/.test(s.label)&&!s.path.includes('admixscreenx')&&!s.path.includes('/cp/'));
+  if(venue.length)return venue
+ }
+ if(i===8){
+  if(refs.some(s=>s.label==='側面スクリーンの導入発表'))return byTitle(/^側面スクリーンの導入発表$/);
+  if(name.includes('エミフル'))return byTitle(/報道/);
+  return byTitle(/全国比較|関東比較/)
+ }
+ if(i===6||i===7){
+  if(i===6&&row[notesIndex].includes('館内写真'))return byTitle(/正面写真/);
+  if(row[7].includes('×')){
+   if(group==='ユナイテッド・シネマ'||group==='TOHOシネマズ'||group==='USシネマ')return choose(s=>s.kind==='劇場公式'&&/館別案内|^公式($|・)/.test(s.label)&&!s.path.includes('admixscreenx'));
+   if(group==='イオンシネマ')return byTitle(/公式寸法/);
+   if(group==='109シネマズ')return byTitle(/画型別寸法/)
+  }
+  if(/箕面|グランベリーパーク|姫路/.test(name))return choose(s=>s.host==='trga.psumega.net'&&s.label==='鑑賞記');
+  if(format!=='4DX'&&refs.some(s=>s.label==='全国比較'))return byTitle(/^全国比較$/);
+  if(group==='フォーラム'||name.includes('エキスポシティ'))return byTitle(/鑑賞記/)
+ }
+ if(i===17){
+  if(v==='休止情報')return byTitle(/熱風の導入発表|熱風の休止報告/);
+  if(refs.some(s=>s.label.includes('熱風の導入発表')))return byTitle(/熱風の導入発表/);
+  if(name.includes('パルナ稲敷'))return byTitle(/熱風の終了報告/);
+  if(row[notesIndex].includes('更新版の対応館にも掲載なし'))return byTitle(/全国一覧|更新情報/);
+  if(name.includes('シアタス調布'))return byTitle(/^鑑賞記[12]$/);
+  if(name.includes('千葉ニュータウン'))return byTitle(/^座席$/);
+  if(name.includes('エキスポシティ'))return byTitle(/鑑賞記2020/);
+  if(name.includes('京都桂川'))return byTitle(/^4DX鑑賞記$/);
+  if(name.includes('みなとみらい'))return byTitle(/^鑑賞記$/);
+  if(group==='ユナイテッド・シネマ')return byTitle(/公式演出一覧/);
+  if(group==='コロナシネマワールド'||group==='フォーラム')return byTitle(/公式効果表/);
+  if(format==='ULTRA 4DX')return byTitle(/熱風比較|鑑賞記|^演出$/);
+  if(!matched.length)return byHost('funtadelei4dx.exblog.jp')
+ }
+ if(isEffect(i)){
+  if(group==='イオンシネマ'){
+   if(name.includes('名取')&&[15,20].includes(i))return byTitle(/名取と富谷/);
+   if(name.includes('シアタス調布'))return [12,14,20].includes(i)?matched:byTitle(/^鑑賞記1$/);
+   if(name.includes('みなとみらい')&&i===15)return matched;
+   if(name.includes('京都桂川')){
+    if(i===12||i===16)return byTitle(/公式導入資料|京都桂川の鑑賞記/);
+    if(i===13)return byTitle(/^4DX鑑賞記$/)
+   }
+   return byTitle(/公式4DX機能|公式導入資料|劇場告知/)
+  }
+  if(group==='シネマサンシャイン'&&[14,16,18,19,20].includes(i)&&floor.length)return floor;
+  if(name.includes('エミフル'))return byTitle(i===13?/エミフルの鑑賞記/:/現地取材/);
+  if(name.includes('大和郡山')&&[13,15].includes(i))return byTitle(/現地取材/);
+  if(name.includes('平和島'))return byTitle([12,15].includes(i)?/環境効果/:/導入記事/);
+  if(name.includes('グランドシネマサンシャイン')&&[13,15].includes(i))return byTitle(/鑑賞記|池袋と豊洲|^演出$/);
+  if(name.includes('北島')&&[13,15].includes(i)||name.includes('姶良')&&i===13)return byTitle(/熱風の導入発表/);
+  if(group==='ユナイテッド・シネマ'){
+   if([11,13,15,20].includes(i)&&!(i===13&&/平塚|岸和田/.test(name)))return byTitle(/公式演出一覧/);
+   if(name.includes('松戸')&&[14,16].includes(i)||name.includes('浦添')&&[14,16].includes(i))return matched;
+   if(i!==17)return byTitle(/公式導入資料|公式館内ポスター|公式演出一覧/)
+  }
+  if(group==='コロナシネマワールド'||group==='フォーラム')return byTitle(/公式効果表/);
+  if(group==='USシネマ'&&i!==17){
+   if(name.includes('千葉ニュータウン'))return byTitle([15,19,20].includes(i)?/千葉興行/:/演出の鑑賞記/);
+   return byTitle(/公式効果表/)
+  }
+  if(group==='109シネマズ'&&refs.some(s=>s.label==='公式導入資料'))return byTitle(/公式導入資料/);
+  if(group==='アースシネマズ'&&i!==17)return byTitle(/公式機能図|公式4DX機能/);
+  if(name.includes('グランドシネマサンシャイン')&&[11,12].includes(i))return byTitle(/Mart/);
+  if(name.includes('大和郡山')&&[11,12].includes(i))return byTitle(/大和郡山の取材記事/)
+ }
+ return matched
+}
+function showSeatAccess(r,i){
+ const box=$('seatAccess');
+ box.replaceChildren();
+ box.hidden=true;
+ if(i!==3&&i!==5)return;
+ const screen=r.el.cells[3].querySelector('a.screenLink');
+ const seat=r.el.cells[3].querySelector('a.seatmap');
+ const schedule=r.el.dataset.schedule;
+ function addLink(url,label,secondary=false){
+  const link=document.createElement('a');
+  link.href=url;link.textContent=label;link.target='_blank';link.rel='noopener noreferrer';
+  if(secondary)link.className='secondaryMap';
+  box.append(link)
+ }
+ addLink(screen.href,'劇場公式の施設案内を見る');
+ if(seat)addLink(seat.href,'劇場公式の座席表を見る');
+ if(schedule){
+  addLink(schedule,'公式の上映スケジュールを開く',true);
+  if(!seat){
+   const hint=document.createElement('p');
+   hint.textContent='販売中の上映回を選ぶと、座席を確認できる場合があります。';
+   if(r.cells[groupIndex]==='USシネマ')hint.textContent+='座席選択の前に個人情報の入力が必要な場合があります。';
+   box.append(hint)
+  }
+ }
+ if(r.el.dataset.cinefav){
+  addLink(r.el.dataset.cinefav,'シネファボの座席口コミページを開く',true);
+  box.lastElementChild.classList.add('cinefavPage');
+ }
+ box.hidden=!box.childElementCount
+}
+function showProof(r,i){
+ hideTip();closePanel(false);
+ const v=r.cells[i],col=i===5?'座席数':document.querySelector('thead tr').cells[i].textContent;
+ const room=r.cells[3],place=r.cells[venueIndex]+' ／ '+(/^\d+$/.test(room)?'スクリーン'+room:room);
+ const cell=r.el.cells[i];
+ const missing=v==='未確認';
+ const partial=!missing&&needsInfo(i,v);
+ $('proofReportText').textContent=missing?'情報を提供する':partial?'情報を追加・訂正する':'訂正を知らせる';
+ $('proofReport').onclick=()=>openReport(cell,r.cells,i,!missing);
+ $('proofPlace').textContent=place;
+ $('proofTitle').textContent=col+'　'+v+(i===7&&v.includes('×')?' m':'');
+ showFieldDate(r,i);
+ showSeatAccess(r,i);
+ let context='';
+ if(i===3)context='座席数　'+r.cells[5];
+ if(i===6&&r.cells[7].includes('×')){
+  context='正面スクリーンサイズ　'+r.cells[7]+' m';
+  if(['4DX','MX4D'].includes(r.cells[4])&&!r.cells[notesIndex].includes('館内写真'))context+='。掲載寸法の幅と高さから比率を計算しています。'
+ }
+ if(i===6&&r.cells[venueIndex].includes('かほく'))context+='。寸法は劇場公式、シネスコの分類は全国比較に基づきます。';
+ if(i===7)context='正面スクリーン比率　'+r.cells[6];
+ if(i===videoIndex)context=brief(videoIndex,v);
+ if(r.cells[4]==='IMAX'){
+  if(i===5&&r.cells[venueIndex].includes('ららぽーと安城'))context='定員260人から車いすスペース2台分を除いています。';
+  if(i===6)context=r.cells[videoIndex]+'で上映できる最大の画角です。スクリーンの実寸比とは異なる場合があります。実際の映像の比率は作品やシーンによって変わります。';
+  if(i===7)context=r.el.dataset.refs.includes('別資料')?'資料によって寸法が異なるため、目安を掲載しています。各資料の数値は下のリンクで確認できます。':v.startsWith('約')?'座席の配置や場内写真などから比較記事の筆者が推定した概算です。幅 × 高さをメートルで示しています。':r.cells[6]==='1.43:1'?'劇場の公表値です。幅 × 高さをメートルで示しています。':'比較資料に基づく参考値です。改装などにより現状と異なる場合があります。';
+ }
+ if(i===6&&isDolby(r.cells[4])&&!missing)context+=r.cells[7]==='未確認'?'劇場別の比較記事に基づく分類です。':'。公式の寸法から比率を計算しています。';
+ if(i===audioIndex)context='設備の対応状況です。実際の音響は作品や上映回によって異なります。';
+ if(isEffect(i))context=v==='共通'?'方式または系列の共通案内に記載があります。この館での対応は未確認です。':'実際の演出は作品や設備の状態によって変わります。';
+ if(cell.hasAttribute('data-excluded'))context='MX4Dの演出一覧に「'+headers[i]+'」は含まれていないため、この表では「なし」としています。';
+ else if(isSeatEffect(i)){
+  const desc=seatEffects[headers[i]][r.cells[4]==='MX4D'?2:1];
+  const stateText=v==='なし'?'この館では非対応との報告があります。':v==='未確認'?'この館の対応を確認できませんでした。':v==='共通'?meanings['共通']:'この館での対応を示す資料があります。実際の演出は作品や上映回によって異なります。';
+  context=r.cells[4]+'の演出　'+desc+' '+stateText
+ }else if(r.cells[4]==='MX4D'&&isEffect(i))context=mxNames[headers[i]]+'。'+effects[headers[i]]+' 実際に使われる演出は作品や設備の状態で変わります。';
+ else if(v==='未確認')context='この項目は確認できていません。以下はスクリーン全体の参考資料です。';
+ if(conflictingSources(i,r.cells))context='資料によって判定が分かれています。';
+ if(r.cells[4]===visionFormat&&i===4)context='Dolby Cinemaでは劇場の設計にもドルビーの仕様があります。Dolby Vision+Atmosでは劇場側が設計したシアターに両技術を導入します。';
+ if(!cell.hasAttribute('data-excluded')&&!isSeatEffect(i)&&i!==notesIndex&&(r.cells[4]!=='IMAX'||[3,5].includes(i))&&!(r.cells[4]===visionFormat&&i===4)&&r.cells[notesIndex]!=='—'&&r.cells[notesIndex]!=='-')context+=(context?'　':'')+r.cells[notesIndex];
+ $('proofContext').textContent=context;
+ const geometry=(i===9||i===10)?JSON.parse(r.el.dataset.geometry)[i-9]:null;
+ if(geometry)$('proofContext').textContent=geometry.description;
+ const refs=JSON.parse(r.el.dataset.refs).map(sourceInfo);
+ const chosen=geometry?[sourceInfo(geometry.ref)]:itemSources(refs,i,v,r.cells);
+ const official=refs.filter(s=>['劇場公式','系列公式','公式発表','施設公式'].includes(s.kind));
+ const rest=chosen.length?official.filter(s=>!chosen.some(c=>c.href===s.href)):[];
+ if(i===17&&chosen.some(s=>s.label==='更新情報'))$('proofContext').textContent='対応館一覧に掲載がないことから「なし」としています。劇場による非対応の明記は確認できていません。';
+ if(i===17&&v==='あり'&&chosen.some(s=>s.label.includes('熱風の導入発表'))) {
+  $('proofContext').textContent='2017年の導入発表に基づく情報です。現在の稼働状況は未確認です。'
+ }
+ $('proofHeading').textContent=conflictingSources(i,r.cells)?'記載が異なる資料':(geometry||isSeatEffect(i)||r.cells[4]==='Dolby Cinema'||r.cells[4]==='IMAX'||r.cells[4]==='MX4D')&&missing?'調査した資料':!chosen.length?'スクリーンの参考資料':v==='共通'?'方式・系列の共通案内':col+'の出典';
+ $('proofLinks').replaceChildren(...(chosen.length?chosen:official).map(sourceLink));
+ $('proofMore').open=false;$('proofMore').hidden=!rest.length;
+ $('moreLinks').replaceChildren(...rest.map(sourceLink));
+ proof.showModal();proof.scrollTop=0
+}
+const requestStatuses=new Set(['未確認','共通','休止情報','デジタル（詳細不明）']);
+function needsInfo(index,value){
+ return index>=6&&index<=audioIndex&&requestStatuses.has(value)
+}
+const sourceIcon=document.querySelector('.sourceLegend svg'),requestIcon=document.querySelector('.requestLegend svg');
+for(const r of rows){
+ for(let i=3;i<headers.length;i++){
+  const cell=r.el.cells[i],v=r.cells[i];
+  if(i===formatIndex||cell.querySelector('a')||v==='-'||(i===notesIndex&&v==='—'))continue;
+  const fact=document.createElement('span'),value=document.createElement('span');
+  fact.className='fact';value.className='cellValue';
+  value.append(...cell.childNodes);
+  if(i===7&&v.includes('／')){
+   value.classList.add('dualSize');
+   value.replaceChildren(...v.split('／').map((part,n)=>{
+    const size=document.createElement('span');size.textContent=(n?'／':'')+part;return size
+   }))
+  }
+  describe(value,i,v);
+  const b=document.createElement('button'),pending=needsInfo(i,v);
+  b.type='button';b.className=pending?'proof needsInfo':'proof';
+  const info=cell.hasAttribute('data-excluded')?'上映方式による判定と出典':'出典・確認日';
+  b.title=pending?'出典・確認日を確認して情報を提供する':info+'を見る';
+  b.setAttribute('aria-controls','proofBox');b.setAttribute('aria-haspopup','dialog');
+  b.setAttribute('aria-label',r.cells[venueIndex]+'（'+r.cells[3]+'）'+headers[i]+'の'+info+(pending?'・情報提供':''));
+  if(value.dataset.brief)b.setAttribute('aria-describedby',value.dataset.brief);
+  b.append((pending?requestIcon:sourceIcon).cloneNode(true));
+  b.onclick=()=>showProof(r,i);
+  fact.append(value,b);cell.append(fact)
+ }
+}
+$('contribute').hidden=!viewGrid.querySelector('.needsInfo');
+for(const {el,cells} of rows){
+ if(cells[3].length>7)el.cells[3].querySelector('.screenLink').classList.add('longRoom');
+ if(!el.dataset.cinefav)continue;
+ const a=document.createElement('a');
+ a.href=el.dataset.cinefav;a.target='_blank';a.rel='noopener noreferrer';a.className='reviewLink';
+ a.title='シネファボで'+cells[venueIndex]+'（'+cells[3]+'）の座席口コミページを開く（別タブ）';
+ a.setAttribute('aria-label',a.title);
+ const icon=document.querySelector('.reviewLegend .reviewMark').cloneNode(true);
+ icon.alt='シネファボ';
+ a.append(icon);
+ el.cells[3].querySelector('.roomLinks').append(a)
+}
+const reportBox=$('reportBox'),reportDraft=$('reportDraft'),reportPost=$('reportPost');
+const draftByCell=new WeakMap();
+let activeCell;
+function updateReport(){
+ const text=reportDraft.value;
+ draftByCell.set(activeCell,text);
+ $('reportFeedback').textContent='';
+ if(!text.trim()){
+  reportPost.removeAttribute('href');
+  reportPost.setAttribute('aria-disabled','true');
+  return
+ }
+ const post=new URL($('requestPost').href);
+ post.searchParams.set('text',text);
+ reportPost.href=post.href;
+ reportPost.removeAttribute('aria-disabled')
+}
+reportDraft.addEventListener('input',updateReport);
+$('reportClose').onclick=()=>reportBox.close();
+$('reportCopy').onclick=async()=>{
+ const cell=activeCell,text=reportDraft.value;
+ if(!text.trim()){reportDraft.focus();return}
+ try{
+  await navigator.clipboard.writeText(text);
+  if(activeCell===cell&&reportDraft.value===text)$('reportFeedback').textContent='投稿文をコピーしました。'
+ }catch{
+  if(activeCell!==cell||!reportBox.open)return;
+  reportDraft.select();
+  $('reportFeedback').textContent='選択した投稿文を端末のコピー機能でコピーしてください。'
+ }
+};
+function reportDetails(cells,index){
+ const room=/^\d+$/.test(cells[3])?'スクリーン'+cells[3]:cells[3];
+ const place=cells[venueIndex]+'　'+room+(room===cells[4]?'':'（'+cells[4]+'）');
+ const field=index===5?'座席数':document.querySelector('thead tr').cells[index].textContent;
+ const topic=isEffect(index)?cells[4]+'の演出「'+field+'」':field;
+ return {place,topic}
+}
+function openReport(cell,cells,index,correction){
+ closePanel(false);
+ const {place,topic}=reportDetails(cells,index);
+ const value=cells[index];
+ const status=value==='共通'?'方式・系列の共通案内のみ':
+  index===5?value+'席':index===7&&value.includes('×')?value+' m':value;
+ const prompt=index===7?'正面スクリーンサイズ（幅×高さ、m）':topic;
+ const excerpt=status.length>35?status.slice(0,34)+'…':status;
+ const partial=correction&&needsInfo(index,value);
+ const draft=correction
+  ?'@munieru_jp えいすくの掲載内容について\n'+place+'\n'+topic+'（掲載中）：'+excerpt+'\n'+(partial?'追加・訂正内容':'訂正内容')+'：\n確認時期・参考URL：'
+  :'@munieru_jp えいすくへの情報提供\n'+place+'\n'+prompt+'：\n確認時期・参考URL：';
+ activeCell=cell;
+ $('reportTitle').textContent=partial?'情報の追加・訂正':correction?'掲載内容の訂正を知らせる':'情報提供';
+ $('reportPlace').textContent=place;
+ $('reportStatus').textContent=topic+' ／ '+status;
+ $('reportHelp').textContent=(correction&&!partial?'正しい内容と、分かれば確認時期や参考URLをご記入ください。':'分かる範囲で内容や確認時期、参考URLをご記入ください。')+'Xの投稿画面で公開するまでは投稿されません。';
+ reportDraft.value=draftByCell.get(cell)??draft;
+ updateReport();
+ reportBox.showModal();reportBox.scrollTop=0;
+ const pos=reportDraft.value.indexOf('：\n')+1;
+ reportDraft.setSelectionRange(pos||reportDraft.value.length,pos||reportDraft.value.length)
+}
+const compactScreen=matchMedia('(max-width: 700px)');
+let savedLayout;
+try{savedLayout=localStorage.getItem('screenx-layout')}catch{}
+if(!['table','cards'].includes(savedLayout))savedLayout=null;
+function makeCard(r){
+ const card=document.createElement('article');
+ function part(parent,tag,className,text){
+  const node=document.createElement(tag);
+  if(className)node.className=className;
+  if(text)node.textContent=text;
+  parent.append(node);
+  return node
+ }
+ // Reuse the table's links, status symbols, and source information.
+ function field(parent,i,label,extra=''){
+  const cell=r.el.cells[i],link=cell.querySelector('a.screenLink');
+  const item=link?link.cloneNode(false):document.createElement('div');
+  item.classList.add('cardField');
+  if(extra)item.classList.add(extra);
+  if(cell.hasAttribute('data-excluded'))item.classList.add('formatExcluded');
+  if(label){
+   const term=part(item,'span','cardLabel',label);
+   if(definitions[i]){
+    item.classList.add('withKey');
+    term.append(hintKey(i))
+   }
+  }
+  const value=part(item,'span','cardValue'),fact=cell.querySelector('.fact');
+  if(fact){
+   const copy=fact.cloneNode(true);
+   copy.querySelector('.proof').onclick=()=>showProof(r,i);
+   if(i===7&&r.cells[i].includes('×'))copy.querySelector('.cellValue').textContent=r.cells[i]+' m';
+   value.append(copy)
+  }else{
+   for(const child of (link||cell).childNodes)if(!child.classList?.contains('compat'))value.append(child.cloneNode(true))
+  }
+  parent.append(item)
+ }
+ const top=part(card,'div','cardTop');
+ const location=part(top,'span','cardLocation');
+ location.append(groupButton(r.cells[groupIndex]),prefectureBadge(r.cells[prefIndex]));
+ field(top,4);
+ const venue=r.el.cells[venueIndex].querySelector('.venueLinks').cloneNode(true);
+ venue.querySelector('.theater').classList.replace('theater','cardTheater');
+ part(card,'h2').append(venue);
+ const meta=part(card,'div','cardMeta');
+ const room=part(meta,'div','roomLinks');
+ field(room,3,'スクリーン');
+ for(const link of r.el.cells[3].querySelectorAll('.seatmap,.reviewLink'))room.append(link.cloneNode(true));
+ field(meta,5,'座席数');
+ field(card,6,'正面スクリーン比率');
+ const compat=part(card,'div','compat');
+ compat.innerHTML=r.el.cells[6].querySelector('.compat')?.innerHTML||'';
+ field(card,7,'正面スクリーンサイズ');
+ if(r.cells[8]!=='-')for(const i of [8,9,10])field(card,i,headers[i],'cardSide');
+ field(card,audioIndex,'音響');
+ if(isDolby(r.cells[4])||r.cells[4]==='IMAX')field(card,videoIndex,headers[videoIndex],'cardDolby');
+ if(is4D(r.cells[4])){
+  const effects=part(card,'div','cardEffects');
+  part(effects,'h3','',r.cells[4]+'の演出');
+  const list=part(effects,'div','effectsGrid');
+  for(const [i,name] of effectColumns)if(r.cells[i]!=='-')field(list,i,name)
+ }
+ if(!['-','—',''].includes(r.cells[notesIndex])){
+  const note=part(card,'details');
+  part(note,'summary','','備考');
+  field(note,notesIndex)
+ }
+ return card
+}
+function syncCards(){
+ if(viewGrid.dataset.layout!=='cards')return;
+ const visible=[];
+ for(const r of displayRows){
+  if(r.el.hidden)continue;
+  visible.push(r.card??=makeCard(r))
+ }
+ $('cards').replaceChildren(...visible)
+}
+function applyLayout(initial=false){
+ const layout=savedLayout||(compactScreen.matches?'cards':'table');
+ closePanel(false);viewGrid.dataset.layout=layout;
+ $('quickFilters').hidden=layout!=='cards';
+ viewGrid.tabIndex=layout==='table'?0:-1;
+ for(const b of document.querySelectorAll('#layoutSwitch button')){
+  const on=b.dataset.layout===layout;
+  b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))
+ }
+ if(initial)return;
+ if(layout==='cards')syncCards();
+ else $('cards').replaceChildren()
+}
+for(const b of document.querySelectorAll('#layoutSwitch button'))b.onclick=()=>{
+ savedLayout=b.dataset.layout;
+ try{localStorage.setItem('screenx-layout',savedLayout)}catch{}
+ applyLayout()
+};
+compactScreen.addEventListener('change',()=>{if(!savedLayout)applyLayout()});
+const state=new Map(),buttons=new Map(),options=new Map();
+let current=null,draft,panelOptions,initialDraft;
+function button(text,run){const b=document.createElement('button');b.textContent=text;b.onclick=run;return b}
+function choices(r,i){return i===audioIndex?r.cells[i].split('／'):[r.cells[i]]}
+function inMode(r){
+ const mode=viewGrid.dataset.mode,format=r.cells[4];
+ if(mode==='sx')return format==='ScreenX'||format==='ULTRA 4DX';
+ if(mode==='fx')return is4D(format);
+ if(mode==='imax')return format==='IMAX';
+ if(mode==='dolby')return isDolby(format);
+ return true
+}
+function match(r,exclude){
+ if(!inMode(r))return false;
+ return r.text.includes(norm(q.value))&&fields.every(([i])=>i===exclude||!state.has(i)||choices(r,i).some(v=>state.get(i).has(v)))}
+const unknownRatio=$('unknownRatio');
+unknownRatio.onclick=()=>{
+ const values=new Set(state.get(6));
+ if(values.has('未確認'))values.delete('未確認');else values.add('未確認');
+ if(values.size===options.get(6).length)state.delete(6);
+ else state.set(6,values);
+ update();
+ if(unknownRatio.hidden)($('quickFilters').hidden?headerButtons:buttons).get(6).focus()
+};
+function updateEffectColumns(){
+ const selected=state.get(4);
+ const mx=!selected||selected.has('MX4D');
+ const cj=!selected||selected.has('4DX')||selected.has('ULTRA 4DX');
+ viewGrid.dataset.family=mx===cj?'both':mx?'mx':'cj';
+ for(const [i,name] of effectColumns){
+  const active=(mx&&Object.hasOwn(mxNames,name))||cj;
+  buttons.get(i).hidden=!active&&!state.has(i);
+ }
+}
+function update(){
+ if(viewGrid.dataset.mode==='fx')updateEffectColumns();
+ const sites=new Set(),screens=new Set();let visibleRows=0;
+ for(const r of rows){
+  r.el.hidden=!match(r);
+  if(!r.el.hidden){visibleRows++;sites.add(r.cells[venueIndex]);screens.add(r.screenId)}
+ }
+ const n=screens.size;
+ $('count').hidden=visibleRows===rows.length;
+ $('count').textContent=sites.size+'館・'+n+'スクリーン';$('empty').hidden=n!==0;syncCards();
+ const ratios=state.get(6);
+ const unknownCount=ratios?.size?rows.filter(r=>r.cells[6]==='未確認'&&match(r,6)).length:0;
+ const included=ratios?.has('未確認');
+ unknownRatio.hidden=!unknownCount||(included&&ratios.size===1);
+ unknownRatio.textContent='正面比率が未確認の'+unknownCount+'件'+(included?'を除く':'も表示');
+ $('chips').replaceChildren();
+ for(const [i,name] of fields){
+ const b=buttons.get(i),set=state.get(i);b.classList.toggle('active',!!set);b.textContent=name+(set?' ('+set.size+')':'');
+ const head=headerButtons.get(i);
+ head.classList.toggle('isFiltered',!!set);
+ const description=name+'で絞り込み'+(set?'（'+set.size+'件選択中）':'');
+ head.setAttribute('aria-label',description);head.title=description;
+ if(set){const vals=[...set],msg=vals.length?vals.slice(0,3).map(v=>effectLabel(i,v)).join('、')+(vals.length>3?' ほか'+(vals.length-3)+'件':''):'選択なし';
+ const chip=button(name+'　'+msg+' ×',()=>{state.delete(i);update()});chip.title=vals.join('、')+' ／ 条件を解除';$('chips').append(chip)}
+ }}
+function filterOptions(i){
+ if(i!==6&&i!==videoIndex&&viewGrid.dataset.mode==='base')return options.get(i);
+ const scope=rows.filter(r=>inMode(r)&&((i!==6&&i!==videoIndex&&!isEffect(i))||
+  !state.get(4)?.size||state.get(4).has(r.cells[4])));
+ const available=new Set(scope.flatMap(r=>choices(r,i)));
+ return options.get(i).filter(v=>available.has(v)||state.get(i)?.has(v))
+}
+const vista='ビスタ（FLAT）',scopeLabel='シネスコ';
+let filmShape=null;
+function screenRatio(v){
+ if(v===vista)return 1.85;
+ if(v===scopeLabel)return 2.39;
+ const parts=v.split(':').map(Number);
+ return parts.length===2&&parts.every(x=>Number.isFinite(x)&&x>0)?parts[0]/parts[1]:null
+}
+
+function ratioFigures(value){
+ const parts=value.split('／');
+ const ratios=parts.map(screenRatio);
+ if(ratios.some(r=>!r))return document.createTextNode(value);
+ const figures=document.createElement('span');
+ figures.className='ratioFigures';
+ parts.forEach((label,i)=>{
+  if(i){
+   const divider=document.createElement('span');
+   divider.className='ratioDivider';divider.textContent='／';figures.append(divider)
+  }
+  const line=document.createElement('span'),shape=document.createElement('span');
+  line.className='ratioLine';shape.className='ratioFigure';
+  shape.setAttribute('aria-hidden','true');
+  shape.style.setProperty('--aspect',ratios[i]);
+  line.append(shape,label);figures.append(line)
+ });
+ return figures
+}
+for(const r of rows){
+ const value=r.el.cells[6].querySelector('.cellValue');
+ if(value)value.replaceChildren(ratioFigures(r.cells[6]))
+}
+const compareFilm=$('compareFilm'),closestFirst=$('closestFirst');
+for(const opt of $('filmRatio').options)compareFilm.add(opt.cloneNode(true));
+compareFilm.value='';
+let displayRows=rows;
+function projectionIcon(f,s,fill){
+ const w=26,h=w/s;
+ const iw=fill?Math.max(w,h*f):Math.min(w,h*f);
+ const ih=iw/f;
+ const scale=Math.min(1,26/iw,20/ih);
+ const box=(a,b,color)=>'<rect x="'+(14-a/2)+'" y="'+(11-b/2)+'" width="'+a+'" height="'+b+'" rx=".8" fill="'+color+'"/>';
+ const full=box(w,h,fill?'var(--fitBar)':'#0d1924');
+ const film=box(iw,ih,fill?'var(--fitClip)':'var(--fitBar)');
+ return '<svg viewBox="0 0 28 22" aria-hidden="true"><g transform="translate(14 11) scale('+scale+') translate(-14 -11)">'+(fill?film+full:full+film)+'</g></svg>'
+}
+function projectionStats(screen,film){
+ if(!film)return '';
+ if(!screen.length)return '<div class="compatItem unknown">比率不明のため計算できません</div>';
+ return screen.map(s=>{
+  const label=screen.length>1?'<span class="ratioName">'+s.toFixed(2)+':1 の場合</span>':'';
+  const diff=unusedArea(s,film);
+  if(!diff)return '<div class="compatItem exact">'+label+'<span class="projectionStat">比率一致<b>黒帯・カット 0%</b></span></div>';
+  const pct=ratioPercent(diff);
+  const line=fill=>{
+   const axis=(film<s)!==fill?'左右':'上下';
+   const title=axis+(fill?'カット':'に黒帯');
+   return '<span class="projectionStat" title="'+(fill?'正面いっぱいに映した場合のカット率':'作品全体を映した場合の黒帯率')+'">'+projectionIcon(film,s,fill)+title+'<b>'+pct+'</b></span>'
+  };
+  return '<div class="compatItem">'+label+line(false)+line(true)+'</div>'
+ }).join('')
+}
+function updateCompatibility(){
+ const f=Number(compareFilm.value);
+ viewGrid.classList.toggle('showFilm',!!f);
+ if(f)viewGrid.style.setProperty('--film',f);
+ else viewGrid.style.removeProperty('--film');
+ compareFilm.options[0].textContent=f?'相性を表示しない':'作品の比率を選択';
+ if(!f)closestFirst.checked=false;
+ closestFirst.parentElement.hidden=!f;
+ $('compatInfo').hidden=!f;
+ $('compatFilmName').textContent=compareFilm.selectedOptions[0].textContent;
+ const resultByRatio=new Map();
+ for(const r of rows){
+  const key=r.cells[6];
+  if(!resultByRatio.has(key)){
+   const ratios=key.split('／').map(screenRatio).filter(Boolean);
+   const markup=projectionStats(ratios,f);
+   const diff=f&&ratios.length?Math.min(...ratios.map(s=>unusedArea(s,f))):Infinity;
+   resultByRatio.set(key,{markup,diff});
+  }
+  const result=resultByRatio.get(key);
+  r.difference=result.diff;
+  const cell=r.el.cells[6];
+  let detail=cell.querySelector('.compat');
+  if(!detail){detail=document.createElement('div');detail.className='compat';cell.append(detail)}
+  detail.innerHTML=result.markup;
+  if(r.card)r.card.querySelector('.compat').innerHTML=result.markup
+ }
+ const sorted=closestFirst.checked?[...rows].sort((a,b)=>a.difference===b.difference?0:a.difference-b.difference):rows;
+ if(sorted.some((r,i)=>displayRows[i]!==r))viewGrid.querySelector('tbody').replaceChildren(...sorted.map(r=>r.el));
+ displayRows=sorted;
+ syncCards();
+ viewGrid.scrollTop=0;
+}
+compareFilm.onchange=()=>{
+ if(compareFilm.value){
+  $('filmRatio').value=compareFilm.value;
+  $('filmRatio').onchange()
+ }
+ updateCompatibility()
+};
+closestFirst.onchange=updateCompatibility;
+$('filmRatio').addEventListener('change',()=>{
+ if(compareFilm.value&&compareFilm.value!==$('filmRatio').value){
+  compareFilm.value=$('filmRatio').value;
+  updateCompatibility()
+ }
+});
+$('compareList').onclick=()=>{
+ compareFilm.value=$('filmRatio').value;
+ updateCompatibility();
+ compareFilm.focus({preventScroll:true});
+ $('resultBar').scrollIntoView({block:'start'})
+};
+function fitsFilm(v,shape){
+ const ratio=screenRatio(v);
+ if(!ratio)return false;
+ return unusedArea(ratio,shape)<=unusedArea(ratio,shape===1.85?2.39:1.85)+1e-10
+}
+function ratioNote(v){
+ const ratio=screenRatio(v);
+ if(!filmShape||!ratio||v===vista||v===scopeLabel)return '';
+ if(ratio===filmShape)return '作品と同じ比率';
+ return (ratio>filmShape?'左右':'上下')+'に各約'+(50*unusedArea(ratio,filmShape)).toFixed(1)+'％の余白';
+}
+function pickFilm(shape){
+ filmShape=shape;
+ draft=new Set(panelOptions.filter(v=>fitsFilm(v,shape)));
+ find.value='';
+ $('ratioHelp').textContent=(shape===1.85?'ビスタ作品（1.85:1）':'シネスコ作品（2.39:1）')+'の上映を想定。'+(panelOptions.some(v=>v.includes(':'))?'中間の比率は作品全体を映したときに余白が少ないほうに含めます。':'')+'選択を調整して「適用」を押してください。';
+ render();$('list').scrollTop=0;position()
+}
+for(const b of $('filmChoices').querySelectorAll('button'))b.onclick=()=>pickFilm(Number(b.dataset.shape));
+function visible(){return panelOptions.filter(x=>norm(x).includes(norm(find.value)))}
+function summary(){$('selected').textContent=draft.size+' / '+panelOptions.length+' 選択'}
+function render(){
+ const list=$('list');list.replaceChildren();const counts=new Map();
+ for(const r of rows)if(match(r,current)){
+  for(const v of choices(r,current)){
+   if(!counts.has(v))counts.set(v,new Set());
+   counts.get(v).add(r.screenId)
+  }
+ }
+ for(const v of visible()){
+ const l=document.createElement('label'),box=document.createElement('input'),num=document.createElement('span');
+ box.type='checkbox';box.checked=draft.has(v);box.onchange=()=>{if(box.checked)draft.add(v);else draft.delete(v);summary()};
+ num.textContent=(counts.get(v)?.size||0)+'スクリーン';l.append(box,statusLabel(current,v),num);
+ if(current===6&&ratioNote(v)){const desc=document.createElement('small');desc.textContent=ratioNote(v);l.append(desc)}
+ list.append(l)}
+ if(!list.children.length)list.textContent='候補がありません';
+ $('all').textContent=find.value?'検索結果を全選択':'全選択';$('clear').textContent=find.value?'検索結果をクリア':'クリア';summary()
+}
+const headerButtons=new Map();
+let panelTrigger=null,panelAbove=null;
+const funnelIcon='<svg class="funnel" width="17" height="17" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><path d="M2.4 4h15.2L12 10.6v4.7l-4 1.9v-6.6Z"/></svg>';
+function addFilters(i,name){
+ const toolbar=button(name,()=>openPanel(i,name,toolbar));
+ toolbar.className='filter';
+ buttons.set(i,toolbar);
+ $(isEffect(i)?'fxFilters':'fieldFilters').append(toolbar);
+ const th=document.querySelector('thead tr').cells[i],hint=th.querySelector('.hintKey');
+ th.scope='col';th.classList.add('filterable');
+ const group=document.createElement('span');group.className='colActions';
+ const header=button('',()=>openPanel(i,name,header));
+ header.className='filter columnFilter';
+ if(hint)hint.remove();
+ header.append(...th.childNodes);
+ header.insertAdjacentHTML('beforeend',funnelIcon);
+ headerButtons.set(i,header);group.append(header);
+ if(hint)group.append(hint);
+ th.append(group);
+ for(const b of [header,toolbar]){
+  b.type='button';b.setAttribute('aria-controls','panel');b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-expanded','false')
+ }
+}
+function closePanel(restore=true){
+ if(current===null)return;
+ const trigger=panelTrigger;
+ trigger.setAttribute('aria-expanded','false');
+ panel.hidden=true;current=null;panelTrigger=null;panelAbove=null;
+ if(restore)trigger.focus({preventScroll:true})
+}
+function position(){
+ if(current===null)return;
+ const viewport=window.visualViewport,top=viewport?.offsetTop||0,left=viewport?.offsetLeft||0;
+ const width=viewport?.width||document.documentElement.clientWidth,height=viewport?.height||innerHeight;
+ const r=panelTrigger.getBoundingClientRect();
+ const pad=8,gap=6;
+ panel.style.maxWidth=Math.max(0,width-2*pad)+'px';
+ panel.style.maxHeight='';
+ const maxHeight=Math.min(parseFloat(getComputedStyle(panel).maxHeight)||height,height-pad*2);
+ const below=top+height-r.bottom-gap-pad,above=r.top-top-pad-gap;
+ if(panelAbove===null||(panelAbove?above:below)<Math.min(260,panel.offsetHeight)){
+  panelAbove=below<Math.min(maxHeight,panel.offsetHeight)&&above>below
+ }
+ const up=panelAbove;
+ const free=up?above:below;
+ const available=free>=Math.min(panel.offsetHeight,current===6?355:268)?Math.min(free,maxHeight):maxHeight;
+ panel.style.maxHeight=available+'px';
+ let x=r.left;
+ if(x+panel.offsetWidth>left+width-pad)x=r.right-panel.offsetWidth;
+ panel.style.left=Math.max(left+pad,Math.min(x,left+width-panel.offsetWidth-pad))+'px';
+ const y=up?r.top-panel.offsetHeight-gap:r.bottom+gap;
+ panel.style.top=Math.max(top+pad,Math.min(y,top+height-panel.offsetHeight-pad))+'px'
+}
+function openPanel(i,name,trigger=buttons.get(i)){
+ const same=panelTrigger===trigger;closePanel(false);hideTip();if(same)return;
+ current=i;panelTrigger=trigger;trigger.setAttribute('aria-expanded','true');panelOptions=filterOptions(i);
+ draft=new Set(panelOptions.filter(v=>!state.has(i)||state.get(i).has(v)));
+ initialDraft=new Set(draft);
+ filmShape=null;
+ panel.classList.toggle('ratioMenu',i===6);
+ $('filmChoices').hidden=i!==6;
+ $('removeFilter').hidden=!state.has(i);
+ $('ratioHelp').textContent='作品の比率に合わせて一括選択できます。'+(panelOptions.includes('2.10:1')?'中間の比率は余白が少ないほうに含めます。未確認は手動で追加できます。':'ビスタは1.85:1、シネスコは2.39:1が目安です。');
+ $('title').textContent=name;find.value='';panel.hidden=false;render();panel.scrollTop=0;$('list').scrollTop=0;position();
+ (matchMedia('(pointer:coarse)').matches?panel:find).focus({preventScroll:true})
+}
+for(const [i,name] of fields){
+ const opts=[...new Set(rows.flatMap(r=>choices(r,i)))];
+ if(isEffect(i)&&opts.includes('-'))opts.push(...opts.splice(opts.indexOf('-'),1));
+ if(i===venueIndex||i===groupIndex)opts.sort((a,b)=>a.localeCompare(b,'ja'));
+ if(i===videoIndex){
+  const order=definitions[videoIndex][1].map(([label])=>label).concat('-');
+  opts.sort((a,b)=>order.indexOf(a)-order.indexOf(b))
+ }
+ options.set(i,opts);addFilters(i,name)
+}
+$('removeFilter').onclick=()=>{state.delete(current);closePanel();update()};
+viewGrid.addEventListener('scroll',()=>{
+ if(current===null||!panelTrigger.classList.contains('columnFilter'))return;
+ const r=panelTrigger.getBoundingClientRect(),box=viewGrid.getBoundingClientRect();
+ const start=current>venueIndex?document.querySelector('thead tr').cells[venueIndex].getBoundingClientRect().right:box.left;
+ if(r.right<=start||r.left>=box.right)closePanel(false);else position()
+},{passive:true});
+window.addEventListener('scroll',()=>{
+ if(current===null)return;
+ const r=panelTrigger.getBoundingClientRect();
+ if(r.bottom<0||r.top>innerHeight)closePanel(false);else position()
+},{passive:true});
+window.visualViewport?.addEventListener('resize',position);
+window.visualViewport?.addEventListener('scroll',position);
+$('all').onclick=()=>{visible().forEach(v=>draft.add(v));render()};
+$('clear').onclick=()=>{visible().forEach(v=>draft.delete(v));render()};
+$('apply').onclick=()=>{const changed=draft.size!==initialDraft.size||[...draft].some(v=>!initialDraft.has(v));
+ if(changed){
+  if(draft.size===panelOptions.length)state.delete(current);
+  else state.set(current,draft)
+ }
+ closePanel();update()};
+$('cancel').onclick=()=>closePanel();$('reset').onclick=()=>{closePanel(false);state.clear();q.value='';compareFilm.value='';updateCompatibility();update()};
+function setView(mode){
+ closePanel(false);viewGrid.dataset.mode=mode;
+ $('dolbyHelp').hidden=mode!=='dolby';
+ $('imaxHelp').hidden=mode!=='imax';
+ buttons.get(videoIndex).hidden=mode!=='imax';
+ $('fxFilters').hidden=mode!=='fx';
+ $('fxHelp').hidden=mode!=='fx';
+ for(const btn of document.querySelectorAll('[data-view]')){
+  const on=btn.dataset.view===mode;btn.classList.toggle('active',on);btn.setAttribute('aria-pressed',String(on));
+ }
+
+ buttons.get(audioIndex).hidden=mode==='dolby';
+ for(const i of [8,9,10])buttons.get(i).hidden=mode!=='sx';
+ viewGrid.scrollLeft=0;viewGrid.scrollTop=0;update()
+}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
+q.oninput=update;find.oninput=()=>{render();$('list').scrollTop=0;position()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&current!==null&&!e.isComposing){e.preventDefault();closePanel()}});
+panel.addEventListener('focusout',e=>{
+ if(current!==null&&e.relatedTarget&&!panel.contains(e.relatedTarget)&&!e.relatedTarget.closest('.filter'))closePanel(false)
+});
+document.addEventListener('click',e=>{if(!panel.contains(e.target)&&!e.target.closest('.filter'))closePanel(false)});
+window.addEventListener('resize',position);applyLayout(true);setView('base');
+</script>
+<footer class="site-footer">
+<!-- Simple Icons v13 -->
+<nav aria-label="関連リンク"><a href="https://x.com/munieru_jp" target="_blank" rel="noopener noreferrer" title="X（@munieru_jp）" aria-label="X（@munieru_jp）（新しいタブで開く）"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
+<a href="https://github.com/munierujp/eisuku" target="_blank" rel="noopener noreferrer" title="GitHub（えいすく）" aria-label="GitHub（えいすく）（新しいタブで開く）"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></nav>
+© ムニエル</footer>
+</html>

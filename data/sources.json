@@ -1,0 +1,6295 @@
+{
+  "TOHOシネマズすすきの|10": {
+    "facility": "https://www.tohotheater.jp/theater/089/institution.html",
+    "eiga": "https://eiga.com/theater/1/10101/1038/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.tohotheater.jp/theater/089/institution.html"
+      ],
+      [
+        "正面スクリーン比率の比較",
+        "https://idomizu.dev/dolby-cinema-imax-laser-gt/"
+      ],
+      [
+        "映像・音響の技術解説",
+        "https://www.dolby.com/ja/experience/cinema/"
+      ]
+    ],
+    "schedule": "https://hlo.tohotheater.jp/net/schedule/089/TNPI2000J01.do#theater-schedule",
+    "cinefav": "https://cinefav.com/review/1/16"
+  },
+  "シネプレックス旭川|1": {
+    "facility": "https://www.unitedcinemas.jp/asahikawa/about_facilities.html",
+    "eiga": "https://eiga.com/theater/1/10301/1016/",
+    "refs": [
+      [
+        "公式・音響",
+        "https://www.unitedcinemas.jp/asahikawa/about_facilities.html"
+      ],
+      [
+        "公式演出一覧",
+        "https://www.unitedcinemas.jp/4dx/index.html"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2016/20160628102.pdf"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2016/20160628102.pdf"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2016/20160628102.pdf"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2016/20160628102.pdf"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/388/2878"
+  },
+  "ローソン・ユナイテッドシネマ札幌|6": {
+    "facility": "https://www.unitedcinemas.jp/sapporo/about_facilities.html",
+    "eiga": "https://eiga.com/theater/1/10101/1001/",
+    "refs": [
+      [
+        "公式・音響",
+        "https://www.unitedcinemas.jp/sapporo/about_facilities.html"
+      ],
+      [
+        "全国比較",
+        "https://x.com/pen_oomi/status/2102097779212669084"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/395/2914",
+    "geometry": [
+      {
+        "value": "未確認",
+        "description": "側面を横から見たときの下辺や後端の形が分かる資料を確認できませんでした。",
+        "ref": [
+          "側面の形状・参考の座席図",
+          "https://www.unitedcinemas.jp/sapporo/seat/06.html"
+        ]
+      },
+      {
+        "value": "外開き",
+        "description": "公式座席図で、正面の両端から伸びる太い線の間隔が後方ほど広がっています。",
+        "ref": [
+          "側面の角度・公式座席図",
+          "https://www.unitedcinemas.jp/sapporo/seat/06.html"
+        ]
+      }
+    ]
+  },
+  "ローソン・ユナイテッドシネマ札幌|1": {
+    "facility": "https://www.unitedcinemas.jp/sapporo/about_facilities.html",
+    "eiga": "https://eiga.com/theater/1/10101/1001/",
+    "refs": [
+      [
+        "公式・音響",
+        "https://www.unitedcinemas.jp/sapporo/about_facilities.html"
+      ],
+      [
+        "公式演出一覧",
+        "https://www.unitedcinemas.jp/4dx/index.html"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/4dx/info/sapporo201505.pdf"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/4dx/info/sapporo201505.pdf"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/4dx/info/sapporo201505.pdf"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/395/2907"
+  },
+  "ローソン・ユナイテッドシネマ札幌|11": {
+    "facility": "https://www.unitedcinemas.jp/sapporo/about_facilities.html",
+    "eiga": "https://eiga.com/theater/1/10101/1001/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.unitedcinemas.jp/sapporo/about_facilities.html"
+      ],
+      [
+        "映像方式",
+        "https://www.unitedcinemas.jp/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "音響・映像方式",
+        "https://www.unitedcinemas.jp/imax/imax_laser.html"
+      ],
+      [
+        "寸法の比較",
+        "https://cinebad.net/entry/location-of-imax/"
+      ]
+    ],
+    "schedule": "https://www.unitedcinemas.jp/sapporo/",
+    "cinefav": "https://cinefav.com/review/395/2909"
+  },
+  "イオンシネマ 江釣子|IMAX": {
+    "facility": "https://www.aeoncinema.com/ezuriko/facility/",
+    "eiga": "https://eiga.com/theater/3/30301/2067/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.aeoncinema.com/ezuriko/facility/"
+      ],
+      [
+        "映像方式・音響",
+        "https://www.aeoncinema.com/facility/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ]
+    ],
+    "schedule": "https://www.aeoncinema.com/ezuriko/"
+  },
+  "109シネマズ富谷|1": {
+    "facility": "https://109cinemas.net/tomiya/establishment.html",
+    "eiga": "https://eiga.com/theater/4/40501/2030/",
+    "refs": [
+      [
+        "公式",
+        "https://109cinemas.net/news/7732.html"
+      ],
+      [
+        "座席",
+        "https://109cinemas.net/tomiya/establishment.html"
+      ],
+      [
+        "側面スクリーンの導入発表",
+        "https://prtimes.jp/main/html/rd/p/000000515.000001956.html"
+      ],
+      [
+        "音響",
+        "https://movie.jorudan.co.jp/theater/1001684/"
+      ],
+      [
+        "全国比較",
+        "https://x.com/pen_oomi/status/2102097779212669084"
+      ]
+    ],
+    "geometry": [
+      {
+        "value": "台形",
+        "description": "内覧写真で後方に向かって側面の下辺が上がり、後端にも高さが残っています。",
+        "ref": [
+          "側面の形状・現地の記録",
+          "https://s-style.machico.mu/pickup/37834"
+        ]
+      },
+      {
+        "value": "未確認",
+        "description": "側面の輪郭は写真で確認できますが、上から見た左右の開き方は特定できません。",
+        "ref": [
+          "側面の角度・現地の記録",
+          "https://s-style.machico.mu/pickup/37834"
+        ]
+      }
+    ]
+  },
+  "109シネマズ富谷|3": {
+    "facility": "https://109cinemas.net/tomiya/establishment.html",
+    "eiga": "https://eiga.com/theater/4/40501/2030/",
+    "refs": [
+      [
+        "公式",
+        "https://109cinemas.net/tomiya/establishment.html"
+      ],
+      [
+        "共通演出案内",
+        "https://109cinemas.net/4dx/"
+      ],
+      [
+        "音響",
+        "https://movie.jorudan.co.jp/theater/1001684/"
+      ],
+      [
+        "全国一覧",
+        "https://cinema.ne.jp/article/detail/45576"
+      ],
+      [
+        "対応館調査",
+        "https://funtadelei4dx.exblog.jp/30077187/"
+      ],
+      [
+        "富谷紹介",
+        "https://localtomiya.com/109cinematomiya4dx/"
+      ],
+      [
+        "名取と富谷",
+        "https://www.zest-system.com/leader-blog/%E6%98%A0%E7%94%BB%E9%A4%A8%E8%AA%9E%E3%82%8A/"
+      ],
+      [
+        "画型別寸法",
+        "https://www.cinemadeamo.com/info_109.html"
+      ],
+      [
+        "富谷の体験取材（泡・2015年）",
+        "https://ameblo.jp/cinemadeamo/entry-12045510401.html"
+      ],
+      [
+        "更新情報",
+        "https://x.com/AIkFbsIkTOWYfN1/status/1953078969051561997"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000194.000001956.html"
+      ],
+      [
+        "109シネマズの4DX共通演出案内",
+        "https://109cinemas.net/4dx/"
+      ],
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000194.000001956.html"
+      ],
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000194.000001956.html"
+      ],
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000194.000001956.html"
+      ],
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000194.000001956.html"
+      ]
+    ]
+  },
+  "TOHOシネマズ仙台|6": {
+    "facility": "https://www.tohotheater.jp/theater/078/institution.html",
+    "eiga": "https://eiga.com/theater/4/40101/2058/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.tohotheater.jp/theater/078/institution.html"
+      ],
+      [
+        "映像方式・音響",
+        "https://www.tohotheater.jp/service/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "寸法の比較",
+        "https://eiga.com/movie/78568/review/04741164/"
+      ]
+    ],
+    "schedule": "https://hlo.tohotheater.jp/net/schedule/078/TNPI2000J01.do#theater-schedule",
+    "cinefav": "https://cinefav.com/review/4/200"
+  },
+  "イオンシネマ 名取|3": {
+    "facility": "https://www.aeoncinema.com/natori/facility/",
+    "eiga": "https://eiga.com/theater/4/40301/2028/",
+    "refs": [
+      [
+        "公式4DX機能　イオンシネマ 名取「4DX」",
+        "https://www.aeoncinema.com/natori/facility/4dx/"
+      ],
+      [
+        "座席　イオンシネマ 名取「施設案内」",
+        "https://www.aeoncinema.com/natori/facility/"
+      ],
+      [
+        "共通演出案内　イオンシネマ「4DX」",
+        "https://www.aeoncinema.com/facility/4dx/"
+      ],
+      [
+        "公式導入資料　イオンエンターテイメント「4DX」導入発表（2016年2月19日）",
+        "https://www.aeonentertainment.jp/assets/pdf/news/16/02/0219.pdf"
+      ],
+      [
+        "音響",
+        "https://movie.jorudan.co.jp/theater/1001845/"
+      ],
+      [
+        "全国一覧",
+        "https://cinema.ne.jp/article/detail/45576"
+      ],
+      [
+        "名取と富谷",
+        "https://www.zest-system.com/leader-blog/%E6%98%A0%E7%94%BB%E9%A4%A8%E8%AA%9E%E3%82%8A/"
+      ],
+      [
+        "更新情報",
+        "https://x.com/AIkFbsIkTOWYfN1/status/1953078969051561997"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "公式4DX機能　イオンシネマ 名取「4DX」",
+        "https://www.aeoncinema.com/natori/facility/4dx/"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "公式導入資料　イオンエンターテイメント「4DX」導入発表（2016年2月19日）",
+        "https://www.aeonentertainment.jp/assets/pdf/news/16/02/0219.pdf"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/116/869"
+  },
+  "ムービーオンやまがた|2": {
+    "facility": "https://movieon.jp/about/",
+    "eiga": "https://eiga.com/theater/6/60101/2042/",
+    "refs": [
+      [
+        "施設案内・座席数・音響",
+        "https://movieon.jp/about/"
+      ],
+      [
+        "MX4Dの演出",
+        "https://movieon.jp/mx4d/"
+      ],
+      [
+        "全国のスクリーン寸法の調査",
+        "https://www.asd-ykmr.online/2173-2/"
+      ]
+    ],
+    "schedule": "https://movieon.jp/schedule/"
+  },
+  "USシネマつくば|ADMIX": {
+    "facility": "https://uscinemas.jp/admixscreenx/",
+    "eiga": "https://eiga.com/theater/8/80401/3253/",
+    "refs": [
+      [
+        "館別案内・音響",
+        "https://uscinemas.jp/theater-guide/"
+      ],
+      [
+        "公式",
+        "https://uscinemas.jp/admixscreenx/"
+      ],
+      [
+        "全国比較",
+        "https://x.com/pen_oomi/status/2102097779212669084"
+      ]
+    ],
+    "schedule": "https://uscinemas.jp/category/tsukuba/#Schedules",
+    "geometry": [
+      {
+        "value": "未確認",
+        "description": "公式案内のイメージだけでは、改装後の側面全体の輪郭や配置を判断できません。",
+        "ref": [
+          "側面の形状・公式施設案内",
+          "https://uscinemas.jp/admixscreenx/"
+        ]
+      },
+      {
+        "value": "未確認",
+        "description": "公式案内のイメージだけでは、改装後の側面全体の輪郭や配置を判断できません。",
+        "ref": [
+          "側面の角度・公式施設案内",
+          "https://uscinemas.jp/admixscreenx/"
+        ]
+      }
+    ]
+  },
+  "USシネマつくば|4": {
+    "facility": "https://uscinemas.jp/theater-guide-tsukuba/",
+    "eiga": "https://eiga.com/theater/8/80401/3253/",
+    "refs": [
+      [
+        "館別案内・音響",
+        "https://uscinemas.jp/theater-guide/"
+      ],
+      [
+        "公式効果表",
+        "https://uscinemas.jp/4dx%e4%bd%9c%e5%93%81%e3%81%ae%e5%8a%b9%e6%9e%9c%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6-2/"
+      ],
+      [
+        "熱風の導入発表（2017年）",
+        "https://prtimes.jp/main/html/rd/p/000000005.000023468.html"
+      ],
+      [
+        "館別座席",
+        "https://www.livewalker.com/web/detail/26886"
+      ],
+      [
+        "熱風の休止報告",
+        "https://x.com/AIkFbsIkTOWYfN1/status/1953078969051561997"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "公式効果表",
+        "https://uscinemas.jp/4dx%e4%bd%9c%e5%93%81%e3%81%ae%e5%8a%b9%e6%9e%9c%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6-2/"
+      ],
+      [
+        "公式効果表",
+        "https://uscinemas.jp/4dx%e4%bd%9c%e5%93%81%e3%81%ae%e5%8a%b9%e6%9e%9c%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6-2/"
+      ],
+      [
+        "公式効果表",
+        "https://uscinemas.jp/4dx%e4%bd%9c%e5%93%81%e3%81%ae%e5%8a%b9%e6%9e%9c%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6-2/"
+      ],
+      [
+        "公式効果表",
+        "https://uscinemas.jp/4dx%e4%bd%9c%e5%93%81%e3%81%ae%e5%8a%b9%e6%9e%9c%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6-2/"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "公式効果表",
+        "https://uscinemas.jp/4dx%e4%bd%9c%e5%93%81%e3%81%ae%e5%8a%b9%e6%9e%9c%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6-2/"
+      ]
+    ]
+  },
+  "USシネマパルナ稲敷|4": {
+    "facility": "https://uscinemas.jp/theater-guide-palnalnashiki/",
+    "eiga": "https://eiga.com/theater/8/80901/3217/",
+    "refs": [
+      [
+        "館別案内・音響",
+        "https://uscinemas.jp/theater-guide/"
+      ],
+      [
+        "公式効果表",
+        "https://uscinemas.jp/4dx%e4%bd%9c%e5%93%81%e3%81%ae%e5%8a%b9%e6%9e%9c%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6-4/"
+      ],
+      [
+        "館別座席",
+        "https://www.livewalker.com/web/detail/30761"
+      ],
+      [
+        "熱風の終了報告",
+        "https://x.com/AIkFbsIkTOWYfN1/status/1953078969051561997"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "公式効果表",
+        "https://uscinemas.jp/4dx%e4%bd%9c%e5%93%81%e3%81%ae%e5%8a%b9%e6%9e%9c%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6-4/"
+      ],
+      [
+        "公式効果表",
+        "https://uscinemas.jp/4dx%e4%bd%9c%e5%93%81%e3%81%ae%e5%8a%b9%e6%9e%9c%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6-4/"
+      ],
+      [
+        "公式効果表",
+        "https://uscinemas.jp/4dx%e4%bd%9c%e5%93%81%e3%81%ae%e5%8a%b9%e6%9e%9c%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6-4/"
+      ],
+      [
+        "公式効果表",
+        "https://uscinemas.jp/4dx%e4%bd%9c%e5%93%81%e3%81%ae%e5%8a%b9%e6%9e%9c%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6-4/"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "公式効果表",
+        "https://uscinemas.jp/4dx%e4%bd%9c%e5%93%81%e3%81%ae%e5%8a%b9%e6%9e%9c%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6-4/"
+      ]
+    ],
+    "schedule": "https://uscinemas.jp/category/palnalnashiki/#Schedules"
+  },
+  "シネマサンシャイン土浦|1": {
+    "facility": "https://www.cinemasunshine.co.jp/theater/tsuchiura/floor-guide/",
+    "eiga": "https://eiga.com/theater/8/80201/3208/",
+    "refs": [
+      [
+        "施設案内・座席数・音響",
+        "https://www.cinemasunshine.co.jp/theater/tsuchiura/floor-guide/"
+      ],
+      [
+        "映像方式",
+        "https://www.cinemasunshine.co.jp/pages/imax-about/"
+      ],
+      [
+        "国内導入一覧・映像方式",
+        "https://ja.wikipedia.org/wiki/IMAX"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "寸法の比較",
+        "https://cinebad.net/entry/location-of-imax/"
+      ]
+    ],
+    "schedule": "https://www.cinemasunshine.co.jp/theater/tsuchiura/#schedule"
+  },
+  "ユナイテッド・シネマ水戸|3": {
+    "facility": "https://www.unitedcinemas.jp/mito/about_facilities.html",
+    "eiga": "https://eiga.com/theater/8/80101/3205/",
+    "refs": [
+      [
+        "公式・音響",
+        "https://www.unitedcinemas.jp/mito/about_facilities.html"
+      ],
+      [
+        "公式演出一覧",
+        "https://www.unitedcinemas.jp/4dx/index.html"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2015/2015111194.pdf"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2015/2015111194.pdf"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2015/2015111194.pdf"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ]
+    ]
+  },
+  "109シネマズ佐野|10": {
+    "facility": "https://109cinemas.net/sano/establishment.html",
+    "eiga": "https://eiga.com/theater/9/90401/3226/",
+    "refs": [
+      [
+        "公式",
+        "https://109cinemas.net/sano/establishment.html"
+      ],
+      [
+        "共通演出案内",
+        "https://109cinemas.net/4dx/"
+      ],
+      [
+        "公式導入資料",
+        "https://prtimes.jp/main/html/rd/p/000000210.000001956.html"
+      ],
+      [
+        "音響",
+        "https://movie.jorudan.co.jp/theater/1001782/"
+      ],
+      [
+        "座席",
+        "https://funtadelei4dx.exblog.jp/30631956/"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000210.000001956.html"
+      ],
+      [
+        "109シネマズの4DX共通演出案内",
+        "https://109cinemas.net/4dx/"
+      ],
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000210.000001956.html"
+      ],
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000210.000001956.html"
+      ],
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000210.000001956.html"
+      ],
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000210.000001956.html"
+      ]
+    ]
+  },
+  "TOHOシネマズ宇都宮|10": {
+    "facility": "https://www.tohotheater.jp/theater/015/institution.html",
+    "eiga": "https://eiga.com/theater/9/90101/3220/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.tohotheater.jp/theater/015/institution.html"
+      ],
+      [
+        "映像方式・音響",
+        "https://www.tohotheater.jp/service/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "寸法の比較（概算）",
+        "https://note.com/sakurakee/n/n7d9ae24ebfa7"
+      ]
+    ],
+    "schedule": "https://hlo.tohotheater.jp/net/schedule/015/TNPI2000J01.do#theater-schedule",
+    "cinefav": "https://cinefav.com/review/30/271"
+  },
+  "フォーラム那須塩原|3": {
+    "facility": "https://www.forum-movie.net/nasushiobara/facility",
+    "eiga": "https://eiga.com/theater/9/90701/3240/",
+    "refs": [
+      [
+        "公式",
+        "https://www.forum-movie.net/nasushiobara/facility"
+      ],
+      [
+        "公式効果案内",
+        "https://www.forum-movie.net/page/4641"
+      ],
+      [
+        "公式効果表",
+        "https://image.forum-movie.net/media/7ab53fcf-51f4-43b1-b0cd-95770abee274.png"
+      ],
+      [
+        "音響",
+        "https://iko-yo.net/facilities/9172"
+      ],
+      [
+        "鑑賞記",
+        "https://funtadelei4dx.exblog.jp/30555703/"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "公式効果表",
+        "https://image.forum-movie.net/media/7ab53fcf-51f4-43b1-b0cd-95770abee274.png"
+      ],
+      [
+        "公式効果表",
+        "https://image.forum-movie.net/media/7ab53fcf-51f4-43b1-b0cd-95770abee274.png"
+      ],
+      [
+        "公式効果表",
+        "https://image.forum-movie.net/media/7ab53fcf-51f4-43b1-b0cd-95770abee274.png"
+      ],
+      [
+        "公式効果表",
+        "https://image.forum-movie.net/media/7ab53fcf-51f4-43b1-b0cd-95770abee274.png"
+      ],
+      [
+        "公式効果表",
+        "https://image.forum-movie.net/media/7ab53fcf-51f4-43b1-b0cd-95770abee274.png"
+      ],
+      [
+        "公式効果表",
+        "https://image.forum-movie.net/media/7ab53fcf-51f4-43b1-b0cd-95770abee274.png"
+      ]
+    ],
+    "schedule": "https://www.forum-movie.net/nasushiobara/#schedule-top"
+  },
+  "ローソン・ユナイテッドシネマ前橋|1": {
+    "facility": "https://www.unitedcinemas.jp/maebashi/about_facilities.html",
+    "eiga": "https://eiga.com/theater/10/100101/3229/",
+    "refs": [
+      [
+        "公式・音響",
+        "https://www.unitedcinemas.jp/maebashi/about_facilities.html"
+      ],
+      [
+        "公式演出一覧",
+        "https://www.unitedcinemas.jp/4dx/index.html"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/4dx/info/201505.pdf"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/4dx/info/201505.pdf"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/4dx/info/201505.pdf"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ]
+    ]
+  },
+  "ローソン・ユナイテッドシネマ前橋|2": {
+    "facility": "https://www.unitedcinemas.jp/maebashi/about_facilities.html",
+    "eiga": "https://eiga.com/theater/10/100101/3229/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.unitedcinemas.jp/maebashi/about_facilities.html"
+      ],
+      [
+        "映像方式",
+        "https://www.unitedcinemas.jp/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "音響・映像方式",
+        "https://www.unitedcinemas.jp/imax/imax_laser.html"
+      ],
+      [
+        "寸法の比較（概算）",
+        "https://note.com/sakurakee/n/n7d9ae24ebfa7"
+      ]
+    ],
+    "schedule": "https://www.unitedcinemas.jp/maebashi/"
+  },
+  "109シネマズ菖蒲|3": {
+    "facility": "https://109cinemas.net/shobu/establishment.html",
+    "eiga": "https://eiga.com/theater/11/110201/3184/",
+    "refs": [
+      [
+        "公式",
+        "https://109cinemas.net/shobu/establishment.html"
+      ],
+      [
+        "共通演出案内",
+        "https://109cinemas.net/4dx/"
+      ],
+      [
+        "公式導入資料",
+        "https://prtimes.jp/main/html/rd/p/000000252.000001956.html"
+      ],
+      [
+        "画型別寸法・音響",
+        "https://www.ne.jp/asahi/makoto/hobby/109.html"
+      ],
+      [
+        "全国一覧",
+        "https://cinema.ne.jp/article/detail/45576"
+      ],
+      [
+        "更新情報",
+        "https://x.com/AIkFbsIkTOWYfN1/status/1953078969051561997"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000252.000001956.html"
+      ],
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000252.000001956.html"
+      ],
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000252.000001956.html"
+      ],
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000252.000001956.html"
+      ],
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000252.000001956.html"
+      ],
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000252.000001956.html"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/324/2047"
+  },
+  "109シネマズ菖蒲|11": {
+    "facility": "https://109cinemas.net/shobu/establishment.html",
+    "eiga": "https://eiga.com/theater/11/110201/3184/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://109cinemas.net/shobu/establishment.html"
+      ],
+      [
+        "映像方式",
+        "https://109cinemas.net/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "音響・映像方式",
+        "https://109cinemas.net/imax/imax-laser.html"
+      ],
+      [
+        "寸法の比較",
+        "https://cinebad.net/entry/location-of-imax/"
+      ],
+      [
+        "寸法の比較（別資料）",
+        "https://hirofun.com/movie/13840/"
+      ]
+    ],
+    "schedule": "https://109cinemas.net/shobu/",
+    "cinefav": "https://cinefav.com/review/324/2045"
+  },
+  "MOVIXさいたま|Dolby Cinema": {
+    "facility": "https://www.smt-cinema.com/site/saitama/facility.html",
+    "eiga": "https://eiga.com/theater/11/110102/3180/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.smt-cinema.com/site/saitama/facility.html"
+      ],
+      [
+        "映像・音響の技術解説",
+        "https://www.dolby.com/ja/experience/cinema/"
+      ]
+    ],
+    "schedule": "https://www.smt-cinema.com/site/saitama/index.html",
+    "cinefav": "https://cinefav.com/review/325/2054"
+  },
+  "T・ジョイ エミテラス所沢|3": {
+    "facility": "https://tjoy.jp/t-joy_emiterrace_tokorozawa/facilities",
+    "eiga": "https://eiga.com/theater/11/110313/3327/",
+    "refs": [
+      [
+        "座席",
+        "https://tjoy.jp/t-joy_emiterrace_tokorozawa/facilities"
+      ],
+      [
+        "全国比較",
+        "https://x.com/pen_oomi/status/2102097779212669084"
+      ],
+      [
+        "関東比較",
+        "https://x.com/spe_cpk/status/2120906237772730661"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/327/2080",
+    "geometry": [
+      {
+        "value": "台形",
+        "description": "内覧会の写真で、客席の傾斜に沿って下辺が上がり、最後方にも白い面が残っています。",
+        "ref": [
+          "側面の形状・現地の記録",
+          "https://www.snr.co.jp/archives/12067/"
+        ]
+      },
+      {
+        "value": "未確認",
+        "description": "側面の輪郭は写真で確認できますが、上から見た左右の開き方は特定できません。",
+        "ref": [
+          "側面の角度・現地の記録",
+          "https://www.snr.co.jp/archives/12067/"
+        ]
+      }
+    ]
+  },
+  "T・ジョイ エミテラス所沢|2": {
+    "facility": "https://tjoy.jp/t-joy_emiterrace_tokorozawa/facilities",
+    "eiga": "https://eiga.com/theater/11/110313/3327/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://tjoy.jp/t-joy_emiterrace_tokorozawa/facilities"
+      ],
+      [
+        "映像方式・音響",
+        "https://tjoy.jp/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "寸法の比較（概算）",
+        "https://note.com/sakurakee/n/n846ee0d055fb"
+      ]
+    ],
+    "schedule": "https://tjoy.jp/t-joy_emiterrace_tokorozawa/",
+    "cinefav": "https://cinefav.com/review/327/2079"
+  },
+  "イオンシネマ 越谷レイクタウン|1": {
+    "facility": "https://www.aeoncinema.com/koshigaya/facility/",
+    "eiga": "https://eiga.com/theater/11/110303/3196/",
+    "refs": [
+      [
+        "公式4DX機能　イオンシネマ 越谷レイクタウン「4DX」",
+        "https://www.aeoncinema.com/koshigaya/facility/4dx/"
+      ],
+      [
+        "座席　イオンシネマ 越谷レイクタウン「施設案内」",
+        "https://www.aeoncinema.com/koshigaya/facility/"
+      ],
+      [
+        "共通演出案内　イオンシネマ「4DX」",
+        "https://www.aeoncinema.com/facility/4dx/"
+      ],
+      [
+        "公式導入資料　イオンエンターテイメント「4DX」導入発表（2016年2月19日）",
+        "https://www.aeonentertainment.jp/assets/pdf/news/16/02/0219.pdf"
+      ],
+      [
+        "音響",
+        "https://movie.jorudan.co.jp/theater/1001899/"
+      ],
+      [
+        "全国一覧",
+        "https://cinema.ne.jp/article/detail/45576"
+      ],
+      [
+        "更新情報",
+        "https://x.com/AIkFbsIkTOWYfN1/status/1953078969051561997"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "公式4DX機能　イオンシネマ 越谷レイクタウン「4DX」",
+        "https://www.aeoncinema.com/koshigaya/facility/4dx/"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "公式導入資料　イオンエンターテイメント「4DX」導入発表（2016年2月19日）",
+        "https://www.aeonentertainment.jp/assets/pdf/news/16/02/0219.pdf"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/181/1422"
+  },
+  "イオンシネマ 越谷レイクタウン|IMAX": {
+    "facility": "https://www.aeoncinema.com/koshigaya/facility/",
+    "eiga": "https://eiga.com/theater/11/110303/3196/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.aeoncinema.com/koshigaya/facility/"
+      ],
+      [
+        "映像方式・音響",
+        "https://www.aeoncinema.com/facility/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "寸法の比較（概算）",
+        "https://note.com/sakurakee/n/nc5415f53efed"
+      ]
+    ],
+    "schedule": "https://www.aeoncinema.com/koshigaya/",
+    "cinefav": "https://cinefav.com/review/181/2856"
+  },
+  "シネマサンシャイン三郷|12": {
+    "facility": "https://www.cinemasunshine.co.jp/theater/misato/floor-guide/",
+    "eiga": "https://eiga.com/theater/11/110302/3329/",
+    "refs": [
+      [
+        "施設案内・座席数・寸法・音響",
+        "https://www.cinemasunshine.co.jp/theater/misato/floor-guide/"
+      ],
+      [
+        "3D上映の対象劇場",
+        "https://www.cinemasunshine.co.jp/qa/"
+      ],
+      [
+        "BESTIAへの導入発表",
+        "https://www.dolby.com/globalassets/japan-assets/latest-news/-bestia--dolby-vision--atmos106.pdf"
+      ],
+      [
+        "映像・音響と上映方式",
+        "https://www.cinemasunshine.co.jp/pages/bestia_dolbyvision_atmos/"
+      ]
+    ],
+    "schedule": "https://www.cinemasunshine.co.jp/theater/misato/#schedule",
+    "cinefav": "https://cinefav.com/review/331/2115"
+  },
+  "ユナイテッドシネマ春日部|3": {
+    "facility": "https://www.unitedcinemas.jp/kasukabe/about_facilities.html",
+    "eiga": "https://eiga.com/theater/11/110205/3189/",
+    "refs": [
+      [
+        "公式・音響",
+        "https://www.unitedcinemas.jp/kasukabe/about_facilities.html"
+      ],
+      [
+        "公式演出一覧",
+        "https://www.unitedcinemas.jp/4dx/index.html"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/4dx/info/201505.pdf"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/4dx/info/201505.pdf"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/4dx/info/201505.pdf"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/337/2169"
+  },
+  "ユナイテッド・シネマわかば|5": {
+    "facility": "https://www.unitedcinemas.jp/wakaba/about_facilities.html",
+    "eiga": "https://eiga.com/theater/11/110305/3197/",
+    "refs": [
+      [
+        "公式・音響",
+        "https://www.unitedcinemas.jp/wakaba/about_facilities.html"
+      ],
+      [
+        "公式演出一覧",
+        "https://www.unitedcinemas.jp/4dx/index.html"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2016/20160628102.pdf"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2016/20160628102.pdf"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2016/20160628102.pdf"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2016/20160628102.pdf"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/334/2146"
+  },
+  "ユナイテッド・シネマ新座|5": {
+    "facility": "https://www.unitedcinemas.jp/niza/about_facilities.html",
+    "eiga": "https://eiga.com/theater/11/110304/3198/",
+    "refs": [
+      [
+        "公式・音響",
+        "https://www.unitedcinemas.jp/niza/about_facilities.html"
+      ],
+      [
+        "公式演出一覧",
+        "https://www.unitedcinemas.jp/4dx/index.html"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2016/20161004104.pdf"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2016/20161004104.pdf"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2016/20161004104.pdf"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2016/20161004104.pdf"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/336/2162"
+  },
+  "ユナイテッド・シネマ浦和|4": {
+    "facility": "https://www.unitedcinemas.jp/urawa/about_facilities.html",
+    "eiga": "https://eiga.com/theater/11/110101/3181/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.unitedcinemas.jp/urawa/about_facilities.html"
+      ],
+      [
+        "映像方式",
+        "https://www.unitedcinemas.jp/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "音響・映像方式",
+        "https://www.unitedcinemas.jp/imax/imax_laser.html"
+      ],
+      [
+        "寸法の比較",
+        "https://cinebad.net/entry/location-of-imax/"
+      ]
+    ],
+    "schedule": "https://www.unitedcinemas.jp/urawa/",
+    "cinefav": "https://cinefav.com/review/338/2179"
+  },
+  "ローソン・ユナイテッドシネマ入間|1": {
+    "facility": "https://www.unitedcinemas.jp/iruma/about_facilities.html",
+    "eiga": "https://eiga.com/theater/11/110306/3200/",
+    "refs": [
+      [
+        "公式・音響",
+        "https://www.unitedcinemas.jp/iruma/about_facilities.html"
+      ],
+      [
+        "公式演出一覧",
+        "https://www.unitedcinemas.jp/4dx/index.html"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2015/2015111194.pdf"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2015/2015111194.pdf"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2015/2015111194.pdf"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/339/2185"
+  },
+  "TOHOシネマズららぽーと船橋|1": {
+    "facility": "https://www.tohotheater.jp/theater/018/institution.html",
+    "eiga": "https://eiga.com/theater/12/120105/3154/",
+    "refs": [
+      [
+        "施設案内・座席数・寸法・音響",
+        "https://www.tohotheater.jp/theater/018/institution.html"
+      ],
+      [
+        "MX4Dの演出",
+        "https://www.tohotheater.jp/service/mx4d/"
+      ]
+    ],
+    "schedule": "https://hlo.tohotheater.jp/net/schedule/018/TNPI2000J01.do#theater-schedule",
+    "cinefav": "https://cinefav.com/review/18/83"
+  },
+  "TOHOシネマズ流山おおたかの森|6": {
+    "facility": "https://www.tohotheater.jp/theater/035/institution.html",
+    "eiga": "https://eiga.com/theater/12/120204/3164/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.tohotheater.jp/theater/035/institution.html"
+      ],
+      [
+        "映像方式・音響",
+        "https://www.tohotheater.jp/service/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ]
+    ],
+    "schedule": "https://hlo.tohotheater.jp/net/schedule/035/TNPI2000J01.do#theater-schedule",
+    "cinefav": "https://cinefav.com/review/22/456"
+  },
+  "T・ジョイ蘇我|6": {
+    "facility": "https://tjoy.jp/t-joy_soga/facilities",
+    "eiga": "https://eiga.com/theater/12/120104/3155/",
+    "refs": [
+      [
+        "座席・音響",
+        "https://tjoy.jp/t-joy_soga/facilities"
+      ],
+      [
+        "鑑賞記",
+        "https://note.com/kaito_tabirou/n/n67b9a82ff0fc"
+      ],
+      [
+        "座席評",
+        "https://www.cinefav.com/user_page/86"
+      ],
+      [
+        "全国比較",
+        "https://x.com/pen_oomi/status/2102097779212669084"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/358/2496",
+    "geometry": [
+      {
+        "value": "未確認",
+        "description": "前方と右側の非常口付近は確認できますが、側面の後端まで写っていません。",
+        "ref": [
+          "側面の形状・現地の記録",
+          "https://nandakke.hatenadiary.com/entry/2026/10/03/201616"
+        ]
+      },
+      {
+        "value": "外開き",
+        "description": "スクリーン6のM列での鑑賞記に、正面と左右の面が鈍角をなすとの記録があります。",
+        "ref": [
+          "側面の角度・現地の記録",
+          "https://www.cinefav.com/user_page/86"
+        ]
+      }
+    ]
+  },
+  "USシネマちはら台|4": {
+    "facility": "https://uscinemas.jp/theater-guide-chiharadai/",
+    "eiga": "https://eiga.com/theater/12/120401/3175/",
+    "refs": [
+      [
+        "館別案内",
+        "https://uscinemas.jp/theater-guide/"
+      ],
+      [
+        "公式効果表",
+        "https://uscinemas.jp/4dx%e4%bd%9c%e5%93%81%e3%81%ae%e5%8a%b9%e6%9e%9c%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6-7/"
+      ],
+      [
+        "熱風の導入発表（2017年）",
+        "https://prtimes.jp/main/html/rd/p/000000005.000023468.html"
+      ],
+      [
+        "館別座席",
+        "https://www.livewalker.com/web/detail/30760"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "公式効果表",
+        "https://uscinemas.jp/4dx%e4%bd%9c%e5%93%81%e3%81%ae%e5%8a%b9%e6%9e%9c%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6-7/"
+      ],
+      [
+        "公式効果表",
+        "https://uscinemas.jp/4dx%e4%bd%9c%e5%93%81%e3%81%ae%e5%8a%b9%e6%9e%9c%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6-7/"
+      ],
+      [
+        "公式効果表",
+        "https://uscinemas.jp/4dx%e4%bd%9c%e5%93%81%e3%81%ae%e5%8a%b9%e6%9e%9c%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6-7/"
+      ],
+      [
+        "公式効果表",
+        "https://uscinemas.jp/4dx%e4%bd%9c%e5%93%81%e3%81%ae%e5%8a%b9%e6%9e%9c%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6-7/"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "公式効果表",
+        "https://uscinemas.jp/4dx%e4%bd%9c%e5%93%81%e3%81%ae%e5%8a%b9%e6%9e%9c%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6-7/"
+      ]
+    ],
+    "schedule": "https://uscinemas.jp/category/chiharadai/#Schedules",
+    "cinefav": "https://cinefav.com/review/359/2504"
+  },
+  "USシネマちはら台|3": {
+    "facility": "https://uscinemas.jp/theater-guide-chiharadai/",
+    "eiga": "https://eiga.com/theater/12/120401/3175/",
+    "refs": [
+      [
+        "施設案内・座席数・映像方式",
+        "https://uscinemas.jp/theater-guide-chiharadai/"
+      ],
+      [
+        "国内導入一覧・映像方式・音響",
+        "https://ja.wikipedia.org/wiki/IMAX"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "寸法の比較",
+        "https://cinebad.net/entry/location-of-imax/"
+      ]
+    ],
+    "schedule": "https://uscinemas.jp/category/chiharadai/",
+    "cinefav": "https://cinefav.com/review/359/2503"
+  },
+  "USシネマ千葉ニュータウン|4": {
+    "facility": "https://uscinemas.jp/theater-guide-chiban/",
+    "eiga": "https://eiga.com/theater/12/120202/3167/",
+    "refs": [
+      [
+        "館別案内・音響",
+        "https://uscinemas.jp/theater-guide/"
+      ],
+      [
+        "共通演出案内",
+        "https://uscinemas.jp/4dx/"
+      ],
+      [
+        "スクリーン番号",
+        "https://freetherock.com/service/cinemaad/theater/uscinemas_chiban/"
+      ],
+      [
+        "座席",
+        "https://funtadelei4dx.exblog.jp/30631956/"
+      ],
+      [
+        "演出の鑑賞記",
+        "https://funtadelei4dx.exblog.jp/30444105/"
+      ],
+      [
+        "千葉興行の導入発表（2015年・転載）",
+        "https://expydoc.com/doc/5724907/2015-%E5%B9%B4-4-%E6%9C%88-23-%E6%97%A5-%E5%8D%83%E8%91%89%E8%88%88%E8%A1%8C%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE-%C2%AE-%E5%8D%83%E8%91%89%E8%88%88%E8%A1%8C%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%E3%81%AF"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "演出の鑑賞記",
+        "https://funtadelei4dx.exblog.jp/30444105/"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "演出の鑑賞記",
+        "https://funtadelei4dx.exblog.jp/30444105/"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/360/2514"
+  },
+  "USシネマ木更津|4DX": {
+    "facility": "https://uscinemas.jp/theater-guide-kisarazu/",
+    "eiga": "https://eiga.com/theater/12/120108/3260/",
+    "refs": [
+      [
+        "館別案内",
+        "https://uscinemas.jp/theater-guide/"
+      ],
+      [
+        "公式効果表",
+        "https://uscinemas.jp/4dx%e4%bd%9c%e5%93%81%e3%80%80%e6%b0%b4%e3%81%ae%e5%8a%b9%e6%9e%9c%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6/"
+      ],
+      [
+        "全国一覧",
+        "https://cinema.ne.jp/article/detail/45576"
+      ],
+      [
+        "更新情報",
+        "https://x.com/AIkFbsIkTOWYfN1/status/1953078969051561997"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "公式効果表",
+        "https://uscinemas.jp/4dx%e4%bd%9c%e5%93%81%e3%80%80%e6%b0%b4%e3%81%ae%e5%8a%b9%e6%9e%9c%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6/"
+      ],
+      [
+        "公式効果表",
+        "https://uscinemas.jp/4dx%e4%bd%9c%e5%93%81%e3%80%80%e6%b0%b4%e3%81%ae%e5%8a%b9%e6%9e%9c%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6/"
+      ],
+      [
+        "公式効果表",
+        "https://uscinemas.jp/4dx%e4%bd%9c%e5%93%81%e3%80%80%e6%b0%b4%e3%81%ae%e5%8a%b9%e6%9e%9c%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6/"
+      ],
+      [
+        "公式効果表",
+        "https://uscinemas.jp/4dx%e4%bd%9c%e5%93%81%e3%80%80%e6%b0%b4%e3%81%ae%e5%8a%b9%e6%9e%9c%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6/"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "公式効果表",
+        "https://uscinemas.jp/4dx%e4%bd%9c%e5%93%81%e3%80%80%e6%b0%b4%e3%81%ae%e5%8a%b9%e6%9e%9c%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6/"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/361/2523"
+  },
+  "イオンシネマ 市川妙典|IMAX": {
+    "facility": "https://www.aeoncinema.com/ichikawa/facility/",
+    "eiga": "https://eiga.com/theater/12/120206/3169/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.aeoncinema.com/ichikawa/facility/"
+      ],
+      [
+        "映像方式・音響",
+        "https://www.aeoncinema.com/facility/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ]
+    ],
+    "schedule": "https://www.aeoncinema.com/ichikawa/",
+    "cinefav": "https://cinefav.com/review/136/2849"
+  },
+  "イオンシネマ 幕張新都心|IMAX": {
+    "facility": "https://www.aeoncinema.com/makuhari/facility/",
+    "eiga": "https://eiga.com/theater/12/120102/3257/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.aeoncinema.com/makuhari/facility/"
+      ],
+      [
+        "映像方式・音響",
+        "https://www.aeoncinema.com/facility/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "寸法の比較（概算）",
+        "https://note.com/sakurakee/n/nc5415f53efed"
+      ]
+    ],
+    "schedule": "https://www.aeoncinema.com/makuhari/",
+    "cinefav": "https://cinefav.com/review/138/2851"
+  },
+  "ユナイテッド・シネマ テラスモール松戸|5": {
+    "facility": "https://www.unitedcinemas.jp/matsudo/about_facilities.html",
+    "eiga": "https://eiga.com/theater/12/120201/3293/",
+    "refs": [
+      [
+        "公式",
+        "https://www.unitedcinemas.jp/matsudo/about_facilities.html"
+      ],
+      [
+        "全国比較",
+        "https://x.com/pen_oomi/status/2102097779212669084"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/365/2563",
+    "geometry": [
+      {
+        "value": "未確認",
+        "description": "側面を横から見たときの下辺や後端の形が分かる資料を確認できませんでした。",
+        "ref": [
+          "側面の形状・参考の座席図",
+          "https://www.unitedcinemas.jp/matsudo/seat/05.html"
+        ]
+      },
+      {
+        "value": "未確認",
+        "description": "左右の投影面の向きを確認できませんでした。座席の並びや部屋の外枠だけでは判定していません。",
+        "ref": [
+          "側面の角度・参考の座席図",
+          "https://www.unitedcinemas.jp/matsudo/seat/05.html"
+        ]
+      }
+    ]
+  },
+  "ユナイテッド・シネマ テラスモール松戸|11": {
+    "facility": "https://www.unitedcinemas.jp/matsudo/about_facilities.html",
+    "eiga": "https://eiga.com/theater/12/120201/3293/",
+    "refs": [
+      [
+        "公式",
+        "https://www.unitedcinemas.jp/matsudo/about_facilities.html"
+      ],
+      [
+        "公式演出一覧",
+        "https://www.unitedcinemas.jp/4dx/index.html"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2019/20190826129.pdf"
+      ],
+      [
+        "松戸の鑑賞記（2026年11月）",
+        "https://note.com/brooksilk/n/ne5d5b232242f"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "4DX公式演出一覧",
+        "https://www.unitedcinemas.jp/4dx/"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DX公式演出一覧",
+        "https://www.unitedcinemas.jp/4dx/"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/365/2559"
+  },
+  "ユナイテッド・シネマ テラスモール松戸|9": {
+    "facility": "https://www.unitedcinemas.jp/matsudo/about_facilities.html",
+    "eiga": "https://eiga.com/theater/12/120201/3293/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.unitedcinemas.jp/matsudo/about_facilities.html"
+      ],
+      [
+        "映像方式",
+        "https://www.unitedcinemas.jp/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "音響・映像方式",
+        "https://www.unitedcinemas.jp/imax/imax_laser.html"
+      ]
+    ],
+    "schedule": "https://www.unitedcinemas.jp/matsudo/",
+    "cinefav": "https://cinefav.com/review/365/2567"
+  },
+  "ユナイテッド・シネマ幕張|8": {
+    "facility": "https://www.unitedcinemas.jp/makuhari/about_facilities.html",
+    "eiga": "https://eiga.com/theater/12/120102/3156/",
+    "refs": [
+      [
+        "公式・音響",
+        "https://www.unitedcinemas.jp/makuhari/about_facilities.html"
+      ],
+      [
+        "公式演出一覧",
+        "https://www.unitedcinemas.jp/4dx/index.html"
+      ],
+      [
+        "公式導入資料（2021年）",
+        "https://www.unitedcinemas.jp/img/release/2021/20211014140.pdf"
+      ],
+      [
+        "環境効果",
+        "https://funtadelei4dx.exblog.jp/30077187/"
+      ],
+      [
+        "体感評価",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "4DX公式演出一覧",
+        "https://www.unitedcinemas.jp/4dx/"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DX公式演出一覧",
+        "https://www.unitedcinemas.jp/4dx/"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "公式導入資料（2021年）",
+        "https://www.unitedcinemas.jp/img/release/2021/20211014140.pdf"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/366/2576"
+  },
+  "成田HUMAXシネマズ|9": {
+    "facility": "https://humax-cinema.co.jp/narita/info/",
+    "eiga": "https://eiga.com/theater/12/120501/3179/",
+    "refs": [
+      [
+        "施設案内・座席数・映像方式",
+        "https://humax-cinema.co.jp/narita/info/"
+      ],
+      [
+        "国内導入一覧・映像方式・音響",
+        "https://ja.wikipedia.org/wiki/IMAX"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "寸法の比較",
+        "https://hirofun.com/movie/13840/"
+      ],
+      [
+        "寸法の比較（別資料）",
+        "https://cinebad.net/entry/location-of-imax/"
+      ]
+    ],
+    "schedule": "https://humax-cinema.co.jp/narita/",
+    "cinefav": "https://cinefav.com/review/368/2597"
+  },
+  "109シネマズグランベリーパーク|8": {
+    "facility": "https://109cinemas.net/grandberrypark/establishment.html",
+    "eiga": "https://eiga.com/theater/13/130801/3294/",
+    "refs": [
+      [
+        "座席",
+        "https://109cinemas.net/grandberrypark/establishment.html"
+      ],
+      [
+        "共通演出案内",
+        "https://109cinemas.net/4dx/"
+      ],
+      [
+        "鑑賞記",
+        "https://trga.psumega.net/archives/2555"
+      ],
+      [
+        "鑑賞記",
+        "https://funtadelei4dx.exblog.jp/30200793/"
+      ],
+      [
+        "演出",
+        "https://funtadelei4dx.exblog.jp/30077187/"
+      ],
+      [
+        "熱風比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "シアター8鑑賞記",
+        "https://trga.psumega.net/archives/2565"
+      ],
+      [
+        "全国比較",
+        "https://x.com/pen_oomi/status/2102097779212669084"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "109シネマズの4DX共通演出案内",
+        "https://109cinemas.net/4dx/"
+      ],
+      [
+        "109シネマズの4DX共通演出案内",
+        "https://109cinemas.net/4dx/"
+      ],
+      [
+        "109シネマズの4DX共通演出案内",
+        "https://109cinemas.net/4dx/"
+      ],
+      [
+        "109シネマズの4DX共通演出案内",
+        "https://109cinemas.net/4dx/"
+      ],
+      [
+        "109シネマズの4DX共通演出案内",
+        "https://109cinemas.net/4dx/"
+      ],
+      [
+        "109シネマズの4DX共通演出案内",
+        "https://109cinemas.net/4dx/"
+      ]
+    ],
+    "geometry": [
+      {
+        "value": "未確認",
+        "description": "劇場の施設写真では、客席沿いの仕切りが側面映像の一部に重なっています。下辺の全体や開き方は特定できません。",
+        "ref": [
+          "側面の形状・公式施設案内",
+          "https://109cinemas.net/grandberrypark/establishment.html"
+        ]
+      },
+      {
+        "value": "未確認",
+        "description": "劇場の施設写真では、客席沿いの仕切りが側面映像の一部に重なっています。下辺の全体や開き方は特定できません。",
+        "ref": [
+          "側面の角度・公式施設案内",
+          "https://109cinemas.net/grandberrypark/establishment.html"
+        ]
+      }
+    ]
+  },
+  "109シネマズグランベリーパーク|9": {
+    "facility": "https://109cinemas.net/grandberrypark/establishment.html",
+    "eiga": "https://eiga.com/theater/13/130801/3294/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://109cinemas.net/grandberrypark/establishment.html"
+      ],
+      [
+        "映像方式",
+        "https://109cinemas.net/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "音響・映像方式",
+        "https://109cinemas.net/imax/imax-laser.html"
+      ],
+      [
+        "寸法の比較",
+        "https://cinebad.net/entry/location-of-imax/"
+      ]
+    ],
+    "schedule": "https://109cinemas.net/grandberrypark/"
+  },
+  "109シネマズプレミアム新宿|6": {
+    "facility": "https://109cinemas.net/premiumshinjuku/theaters.html",
+    "eiga": "https://eiga.com/theater/13/130201/3318/",
+    "refs": [
+      [
+        "座席・音響",
+        "https://109cinemas.net/premiumshinjuku/theaters.html"
+      ],
+      [
+        "鑑賞記",
+        "https://note.com/leach_mrs/n/ndfcd8bf03788"
+      ],
+      [
+        "全国比較",
+        "https://x.com/pen_oomi/status/2102097779212669084"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/258/1759",
+    "geometry": [
+      {
+        "value": "未確認",
+        "description": "前方の側面は写っていますが、後端の形は分かりません。",
+        "ref": [
+          "側面の形状・現地の記録",
+          "https://www.phileweb.com/news/d-av/202304/12/57907.html"
+        ]
+      },
+      {
+        "value": "未確認",
+        "description": "他館と比べて角度が急との鑑賞記があります。配置までは特定できません。",
+        "ref": [
+          "側面の角度・現地の記録",
+          "https://note.com/leach_mrs/n/ndfcd8bf03788"
+        ]
+      }
+    ]
+  },
+  "109シネマズ二子玉川|7": {
+    "facility": "https://109cinemas.net/futakotamagawa/establishment.html",
+    "eiga": "https://eiga.com/theater/13/130615/3264/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://109cinemas.net/futakotamagawa/establishment.html"
+      ],
+      [
+        "映像方式",
+        "https://109cinemas.net/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "音響・映像方式",
+        "https://109cinemas.net/imax/imax-laser.html"
+      ],
+      [
+        "寸法の比較",
+        "https://cinebad.net/entry/location-of-imax/"
+      ]
+    ],
+    "schedule": "https://109cinemas.net/futakotamagawa/",
+    "cinefav": "https://cinefav.com/review/259/1768"
+  },
+  "109シネマズ木場|2": {
+    "facility": "https://109cinemas.net/kiba/establishment.html",
+    "eiga": "https://eiga.com/theater/13/130701/3072/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://109cinemas.net/kiba/establishment.html"
+      ],
+      [
+        "映像方式",
+        "https://109cinemas.net/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "音響・映像方式",
+        "https://109cinemas.net/imax/imax-laser.html"
+      ],
+      [
+        "寸法の比較",
+        "https://cinebad.net/entry/location-of-imax/"
+      ]
+    ],
+    "schedule": "https://109cinemas.net/kiba/",
+    "cinefav": "https://cinefav.com/review/260/1771"
+  },
+  "TOHOシネマズ六本木ヒルズ|8": {
+    "facility": "https://www.tohotheater.jp/theater/009/institution.html",
+    "eiga": "https://eiga.com/theater/13/130401/3047/",
+    "refs": [
+      [
+        "施設案内・座席数・寸法・音響",
+        "https://www.tohotheater.jp/theater/009/institution.html"
+      ],
+      [
+        "MX4Dの演出",
+        "https://www.tohotheater.jp/service/mx4d/"
+      ]
+    ],
+    "schedule": "https://hlo.tohotheater.jp/net/schedule/009/TNPI2000J01.do#theater-schedule",
+    "cinefav": "https://cinefav.com/review/11/237"
+  },
+  "TOHOシネマズ大井町|8": {
+    "facility": "https://www.tohotheater.jp/theater/090/institution.html",
+    "eiga": "https://eiga.com/theater/13/130719/3333/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.tohotheater.jp/theater/090/institution.html"
+      ],
+      [
+        "公式寸法・開業資料",
+        "https://www.tohocinemas.co.jp/news/pdf/2026/260226a.pdf#page=1"
+      ],
+      [
+        "映像・音響の技術解説",
+        "https://www.dolby.com/ja/experience/cinema/"
+      ]
+    ],
+    "schedule": "https://hlo.tohotheater.jp/net/schedule/090/TNPI2000J01.do#theater-schedule",
+    "cinefav": "https://cinefav.com/review/384/2874"
+  },
+  "TOHOシネマズ新宿|10": {
+    "facility": "https://www.tohotheater.jp/theater/076/institution.html",
+    "eiga": "https://eiga.com/theater/13/130201/3263/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.tohotheater.jp/theater/076/institution.html"
+      ],
+      [
+        "映像方式・音響",
+        "https://www.tohotheater.jp/service/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "寸法の比較",
+        "https://cinebad.net/entry/location-of-imax/"
+      ]
+    ],
+    "schedule": "https://hlo.tohotheater.jp/net/schedule/076/TNPI2000J01.do#theater-schedule",
+    "cinefav": "https://cinefav.com/review/7/340"
+  },
+  "TOHOシネマズ新宿|2": {
+    "facility": "https://www.tohotheater.jp/theater/076/institution.html",
+    "eiga": "https://eiga.com/theater/13/130201/3263/",
+    "refs": [
+      [
+        "施設案内・座席数・寸法・音響",
+        "https://www.tohotheater.jp/theater/076/institution.html"
+      ],
+      [
+        "MX4Dの演出",
+        "https://www.tohotheater.jp/service/mx4d/"
+      ]
+    ],
+    "schedule": "https://hlo.tohotheater.jp/net/schedule/076/TNPI2000J01.do#theater-schedule",
+    "cinefav": "https://cinefav.com/review/7/343"
+  },
+  "TOHOシネマズ日本橋|7": {
+    "facility": "https://www.tohotheater.jp/theater/073/institution.html",
+    "eiga": "https://eiga.com/theater/13/130716/3258/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.tohotheater.jp/theater/073/institution.html"
+      ],
+      [
+        "映像方式・音響",
+        "https://www.tohotheater.jp/service/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ]
+    ],
+    "schedule": "https://hlo.tohotheater.jp/net/schedule/073/TNPI2000J01.do#theater-schedule",
+    "cinefav": "https://cinefav.com/review/9/362"
+  },
+  "TOHOシネマズ日比谷|4": {
+    "facility": "https://www.tohotheater.jp/theater/081/institution.html",
+    "eiga": "https://eiga.com/theater/13/130102/3281/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.tohotheater.jp/theater/081/institution.html"
+      ],
+      [
+        "映像方式・音響",
+        "https://www.tohotheater.jp/service/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ]
+    ],
+    "schedule": "https://hlo.tohotheater.jp/net/schedule/081/TNPI2000J01.do#theater-schedule",
+    "cinefav": "https://cinefav.com/review/5/372"
+  },
+  "TOHOシネマズ池袋|10": {
+    "facility": "https://www.tohotheater.jp/theater/084/institution.html",
+    "eiga": "https://eiga.com/theater/13/130501/3307/",
+    "refs": [
+      [
+        "公式・音響　TOHOシネマズ池袋「施設紹介」",
+        "https://www.tohotheater.jp/theater/084/institution.html"
+      ],
+      [
+        "鑑賞記",
+        "https://note.com/leach_mrs/n/ndfcd8bf03788"
+      ],
+      [
+        "全国比較",
+        "https://x.com/pen_oomi/status/2102097779212669084"
+      ]
+    ],
+    "schedule": "https://hlo.tohotheater.jp/net/schedule/084/TNPI2000J01.do#theater-schedule",
+    "cinefav": "https://cinefav.com/review/8/422",
+    "geometry": [
+      {
+        "value": "未確認",
+        "description": "側面を横から見たときの下辺や後端の形が分かる資料を確認できませんでした。",
+        "ref": [
+          "側面の形状・劇場案内",
+          "https://www.tohotheater.jp/theater/084/institution.html"
+        ]
+      },
+      {
+        "value": "未確認",
+        "description": "左右の投影面の向きを確認できませんでした。座席の並びや部屋の外枠だけでは判定していません。",
+        "ref": [
+          "側面の角度・劇場案内",
+          "https://www.tohotheater.jp/theater/084/institution.html"
+        ]
+      }
+    ]
+  },
+  "TOHOシネマズ立川立飛|1": {
+    "facility": "https://www.tohotheater.jp/theater/085/institution.html",
+    "eiga": "https://eiga.com/theater/13/130802/3309/",
+    "refs": [
+      [
+        "施設案内・座席数・映像方式",
+        "https://www.tohotheater.jp/theater/085/institution.html"
+      ],
+      [
+        "国内導入一覧・映像方式・音響",
+        "https://ja.wikipedia.org/wiki/IMAX"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ]
+    ],
+    "schedule": "https://hlo.tohotheater.jp/net/schedule/085/TNPI2000J01.do#theater-schedule",
+    "cinefav": "https://cinefav.com/review/16/526"
+  },
+  "TOHOシネマズ西新井|8": {
+    "facility": "https://www.tohotheater.jp/theater/040/institution.html",
+    "eiga": "https://eiga.com/theater/13/130706/3076/",
+    "refs": [
+      [
+        "施設案内・座席数・寸法・音響",
+        "https://www.tohotheater.jp/theater/040/institution.html"
+      ],
+      [
+        "MX4Dの演出",
+        "https://www.tohotheater.jp/service/mx4d/"
+      ]
+    ],
+    "schedule": "https://hlo.tohotheater.jp/net/schedule/040/TNPI2000J01.do#theater-schedule",
+    "cinefav": "https://cinefav.com/review/13/550"
+  },
+  "T・ジョイPRINCE品川|11": {
+    "facility": "https://tjoy.jp/tjoy-prince-shinagawa/facilities",
+    "eiga": "https://eiga.com/theater/13/130703/3080/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://tjoy.jp/tjoy-prince-shinagawa/facilities"
+      ],
+      [
+        "映像方式・音響",
+        "https://tjoy.jp/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "寸法の比較",
+        "https://cinebad.net/entry/location-of-imax/"
+      ]
+    ],
+    "schedule": "https://tjoy.jp/tjoy-prince-shinagawa/",
+    "cinefav": "https://cinefav.com/review/264/1790"
+  },
+  "イオンシネマ シアタス調布|6": {
+    "facility": "https://www.aeoncinema.com/chofu/facility/",
+    "eiga": "https://eiga.com/theater/13/130811/3275/",
+    "refs": [
+      [
+        "公式4DX機能　イオンシネマ シアタス調布「4DX」",
+        "https://www.aeoncinema.com/chofu/facility/4dx/"
+      ],
+      [
+        "座席　イオンシネマ シアタス調布「施設案内」",
+        "https://www.aeoncinema.com/chofu/facility/"
+      ],
+      [
+        "共通演出案内　イオンシネマ「4DX」",
+        "https://www.aeoncinema.com/facility/4dx/"
+      ],
+      [
+        "鑑賞記1",
+        "https://note.com/sakurakee/n/n3ecd189fbbc8"
+      ],
+      [
+        "鑑賞記2",
+        "https://note.com/tsukinomichi82/n/nc28b643c69a3"
+      ],
+      [
+        "正面写真",
+        "https://www.nire.com/2017/10/theatus-4dx-ajin-part2/"
+      ],
+      [
+        "調布体験記",
+        "https://www.tohto.ne.jp/shop/chofu/topics/good/topics_shop-56349/"
+      ],
+      [
+        "調布の鑑賞記（泡・2023年）",
+        "https://nandakke.hatenadiary.com/entry/2023/11/23/233000"
+      ],
+      [
+        "調布の停止告知の記録（2017年）",
+        "https://www.nire.com/2017/10/theatus-4dx-ajin/"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "公式4DX機能　イオンシネマ シアタス調布「4DX」",
+        "https://www.aeoncinema.com/chofu/facility/4dx/"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/102/759"
+  },
+  "イオンシネマ シアタス調布|IMAX": {
+    "facility": "https://www.aeoncinema.com/chofu/facility/",
+    "eiga": "https://eiga.com/theater/13/130811/3275/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.aeoncinema.com/chofu/facility/"
+      ],
+      [
+        "映像方式・音響",
+        "https://www.aeoncinema.com/facility/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "寸法の比較",
+        "https://note.com/sakurakee/n/nc5415f53efed"
+      ]
+    ],
+    "schedule": "https://www.aeoncinema.com/chofu/",
+    "cinefav": "https://cinefav.com/review/102/2843"
+  },
+  "イオンシネマ 八王子滝山|IMAX": {
+    "facility": "https://www.aeoncinema.com/hachiojitakiyama/facility/",
+    "eiga": "https://eiga.com/theater/13/130810/3335/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.aeoncinema.com/hachiojitakiyama/facility/"
+      ],
+      [
+        "映像方式・音響",
+        "https://www.aeoncinema.com/facility/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ]
+    ],
+    "schedule": "https://www.aeoncinema.com/hachiojitakiyama/"
+  },
+  "グランドシネマサンシャイン池袋|4": {
+    "facility": "https://www.cinemasunshine.co.jp/theater/gdcs/floor-guide/",
+    "eiga": "https://eiga.com/theater/13/130501/3291/",
+    "refs": [
+      [
+        "館別設備・音響・公式寸法",
+        "https://www.cinemasunshine.co.jp/theater/gdcs/floor-guide/"
+      ],
+      [
+        "共通演出案内",
+        "https://www.cinemasunshine.co.jp/pages/4dx-about/"
+      ],
+      [
+        "Martの体験記事",
+        "https://mart-magazine.com/spot/travel-leisure/316791/"
+      ],
+      [
+        "鑑賞記",
+        "https://note.com/leach_mrs/n/ndfcd8bf03788"
+      ],
+      [
+        "演出",
+        "https://funtadelei4dx.exblog.jp/30077187/"
+      ],
+      [
+        "鑑賞記",
+        "https://note.com/kaito_tabirou/n/n67b9a82ff0fc"
+      ],
+      [
+        "熱風比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "池袋と豊洲",
+        "https://note.com/royal_hyssop2951/n/n733d7e66e783"
+      ],
+      [
+        "全国比較",
+        "https://x.com/pen_oomi/status/2102097779212669084"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "4DX共通演出案内",
+        "https://www.cinemasunshine.co.jp/pages/4dx-about/"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DX共通演出案内",
+        "https://www.cinemasunshine.co.jp/pages/4dx-about/"
+      ],
+      [
+        "4DX共通演出案内",
+        "https://www.cinemasunshine.co.jp/pages/4dx-about/"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ]
+    ],
+    "schedule": "https://www.cinemasunshine.co.jp/theater/gdcs/#schedule",
+    "cinefav": "https://cinefav.com/review/267/1813",
+    "geometry": [
+      {
+        "value": "未確認",
+        "description": "前方の写真では、後方の輪郭まで確認できません。",
+        "ref": [
+          "側面の形状・現地の記録",
+          "https://ride-on-movie.com/2019/08/18/theater13/"
+        ]
+      },
+      {
+        "value": "平行",
+        "description": "ULTRA 4DXの鑑賞記に、左右の面が正面に対して直角との記述があります。",
+        "ref": [
+          "側面の角度・現地の記録",
+          "https://note.com/kachi2_namako/n/n4ee5d6bc40db"
+        ]
+      }
+    ]
+  },
+  "グランドシネマサンシャイン池袋|IMAX": {
+    "facility": "https://www.cinemasunshine.co.jp/theater/gdcs/floor-guide/",
+    "eiga": "https://eiga.com/theater/13/130501/3291/",
+    "refs": [
+      [
+        "施設案内・座席数・音響・寸法",
+        "https://www.cinemasunshine.co.jp/theater/gdcs/floor-guide/"
+      ],
+      [
+        "映像方式・最大上映比率",
+        "https://www.cinemasunshine.co.jp/pages/imax-about/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ]
+    ],
+    "schedule": "https://www.cinemasunshine.co.jp/theater/gdcs/#schedule",
+    "cinefav": "https://cinefav.com/review/267/1810"
+  },
+  "シネマサンシャイン平和島|2": {
+    "facility": "https://www.cinemasunshine.co.jp/theater/heiwajima/floor-guide/",
+    "eiga": "https://eiga.com/theater/13/130704/3077/",
+    "refs": [
+      [
+        "館別設備・音響・公式寸法",
+        "https://www.cinemasunshine.co.jp/theater/heiwajima/floor-guide/"
+      ],
+      [
+        "共通演出案内",
+        "https://www.cinemasunshine.co.jp/pages/4dx-about/"
+      ],
+      [
+        "スクリーン番号",
+        "https://www.asd-ykmr.online/2173-2/"
+      ],
+      [
+        "座席",
+        "https://funtadelei4dx.exblog.jp/30631956/"
+      ],
+      [
+        "環境効果",
+        "https://funtadelei4dx.exblog.jp/30077187/"
+      ],
+      [
+        "導入記事",
+        "https://cinema.eiga.com/news/20140321/10/"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "4DX共通演出案内",
+        "https://www.cinemasunshine.co.jp/pages/4dx-about/"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DX共通演出案内",
+        "https://www.cinemasunshine.co.jp/pages/4dx-about/"
+      ],
+      [
+        "座席タイプの比較・実地記録",
+        "https://funtadelei4dx.exblog.jp/30631956/"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "座席タイプの比較・実地記録",
+        "https://funtadelei4dx.exblog.jp/30631956/"
+      ]
+    ],
+    "schedule": "https://www.cinemasunshine.co.jp/theater/heiwajima/#schedule",
+    "cinefav": "https://cinefav.com/review/270/1823"
+  },
+  "ユナイテッドシネマとしまえん|4": {
+    "facility": "https://www.unitedcinemas.jp/toshimaen/about_facilities.html",
+    "eiga": "https://eiga.com/theater/13/130602/3057/",
+    "refs": [
+      [
+        "公式・音響",
+        "https://www.unitedcinemas.jp/toshimaen/about_facilities.html"
+      ],
+      [
+        "公式演出一覧",
+        "https://www.unitedcinemas.jp/4dx/index.html"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2015/2015111194.pdf"
+      ],
+      [
+        "体感評価",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2015/2015111194.pdf"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2015/2015111194.pdf"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/282/1853"
+  },
+  "ユナイテッドシネマとしまえん|8": {
+    "facility": "https://www.unitedcinemas.jp/toshimaen/about_facilities.html",
+    "eiga": "https://eiga.com/theater/13/130602/3057/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.unitedcinemas.jp/toshimaen/about_facilities.html"
+      ],
+      [
+        "映像方式",
+        "https://www.unitedcinemas.jp/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "音響・映像方式",
+        "https://www.unitedcinemas.jp/imax/imax_laser.html"
+      ],
+      [
+        "寸法の比較",
+        "https://cinebad.net/entry/location-of-imax/"
+      ],
+      [
+        "寸法の比較（別資料）",
+        "https://eiga.com/movie/78568/review/04741164/"
+      ]
+    ],
+    "schedule": "https://www.unitedcinemas.jp/toshimaen/",
+    "cinefav": "https://cinefav.com/review/282/1857"
+  },
+  "ユナイテッド・シネマ アクアシティお台場|13": {
+    "facility": "https://www.unitedcinemas.jp/odaiba/about_facilities.html",
+    "eiga": "https://eiga.com/theater/13/130702/3273/",
+    "refs": [
+      [
+        "公式・音響",
+        "https://www.unitedcinemas.jp/odaiba/about_facilities.html"
+      ],
+      [
+        "全国比較",
+        "https://x.com/pen_oomi/status/2102097779212669084"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/281/1842",
+    "geometry": [
+      {
+        "value": "下辺に傾斜",
+        "description": "写真の解説に、投影面の形に合わせて映像下部が斜めに切れるとあります。後端の高さは判別できません。",
+        "ref": [
+          "側面の形状・現地の記録",
+          "https://av.watch.impress.co.jp/docs/news/1068225.html"
+        ]
+      },
+      {
+        "value": "平行",
+        "description": "現地での鑑賞記が3面の配置をコの字と表現しています。",
+        "ref": [
+          "側面の角度・現地の記録",
+          "https://filmarks.com/movies/103093/reviews/213674292"
+        ]
+      }
+    ]
+  },
+  "ユナイテッド・シネマ アクアシティお台場|8": {
+    "facility": "https://www.unitedcinemas.jp/odaiba/about_facilities.html",
+    "eiga": "https://eiga.com/theater/13/130702/3273/",
+    "refs": [
+      [
+        "公式・音響",
+        "https://www.unitedcinemas.jp/odaiba/about_facilities.html"
+      ],
+      [
+        "公式演出一覧",
+        "https://www.unitedcinemas.jp/4dx/index.html"
+      ],
+      [
+        "鑑賞記",
+        "https://funtadelei4dx.exblog.jp/30333605/"
+      ],
+      [
+        "体感評価",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "寸法と画型",
+        "https://trga.psumega.net/archives/2723"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "4DX公式演出一覧",
+        "https://www.unitedcinemas.jp/4dx/"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DX公式演出一覧",
+        "https://www.unitedcinemas.jp/4dx/"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/281/1849"
+  },
+  "ローソン・ユナイテッドシネマ豊洲|7": {
+    "facility": "https://www.unitedcinemas.jp/toyosu/about_facilities.html",
+    "eiga": "https://eiga.com/theater/13/130708/3079/",
+    "refs": [
+      [
+        "公式・音響",
+        "https://www.unitedcinemas.jp/toyosu/about_facilities.html"
+      ],
+      [
+        "公式演出一覧",
+        "https://www.unitedcinemas.jp/4dx/index.html"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2014/2014112085.pdf"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2014/2014112085.pdf"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2014/2014112085.pdf"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/283/1867"
+  },
+  "丸の内ピカデリー|Dolby Cinema": {
+    "facility": "https://www.smt-cinema.com/site/marunouchi/facility.html",
+    "eiga": "https://eiga.com/theater/13/130102/3011/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.smt-cinema.com/site/marunouchi/facility.html"
+      ],
+      [
+        "映像・音響の技術解説",
+        "https://www.dolby.com/ja/experience/cinema/"
+      ]
+    ],
+    "schedule": "https://www.smt-cinema.com/site/marunouchi/index.html"
+  },
+  "新宿バルト9|6": {
+    "facility": "https://tjoy.jp/shinjuku_wald9/facilities",
+    "eiga": "https://eiga.com/theater/13/130201/3016/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://tjoy.jp/shinjuku_wald9/facilities"
+      ],
+      [
+        "正面スクリーン比率の比較",
+        "https://idomizu.dev/dolby-cinema-imax-laser-gt/"
+      ],
+      [
+        "映像・音響の技術解説",
+        "https://www.dolby.com/ja/experience/cinema/"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/291/1885"
+  },
+  "109シネマズゆめが丘|8": {
+    "facility": "https://109cinemas.net/yumegaoka/establishment.html",
+    "eiga": "https://eiga.com/theater/14/140110/3326/",
+    "refs": [
+      [
+        "公式",
+        "https://109cinemas.net/yumegaoka/establishment.html"
+      ],
+      [
+        "側面スクリーンの導入発表",
+        "https://prtimes.jp/main/html/rd/p/000000564.000001956.html"
+      ],
+      [
+        "全国比較",
+        "https://x.com/pen_oomi/status/2102097779212669084"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/301/2196",
+    "geometry": [
+      {
+        "value": "未確認",
+        "description": "劇場の施設写真は前方が中心です。右前方の扉は見えますが、側面の後端や左右の配置は分かりません。",
+        "ref": [
+          "側面の形状・公式施設案内",
+          "https://109cinemas.net/yumegaoka/establishment.html"
+        ]
+      },
+      {
+        "value": "未確認",
+        "description": "劇場の施設写真は前方が中心です。右前方の扉は見えますが、側面の後端や左右の配置は分かりません。",
+        "ref": [
+          "側面の角度・公式施設案内",
+          "https://109cinemas.net/yumegaoka/establishment.html"
+        ]
+      }
+    ]
+  },
+  "109シネマズゆめが丘|1": {
+    "facility": "https://109cinemas.net/yumegaoka/establishment.html",
+    "eiga": "https://eiga.com/theater/14/140110/3326/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://109cinemas.net/yumegaoka/establishment.html"
+      ],
+      [
+        "映像方式",
+        "https://109cinemas.net/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "音響・映像方式",
+        "https://109cinemas.net/imax/imax-laser.html"
+      ],
+      [
+        "寸法の比較（概算）",
+        "https://note.com/sakurakee/n/n846ee0d055fb"
+      ]
+    ],
+    "schedule": "https://109cinemas.net/yumegaoka/",
+    "cinefav": "https://cinefav.com/review/301/2194"
+  },
+  "109シネマズ川崎|1": {
+    "facility": "https://109cinemas.net/kawasaki/establishment.html",
+    "eiga": "https://eiga.com/theater/14/140201/3134/",
+    "refs": [
+      [
+        "公式・音響",
+        "https://109cinemas.net/news/9560.html"
+      ],
+      [
+        "座席",
+        "https://109cinemas.net/kawasaki/establishment.html"
+      ],
+      [
+        "側面スクリーンの導入発表",
+        "https://prtimes.jp/main/html/rd/p/000000709.000001956.html"
+      ],
+      [
+        "鑑賞記",
+        "https://note.com/leach_mrs/n/ndfcd8bf03788"
+      ],
+      [
+        "全国比較",
+        "https://x.com/pen_oomi/status/2102097779212669084"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/302/2204",
+    "geometry": [
+      {
+        "value": "未確認",
+        "description": "他館と共通のイメージ写真のため、この館の形状・角度は特定できません。",
+        "ref": [
+          "側面の形状・公式施設案内",
+          "https://109cinemas.net/kawasaki/establishment.html"
+        ]
+      },
+      {
+        "value": "未確認",
+        "description": "他館と共通のイメージ写真のため、この館の形状・角度は特定できません。",
+        "ref": [
+          "側面の角度・公式施設案内",
+          "https://109cinemas.net/kawasaki/establishment.html"
+        ]
+      }
+    ]
+  },
+  "109シネマズ川崎|7": {
+    "facility": "https://109cinemas.net/kawasaki/establishment.html",
+    "eiga": "https://eiga.com/theater/14/140201/3134/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://109cinemas.net/kawasaki/establishment.html"
+      ],
+      [
+        "映像方式",
+        "https://109cinemas.net/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "音響・映像方式",
+        "https://109cinemas.net/imax/imax-laser.html"
+      ],
+      [
+        "寸法の比較",
+        "https://cinebad.net/entry/location-of-imax/"
+      ],
+      [
+        "寸法の比較（別資料）",
+        "https://hirofun.com/movie/13840/"
+      ]
+    ],
+    "schedule": "https://109cinemas.net/kawasaki/",
+    "cinefav": "https://cinefav.com/review/302/2211"
+  },
+  "109シネマズ湘南|10": {
+    "facility": "https://109cinemas.net/shonan/establishment.html",
+    "eiga": "https://eiga.com/theater/14/140301/3250/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://109cinemas.net/shonan/establishment.html"
+      ],
+      [
+        "映像方式",
+        "https://109cinemas.net/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "音響・映像方式",
+        "https://109cinemas.net/imax/imax-laser.html"
+      ],
+      [
+        "寸法の比較",
+        "https://cinebad.net/entry/location-of-imax/"
+      ]
+    ],
+    "schedule": "https://109cinemas.net/shonan/",
+    "cinefav": "https://cinefav.com/review/304/2222"
+  },
+  "TOHOシネマズららぽーと横浜|3": {
+    "facility": "https://www.tohotheater.jp/theater/036/institution.html",
+    "eiga": "https://eiga.com/theater/14/140104/3121/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.tohotheater.jp/theater/036/institution.html"
+      ],
+      [
+        "映像方式・音響",
+        "https://www.tohotheater.jp/service/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ]
+    ],
+    "schedule": "https://hlo.tohotheater.jp/net/schedule/036/TNPI2000J01.do#theater-schedule",
+    "cinefav": "https://cinefav.com/review/27/58"
+  },
+  "TOHOシネマズ川崎|9": {
+    "facility": "https://www.tohotheater.jp/theater/010/institution.html",
+    "eiga": "https://eiga.com/theater/14/140201/3135/",
+    "refs": [
+      [
+        "施設案内・座席数・寸法・音響",
+        "https://www.tohotheater.jp/theater/010/institution.html"
+      ],
+      [
+        "MX4Dの演出",
+        "https://www.tohotheater.jp/service/mx4d/"
+      ]
+    ],
+    "schedule": "https://hlo.tohotheater.jp/net/schedule/010/TNPI2000J01.do#theater-schedule",
+    "cinefav": "https://cinefav.com/review/26/310"
+  },
+  "TOHOシネマズ海老名|4": {
+    "facility": "https://www.tohotheater.jp/theater/007/institution.html",
+    "eiga": "https://eiga.com/theater/14/140402/3145/",
+    "refs": [
+      [
+        "施設案内・座席数・寸法・音響",
+        "https://www.tohotheater.jp/theater/007/institution.html"
+      ],
+      [
+        "MX4Dの演出",
+        "https://www.tohotheater.jp/service/mx4d/"
+      ]
+    ],
+    "schedule": "https://hlo.tohotheater.jp/net/schedule/007/TNPI2000J01.do#theater-schedule",
+    "cinefav": "https://cinefav.com/review/24/471"
+  },
+  "T・ジョイ横浜|4": {
+    "facility": "https://tjoy.jp/t-joy_yokohama/facilities",
+    "eiga": "https://eiga.com/theater/14/140105/3304/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://tjoy.jp/t-joy_yokohama/facilities"
+      ],
+      [
+        "正面スクリーン比率の比較",
+        "https://idomizu.dev/dolby-cinema-imax-laser-gt/"
+      ],
+      [
+        "映像・音響の技術解説",
+        "https://www.dolby.com/ja/experience/cinema/"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/306/2243"
+  },
+  "イオンシネマ みなとみらい|1": {
+    "facility": "https://www.aeoncinema.com/minatomirai/facility/",
+    "eiga": "https://eiga.com/theater/14/140102/3124/",
+    "refs": [
+      [
+        "公式寸法・音響　イオンシネマ みなとみらい「施設案内」",
+        "https://www.aeoncinema.com/minatomirai/facility/"
+      ],
+      [
+        "公式4DX機能　イオンシネマ みなとみらい「4DX」",
+        "https://www.aeoncinema.com/minatomirai/facility/4dx/"
+      ],
+      [
+        "共通演出案内　イオンシネマ「4DX」",
+        "https://www.aeoncinema.com/facility/4dx/"
+      ],
+      [
+        "公式導入資料　イオンエンターテイメント「4DX」導入発表（2015年9月7日）",
+        "https://www.aeonentertainment.jp/assets/pdf/news/15/09/0907_1.pdf"
+      ],
+      [
+        "鑑賞記",
+        "https://funtadelei4dx.exblog.jp/30646813/"
+      ],
+      [
+        "みなとみらいの鑑賞記（雪・2025年11月）",
+        "https://note.com/lucid_iris4308/n/n95c316fa8e93"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "公式4DX機能　イオンシネマ みなとみらい「4DX」",
+        "https://www.aeoncinema.com/minatomirai/facility/4dx/"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "公式導入資料　イオンエンターテイメント「4DX」導入発表（2015年9月7日）",
+        "https://www.aeonentertainment.jp/assets/pdf/news/15/09/0907_1.pdf"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/98/719"
+  },
+  "ローソン・ユナイテッドシネマ平塚|5": {
+    "facility": "https://www.unitedcinemas.jp/hiratsuka/about_facilities.html",
+    "eiga": "https://eiga.com/theater/14/140302/3141/",
+    "refs": [
+      [
+        "公式・音響",
+        "https://www.unitedcinemas.jp/hiratsuka/about_facilities.html"
+      ],
+      [
+        "導入",
+        "https://www.unitedcinemas.jp/img/release/2026/20261116182.pdf"
+      ],
+      [
+        "公式演出一覧",
+        "https://www.unitedcinemas.jp/4dx/index.html"
+      ],
+      [
+        "公式導入資料",
+        "https://prtimes.jp/main/html/rd/p/000000753.000034304.html"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "4DX公式演出一覧",
+        "https://www.unitedcinemas.jp/4dx/"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DX公式演出一覧",
+        "https://www.unitedcinemas.jp/4dx/"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "公式導入資料",
+        "https://prtimes.jp/main/html/rd/p/000000753.000034304.html"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/308/2256"
+  },
+  "小田原コロナシネマワールド|10": {
+    "facility": "https://cinema.korona.co.jp/theaters/odw/floor-guide/",
+    "eiga": "https://eiga.com/theater/14/140401/3150/",
+    "refs": [
+      [
+        "公式施設案内・寸法",
+        "https://cinema.korona.co.jp/theaters/odw/floor-guide/"
+      ],
+      [
+        "公式効果表",
+        "https://cinema.korona.co.jp/pages/4dx/about.html"
+      ],
+      [
+        "音響",
+        "https://movie.jorudan.co.jp/theater/1001716/"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "座席タイプの比較・実地記録",
+        "https://funtadelei4dx.exblog.jp/30631956/"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "座席タイプの比較・実地記録",
+        "https://funtadelei4dx.exblog.jp/30631956/"
+      ]
+    ],
+    "schedule": "https://cinema.korona.co.jp/theaters/odw/#schedule",
+    "cinefav": "https://cinefav.com/review/312/2290"
+  },
+  "横浜ブルク13|12": {
+    "facility": "https://tjoy.jp/yokohama_burg13/facilities",
+    "eiga": "https://eiga.com/theater/14/140102/3242/",
+    "refs": [
+      [
+        "座席・音響",
+        "https://tjoy.jp/yokohama_burg13/facilities"
+      ],
+      [
+        "公式",
+        "https://tjoy.jp/cp/screenx/"
+      ],
+      [
+        "全国比較",
+        "https://x.com/pen_oomi/status/2102097779212669084"
+      ],
+      [
+        "関東比較",
+        "https://x.com/spe_cpk/status/2120906237772730661"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/315/2304",
+    "geometry": [
+      {
+        "value": "未確認",
+        "description": "正面を向いた写真からは、後方の下辺や左右の配置を判別できません。",
+        "ref": [
+          "側面の形状・現地の記録",
+          "https://buminchan.net/attack-on-titan-screenx-review-2026/"
+        ]
+      },
+      {
+        "value": "未確認",
+        "description": "正面を向いた写真からは、後方の下辺や左右の配置を判別できません。",
+        "ref": [
+          "側面の角度・現地の記録",
+          "https://buminchan.net/attack-on-titan-screenx-review-2026/"
+        ]
+      }
+    ]
+  },
+  "横浜ブルク13|7": {
+    "facility": "https://tjoy.jp/yokohama_burg13/facilities",
+    "eiga": "https://eiga.com/theater/14/140102/3242/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://tjoy.jp/yokohama_burg13/facilities"
+      ],
+      [
+        "映像方式・音響",
+        "https://tjoy.jp/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "寸法の比較",
+        "https://cinebad.net/entry/location-of-imax/"
+      ]
+    ],
+    "schedule": "https://tjoy.jp/yokohama_burg13/",
+    "cinefav": "https://cinefav.com/review/315/2311"
+  },
+  "イオンシネマ 新潟亀田インター|IMAX": {
+    "facility": "https://www.aeoncinema.com/niigatakameda/facility/",
+    "eiga": "https://eiga.com/theater/15/150101/4004/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.aeoncinema.com/niigatakameda/facility/"
+      ],
+      [
+        "映像方式・音響",
+        "https://www.aeoncinema.com/facility/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ]
+    ],
+    "schedule": "https://www.aeoncinema.com/niigatakameda/",
+    "cinefav": "https://cinefav.com/review/147/2853"
+  },
+  "ユナイテッドシネマ新潟|3": {
+    "facility": "https://www.unitedcinemas.jp/niigata/about_facilities.html",
+    "eiga": "https://eiga.com/theater/15/150101/4002/",
+    "refs": [
+      [
+        "公式・音響",
+        "https://www.unitedcinemas.jp/niigata/about_facilities.html"
+      ],
+      [
+        "公式演出一覧",
+        "https://www.unitedcinemas.jp/4dx/index.html"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2015/2015111194.pdf"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2015/2015111194.pdf"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2015/2015111194.pdf"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ]
+    ]
+  },
+  "TOHOシネマズファボーレ富山|5": {
+    "facility": "https://www.tohotheater.jp/theater/053/institution.html",
+    "eiga": "https://eiga.com/theater/16/160101/4015/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.tohotheater.jp/theater/053/institution.html"
+      ],
+      [
+        "映像方式・音響",
+        "https://www.tohotheater.jp/service/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "寸法の比較（概算）",
+        "https://note.com/sakurakee/n/n7d9ae24ebfa7"
+      ]
+    ],
+    "schedule": "https://hlo.tohotheater.jp/net/schedule/053/TNPI2000J01.do#theater-schedule",
+    "cinefav": "https://cinefav.com/review/43/134"
+  },
+  "シネマサンシャインかほく|2": {
+    "facility": "https://www.cinemasunshine.co.jp/theater/kahoku/floor-guide/",
+    "eiga": "https://eiga.com/theater/17/170301/4157/",
+    "refs": [
+      [
+        "館別設備・音響・公式寸法",
+        "https://www.cinemasunshine.co.jp/theater/kahoku/floor-guide/"
+      ],
+      [
+        "全国比較",
+        "https://x.com/pen_oomi/status/2102097779212669084"
+      ]
+    ],
+    "schedule": "https://www.cinemasunshine.co.jp/theater/kahoku/#schedule",
+    "geometry": [
+      {
+        "value": "未確認",
+        "description": "側面を横から見たときの下辺や後端の形が分かる資料を確認できませんでした。",
+        "ref": [
+          "側面の形状・劇場案内",
+          "https://www.cinemasunshine.co.jp/theater/kahoku/"
+        ]
+      },
+      {
+        "value": "未確認",
+        "description": "左右の投影面の向きを確認できませんでした。座席の並びや部屋の外枠だけでは判定していません。",
+        "ref": [
+          "側面の角度・劇場案内",
+          "https://www.cinemasunshine.co.jp/theater/kahoku/"
+        ]
+      }
+    ]
+  },
+  "ユナイテッド・シネマ金沢|5": {
+    "facility": "https://www.unitedcinemas.jp/kanazawa/about_facilities.html",
+    "eiga": "https://eiga.com/theater/17/170101/4019/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.unitedcinemas.jp/kanazawa/about_facilities.html"
+      ],
+      [
+        "映像方式",
+        "https://www.unitedcinemas.jp/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "音響・映像方式",
+        "https://www.unitedcinemas.jp/imax/imax_laser.html"
+      ]
+    ],
+    "schedule": "https://www.unitedcinemas.jp/kanazawa/"
+  },
+  "金沢コロナシネマワールド|2": {
+    "facility": "https://cinema.korona.co.jp/theaters/knz/floor-guide/",
+    "eiga": "https://eiga.com/theater/17/170101/4022/",
+    "refs": [
+      [
+        "公式施設案内・寸法",
+        "https://cinema.korona.co.jp/theaters/knz/floor-guide/"
+      ],
+      [
+        "公式効果表",
+        "https://cinema.korona.co.jp/pages/4dx/about.html"
+      ],
+      [
+        "音響",
+        "https://cinematograph.jp/cinema-korona-theaters-knz-discount/"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ]
+    ],
+    "schedule": "https://cinema.korona.co.jp/theaters/knz/#schedule"
+  },
+  "イオンシネマ 須坂|IMAX": {
+    "facility": "https://www.aeoncinema.com/suzaka/facility/",
+    "eiga": "https://eiga.com/theater/20/201201/4186/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.aeoncinema.com/suzaka/facility/"
+      ],
+      [
+        "映像方式・音響",
+        "https://www.aeoncinema.com/facility/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "寸法の比較（概算）",
+        "https://note.com/sakurakee/n/n7d9ae24ebfa7"
+      ]
+    ],
+    "schedule": "https://www.aeoncinema.com/suzaka/"
+  },
+  "TOHOシネマズモレラ岐阜|12": {
+    "facility": "https://www.tohotheater.jp/theater/030/institution.html",
+    "eiga": "https://eiga.com/theater/21/210601/4070/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.tohotheater.jp/theater/030/institution.html"
+      ],
+      [
+        "映像方式・音響",
+        "https://www.tohotheater.jp/service/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ]
+    ],
+    "schedule": "https://hlo.tohotheater.jp/net/schedule/030/TNPI2000J01.do#theater-schedule",
+    "cinefav": "https://cinefav.com/review/42/142"
+  },
+  "イオンシネマ 各務原|IMAX": {
+    "facility": "https://www.aeoncinema.com/kakamigahara/facility/",
+    "eiga": "https://eiga.com/theater/21/210401/4067/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.aeoncinema.com/kakamigahara/facility/"
+      ],
+      [
+        "映像方式・音響",
+        "https://www.aeoncinema.com/facility/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "寸法の比較（概算）",
+        "https://note.com/sakurakee/n/nc5415f53efed"
+      ]
+    ],
+    "schedule": "https://www.aeoncinema.com/kakamigahara/",
+    "cinefav": "https://cinefav.com/review/115/2844"
+  },
+  "大垣コロナシネマワールド|7": {
+    "facility": "https://cinema.korona.co.jp/theaters/ogk/floor-guide/",
+    "eiga": "https://eiga.com/theater/21/210301/4066/",
+    "refs": [
+      [
+        "公式施設案内・寸法",
+        "https://cinema.korona.co.jp/theaters/ogk/floor-guide/"
+      ],
+      [
+        "公式効果表",
+        "https://cinema.korona.co.jp/pages/4dx/about.html"
+      ],
+      [
+        "音響",
+        "https://movie.jorudan.co.jp/theater/1001796/"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ]
+    ],
+    "schedule": "https://cinema.korona.co.jp/theaters/ogk/#schedule"
+  },
+  "シネマサンシャインららぽーと沼津|4": {
+    "facility": "https://www.cinemasunshine.co.jp/theater/lalaportnumazu/floor-guide/",
+    "eiga": "https://eiga.com/theater/22/220301/4177/",
+    "refs": [
+      [
+        "館別設備・音響・公式寸法",
+        "https://www.cinemasunshine.co.jp/theater/lalaportnumazu/floor-guide/"
+      ],
+      [
+        "共通演出案内",
+        "https://www.cinemasunshine.co.jp/pages/4dx-about/"
+      ],
+      [
+        "鑑賞記",
+        "https://trga.psumega.net/archives/2555"
+      ],
+      [
+        "演出",
+        "https://funtadelei4dx.exblog.jp/30077187/"
+      ],
+      [
+        "熱風比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "全国比較",
+        "https://x.com/pen_oomi/status/2102097779212669084"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "4DX共通演出案内",
+        "https://www.cinemasunshine.co.jp/pages/4dx-about/"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DX共通演出案内",
+        "https://www.cinemasunshine.co.jp/pages/4dx-about/"
+      ],
+      [
+        "沼津の鑑賞記・耳元と背中",
+        "https://trga.psumega.net/archives/2555"
+      ],
+      [
+        "座席タイプの比較・実地記録",
+        "https://funtadelei4dx.exblog.jp/30631956/"
+      ],
+      [
+        "沼津の鑑賞記・耳元と背中",
+        "https://trga.psumega.net/archives/2555"
+      ]
+    ],
+    "schedule": "https://www.cinemasunshine.co.jp/theater/lalaportnumazu/#schedule",
+    "cinefav": "https://cinefav.com/review/320/2017",
+    "geometry": [
+      {
+        "value": "未確認",
+        "description": "右前方の出入口で映像が一部欠けます。座席と重なる下辺の全体は判別できません。",
+        "ref": [
+          "側面の形状・現地の記録",
+          "https://trga.psumega.net/archives/2555"
+        ]
+      },
+      {
+        "value": "平行",
+        "description": "旧称「4DX Screen」での鑑賞記に、左右のスクリーンが直角との記述があります。",
+        "ref": [
+          "側面の角度・現地の記録",
+          "https://higacythm.com/impression/cinema/4dx-screen-experience-at-numazu/"
+        ]
+      }
+    ]
+  },
+  "シネマサンシャインららぽーと沼津|10": {
+    "facility": "https://www.cinemasunshine.co.jp/theater/lalaportnumazu/floor-guide/",
+    "eiga": "https://eiga.com/theater/22/220301/4177/",
+    "refs": [
+      [
+        "施設案内・座席数・音響",
+        "https://www.cinemasunshine.co.jp/theater/lalaportnumazu/floor-guide/"
+      ],
+      [
+        "映像方式",
+        "https://www.cinemasunshine.co.jp/pages/imax-about/"
+      ],
+      [
+        "国内導入一覧・映像方式",
+        "https://ja.wikipedia.org/wiki/IMAX"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ]
+    ],
+    "schedule": "https://www.cinemasunshine.co.jp/theater/lalaportnumazu/#schedule",
+    "cinefav": "https://cinefav.com/review/320/2014"
+  },
+  "109シネマズ名古屋|5": {
+    "facility": "https://109cinemas.net/nagoya/establishment.html",
+    "eiga": "https://eiga.com/theater/23/230102/4104/",
+    "refs": [
+      [
+        "側面スクリーンの導入発表",
+        "https://109cinemas.net/news/8654.html"
+      ],
+      [
+        "座席",
+        "https://109cinemas.net/nagoya/establishment.html"
+      ],
+      [
+        "音響",
+        "https://movie.jorudan.co.jp/theater/1001770/"
+      ],
+      [
+        "全国比較",
+        "https://x.com/pen_oomi/status/2102097779212669084"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/340/2329",
+    "geometry": [
+      {
+        "value": "台形",
+        "description": "側面を写した取材写真で、下辺が途中から上がり、後方のロゴ横にも高さが残っています。",
+        "ref": [
+          "側面の形状・現地の記録",
+          "https://meieki.keizai.biz/photoflash/5765/"
+        ]
+      },
+      {
+        "value": "未確認",
+        "description": "側面の輪郭は写真で確認できますが、上から見た左右の開き方は特定できません。",
+        "ref": [
+          "側面の角度・現地の記録",
+          "https://meieki.keizai.biz/photoflash/5765/"
+        ]
+      }
+    ]
+  },
+  "109シネマズ名古屋|7": {
+    "facility": "https://109cinemas.net/nagoya/establishment.html",
+    "eiga": "https://eiga.com/theater/23/230102/4104/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://109cinemas.net/nagoya/establishment.html"
+      ],
+      [
+        "映像方式",
+        "https://109cinemas.net/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "音響・映像方式",
+        "https://109cinemas.net/imax/imax-laser.html"
+      ],
+      [
+        "寸法の比較",
+        "https://cinebad.net/entry/location-of-imax/"
+      ],
+      [
+        "寸法の比較（別資料）",
+        "https://hirofun.com/movie/13840/"
+      ]
+    ],
+    "schedule": "https://109cinemas.net/nagoya/",
+    "cinefav": "https://cinefav.com/review/340/2331"
+  },
+  "TOHOシネマズ名古屋栄|3": {
+    "facility": "https://www.tohotheater.jp/theater/091/institution.html",
+    "eiga": "https://eiga.com/theater/23/230107/4187/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.tohotheater.jp/theater/091/institution.html"
+      ],
+      [
+        "映像方式・音響",
+        "https://www.tohotheater.jp/service/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ]
+    ],
+    "schedule": "https://hlo.tohotheater.jp/net/schedule/091/TNPI2000J01.do#theater-schedule",
+    "cinefav": "https://cinefav.com/review/386/2860"
+  },
+  "TOHOシネマズ赤池|6": {
+    "facility": "https://www.tohotheater.jp/theater/079/institution.html",
+    "eiga": "https://eiga.com/theater/23/232101/4172/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.tohotheater.jp/theater/079/institution.html"
+      ],
+      [
+        "映像方式・音響",
+        "https://www.tohotheater.jp/service/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "寸法の比較（概算）",
+        "https://note.com/sakurakee/n/n7d9ae24ebfa7"
+      ]
+    ],
+    "schedule": "https://hlo.tohotheater.jp/net/schedule/079/TNPI2000J01.do#theater-schedule",
+    "cinefav": "https://cinefav.com/review/34/558"
+  },
+  "ららぽーと安城コロナシネマワールド|1": {
+    "facility": "https://cinema.korona.co.jp/theaters/laa/floor-guide/",
+    "eiga": "https://eiga.com/theater/23/230701/4183/",
+    "refs": [
+      [
+        "施設案内・映像方式",
+        "https://cinema.korona.co.jp/theaters/laa/floor-guide/"
+      ],
+      [
+        "座席数・国内導入一覧・映像方式・音響",
+        "https://ja.wikipedia.org/wiki/IMAX"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "寸法の比較（概算）",
+        "https://note.com/sakurakee/n/n7d9ae24ebfa7"
+      ]
+    ],
+    "schedule": "https://cinema.korona.co.jp/theaters/laa/#schedule",
+    "cinefav": "https://cinefav.com/review/343/2347"
+  },
+  "イオンシネマ 大高|IMAX": {
+    "facility": "https://www.aeoncinema.com/oodaka/facility/",
+    "eiga": "https://eiga.com/theater/23/230105/4155/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.aeoncinema.com/oodaka/facility/"
+      ],
+      [
+        "映像方式・音響",
+        "https://www.aeoncinema.com/facility/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "寸法の比較",
+        "https://cinebad.net/entry/location-of-imax/"
+      ]
+    ],
+    "schedule": "https://www.aeoncinema.com/oodaka/",
+    "cinefav": "https://cinefav.com/review/126/2846"
+  },
+  "ミッドランドスクエア シネマ|5": {
+    "facility": "https://www.midland-sq-cinema.jp/theater/",
+    "eiga": "https://eiga.com/theater/23/230102/4105/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.midland-sq-cinema.jp/theater/"
+      ],
+      [
+        "映像・音響の技術解説",
+        "https://www.dolby.com/ja/experience/cinema/"
+      ]
+    ],
+    "schedule": "https://www.midland-sq-cinema.jp/ot/check/",
+    "cinefav": "https://cinefav.com/review/350/2418"
+  },
+  "ユナイテッドシネマ豊橋18|4": {
+    "facility": "https://www.unitedcinemas.jp/toyohashi/about_facilities.html",
+    "eiga": "https://eiga.com/theater/23/230201/4118/",
+    "refs": [
+      [
+        "公式・音響",
+        "https://www.unitedcinemas.jp/toyohashi/about_facilities.html"
+      ],
+      [
+        "公式演出一覧",
+        "https://www.unitedcinemas.jp/4dx/index.html"
+      ],
+      [
+        "公式MAXシート",
+        "https://img.unitedcinemas.jp/toyohashi/image/about-theater/4DX_DM.pdf#page=1"
+      ],
+      [
+        "公式座席表",
+        "https://www.unitedcinemas.jp/toyohashi/seat/04.html"
+      ],
+      [
+        "MAXシート案内",
+        "https://www.unitedcinemas.jp/image/poster/TOYO_4DX_poster.pdf"
+      ],
+      [
+        "公式館内ポスター",
+        "https://img.unitedcinemas.jp/image/poster/TOYO_4DX_poster2.pdf"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "4DX公式演出一覧",
+        "https://www.unitedcinemas.jp/4dx/"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DX公式演出一覧",
+        "https://www.unitedcinemas.jp/4dx/"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/353/2449"
+  },
+  "ユナイテッドシネマ豊橋18|15": {
+    "facility": "https://www.unitedcinemas.jp/toyohashi/about_facilities.html",
+    "eiga": "https://eiga.com/theater/23/230201/4118/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.unitedcinemas.jp/toyohashi/about_facilities.html"
+      ],
+      [
+        "映像方式",
+        "https://www.unitedcinemas.jp/imax/"
+      ],
+      [
+        "国内導入一覧・映像方式・音響",
+        "https://ja.wikipedia.org/wiki/IMAX"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "寸法の比較",
+        "https://cinebad.net/entry/location-of-imax/"
+      ]
+    ],
+    "schedule": "https://www.unitedcinemas.jp/toyohashi/",
+    "cinefav": "https://cinefav.com/review/353/2443"
+  },
+  "ローソン・ユナイテッドシネマ岡崎|9": {
+    "facility": "https://www.unitedcinemas.jp/okazaki/about_facilities.html",
+    "eiga": "https://eiga.com/theater/23/230301/4119/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.unitedcinemas.jp/okazaki/about_facilities.html"
+      ],
+      [
+        "映像方式",
+        "https://www.unitedcinemas.jp/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "音響・映像方式",
+        "https://www.unitedcinemas.jp/imax/imax_laser.html"
+      ],
+      [
+        "寸法の比較（概算）",
+        "https://note.com/sakurakee/n/n7d9ae24ebfa7"
+      ]
+    ],
+    "schedule": "https://www.unitedcinemas.jp/okazaki/",
+    "cinefav": "https://cinefav.com/review/355/2472"
+  },
+  "中川コロナシネマワールド|2": {
+    "facility": "https://cinema.korona.co.jp/theaters/nak/floor-guide/",
+    "eiga": "https://eiga.com/theater/23/230104/4103/",
+    "refs": [
+      [
+        "公式施設案内・寸法",
+        "https://cinema.korona.co.jp/theaters/nak/floor-guide/"
+      ],
+      [
+        "公式効果表",
+        "https://cinema.korona.co.jp/pages/4dx/about.html"
+      ],
+      [
+        "音響",
+        "https://movie.jorudan.co.jp/theater/1001002/"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "座席タイプの比較・実地記録",
+        "https://funtadelei4dx.exblog.jp/30631956/"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "座席タイプの比較・実地記録",
+        "https://funtadelei4dx.exblog.jp/30631956/"
+      ]
+    ],
+    "schedule": "https://cinema.korona.co.jp/theaters/nak/#schedule",
+    "cinefav": "https://cinefav.com/review/381/2361"
+  },
+  "安城コロナシネマワールド|2": {
+    "facility": "https://cinema.korona.co.jp/theaters/anj/floor-guide/",
+    "eiga": "https://eiga.com/theater/23/230701/4128/",
+    "refs": [
+      [
+        "公式施設案内・寸法",
+        "https://cinema.korona.co.jp/theaters/anj/floor-guide/"
+      ],
+      [
+        "公式効果表",
+        "https://cinema.korona.co.jp/pages/4dx/about.html"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ]
+    ],
+    "schedule": "https://cinema.korona.co.jp/theaters/anj/#schedule",
+    "cinefav": "https://cinefav.com/review/344/2371"
+  },
+  "小牧コロナシネマワールド|4": {
+    "facility": "https://cinema.korona.co.jp/theaters/kom/floor-guide/",
+    "eiga": "https://eiga.com/theater/23/231001/4131/",
+    "refs": [
+      [
+        "公式施設案内・寸法",
+        "https://cinema.korona.co.jp/theaters/kom/floor-guide/"
+      ],
+      [
+        "公式効果表",
+        "https://cinema.korona.co.jp/pages/4dx/about.html"
+      ],
+      [
+        "音響",
+        "https://movie.jorudan.co.jp/theater/1001007/"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ]
+    ],
+    "schedule": "https://cinema.korona.co.jp/theaters/kom/#schedule",
+    "cinefav": "https://cinefav.com/review/345/2383"
+  },
+  "豊川コロナシネマワールド|2": {
+    "facility": "https://cinema.korona.co.jp/theaters/tok/floor-guide/",
+    "eiga": "https://eiga.com/theater/23/231301/4135/",
+    "refs": [
+      [
+        "公式施設案内・寸法",
+        "https://cinema.korona.co.jp/theaters/tok/floor-guide/"
+      ],
+      [
+        "公式効果表",
+        "https://cinema.korona.co.jp/pages/4dx/about.html"
+      ],
+      [
+        "音響",
+        "https://movie.jorudan.co.jp/theater/1000966/"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ]
+    ],
+    "schedule": "https://cinema.korona.co.jp/theaters/tok/#schedule",
+    "cinefav": "https://cinefav.com/review/346/2391"
+  },
+  "109シネマズ四日市|9": {
+    "facility": "https://109cinemas.net/yokkaichi/establishment.html",
+    "eiga": "https://eiga.com/theater/24/240201/4146/",
+    "refs": [
+      [
+        "公式",
+        "https://109cinemas.net/yokkaichi/establishment.html"
+      ],
+      [
+        "共通演出案内",
+        "https://109cinemas.net/4dx/"
+      ],
+      [
+        "公式導入資料",
+        "https://prtimes.jp/main/html/rd/p/000000237.000001956.html"
+      ],
+      [
+        "音響",
+        "https://movie.jorudan.co.jp/theater/1001763/"
+      ],
+      [
+        "座席",
+        "https://funtadelei4dx.exblog.jp/30631956/"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000237.000001956.html"
+      ],
+      [
+        "109シネマズの4DX共通演出案内",
+        "https://109cinemas.net/4dx/"
+      ],
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000237.000001956.html"
+      ],
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000237.000001956.html"
+      ],
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000237.000001956.html"
+      ],
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000237.000001956.html"
+      ]
+    ]
+  },
+  "109シネマズ明和|7": {
+    "facility": "https://109cinemas.net/meiwa/establishment.html",
+    "eiga": "https://eiga.com/theater/24/240801/4154/",
+    "refs": [
+      [
+        "座席",
+        "https://109cinemas.net/meiwa/establishment.html"
+      ],
+      [
+        "音響",
+        "https://movie.jorudan.co.jp/theater/1001704/"
+      ],
+      [
+        "全国比較",
+        "https://x.com/pen_oomi/status/2102097779212669084"
+      ]
+    ],
+    "geometry": [
+      {
+        "value": "未確認",
+        "description": "施設案内のイメージ写真からは、客席に沿った投影面の形状・角度は分かりません。",
+        "ref": [
+          "側面の形状・公式施設案内",
+          "https://109cinemas.net/meiwa/establishment.html"
+        ]
+      },
+      {
+        "value": "未確認",
+        "description": "施設案内のイメージ写真からは、客席に沿った投影面の形状・角度は分かりません。",
+        "ref": [
+          "側面の角度・公式施設案内",
+          "https://109cinemas.net/meiwa/establishment.html"
+        ]
+      }
+    ]
+  },
+  "ユナイテッド・シネマ大津|5": {
+    "facility": "https://www.unitedcinemas.jp/otsu/about_facilities.html",
+    "eiga": "https://eiga.com/theater/25/250101/5001/",
+    "refs": [
+      [
+        "公式・音響",
+        "https://www.unitedcinemas.jp/otsu/about_facilities.html"
+      ],
+      [
+        "公式演出一覧",
+        "https://www.unitedcinemas.jp/4dx/index.html"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/otsu/image/pre/otsu_4dxopen.pdf"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "4DX導入発表・大津",
+        "https://www.unitedcinemas.jp/img/release/2017/20171101115.pdf#page=2"
+      ],
+      [
+        "4DX導入発表・大津",
+        "https://www.unitedcinemas.jp/img/release/2017/20171101115.pdf#page=2"
+      ],
+      [
+        "4DX導入発表・大津",
+        "https://www.unitedcinemas.jp/img/release/2017/20171101115.pdf#page=2"
+      ],
+      [
+        "4DX導入発表・大津",
+        "https://www.unitedcinemas.jp/img/release/2017/20171101115.pdf#page=2"
+      ],
+      [
+        "4DX導入発表・大津",
+        "https://www.unitedcinemas.jp/img/release/2017/20171101115.pdf#page=2"
+      ],
+      [
+        "4DX導入発表・大津",
+        "https://www.unitedcinemas.jp/img/release/2017/20171101115.pdf#page=2"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/210/1669"
+  },
+  "MOVIX京都|Dolby Cinema": {
+    "facility": "https://www.smt-cinema.com/site/kyoto/facility.html",
+    "eiga": "https://eiga.com/theater/26/260103/5008/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.smt-cinema.com/site/kyoto/facility.html"
+      ],
+      [
+        "映像・音響の技術解説",
+        "https://www.dolby.com/ja/experience/cinema/"
+      ]
+    ],
+    "schedule": "https://www.smt-cinema.com/site/kyoto/index.html",
+    "cinefav": "https://cinefav.com/review/193/1930"
+  },
+  "TOHOシネマズ二条|10": {
+    "facility": "https://www.tohotheater.jp/theater/023/institution.html",
+    "eiga": "https://eiga.com/theater/26/260102/5009/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.tohotheater.jp/theater/023/institution.html"
+      ],
+      [
+        "映像方式・音響",
+        "https://www.tohotheater.jp/service/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "寸法の比較",
+        "https://cinebad.net/entry/location-of-imax/"
+      ]
+    ],
+    "schedule": "https://hlo.tohotheater.jp/net/schedule/023/TNPI2000J01.do#theater-schedule",
+    "cinefav": "https://cinefav.com/review/53/188"
+  },
+  "T・ジョイ京都|9": {
+    "facility": "https://tjoy.jp/t-joy_kyoto/facilities",
+    "eiga": "https://eiga.com/theater/26/260101/5222/",
+    "refs": [
+      [
+        "座席・音響",
+        "https://tjoy.jp/t-joy_kyoto/facilities"
+      ],
+      [
+        "公式",
+        "https://tjoy.jp/cp/screenx/"
+      ],
+      [
+        "鑑賞記",
+        "https://note.com/aksara/n/n7ac19faa53c0"
+      ],
+      [
+        "全国比較",
+        "https://x.com/pen_oomi/status/2102097779212669084"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/194/1548",
+    "geometry": [
+      {
+        "value": "長方形",
+        "description": "客席を前から撮った写真と側面の写真から、客席が高くなる後方でも下辺がほぼ水平に続くと読み取りました。",
+        "ref": [
+          "側面の形状・現地の記録",
+          "https://www.cinra.net/article/202406-tjoykyoto_hrtkzm/gallery"
+        ]
+      },
+      {
+        "value": "未確認",
+        "description": "側面の輪郭は写真で確認できますが、上から見た左右の開き方は特定できません。",
+        "ref": [
+          "側面の角度・現地の記録",
+          "https://www.cinra.net/article/202406-tjoykyoto_hrtkzm/gallery"
+        ]
+      }
+    ]
+  },
+  "イオンシネマ 京都桂川|2": {
+    "facility": "https://www.aeoncinema.com/katsuragawa/facility/",
+    "eiga": "https://eiga.com/theater/26/260105/5113/",
+    "refs": [
+      [
+        "公式4DX機能　イオンシネマ 京都桂川「4DX」",
+        "https://www.aeoncinema.com/katsuragawa/facility/4dx/"
+      ],
+      [
+        "公式寸法　イオンシネマ 京都桂川「施設案内」",
+        "https://www.aeoncinema.com/katsuragawa/facility/"
+      ],
+      [
+        "共通演出案内　イオンシネマ「4DX」",
+        "https://www.aeoncinema.com/facility/4dx/"
+      ],
+      [
+        "公式導入資料　イオンエンターテイメント「4DX」導入発表（2016年2月19日）",
+        "https://www.aeonentertainment.jp/assets/pdf/news/16/02/0219.pdf"
+      ],
+      [
+        "対応館調査",
+        "https://funtadelei4dx.exblog.jp/30077187/"
+      ],
+      [
+        "4DX鑑賞記",
+        "https://trga.psumega.net/archives/2582"
+      ],
+      [
+        "京都桂川の鑑賞記",
+        "https://ameblo.jp/halu7100/entry-12319911227.html"
+      ],
+      [
+        "京都桂川の鑑賞記（水しぶき・2025年8月）",
+        "https://kanimiso.blog.jp/archives/32724196.html"
+      ],
+      [
+        "京都桂川の鑑賞記（ミスト）",
+        "https://ameblo.jp/kirakirawakuwakuwanwan/entry-12975838465.html"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "公式4DX機能　イオンシネマ 京都桂川「4DX」",
+        "https://www.aeoncinema.com/katsuragawa/facility/4dx/"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "公式導入資料　イオンエンターテイメント「4DX」導入発表（2016年2月19日）",
+        "https://www.aeonentertainment.jp/assets/pdf/news/16/02/0219.pdf"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/108/804"
+  },
+  "109シネマズ大阪エキスポシティ|4": {
+    "facility": "https://109cinemas.net/osaka-expocity/establishment.html",
+    "eiga": "https://eiga.com/theater/27/271401/5070/",
+    "refs": [
+      [
+        "公式",
+        "https://109cinemas.net/osaka-expocity/establishment.html"
+      ],
+      [
+        "共通演出案内",
+        "https://109cinemas.net/4dx/"
+      ],
+      [
+        "公式導入資料",
+        "https://prtimes.jp/main/html/rd/p/000000194.000001956.html"
+      ],
+      [
+        "対応館調査",
+        "https://funtadelei4dx.exblog.jp/30077187/"
+      ],
+      [
+        "鑑賞記2020",
+        "https://trga.psumega.net/archives/2964"
+      ],
+      [
+        "鑑賞記2021",
+        "https://trga.psumega.net/archives/2829"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000194.000001956.html"
+      ],
+      [
+        "109シネマズの4DX共通演出案内",
+        "https://109cinemas.net/4dx/"
+      ],
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000194.000001956.html"
+      ],
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000194.000001956.html"
+      ],
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000194.000001956.html"
+      ],
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000194.000001956.html"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/83/639"
+  },
+  "109シネマズ大阪エキスポシティ|11": {
+    "facility": "https://109cinemas.net/osaka-expocity/establishment.html",
+    "eiga": "https://eiga.com/theater/27/271401/5070/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://109cinemas.net/osaka-expocity/establishment.html"
+      ],
+      [
+        "映像方式",
+        "https://109cinemas.net/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "最大上映比率",
+        "https://109cinemas.net/news/9498.html"
+      ],
+      [
+        "音響・映像方式",
+        "https://109cinemas.net/imax/imax-with-laser.html"
+      ],
+      [
+        "寸法",
+        "https://prtimes.jp/main/html/rd/p/000000649.000001956.html"
+      ]
+    ],
+    "schedule": "https://109cinemas.net/osaka-expocity/",
+    "cinefav": "https://cinefav.com/review/83/636"
+  },
+  "109シネマズ箕面|6": {
+    "facility": "https://109cinemas.net/minoh/establishment.html",
+    "eiga": "https://eiga.com/theater/27/271101/5067/",
+    "refs": [
+      [
+        "側面スクリーンの導入発表",
+        "https://109cinemas.net/news/7436.html"
+      ],
+      [
+        "座席",
+        "https://109cinemas.net/minoh/establishment.html"
+      ],
+      [
+        "音響",
+        "https://movie.jorudan.co.jp/theater/1001714/"
+      ],
+      [
+        "鑑賞記",
+        "https://trga.psumega.net/archives/2572"
+      ],
+      [
+        "鑑賞記",
+        "https://note.com/lul2pipi/n/naf342ca65476"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/84/650",
+    "geometry": [
+      {
+        "value": "台形",
+        "description": "左右の壁面の写真で、下辺が後方へ上がり、最後に短い水平部分があるため台形に分類しました。",
+        "ref": [
+          "側面の形状・現地の記録",
+          "https://gigazine.net/news/20230718-109-cinemas-minoh-screenx/"
+        ]
+      },
+      {
+        "value": "未確認",
+        "description": "側面の輪郭は写真で確認できますが、上から見た左右の開き方は特定できません。",
+        "ref": [
+          "側面の角度・現地の記録",
+          "https://gigazine.net/news/20230718-109-cinemas-minoh-screenx/"
+        ]
+      }
+    ]
+  },
+  "TOHOシネマズなんば|2": {
+    "facility": "https://www.tohotheater.jp/theater/032/institution.html",
+    "eiga": "https://eiga.com/theater/27/270103/5024/",
+    "refs": [
+      [
+        "施設案内・座席数・映像方式",
+        "https://www.tohotheater.jp/theater/032/institution.html"
+      ],
+      [
+        "国内導入一覧・映像方式・音響",
+        "https://ja.wikipedia.org/wiki/IMAX"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ]
+    ],
+    "schedule": "https://hlo.tohotheater.jp/net/schedule/032/TNPI2000J01.do#theater-schedule",
+    "cinefav": "https://cinefav.com/review/47/599"
+  },
+  "TOHOシネマズなんば|5": {
+    "facility": "https://www.tohotheater.jp/theater/032/institution.html",
+    "eiga": "https://eiga.com/theater/27/270103/5024/",
+    "refs": [
+      [
+        "施設案内・座席数・寸法・音響",
+        "https://www.tohotheater.jp/theater/032/institution.html"
+      ],
+      [
+        "MX4Dの演出",
+        "https://www.tohotheater.jp/service/mx4d/"
+      ]
+    ],
+    "schedule": "https://hlo.tohotheater.jp/net/schedule/032/TNPI2000J01.do#theater-schedule",
+    "cinefav": "https://cinefav.com/review/47/602"
+  },
+  "TOHOシネマズららぽーと門真|6": {
+    "facility": "https://www.tohotheater.jp/theater/088/institution.html",
+    "eiga": "https://eiga.com/theater/27/271701/5081/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.tohotheater.jp/theater/088/institution.html"
+      ],
+      [
+        "正面スクリーン比率の比較",
+        "https://idomizu.dev/dolby-cinema-imax-laser-gt/"
+      ],
+      [
+        "映像・音響の技術解説",
+        "https://www.dolby.com/ja/experience/cinema/"
+      ]
+    ],
+    "schedule": "https://hlo.tohotheater.jp/net/schedule/088/TNPI2000J01.do#theater-schedule",
+    "cinefav": "https://cinefav.com/review/52/98"
+  },
+  "T・ジョイ梅田|1": {
+    "facility": "https://tjoy.jp/t-joy_umeda/facilities",
+    "eiga": "https://eiga.com/theater/27/270102/5023/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://tjoy.jp/t-joy_umeda/facilities"
+      ],
+      [
+        "正面スクリーン比率の比較",
+        "https://idomizu.dev/dolby-cinema-imax-laser-gt/"
+      ],
+      [
+        "映像・音響の技術解説",
+        "https://www.dolby.com/ja/experience/cinema/"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/86/666"
+  },
+  "イオンシネマ 四條畷|1": {
+    "facility": "https://www.aeoncinema.com/shijonawate/facility/",
+    "eiga": "https://eiga.com/theater/27/271501/5075/",
+    "refs": [
+      [
+        "公式4DX機能　イオンシネマ 四條畷「4DX」",
+        "https://www.aeoncinema.com/shijonawate/facility/4dx/"
+      ],
+      [
+        "座席　イオンシネマ 四條畷「施設案内」",
+        "https://www.aeoncinema.com/shijonawate/facility/"
+      ],
+      [
+        "共通演出案内　イオンシネマ「4DX」",
+        "https://www.aeoncinema.com/facility/4dx/"
+      ],
+      [
+        "公式導入資料　イオンエンターテイメント「4DX」導入発表（2015年9月7日）",
+        "https://www.aeonentertainment.jp/assets/pdf/news/15/09/0907_2.pdf"
+      ],
+      [
+        "全国一覧",
+        "https://cinema.ne.jp/article/detail/45576"
+      ],
+      [
+        "体感評価",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "更新情報",
+        "https://x.com/AIkFbsIkTOWYfN1/status/1953078969051561997"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "公式4DX機能　イオンシネマ 四條畷「4DX」",
+        "https://www.aeoncinema.com/shijonawate/facility/4dx/"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "公式導入資料　イオンエンターテイメント「4DX」導入発表（2015年9月7日）",
+        "https://www.aeonentertainment.jp/assets/pdf/news/15/09/0907_2.pdf"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/119/898"
+  },
+  "イオンシネマ 四條畷|IMAX": {
+    "facility": "https://www.aeoncinema.com/shijonawate/facility/",
+    "eiga": "https://eiga.com/theater/27/271501/5075/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.aeoncinema.com/shijonawate/facility/"
+      ],
+      [
+        "映像方式・音響",
+        "https://www.aeoncinema.com/facility/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ]
+    ],
+    "schedule": "https://www.aeoncinema.com/shijonawate/",
+    "cinefav": "https://cinefav.com/review/119/2845"
+  },
+  "ローソン・ユナイテッドシネマ岸和田|8": {
+    "facility": "https://www.unitedcinemas.jp/kishiwada/about_facilities.html",
+    "eiga": "https://eiga.com/theater/27/270601/5062/",
+    "refs": [
+      [
+        "公式・音響",
+        "https://www.unitedcinemas.jp/kishiwada/about_facilities.html"
+      ],
+      [
+        "公式演出一覧",
+        "https://www.unitedcinemas.jp/4dx/index.html"
+      ],
+      [
+        "公式導入資料",
+        "https://prtimes.jp/main/html/rd/p/000000693.000034304.html"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "4DX公式演出一覧",
+        "https://www.unitedcinemas.jp/4dx/"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "公式導入資料",
+        "https://prtimes.jp/main/html/rd/p/000000693.000034304.html"
+      ],
+      [
+        "4DX公式演出一覧",
+        "https://www.unitedcinemas.jp/4dx/"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "公式導入資料",
+        "https://prtimes.jp/main/html/rd/p/000000693.000034304.html"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/89/700"
+  },
+  "ローソン・ユナイテッドシネマ岸和田|7": {
+    "facility": "https://www.unitedcinemas.jp/kishiwada/about_facilities.html",
+    "eiga": "https://eiga.com/theater/27/270601/5062/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.unitedcinemas.jp/kishiwada/about_facilities.html"
+      ],
+      [
+        "映像方式",
+        "https://www.unitedcinemas.jp/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "音響・映像方式",
+        "https://www.unitedcinemas.jp/imax/imax_laser.html"
+      ],
+      [
+        "寸法の比較",
+        "https://cinebad.net/entry/location-of-imax/"
+      ]
+    ],
+    "schedule": "https://www.unitedcinemas.jp/kishiwada/",
+    "cinefav": "https://cinefav.com/review/89/699"
+  },
+  "109シネマズHAT神戸|10": {
+    "facility": "https://109cinemas.net/hatkobe/establishment.html",
+    "eiga": "https://eiga.com/theater/28/280101/5071/",
+    "refs": [
+      [
+        "公式",
+        "https://109cinemas.net/hatkobe/establishment.html"
+      ],
+      [
+        "共通演出案内",
+        "https://109cinemas.net/4dx/"
+      ],
+      [
+        "公式導入資料",
+        "https://prtimes.jp/main/html/rd/p/000000237.000001956.html"
+      ],
+      [
+        "音響",
+        "https://movie.jorudan.co.jp/theater/1001788/"
+      ],
+      [
+        "座席",
+        "https://funtadelei4dx.exblog.jp/30631956/"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000237.000001956.html"
+      ],
+      [
+        "109シネマズの4DX共通演出案内",
+        "https://109cinemas.net/4dx/"
+      ],
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000237.000001956.html"
+      ],
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000237.000001956.html"
+      ],
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000237.000001956.html"
+      ],
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000237.000001956.html"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/197/1557"
+  },
+  "TOHOシネマズ西宮OS|2": {
+    "facility": "https://www.tohotheater.jp/theater/064/institution.html",
+    "eiga": "https://eiga.com/theater/28/280501/5090/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.tohotheater.jp/theater/064/institution.html"
+      ],
+      [
+        "映像方式・音響",
+        "https://www.tohotheater.jp/service/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ]
+    ],
+    "schedule": "https://hlo.tohotheater.jp/net/schedule/064/TNPI2000J01.do#theater-schedule",
+    "cinefav": "https://cinefav.com/review/54/1733"
+  },
+  "TOHOシネマズ西宮OS|9": {
+    "facility": "https://www.tohotheater.jp/theater/064/institution.html",
+    "eiga": "https://eiga.com/theater/28/280501/5090/",
+    "refs": [
+      [
+        "施設案内・座席数・寸法・音響",
+        "https://www.tohotheater.jp/theater/064/institution.html"
+      ],
+      [
+        "MX4Dの演出",
+        "https://www.tohotheater.jp/service/mx4d/"
+      ]
+    ],
+    "schedule": "https://hlo.tohotheater.jp/net/schedule/064/TNPI2000J01.do#theater-schedule",
+    "cinefav": "https://cinefav.com/review/54/1740"
+  },
+  "アースシネマズ姫路|4": {
+    "facility": "https://earthcinemas.co.jp/theaters/",
+    "eiga": "https://eiga.com/theater/28/280401/5122/",
+    "refs": [
+      [
+        "公式・音響",
+        "https://earthcinemas.co.jp/theaters/"
+      ],
+      [
+        "公式4DX機能",
+        "https://earthcinemas.co.jp/4dx/"
+      ],
+      [
+        "公式機能図",
+        "https://earthcinemas.co.jp/wp-content/themes/rumble_tcd058/img/4dx/4dx2.png"
+      ],
+      [
+        "鑑賞記",
+        "https://trga.psumega.net/archives/2749"
+      ],
+      [
+        "演出",
+        "https://funtadelei4dx.exblog.jp/30077187/"
+      ],
+      [
+        "スクリーン番号",
+        "https://www.asd-ykmr.online/2173-2/"
+      ],
+      [
+        "熱風比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "全国比較",
+        "https://x.com/pen_oomi/status/2102097779212669084"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "公式機能図",
+        "https://earthcinemas.co.jp/wp-content/themes/rumble_tcd058/img/4dx/4dx2.png"
+      ],
+      [
+        "公式機能図",
+        "https://earthcinemas.co.jp/wp-content/themes/rumble_tcd058/img/4dx/4dx2.png"
+      ],
+      [
+        "公式機能図",
+        "https://earthcinemas.co.jp/wp-content/themes/rumble_tcd058/img/4dx/4dx2.png"
+      ],
+      [
+        "公式機能図",
+        "https://earthcinemas.co.jp/wp-content/themes/rumble_tcd058/img/4dx/4dx2.png"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "公式機能図",
+        "https://earthcinemas.co.jp/wp-content/themes/rumble_tcd058/img/4dx/4dx2.png"
+      ]
+    ],
+    "schedule": "https://reserve.smart-theater.com/projects/earthcinemas-production",
+    "cinefav": "https://cinefav.com/review/201/1601",
+    "geometry": [
+      {
+        "value": "台形",
+        "description": "客席後方を向いた写真で下辺が客席に沿って上がり、後端に高さが残ると読み取りました。前方の扉周りは除きます。",
+        "ref": [
+          "側面の形状・現地の記録",
+          "https://trga.psumega.net/archives/2749"
+        ]
+      },
+      {
+        "value": "未確認",
+        "description": "側面の輪郭は写真で確認できますが、上から見た左右の開き方は特定できません。",
+        "ref": [
+          "側面の角度・現地の記録",
+          "https://trga.psumega.net/archives/2749"
+        ]
+      }
+    ]
+  },
+  "アースシネマズ姫路|IMAX": {
+    "facility": "https://earthcinemas.co.jp/theaters/",
+    "eiga": "https://eiga.com/theater/28/280401/5122/",
+    "refs": [
+      [
+        "施設案内・座席数・音響",
+        "https://earthcinemas.co.jp/theaters/"
+      ],
+      [
+        "映像方式",
+        "https://earthcinemas.co.jp/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "旧番号",
+        "https://ja.wikipedia.org/wiki/IMAX"
+      ]
+    ],
+    "schedule": "https://earthcinemas.co.jp/",
+    "cinefav": "https://cinefav.com/review/201/1602"
+  },
+  "シネマサンシャイン大和郡山|6": {
+    "facility": "https://www.cinemasunshine.co.jp/theater/yamatokoriyama/floor-guide/",
+    "eiga": "https://eiga.com/theater/29/290401/5118/",
+    "refs": [
+      [
+        "館別設備・音響・公式寸法",
+        "https://www.cinemasunshine.co.jp/theater/yamatokoriyama/floor-guide/"
+      ],
+      [
+        "共通演出案内",
+        "https://www.cinemasunshine.co.jp/pages/4dx-about/"
+      ],
+      [
+        "熱風の導入発表（2017年）",
+        "https://prtimes.jp/main/html/rd/p/000000005.000023468.html"
+      ],
+      [
+        "スクリーン番号",
+        "https://www.asd-ykmr.online/2173-2/"
+      ],
+      [
+        "体感評価",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "現地取材",
+        "https://www.lmaga.jp/news/2026/01/1003125/"
+      ],
+      [
+        "大和郡山の取材記事",
+        "https://www.narakko.jp/cinemasunshine-yk2/"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "4DX共通演出案内",
+        "https://www.cinemasunshine.co.jp/pages/4dx-about/"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DX共通演出案内",
+        "https://www.cinemasunshine.co.jp/pages/4dx-about/"
+      ],
+      [
+        "4DX共通演出案内",
+        "https://www.cinemasunshine.co.jp/pages/4dx-about/"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ]
+    ],
+    "schedule": "https://www.cinemasunshine.co.jp/theater/yamatokoriyama/#schedule",
+    "cinefav": "https://cinefav.com/review/213/1648"
+  },
+  "シネマサンシャイン大和郡山|4": {
+    "facility": "https://www.cinemasunshine.co.jp/theater/yamatokoriyama/floor-guide/",
+    "eiga": "https://eiga.com/theater/29/290401/5118/",
+    "refs": [
+      [
+        "施設案内・座席数・音響",
+        "https://www.cinemasunshine.co.jp/theater/yamatokoriyama/floor-guide/"
+      ],
+      [
+        "映像方式",
+        "https://www.cinemasunshine.co.jp/pages/imax-about/"
+      ],
+      [
+        "国内導入一覧・映像方式",
+        "https://ja.wikipedia.org/wiki/IMAX"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "寸法の比較",
+        "https://cinebad.net/entry/location-of-imax/"
+      ]
+    ],
+    "schedule": "https://www.cinemasunshine.co.jp/theater/yamatokoriyama/#schedule",
+    "cinefav": "https://cinefav.com/review/213/1648"
+  },
+  "ユナイテッドシネマ橿原|3": {
+    "facility": "https://www.unitedcinemas.jp/kashihara/about_facilities.html",
+    "eiga": "https://eiga.com/theater/29/290201/5123/",
+    "refs": [
+      [
+        "公式・音響",
+        "https://www.unitedcinemas.jp/kashihara/about_facilities.html"
+      ],
+      [
+        "公式演出一覧",
+        "https://www.unitedcinemas.jp/4dx/index.html"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2015/2015111194.pdf"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2015/2015111194.pdf"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2015/2015111194.pdf"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/214/1658"
+  },
+  "イオンシネマ 岡山|IMAX": {
+    "facility": "https://www.aeoncinema.com/okayama/facility/",
+    "eiga": "https://eiga.com/theater/33/330101/7089/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.aeoncinema.com/okayama/facility/"
+      ],
+      [
+        "映像方式・音響",
+        "https://www.aeoncinema.com/facility/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "寸法の比較（概算）",
+        "https://note.com/sakurakee/n/nc5415f53efed"
+      ]
+    ],
+    "schedule": "https://www.aeoncinema.com/okayama/",
+    "cinefav": "https://cinefav.com/review/133/2847"
+  },
+  "109シネマズ広島|5": {
+    "facility": "https://109cinemas.net/hiroshima/establishment.html",
+    "eiga": "https://eiga.com/theater/34/340101/6016/",
+    "refs": [
+      [
+        "側面スクリーンの導入発表",
+        "https://109cinemas.net/news/8139.html"
+      ],
+      [
+        "座席",
+        "https://109cinemas.net/hiroshima/establishment.html"
+      ],
+      [
+        "音響",
+        "https://movie.jorudan.co.jp/theater/1001918/"
+      ],
+      [
+        "全国比較",
+        "https://x.com/pen_oomi/status/2102097779212669084"
+      ]
+    ],
+    "geometry": [
+      {
+        "value": "台形",
+        "description": "側面を横から撮った写真で、下辺が途中から客席の傾斜に沿って上がり、後端にも高さが残っています。",
+        "ref": [
+          "側面の形状・現地の記録",
+          "https://tabetainjya.com/archives/nisiku2/screen-x/"
+        ]
+      },
+      {
+        "value": "未確認",
+        "description": "側面の輪郭は写真で確認できますが、上から見た左右の開き方は特定できません。",
+        "ref": [
+          "側面の角度・現地の記録",
+          "https://tabetainjya.com/archives/nisiku2/screen-x/"
+        ]
+      }
+    ]
+  },
+  "109シネマズ広島|2": {
+    "facility": "https://109cinemas.net/hiroshima/establishment.html",
+    "eiga": "https://eiga.com/theater/34/340101/6016/",
+    "refs": [
+      [
+        "公式",
+        "https://109cinemas.net/hiroshima/establishment.html"
+      ],
+      [
+        "共通演出案内",
+        "https://109cinemas.net/4dx/"
+      ],
+      [
+        "音響",
+        "https://movie.jorudan.co.jp/theater/1001918/"
+      ],
+      [
+        "座席",
+        "https://funtadelei4dx.exblog.jp/30631956/"
+      ],
+      [
+        "広島体験取材",
+        "https://tabetainjya.com/archives/nisiku2/4dx109/"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000255.000001956.html"
+      ],
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000255.000001956.html"
+      ],
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000255.000001956.html"
+      ],
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000255.000001956.html"
+      ],
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000255.000001956.html"
+      ],
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000255.000001956.html"
+      ]
+    ]
+  },
+  "広島バルト11|10": {
+    "facility": "https://tjoy.jp/hiroshima_wald11/facilities",
+    "eiga": "https://eiga.com/theater/34/340601/6040/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://tjoy.jp/hiroshima_wald11/facilities"
+      ],
+      [
+        "映像方式",
+        "https://tjoy.jp/imax/"
+      ],
+      [
+        "国内導入一覧・映像方式・音響",
+        "https://ja.wikipedia.org/wiki/IMAX"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "寸法の比較",
+        "https://cinebad.net/entry/location-of-imax/"
+      ]
+    ],
+    "schedule": "https://tjoy.jp/hiroshima_wald11/"
+  },
+  "広島バルト11|6": {
+    "facility": "https://tjoy.jp/hiroshima_wald11/facilities",
+    "eiga": "https://eiga.com/theater/34/340601/6040/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://tjoy.jp/hiroshima_wald11/facilities"
+      ],
+      [
+        "MX4Dの演出",
+        "https://tjoy.jp/cp/mx4d/"
+      ],
+      [
+        "全国のスクリーン寸法の調査",
+        "https://www.asd-ykmr.online/2173-2/"
+      ]
+    ],
+    "schedule": "https://tjoy.jp/hiroshima_wald11/"
+  },
+  "福山エーガル8シネマズ|IMAX": {
+    "facility": "https://www.furec.jp/theater/",
+    "eiga": "https://eiga.com/theater/34/340201/6030/",
+    "refs": [
+      [
+        "施設案内",
+        "https://www.furec.jp/theater/"
+      ],
+      [
+        "座席数・国内導入一覧・映像方式・音響",
+        "https://ja.wikipedia.org/wiki/IMAX"
+      ],
+      [
+        "映像方式",
+        "https://imax.furec.jp/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "寸法の比較",
+        "https://cinebad.net/entry/location-of-imax/"
+      ]
+    ],
+    "schedule": "https://www.furec.jp/"
+  },
+  "福山コロナシネマワールド|5": {
+    "facility": "https://cinema.korona.co.jp/theaters/fuy/floor-guide/",
+    "eiga": "https://eiga.com/theater/34/340201/6029/",
+    "refs": [
+      [
+        "公式施設案内・寸法",
+        "https://cinema.korona.co.jp/theaters/fuy/floor-guide/"
+      ],
+      [
+        "公式効果表",
+        "https://cinema.korona.co.jp/pages/4dx/about.html"
+      ],
+      [
+        "音響",
+        "https://movie.jorudan.co.jp/theater/1001887/"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ]
+    ],
+    "schedule": "https://cinema.korona.co.jp/theaters/fuy/#schedule"
+  },
+  "シネマサンシャイン下関|7": {
+    "facility": "https://www.cinemasunshine.co.jp/theater/shimonoseki/floor-guide/",
+    "eiga": "https://eiga.com/theater/35/350201/7087/",
+    "refs": [
+      [
+        "館別設備・音響・公式寸法",
+        "https://www.cinemasunshine.co.jp/theater/shimonoseki/floor-guide/"
+      ],
+      [
+        "全国比較",
+        "https://x.com/pen_oomi/status/2102097779212669084"
+      ]
+    ],
+    "schedule": "https://www.cinemasunshine.co.jp/theater/shimonoseki/#schedule",
+    "geometry": [
+      {
+        "value": "未確認",
+        "description": "側面を横から見たときの下辺や後端の形が分かる資料を確認できませんでした。",
+        "ref": [
+          "側面の形状・劇場案内",
+          "https://www.cinemasunshine.co.jp/theater/shimonoseki/"
+        ]
+      },
+      {
+        "value": "未確認",
+        "description": "左右の投影面の向きを確認できませんでした。座席の並びや部屋の外枠だけでは判定していません。",
+        "ref": [
+          "側面の角度・劇場案内",
+          "https://www.cinemasunshine.co.jp/theater/shimonoseki/"
+        ]
+      }
+    ]
+  },
+  "イオンシネマ 徳島|2": {
+    "facility": "https://www.aeoncinema.com/tokushima/facility/",
+    "eiga": "https://eiga.com/theater/36/360201/6052/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.aeoncinema.com/tokushima/facility/"
+      ],
+      [
+        "MX4Dの演出",
+        "https://www.aeoncinema.com/tokushima/facility/mx4d/"
+      ],
+      [
+        "全国のスクリーン寸法の調査",
+        "https://www.asd-ykmr.online/2173-2/"
+      ]
+    ],
+    "schedule": "https://www.aeoncinema.com/tokushima/",
+    "cinefav": "https://cinefav.com/review/143/1098"
+  },
+  "シネマサンシャイン北島|2": {
+    "facility": "https://www.cinemasunshine.co.jp/theater/kitajima/floor-guide/",
+    "eiga": "https://eiga.com/theater/36/360101/6051/",
+    "refs": [
+      [
+        "館別設備・音響・公式寸法",
+        "https://www.cinemasunshine.co.jp/theater/kitajima/floor-guide/"
+      ],
+      [
+        "共通演出案内",
+        "https://www.cinemasunshine.co.jp/pages/4dx-about/"
+      ],
+      [
+        "公式体験会・熱風の導入発表（2017年）",
+        "https://prtimes.jp/main/html/rd/p/000000006.000024925.html"
+      ],
+      [
+        "スクリーン番号",
+        "https://www.asd-ykmr.online/2173-2/"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "4DX共通演出案内",
+        "https://www.cinemasunshine.co.jp/pages/4dx-about/"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DX共通演出案内",
+        "https://www.cinemasunshine.co.jp/pages/4dx-about/"
+      ],
+      [
+        "4DX共通演出案内",
+        "https://www.cinemasunshine.co.jp/pages/4dx-about/"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ]
+    ],
+    "schedule": "https://www.cinemasunshine.co.jp/theater/kitajima/#schedule"
+  },
+  "シネマサンシャイン エミフルMASAKI|7": {
+    "facility": "https://www.cinemasunshine.co.jp/theater/masaki/floor-guide/",
+    "eiga": "https://eiga.com/theater/38/380601/6066/",
+    "refs": [
+      [
+        "館別設備・音響・公式寸法",
+        "https://www.cinemasunshine.co.jp/theater/masaki/floor-guide/"
+      ],
+      [
+        "報道",
+        "https://emifulunlun.blogspot.com/2024/07/"
+      ]
+    ],
+    "schedule": "https://www.cinemasunshine.co.jp/theater/masaki/#schedule",
+    "geometry": [
+      {
+        "value": "台形",
+        "description": "取材写真で、下辺は前方でほぼ水平、客席に沿う部分では後ろほど高く、後端にも高さが残っています。",
+        "ref": [
+          "側面の形状・現地の記録",
+          "https://s-imanani.com/blog/?p=64864"
+        ]
+      },
+      {
+        "value": "未確認",
+        "description": "側面の輪郭は写真で確認できますが、上から見た左右の開き方は特定できません。",
+        "ref": [
+          "側面の角度・現地の記録",
+          "https://s-imanani.com/blog/?p=64864"
+        ]
+      }
+    ]
+  },
+  "シネマサンシャイン エミフルMASAKI|8": {
+    "facility": "https://www.cinemasunshine.co.jp/theater/masaki/floor-guide/",
+    "eiga": "https://eiga.com/theater/38/380601/6066/",
+    "refs": [
+      [
+        "館別設備・音響・公式寸法",
+        "https://www.cinemasunshine.co.jp/theater/masaki/floor-guide/"
+      ],
+      [
+        "共通演出案内",
+        "https://www.cinemasunshine.co.jp/pages/4dx-about/"
+      ],
+      [
+        "スクリーン番号",
+        "https://www.asd-ykmr.online/2173-2/"
+      ],
+      [
+        "全国一覧",
+        "https://cinema.ne.jp/article/detail/45576"
+      ],
+      [
+        "現地取材",
+        "https://s-imanani.com/blog/?p=56696"
+      ],
+      [
+        "エミフルの鑑賞記（2015年）",
+        "https://nobuneko.com/blog/archives/2015/08/emifull_masaki_movie_4dx_mission_impossible_rogue_nation.html"
+      ],
+      [
+        "更新情報",
+        "https://x.com/AIkFbsIkTOWYfN1/status/1953078969051561997"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "4DX共通演出案内",
+        "https://www.cinemasunshine.co.jp/pages/4dx-about/"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DX共通演出案内",
+        "https://www.cinemasunshine.co.jp/pages/4dx-about/"
+      ],
+      [
+        "4DX共通演出案内",
+        "https://www.cinemasunshine.co.jp/pages/4dx-about/"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ]
+    ],
+    "schedule": "https://www.cinemasunshine.co.jp/theater/masaki/#schedule"
+  },
+  "シネマサンシャイン衣山|1": {
+    "facility": "https://www.cinemasunshine.co.jp/theater/kinuyama/floor-guide/",
+    "eiga": "https://eiga.com/theater/38/380101/6056/",
+    "refs": [
+      [
+        "施設案内・座席数・音響",
+        "https://www.cinemasunshine.co.jp/theater/kinuyama/floor-guide/"
+      ],
+      [
+        "映像方式",
+        "https://www.cinemasunshine.co.jp/pages/imax-about/"
+      ],
+      [
+        "国内導入一覧・映像方式",
+        "https://ja.wikipedia.org/wiki/IMAX"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "寸法の比較",
+        "https://cinebad.net/entry/location-of-imax/"
+      ]
+    ],
+    "schedule": "https://www.cinemasunshine.co.jp/theater/kinuyama/#schedule"
+  },
+  "T・ジョイ博多|9": {
+    "facility": "https://tjoy.jp/t-joy_hakata/facilities",
+    "eiga": "https://eiga.com/theater/40/400101/7080/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://tjoy.jp/t-joy_hakata/facilities"
+      ],
+      [
+        "正面スクリーン比率の比較",
+        "https://idomizu.dev/dolby-cinema-imax-laser-gt/"
+      ],
+      [
+        "映像・音響の技術解説",
+        "https://www.dolby.com/ja/experience/cinema/"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/371/2718"
+  },
+  "イオンシネマ 福岡|IMAX": {
+    "facility": "https://www.aeoncinema.com/fukuoka/facility/",
+    "eiga": "https://eiga.com/theater/40/400801/7025/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.aeoncinema.com/fukuoka/facility/"
+      ],
+      [
+        "映像方式・音響",
+        "https://www.aeoncinema.com/facility/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "寸法の比較（概算）",
+        "https://note.com/sakurakee/n/nc5415f53efed"
+      ]
+    ],
+    "schedule": "https://www.aeoncinema.com/fukuoka/",
+    "cinefav": "https://cinefav.com/review/170/2855"
+  },
+  "イオンシネマ 筑紫野|7": {
+    "facility": "https://www.aeoncinema.com/chikushino/facility/",
+    "eiga": "https://eiga.com/theater/40/400501/7021/",
+    "refs": [
+      [
+        "公式4DX機能　イオンシネマ 筑紫野「4DX」",
+        "https://www.aeoncinema.com/chikushino/facility/4dx/"
+      ],
+      [
+        "座席　イオンシネマ 筑紫野「施設案内」",
+        "https://www.aeoncinema.com/chikushino/facility/"
+      ],
+      [
+        "共通演出案内　イオンシネマ「4DX」",
+        "https://www.aeoncinema.com/facility/4dx/"
+      ],
+      [
+        "劇場告知",
+        "https://chikushino.aeonmall.jp/news/shopnews/892bb26b-5e5f-4f06-87d4-cc8ac2945c15"
+      ],
+      [
+        "公式導入資料　イオンエンターテイメント「4DX」導入発表（2016年2月19日）",
+        "https://www.aeonentertainment.jp/assets/pdf/news/16/02/0219.pdf"
+      ],
+      [
+        "音響",
+        "https://movie.jorudan.co.jp/theater/1001912/"
+      ],
+      [
+        "全国一覧",
+        "https://cinema.ne.jp/article/detail/45576"
+      ],
+      [
+        "更新情報",
+        "https://x.com/AIkFbsIkTOWYfN1/status/1953078969051561997"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "公式4DX機能　イオンシネマ 筑紫野「4DX」",
+        "https://www.aeoncinema.com/chikushino/facility/4dx/"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "公式導入資料　イオンエンターテイメント「4DX」導入発表（2016年2月19日）",
+        "https://www.aeonentertainment.jp/assets/pdf/news/16/02/0219.pdf"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/172/1353"
+  },
+  "シネマサンシャイン飯塚|1": {
+    "facility": "https://www.cinemasunshine.co.jp/theater/iizuka/floor-guide/",
+    "eiga": "https://eiga.com/theater/40/401301/7108/",
+    "refs": [
+      [
+        "施設案内・座席数・音響",
+        "https://www.cinemasunshine.co.jp/theater/iizuka/floor-guide/"
+      ],
+      [
+        "映像方式",
+        "https://www.cinemasunshine.co.jp/pages/imax-about/"
+      ],
+      [
+        "国内導入一覧・映像方式",
+        "https://ja.wikipedia.org/wiki/IMAX"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "寸法の比較（概算）",
+        "https://note.com/sakurakee/n/nc5415f53efed"
+      ]
+    ],
+    "schedule": "https://www.cinemasunshine.co.jp/theater/iizuka/#schedule",
+    "cinefav": "https://cinefav.com/review/372/2719"
+  },
+  "ユナイテッドシネマなかま16|13": {
+    "facility": "https://www.unitedcinemas.jp/nakama/about_facilities.html",
+    "eiga": "https://eiga.com/theater/40/400401/7020/",
+    "refs": [
+      [
+        "公式・音響",
+        "https://www.unitedcinemas.jp/nakama/about_facilities.html"
+      ],
+      [
+        "公式演出一覧",
+        "https://www.unitedcinemas.jp/4dx/index.html"
+      ],
+      [
+        "公式導入資料（なかま16・PDF）",
+        "https://www.unitedcinemas.jp/img/release/2022/20220318142.pdf"
+      ],
+      [
+        "公式導入資料（2022年）",
+        "https://prtimes.jp/main/html/rd/p/000000281.000034304.html"
+      ],
+      [
+        "環境効果",
+        "https://funtadelei4dx.exblog.jp/30077187/"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "4DX公式演出一覧",
+        "https://www.unitedcinemas.jp/4dx/"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DX公式演出一覧",
+        "https://www.unitedcinemas.jp/4dx/"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "公式導入資料（なかま16・PDF）",
+        "https://www.unitedcinemas.jp/img/release/2022/20220318142.pdf"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/377/2774"
+  },
+  "ユナイテッド・シネマ福岡ももち|7": {
+    "facility": "https://www.unitedcinemas.jp/fukuokamomochi/about_facilities.html",
+    "eiga": "https://eiga.com/theater/40/400101/7096/",
+    "refs": [
+      [
+        "公式・音響",
+        "https://www.unitedcinemas.jp/fukuokamomochi/about_facilities.html"
+      ],
+      [
+        "全国比較",
+        "https://x.com/pen_oomi/status/2102097779212669084"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/378/2794",
+    "geometry": [
+      {
+        "value": "未確認",
+        "description": "正面を向いた写真では、後端の高さと側面の開き方を判別できません。",
+        "ref": [
+          "側面の形状・現地の記録",
+          "https://fukuoka-times.jp/markis-screenx/"
+        ]
+      },
+      {
+        "value": "未確認",
+        "description": "正面を向いた写真では、後端の高さと側面の開き方を判別できません。",
+        "ref": [
+          "側面の角度・現地の記録",
+          "https://fukuoka-times.jp/markis-screenx/"
+        ]
+      }
+    ]
+  },
+  "ユナイテッド・シネマ福岡ももち|4": {
+    "facility": "https://www.unitedcinemas.jp/fukuokamomochi/about_facilities.html",
+    "eiga": "https://eiga.com/theater/40/400101/7096/",
+    "refs": [
+      [
+        "公式・音響",
+        "https://www.unitedcinemas.jp/fukuokamomochi/about_facilities.html"
+      ],
+      [
+        "公式演出一覧",
+        "https://www.unitedcinemas.jp/4dx/index.html"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2018/20180821121.pdf"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2018/20180821121.pdf"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2018/20180821121.pdf"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2018/20180821121.pdf"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2018/20180821121.pdf"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2018/20180821121.pdf"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2018/20180821121.pdf"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/378/2791"
+  },
+  "ローソン・ユナイテッドシネマ キャナルシティ13|7": {
+    "facility": "https://www.unitedcinemas.jp/canalcity/about_facilities.html",
+    "eiga": "https://eiga.com/theater/40/400101/7001/",
+    "refs": [
+      [
+        "公式・音響",
+        "https://www.unitedcinemas.jp/canalcity/about_facilities.html"
+      ],
+      [
+        "公式",
+        "https://www.unitedcinemas.jp/img/release/2026/20261102181.pdf#page=1"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/375/2755",
+    "geometry": [
+      {
+        "value": "未確認",
+        "description": "側面を横から見たときの下辺や後端の形が分かる資料を確認できませんでした。",
+        "ref": [
+          "側面の形状・参考の座席図",
+          "https://www.unitedcinemas.jp/canalcity/seat/07.html"
+        ]
+      },
+      {
+        "value": "外開き",
+        "description": "公式座席図で、青い左右のスクリーン線が客席後方に向かって開いています。",
+        "ref": [
+          "側面の角度・公式座席図",
+          "https://www.unitedcinemas.jp/canalcity/seat/07.html"
+        ]
+      }
+    ]
+  },
+  "ローソン・ユナイテッドシネマ キャナルシティ13|10": {
+    "facility": "https://www.unitedcinemas.jp/canalcity/about_facilities.html",
+    "eiga": "https://eiga.com/theater/40/400101/7001/",
+    "refs": [
+      [
+        "公式・音響",
+        "https://www.unitedcinemas.jp/canalcity/about_facilities.html"
+      ],
+      [
+        "公式演出一覧",
+        "https://www.unitedcinemas.jp/4dx/index.html"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2015/2015111194.pdf"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2015/2015111194.pdf"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2015/2015111194.pdf"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ]
+    ],
+    "cinefav": "https://cinefav.com/review/375/2746"
+  },
+  "ローソン・ユナイテッドシネマ キャナルシティ13|12": {
+    "facility": "https://www.unitedcinemas.jp/canalcity/about_facilities.html",
+    "eiga": "https://eiga.com/theater/40/400101/7001/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.unitedcinemas.jp/canalcity/about_facilities.html"
+      ],
+      [
+        "映像方式",
+        "https://www.unitedcinemas.jp/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "音響・映像方式",
+        "https://www.unitedcinemas.jp/imax/imax_laser.html"
+      ],
+      [
+        "寸法の比較",
+        "https://cinebad.net/entry/location-of-imax/"
+      ]
+    ],
+    "schedule": "https://www.unitedcinemas.jp/canalcity/",
+    "cinefav": "https://cinefav.com/review/375/2748"
+  },
+  "ローソン・ユナイテッドシネマ小倉|1": {
+    "facility": "https://www.unitedcinemas.jp/kokura/about_facilities.html",
+    "eiga": "https://eiga.com/theater/40/400201/7011/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.unitedcinemas.jp/kokura/about_facilities.html"
+      ],
+      [
+        "映像方式",
+        "https://www.unitedcinemas.jp/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "音響・映像方式",
+        "https://www.unitedcinemas.jp/imax/imax_laser.html"
+      ]
+    ],
+    "schedule": "https://www.unitedcinemas.jp/kokura/",
+    "cinefav": "https://cinefav.com/review/379/2797"
+  },
+  "小倉コロナシネマワールド|1": {
+    "facility": "https://cinema.korona.co.jp/theaters/kok/floor-guide/",
+    "eiga": "https://eiga.com/theater/40/400201/7014/",
+    "refs": [
+      [
+        "公式施設案内・寸法",
+        "https://cinema.korona.co.jp/theaters/kok/floor-guide/"
+      ],
+      [
+        "公式効果表",
+        "https://cinema.korona.co.jp/pages/4dx/about.html"
+      ],
+      [
+        "音響",
+        "https://movie.jorudan.co.jp/theater/1001893/"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ]
+    ],
+    "schedule": "https://cinema.korona.co.jp/theaters/kok/#schedule",
+    "cinefav": "https://cinefav.com/review/373/2728"
+  },
+  "109シネマズ佐賀|2": {
+    "facility": "https://109cinemas.net/saga/establishment.html",
+    "eiga": "https://eiga.com/theater/41/410101/7027/",
+    "refs": [
+      [
+        "公式",
+        "https://109cinemas.net/saga/establishment.html"
+      ],
+      [
+        "共通演出案内",
+        "https://109cinemas.net/4dx/"
+      ],
+      [
+        "公式導入資料",
+        "https://prtimes.jp/main/html/rd/p/000000237.000001956.html"
+      ],
+      [
+        "音響",
+        "https://movie.jorudan.co.jp/theater/1001866/"
+      ],
+      [
+        "全国一覧",
+        "https://cinema.ne.jp/article/detail/45576"
+      ],
+      [
+        "更新情報",
+        "https://x.com/AIkFbsIkTOWYfN1/status/1953078969051561997"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000237.000001956.html"
+      ],
+      [
+        "109シネマズの4DX共通演出案内",
+        "https://109cinemas.net/4dx/"
+      ],
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000237.000001956.html"
+      ],
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000237.000001956.html"
+      ],
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000237.000001956.html"
+      ],
+      [
+        "4DX導入発表・座席の機能",
+        "https://prtimes.jp/main/html/rd/p/000000237.000001956.html"
+      ]
+    ]
+  },
+  "ローソン・ユナイテッドシネマ長崎|1": {
+    "facility": "https://www.unitedcinemas.jp/nagasaki/about_facilities.html",
+    "eiga": "https://eiga.com/theater/42/420101/7031/",
+    "refs": [
+      [
+        "公式・音響",
+        "https://www.unitedcinemas.jp/nagasaki/about_facilities.html"
+      ],
+      [
+        "公式演出一覧",
+        "https://www.unitedcinemas.jp/4dx/index.html"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2016/20160628102.pdf"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2016/20160628102.pdf"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2016/20160628102.pdf"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2016/20160628102.pdf"
+      ]
+    ]
+  },
+  "ローソン・ユナイテッドシネマ長崎|2": {
+    "facility": "https://www.unitedcinemas.jp/nagasaki/about_facilities.html",
+    "eiga": "https://eiga.com/theater/42/420101/7031/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.unitedcinemas.jp/nagasaki/about_facilities.html"
+      ],
+      [
+        "映像方式",
+        "https://www.unitedcinemas.jp/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "音響・映像方式",
+        "https://www.unitedcinemas.jp/imax/imax_laser.html"
+      ],
+      [
+        "寸法の比較（概算）",
+        "https://note.com/sakurakee/n/n7d9ae24ebfa7"
+      ]
+    ],
+    "schedule": "https://www.unitedcinemas.jp/nagasaki/"
+  },
+  "TOHOシネマズ熊本サクラマチ|9": {
+    "facility": "https://www.tohotheater.jp/theater/083/institution.html",
+    "eiga": "https://eiga.com/theater/43/430101/7099/",
+    "refs": [
+      [
+        "公式・音響　TOHOシネマズ熊本サクラマチ「施設紹介」",
+        "https://www.tohotheater.jp/theater/083/institution.html"
+      ],
+      [
+        "全国比較",
+        "https://x.com/pen_oomi/status/2102097779212669084"
+      ]
+    ],
+    "schedule": "https://hlo.tohotheater.jp/net/schedule/083/TNPI2000J01.do#theater-schedule",
+    "cinefav": "https://cinefav.com/review/66/490",
+    "geometry": [
+      {
+        "value": "未確認",
+        "description": "側面を横から見たときの下辺や後端の形が分かる資料を確認できませんでした。",
+        "ref": [
+          "側面の形状・劇場案内",
+          "https://www.tohotheater.jp/theater/083/institution.html"
+        ]
+      },
+      {
+        "value": "未確認",
+        "description": "左右の投影面の向きを確認できませんでした。座席の並びや部屋の外枠だけでは判定していません。",
+        "ref": [
+          "側面の角度・劇場案内",
+          "https://www.tohotheater.jp/theater/083/institution.html"
+        ]
+      }
+    ]
+  },
+  "シネマサンシャイン姶良|6": {
+    "facility": "https://www.cinemasunshine.co.jp/theater/aira/floor-guide/",
+    "eiga": "https://eiga.com/theater/46/460401/7094/",
+    "refs": [
+      [
+        "館別設備・音響・公式寸法",
+        "https://www.cinemasunshine.co.jp/theater/aira/floor-guide/"
+      ],
+      [
+        "共通演出案内",
+        "https://www.cinemasunshine.co.jp/pages/4dx-about/"
+      ],
+      [
+        "熱風の導入発表（2017年）",
+        "https://prtimes.jp/main/html/rd/p/000000003.000024925.html"
+      ],
+      [
+        "公式体験会レポート",
+        "https://prtimes.jp/main/html/rd/p/000000002.000024925.html"
+      ],
+      [
+        "スクリーン番号",
+        "https://www.asd-ykmr.online/2173-2/"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "4DX共通演出案内",
+        "https://www.cinemasunshine.co.jp/pages/4dx-about/"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DX共通演出案内",
+        "https://www.cinemasunshine.co.jp/pages/4dx-about/"
+      ],
+      [
+        "4DX共通演出案内",
+        "https://www.cinemasunshine.co.jp/pages/4dx-about/"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ],
+      [
+        "4DXの機能一覧",
+        "https://www.cj4dplex.com/4dx"
+      ]
+    ],
+    "schedule": "https://www.cinemasunshine.co.jp/theater/aira/#schedule"
+  },
+  "鹿児島ミッテ10|10": {
+    "facility": "https://tjoy.jp/kagoshima_mitte10/facilities",
+    "eiga": "https://eiga.com/theater/46/460101/7062/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://tjoy.jp/kagoshima_mitte10/facilities"
+      ],
+      [
+        "映像方式",
+        "https://tjoy.jp/imax/"
+      ],
+      [
+        "国内導入一覧・映像方式・音響",
+        "https://ja.wikipedia.org/wiki/IMAX"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "寸法の比較",
+        "https://cinebad.net/entry/location-of-imax/"
+      ]
+    ],
+    "schedule": "https://tjoy.jp/kagoshima_mitte10/"
+  },
+  "ローソン・ユナイテッドシネマ PARCO CITY 浦添|7": {
+    "facility": "https://www.unitedcinemas.jp/urasoe/about_facilities.html",
+    "eiga": "https://eiga.com/theater/47/471001/7098/",
+    "refs": [
+      [
+        "公式",
+        "https://www.unitedcinemas.jp/urasoe/about_facilities.html"
+      ],
+      [
+        "全国比較",
+        "https://x.com/pen_oomi/status/2102097779212669084"
+      ]
+    ],
+    "geometry": [
+      {
+        "value": "未確認",
+        "description": "側面を横から見たときの下辺や後端の形が分かる資料を確認できませんでした。",
+        "ref": [
+          "側面の形状・参考の座席図",
+          "https://www.unitedcinemas.jp/urasoe/seat/07.html"
+        ]
+      },
+      {
+        "value": "未確認",
+        "description": "左右の投影面の向きを確認できませんでした。座席の並びや部屋の外枠だけでは判定していません。",
+        "ref": [
+          "側面の角度・参考の座席図",
+          "https://www.unitedcinemas.jp/urasoe/seat/07.html"
+        ]
+      }
+    ]
+  },
+  "ローソン・ユナイテッドシネマ PARCO CITY 浦添|9": {
+    "facility": "https://www.unitedcinemas.jp/urasoe/about_facilities.html",
+    "eiga": "https://eiga.com/theater/47/471001/7098/",
+    "refs": [
+      [
+        "公式",
+        "https://www.unitedcinemas.jp/urasoe/about_facilities.html"
+      ],
+      [
+        "公式演出一覧",
+        "https://www.unitedcinemas.jp/4dx/index.html"
+      ],
+      [
+        "公式導入資料",
+        "https://www.unitedcinemas.jp/img/release/2019/20190313127.pdf"
+      ],
+      [
+        "浦添の施設案内（ミスト）",
+        "https://www.parcocity.jp/special/detail/?spcd=000029&spdcd=000178"
+      ],
+      [
+        "浦添の劇場紹介（煙）",
+        "https://ryukyu.link/okinawa-urasoe-cinema/"
+      ]
+    ],
+    "seat-effects": [
+      [
+        "4DX公式演出一覧",
+        "https://www.unitedcinemas.jp/4dx/"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DX公式演出一覧",
+        "https://www.unitedcinemas.jp/4dx/"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ],
+      [
+        "4DXの座席演出・系列案内（2018年）",
+        "https://www.unitedcinemas.jp/img/release/2018/20181023125.pdf#page=2"
+      ]
+    ]
+  },
+  "ローソン・ユナイテッドシネマ PARCO CITY 浦添|1": {
+    "facility": "https://www.unitedcinemas.jp/urasoe/about_facilities.html",
+    "eiga": "https://eiga.com/theater/47/471001/7098/",
+    "refs": [
+      [
+        "施設案内・座席数",
+        "https://www.unitedcinemas.jp/urasoe/about_facilities.html"
+      ],
+      [
+        "映像方式",
+        "https://www.unitedcinemas.jp/imax/"
+      ],
+      [
+        "最大上映比率・方式の比較",
+        "https://note.com/owlcat291/n/n1ae79dc816e8"
+      ],
+      [
+        "音響・映像方式",
+        "https://www.unitedcinemas.jp/imax/imax_laser.html"
+      ]
+    ],
+    "schedule": "https://www.unitedcinemas.jp/urasoe/"
+  }
+}
