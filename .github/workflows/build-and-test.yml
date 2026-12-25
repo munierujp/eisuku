@@ -1,0 +1,54 @@
+name: build-and-test
+
+on:
+  pull_request: {}
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # main の必須ステータスチェックと同じ名前を維持する。
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run actionlint
+        uses: docker://rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+        with:
+          args: -color
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Show Node.js, npm and Chrome versions
+        run: node --version && npm --version && google-chrome --version
+      - name: Install dependencies
+        run: npm ci
+      - name: Run lockfile-lint
+        run: npm run lint:lockfile
+      - name: Run Secretlint
+        run: npm run lint:secrets
+      - name: Run ESLint
+        run: npm run lint:eslint
+      - name: Run Stylelint
+        run: npm run lint:css
+      - name: Build site and run Markuplint
+        run: npm run lint:html
+      - name: Typecheck ESLint configuration
+        run: npm run typecheck
+      - name: Run unit tests
+        run: npm test
+      - name: Run Chrome end-to-end tests
+        run: npm run test:e2e

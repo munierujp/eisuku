@@ -1,6 +1,6 @@
 # えいすく 〜映画館のスクリーン比べてみた〜
 
-[![CI](https://github.com/munierujp/eisuku/actions/workflows/ci.yml/badge.svg)](https://github.com/munierujp/eisuku/actions/workflows/ci.yml)
+[![build-and-test](https://github.com/munierujp/eisuku/actions/workflows/build-and-test.yml/badge.svg)](https://github.com/munierujp/eisuku/actions/workflows/build-and-test.yml)
 
 全国の映画館をスクリーン単位で比較できる静的サイトです。ScreenX、4DX、ULTRA 4DX、MX4D、Dolby Cinema、Dolby Vision+Atmos、IMAXを掲載しています。
 
@@ -58,7 +58,7 @@ npm ci
 npm run check
 ```
 
-`check` はロックファイル、秘密情報、JavaScript、CSS、ビルド後の HTML、設定ファイルの型、単体テスト、ブラウザーテストを順番に確認します。GitHub Actions ではこのほかに actionlint でワークフローを検査します。
+`check` はロックファイル、秘密情報、JavaScript、CSS、ビルド後の HTML、設定ファイルの型、単体テスト、ブラウザーテストを順番に確認します。GitHub Actions の [build-and-test](.github/workflows/build-and-test.yml) ではこれらを個別のステップに分け、actionlint でワークフローも検査します。必須チェック名は `check` です。
 
 必要な検査だけを実行する場合は、`npm ci` の後に次のコマンドから選べます。
 
@@ -81,7 +81,7 @@ npm run test:e2e
 npm run lighthouse
 ```
 
-ビルド後に `build/site/` をループバックアドレスで一時配信します。スマホと PC で別々に Chrome を起動し、終了時にサーバーを閉じます。`build/lighthouse-mobile.html` と `build/lighthouse-desktop.html` をブラウザーで開いてください。レポートは Git の管理対象外です。
+[計測スクリプト](checks/lighthouse.mjs) がビルド後の `build/site/` をローカル専用の空きポートで一時配信します。スマホと PC で別々に Chrome を起動し、終了時にサーバーを閉じます。`build/lighthouse-mobile.html` と `build/lighthouse-desktop.html` をブラウザーで開いてください。レポートは Git の管理対象外です。
 
 初回の参考値は macOS、Node.js 26.6.0、ヘッドレス Chrome 159、Lighthouse 13.9.0 のローカル計測です。実行環境によって変動するため、合格点は設けていません。
 
@@ -112,7 +112,7 @@ npm run lighthouse
 
 ## ライセンス
 
-[MIT License](LICENSE) は、えいすくの自作コードに限って適用します。対象は `build.mjs`、`src/` の JavaScript・CSS と `template.html` の HTML マークアップ、`test/`・`checks/` のコード、`eslint.config.ts` です。
+[MIT License](LICENSE) は、えいすくの自作コードに限って適用します。`package.json` の `SEE LICENSE IN LICENSE` は [npm のライセンスファイル指定](https://docs.npmjs.com/cli/v11/configuring-npm/package-json/#license) です。対象は `build.mjs`、`src/` の JavaScript・CSS と `template.html` の HTML マークアップ、`test/`・`checks/` のコード、`eslint.config.ts` です。
 
 - 劇場データ、出典の一覧、解説文、自作画像は MIT の対象外です。このライセンスでの再配布や利用の許諾は行いません。
 - 第三者のロゴ、アイコン、商標、画像、引用などは各権利者の条件に従ってください。
