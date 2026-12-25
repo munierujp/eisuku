@@ -17,6 +17,7 @@ const layout = ref<'cards' | 'list'>()
 const colorMode = useColorMode()
 const pageSize = 24
 const limit = ref(pageSize)
+const listEnd = useTemplateRef('listEnd')
 
 onMounted(() => {
   layout.value = matchMedia('(max-width: 760px)').matches ? 'cards' : 'list'
@@ -50,6 +51,20 @@ const results = computed(() => {
 })
 const theaterCount = computed(() => new Set(results.value.map(screen => screen.theater)).size)
 watch(results, () => { limit.value = pageSize })
+
+// 追加後も末尾が画面内に収まる場合に備え、表示件数が変わるたびに新しい末尾を監視する。
+watch(listEnd, (target, _, onCleanup) => {
+  if (!target) return
+
+  const observer = new IntersectionObserver((entries) => {
+    if (target === listEnd.value && entries.some(entry => entry.isIntersecting)) {
+      limit.value += pageSize
+    }
+  }, { rootMargin: '0px 0px 480px' })
+
+  observer.observe(target)
+  onCleanup(() => observer.disconnect())
+})
 
 function reset() {
   query.value = ''
@@ -216,14 +231,13 @@ function reset() {
           </li>
         </ul>
       </div>
-      <UButton
+      <div
         v-if="results.length > limit"
-        variant="outline"
-        class="mx-auto mt-6 flex"
-        @click="limit += pageSize"
-      >
-        さらに表示（残り{{ results.length - limit }}件）
-      </UButton>
+        :key="limit"
+        ref="listEnd"
+        aria-hidden="true"
+        class="h-px"
+      />
     </UContainer>
   </div>
 </template>
