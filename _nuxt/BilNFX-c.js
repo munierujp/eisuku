@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{A as e,Nt as t,St as n,Wt as r,d as i,hn as a,xt as o,yt as s,zt as c}from"#entry";import{t as l}from"./C-mNDBSq.js";var u={__name:`UIcon`,props:{name:{type:null,required:!0},mode:{type:String,required:!1},size:{type:[String,Number],required:!1},customize:{type:[Function,Boolean,null],required:!1}},setup(u){let d=u,f=e(s(()=>({mode:d.mode,size:d.size,customize:d.customize})));return(e,s)=>typeof u.name==`string`?(c(),o(a(l),t({key:0,name:u.name},a(f)),null,16,[`name`])):a(i)(u.name)?n(``,!0):(c(),o(r(u.name),{key:1}))}};export{u as t};
