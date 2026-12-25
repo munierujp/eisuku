@@ -4,6 +4,7 @@ import test from 'node:test'
 import { once } from 'node:events'
 import { launch } from 'puppeteer-core'
 import serve from 'serve-handler'
+import { PUBLIC_BASE } from '../src/metadata.mjs'
 
 test('Nuxtの静的出力をChromeで操作する', async t => {
   const server = createServer((req, res) => serve(req, res, { public: '.output/public' }))
@@ -29,6 +30,10 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       await page.setViewport({ width, height: 820 })
       page.setDefaultTimeout(6000)
       await page.goto(origin, { waitUntil: 'networkidle2' })
+      assert.equal(await page.$eval('link[rel="canonical"]', el => el.href), PUBLIC_BASE)
+      assert.equal(await page.$eval('meta[property="og:url"]', el => el.content), PUBLIC_BASE)
+      assert.equal(await page.$eval('meta[property="og:image"]', el => el.content), PUBLIC_BASE + 'eisuku-ogp.png')
+      assert.ok(!await page.$('meta[name="robots"][content*="noindex"]'))
       await page.click('#theme-toggle')
       await page.click('#theme-menu button[value="dark"]')
       await page.waitForSelector('html[data-theme="dark"]')
