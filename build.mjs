@@ -3,8 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import nodePath from 'node:path'
 import { encodeCsv } from './src/data.mjs'
 import { loadTheaters, csvColumns, effects, headers } from './src/theaters.mjs'
-import { escapeHtml, formats, inlineJson, publishFiles, renderRow, seatIcon } from './src/render.mjs'
-import { siteZip } from './src/zip.mjs'
+import { escapeHtml, formats, inlineJson, standalonePage, renderRow, seatIcon } from './src/render.mjs'
 
 const root = import.meta.dirname
 const read = name => readFileSync(nodePath.join(root, name), 'utf8')
@@ -13,10 +12,11 @@ const asset = name => readFileSync(nodePath.join(root, 'assets', name))
 const json = name => JSON.parse(read('data/' + name))
 
 /**
- * グループごとの画像形式を検証してHTMLに埋め込む。
- * @returns {Record<string, string>} グループ名ごとのデータURL
+ * グループごとの画像形式を検証し、表示に使うURLを決める。
+ * @param {(image: object) => string} [saveIcon] - 画像を別ファイルに出力する場合の処理
+ * @returns {Record<string, string>} グループ名ごとの画像URL
  */
-function groupIcons () {
+function groupIcons (saveIcon) {
   const signatures = [
     ['\u{0}\u{0}\u{1}\u{0}', 'x-icon'], ['\u{89}PNG', 'png'], ['\u{FF}\u{D8}', 'jpeg'],
     ['<?xml', 'svg+xml'], ['<svg', 'svg+xml'],
@@ -29,17 +29,17 @@ function groupIcons () {
     const start = data.toString('latin1', 0, 5)
     const match = signatures.find(([prefix]) => start.startsWith(prefix))
     assert.ok(match, `ロゴの形式が不明です ${name}`)
-    icons[name] = `data:image/${match[1]};base64,${data.toString('base64')}`
+    icons[name] = saveIcon ? saveIcon({ key, type: match[1], data }) : `data:image/${match[1]};base64,${data.toString('base64')}`
   }
   return icons
 }
 
 /**
- * 公開用のサイト・ZIPと確認用のHTML・CSVを生成する。
- * @param {string} [output] - 出力先ディレクトリ
- * @returns {string} 劇場数、スクリーン数と公開用HTMLのパス
+ * Nuxtと単体HTMLで同じデータ検証とHTML生成を使う。
+ * @param {(image: object) => string} [saveIcon] - グループ画像の保存処理
+ * @returns {object} 表示用の値、行ごとのHTML、CSVの元データ
  */
-export function build (output = nodePath.join(root, 'build')) {
+export function comparisonData (saveIcon) {
   const entries = loadTheaters(nodePath.join(root, 'data/theaters'))
   const screens = entries.map(entry => entry.row)
   const dates = entries.flatMap(entry => entry.dates)
@@ -47,7 +47,7 @@ export function build (output = nodePath.join(root, 'build')) {
   for (const row of dates) if (row.最終確認日 > latest) latest = row.最終確認日
   assert.ok(latest, '最終確認日がありません')
   const [year, month, day] = latest.split('-').map(Number)
-  const icons = groupIcons()
+  const icons = groupIcons(saveIcon)
   const counts = new Map()
   const rows = entries.map(({ row, meta, stamps }) => {
     assert.ok(Object.hasOwn(icons, row.グループ), 'グループが未登録です ' + row.劇場)
@@ -71,21 +71,38 @@ export function build (output = nodePath.join(root, 'build')) {
     LASTCHECKISO: latest,
     LASTCHECKDATE: `${year}年${month}月${day}日`,
   }
+  return { values, rows, screens, dates }
+}
+
+/**
+ * 置換対象を一度だけ展開し、劇場データ内の文字列を再解釈しない。
+ * @param {string} template - 元のテンプレート
+ * @param {Record<string, string | number>} values - 差し込む値
+ * @returns {string} 展開済みのHTML
+ */
+export function renderTemplate (template, values) {
+  return template.replace(new RegExp(Object.keys(values).join('|'), 'g'), key => values[key])
+}
+
+/**
+ * 単体HTMLとCSVを生成する。
+ * @param {string} [output] - 出力先ディレクトリ
+ * @returns {string} 劇場数、スクリーン数と単体HTMLのパス
+ */
+export function build (output = nodePath.join(root, 'build')) {
+  const { values, rows, screens, dates } = comparisonData()
   const template = read('src/template.html')
     .replace('SITE_CSS', () => read('src/style.css'))
     .replace('THEME_JS', () => read('src/theme.js'))
     .replace('APP_JS', () => read('src/app.js'))
   for (const key of Object.keys(values)) assert.ok(template.includes(key), `テンプレートに ${key} がありません`)
-  const page = template.replace(new RegExp(Object.keys(values).join('|'), 'g'), key => values[key])
-  const { files, preview } = publishFiles(page, asset)
-  const site = nodePath.join(output, 'site')
-  mkdirSync(site, { recursive: true })
-  for (const [name, data] of files) writeFileSync(nodePath.join(site, name), data)
+  const page = renderTemplate(template, values)
+  const preview = standalonePage(page, name => readFileSync(nodePath.join(root, 'public', name)))
+  mkdirSync(output, { recursive: true })
   writeFileSync(nodePath.join(output, 'screenx.html'), preview)
   writeFileSync(nodePath.join(output, 'screens.csv'), encodeCsv(screens, csvColumns))
   writeFileSync(nodePath.join(output, 'dates.csv'), encodeCsv(dates))
-  writeFileSync(nodePath.join(output, 'eisuku-site.zip'), siteZip(files))
-  return `${values.VENUECOUNT}館・${rows.length}スクリーン  ${nodePath.join(site, 'index.html')}`
+  return `${values.VENUECOUNT}館・${rows.length}スクリーン  ${nodePath.join(output, 'screenx.html')}`
 }
 
 if (import.meta.main) console.log(build())

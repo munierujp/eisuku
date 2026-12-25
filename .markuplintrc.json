@@ -1,3 +1,13 @@
 {
-  "extends": ["markuplint:recommended"]
+  "extends": ["markuplint:recommended"],
+  "nodeRules": [
+    {
+      "selector": "link[rel=prefetch][as=script][href^=\"/_nuxt/\"]",
+      "rules": { "no-disallowed-attr": { "options": { "allowAttrs": ["as"] } } }
+    },
+    {
+      "selector": "svg[role=img][aria-hidden=true]",
+      "rules": { "no-unknown-attr": { "options": { "allowAttrs": ["xmlns:xlink"] } } }
+    }
+  ]
 }

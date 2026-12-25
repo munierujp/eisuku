@@ -29,3 +29,10 @@ node_modules/
 
 # Lighthouse CI temporary reports
 /.lighthouseci/
+
+# Nuxt
+/.nuxt/
+/.output/
+/generated/
+/public/comparison/
+/dist

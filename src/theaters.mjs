@@ -27,7 +27,7 @@ export const csvColumns = ['都道府県', '劇場', '公式サイト', 'グル�
 const dateFields = {
   checkedAt: ['checked', '最終確認日'], researchedAt: ['research', '最終調査日'], recordedAt: ['record', '掲載記録日'],
 }
-const unresolved = new Set(['未確認', '共通', '休止情報', 'デジタル（詳細不明）'])
+export const unresolved = new Set(['未確認', '共通', '休止情報', 'デジタル（詳細不明）'])
 const screenKeys = ['facility', 'seatMap', 'schedule', 'cinefav', 'references', 'excludedSources', 'effects',
   ...Object.keys(labels).filter(k => !effects.includes(k))]
 

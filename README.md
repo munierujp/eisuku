@@ -20,44 +20,40 @@
 
 ## 手元で見る
 
-[Node.js 26](https://nodejs.org/) の標準モジュールだけで生成できます。外部パッケージのインストールは不要です。nvm を使う場合は、リポジトリのルートで次のコマンドを実行すると [`.nvmrc`](.nvmrc) のバージョンに切り替えられます。
+Nuxt 4、Vue 3、TypeScript、Nuxt UI、Tailwind CSS を使っています。Node.js 26 と npm 11.10.0 以上 13 未満を用意します。nvm を使う場合は、リポジトリのルートで `nvm install` と `nvm use` を実行してください。
 
 ```sh
-nvm install
-nvm use
+npm ci
+npm run dev
 ```
 
-リポジトリのルートでビルドします。
+ターミナルに表示された URL を開きます。開発サーバーの起動時に [scripts/prepare.mjs](scripts/prepare.mjs) が劇場データ、比較画面の HTML、CSS、JavaScript と画像を準備します。`src/`、`data/` や劇場画像を変更したときは開発サーバーを再起動してください。`generated/` と `public/comparison/` は自動生成されます。
+
+## ビルドと配布
 
 ```sh
-node build.mjs
+npm run build
+npm run preview
 ```
 
-ブラウザで `build/screenx.html` を開くと、サーバーを起動せずに確認できます。
+[プレビュー](http://127.0.0.1:3827/) で静的配信時の表示を確認できます。ビルドやマージでサイトが自動公開されることはありません。
 
 | 生成物 | 用途 |
 | --- | --- |
-| `build/screenx.html` | アイコンを埋め込んだ単体の確認用ページ |
-| `build/site/` | 公開用の静的ファイル一式。入口は `index.html` |
-| `build/eisuku-site.zip` | 公開用ファイルをまとめたZIP |
-| `build/screens.csv` | 一覧を表計算ソフトで開くためのCSV |
-| `build/dates.csv` | 項目ごとの掲載内容・確認日・調査日のCSV |
+| `.output/public/` | Nuxt が静的生成した公開用ファイル一式 |
+| `build/eisuku-site.zip` | `.output/public/` の中身。展開先を静的サーバーのルートに指定 |
+| `build/screenx.html` | ブラウザーで直接開ける単体 HTML |
+| `build/screens.csv` | 一覧を表計算ソフトで開くための CSV |
+| `build/dates.csv` | 項目ごとの掲載内容・確認日・調査日の CSV |
 
-生成物はGitの管理対象から外しています。ビルド時に外部への通信やデプロイは行いません。
+公開用ファイルだけなら `npm run generate`、単体 HTML と CSV だけなら `npm run export` を使います。後者は Node.js の標準モジュールだけで動き、`node build.mjs` でも実行できます。
 
 ## テスト
 
-CSV、日付、リンクの検証と公開用ファイルの生成を一時ディレクトリでテストできます。
+`npm test` で劇場データ、出典リンク、CSV、単体 HTML、ZIP の検査を実行します。
 
-```sh
-node --test
-```
+`npm run test:e2e` はビルド後、Nuxt の静的サイトと単体 HTML を Chrome で開き、スマホ幅と PC 幅で検索、カード表示、出典、ヘルプ、テーマとアスペクト比比較を検査します。Chrome または Chromium の実行ファイルは環境変数 `CHROME_BIN` で指定できます。
 
-Chrome または Chromium がある環境では、スマホ幅と PC 幅で検索、出典表示、カードへの切り替え、ヘルプも確認できます。ブラウザーの実行ファイルは環境変数 `CHROME_BIN` で指定できます。省略時は macOS の標準配置の Google Chrome、その他の環境では `google-chrome` を使います。
-
-```sh
-node --test checks/browser.mjs
-```
 
 ## 開発用の検査
 
@@ -68,7 +64,7 @@ npm ci
 npm run check
 ```
 
-`check` はロックファイル、秘密情報、JavaScript、CSS、ビルド後の HTML、設定ファイルの型、単体テスト、ブラウザーテストを順番に確認します。
+`check` はロックファイル、秘密情報、JavaScript、CSS、ビルド後の HTML、Vue と TypeScript の型、単体テスト、ブラウザーテストを順番に確認します。
 
 PR と `main` へのプッシュで、[各ワークフロー](.github/workflows) が個別に実行されます。`main` へのマージには、7つの検査と[ビルド](.github/workflows/build.yml)、[単体テスト](.github/workflows/test.yml)、[E2E テスト](.github/workflows/test-e2e.yml)の計10件が必須です。Lighthouse は計測用です。
 
@@ -87,7 +83,7 @@ npm test
 npm run test:e2e
 ```
 
-`lint:html` はビルドしてから、表の全行とダイアログを含む `build/site/index.html` を検査します。[検査範囲と例外](CONTRIBUTING.md#検査範囲と例外) も参照してください。
+`lint:html` は静的生成した `.output/public/index.html` を検査します。[検査範囲と例外](CONTRIBUTING.md#検査範囲と例外) も参照してください。
 
 ### Lighthouse で計測する
 
@@ -95,11 +91,11 @@ npm run test:e2e
 npm run lighthouse
 ```
 
-[Lighthouse CI の設定](.lighthouserc.json) で `build/site/` を一時配信し、モバイルと PC を順に計測します。結果は `build/lighthouse-mobile/report.html` と `build/lighthouse-desktop/report.html` をブラウザーで開いて確認できます。
+[Lighthouse CI の設定](.lighthouserc.json) で `.output/public/` を一時配信し、モバイルと PC を順に計測します。結果は `build/lighthouse-mobile/report.html` と `build/lighthouse-desktop/report.html` をブラウザーで開いて確認できます。
 
 [GitHub Actions の lighthouse](.github/workflows/lighthouse.yml) では端末別に計測します。レポートは実行結果の Artifacts から取得できます。スコアは環境により変動するためマージ条件には含めていません。
 
-初回の参考値は macOS、Node.js 26.6.0、ヘッドレス Chrome 159、Lighthouse CI 0.16.1（Lighthouse 13.6.0）のローカル計測です。
+Nuxt 移行前の参考値は macOS、Node.js 26.6.0、ヘッドレス Chrome 159、Lighthouse CI 0.16.1（Lighthouse 13.6.0）のローカル計測です。
 
 | 条件 | パフォーマンス | アクセシビリティ | ベストプラクティス | SEO |
 | --- | ---: | ---: | ---: | ---: |
@@ -116,9 +112,9 @@ npm run lighthouse
 
 ## 画面と公開設定
 
-- [src/template.html](src/template.html) に画面構成、[src/style.css](src/style.css) にスタイル、[src/app.js](src/app.js) に絞り込みや比率比較、[src/theme.js](src/theme.js) にテーマ切り替えの処理があります。ビルド時に CSS と JavaScript を HTML に埋め込みます。
-- [src/render.mjs](src/render.mjs) でリンク、アイコン、SNS共有用のメタデータを生成します。公開前に `PUBLIC_BASE` が配信先のURLと一致するか確認してください。
-- `assets/site/` にファビコンと共有用画像があります。
+- [app/](app) にページと Vue コンポーネント、[nuxt.config.ts](nuxt.config.ts) に静的生成と画面の共通設定があります。
+- 比較機能は単体 HTML と [テンプレート](src/template.html)、[スタイル](src/style.css)、[操作処理](src/app.js) を共有します。最初に24件を表示し、末尾に近づくと24件ずつ追加します。検索と絞り込みは初めから全件が対象です。
+- [public/](public) にファビコンと共有用画像があります。公開前に [src/metadata.mjs](src/metadata.mjs) の配信先と [nuxt.config.ts](nuxt.config.ts) の `noindex` を確認してください。
 
 ## 情報提供・訂正
 

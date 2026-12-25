@@ -1,0 +1,5 @@
+{
+  "extends": ["@tsconfig/bases/node26", "@tsconfig/bases/strictest"],
+  "compilerOptions": { "noEmit": true, "erasableSyntaxOnly": true },
+  "include": ["eslint.config.ts"]
+}

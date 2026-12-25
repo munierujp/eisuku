@@ -14,11 +14,11 @@ const chrome = process.env.CHROME_BIN || (process.platform === 'darwin'
 const browserTest = readFileSync(new URL('page.js', import.meta.url), 'utf8')
 
 for (const width of [390, 1440]) {
-  test(`劇場の検索、出典、カード、ヘルプ（${width}px）`, t => {
+  test(`単体HTMLで劇場の検索、出典、カード、ヘルプ（${width}px）`, t => {
     const dir = mkdtempSync(nodePath.join(tmpdir(), 'eisuku-chrome-'))
     t.after(() => rmSync(dir, { recursive: true, force: true, maxRetries: 3 }))
     build(dir)
-    const page = nodePath.join(dir, 'site/index.html')
+    const page = nodePath.join(dir, 'screenx.html')
     const html = readFileSync(page, 'utf8')
     writeFileSync(page, html.replace('</html>', () => `<script>${browserTest}</script></html>`))
     const result = execFileSync(chrome, [

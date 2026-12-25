@@ -1,0 +1,17 @@
+/* stylelint-disable-next-line import-notation -- Tailwind CSS の読み込み */
+@import 'tailwindcss';
+/* stylelint-disable-next-line import-notation -- Nuxt UI の読み込み */
+@import '@nuxt/ui';
+
+/* stylelint-disable-next-line at-rule-no-unknown -- Tailwind CSS のテーマ */
+@theme {
+  --font-sans: sans-serif;
+}
+
+/* 現行の比較画面はブラウザー標準の余白、フォーム、ダイアログを前提とする。 */
+@layer base {
+  .comparison-page :where(header, main, footer, dialog, section),
+  .comparison-page :where(header, main, footer, dialog, section) * {
+    all: revert-layer;
+  }
+}

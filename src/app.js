@@ -97,6 +97,7 @@ function ratioPercent (x) { return (x * 100).toFixed(1).replace(/\.0$/, '') + '%
 const $ = id => document.getElementById(id); const panel = $('panel'); const find = $('find'); const q = $('q')
 const norm = x => x.normalize('NFKC').replaceAll('✅', 'あり').replaceAll('❌', 'なし').toLowerCase().trim()
 const viewGrid = $('grid')
+const lifetime = new AbortController()
 const headers = Array.from(document.querySelector('thead tr').cells, th => th.textContent)
 const venueIndex = headers.indexOf('劇場'); const prefIndex = headers.indexOf('都道府県')
 const formatIndex = headers.indexOf('上映方式')
@@ -281,7 +282,7 @@ function describe (btn, i, v) {
   const msg = brief(i, v)
   if (!tips.has(msg)) {
     const el = document.createElement('span'); el.id = 'definition-' + tips.size; el.hidden = true; el.textContent = msg; el.setAttribute('role', 'tooltip')
-    tips.set(msg, el); document.body.append(el)
+    tips.set(msg, el); viewGrid.after(el)
   }
   btn.dataset.brief = tips.get(msg).id; btn.setAttribute('aria-describedby', btn.dataset.brief)
 }
@@ -317,9 +318,9 @@ viewGrid.addEventListener('pointerout', e => { if (e.target.closest('[data-brief
 viewGrid.addEventListener('focusin', e => { if (e.target.matches('[data-brief]:focus-visible'))scheduleTip(e.target) })
 viewGrid.addEventListener('focusout', hideTip)
 tip.addEventListener('pointerenter', () => clearTimeout(delay)); tip.addEventListener('pointerleave', leaveTip)
-document.addEventListener('keydown', e => { if (e.key === 'Escape')hideTip() })
-document.addEventListener('scroll', hideTip, { capture: true }); window.addEventListener('resize', hideTip)
-document.addEventListener('pointerdown', hideTip, { capture: true })
+document.addEventListener('keydown', e => { if (e.key === 'Escape')hideTip() }, { signal: lifetime.signal })
+document.addEventListener('scroll', hideTip, { capture: true, signal: lifetime.signal }); window.addEventListener('resize', hideTip, { signal: lifetime.signal })
+document.addEventListener('pointerdown', hideTip, { capture: true, signal: lifetime.signal })
 for (const [i, th] of Array.from(document.querySelector('thead tr').cells).entries()) {
   if (!Object.hasOwn(definitions, i)) continue
   if (i >= 8 && i <= 10)th.innerHTML = '<span class="head-term"><span class="prefix">側面スクリーン</span>' + headers[i].slice(7) + '</span>'
@@ -496,7 +497,10 @@ function statusLabel (i, value) {
 }
 const visionFormat = 'Dolby Vision+Atmos'
 const isDolby = format => format === 'Dolby Cinema' || format === visionFormat
-const rows = Array.from(document.querySelectorAll('tbody tr'), el => {
+const body = viewGrid.querySelector('tbody')
+const deferred = $('deferred-rows')
+const rowElements = [...body.rows, ...(deferred?.content.querySelectorAll('tr') ?? [])]
+const rows = rowElements.map(el => {
   const cells = Array.from(el.cells, (cell, i) => i === 3 ? cell.querySelector('.room-name').textContent : cell.textContent)
   for (const [i] of effectColumns) {
     if (cells[i] !== '-' || !isExcludedByFormat(cells[4], i)) continue
@@ -506,10 +510,6 @@ const rows = Array.from(document.querySelectorAll('tbody tr'), el => {
   }
   const format = cells[formatIndex]
   if (!formatBadges.has(format))formatBadges.set(format, el.cells[formatIndex].querySelector('strong'))
-  el.cells[groupIndex].dataset.group = cells[groupIndex]
-  el.cells[groupIndex].replaceChildren(groupButton(cells[groupIndex]))
-  el.cells[prefIndex].replaceChildren(prefectureBadge(cells[prefIndex]))
-  for (let i = 8; i < audioIndex; i++)el.cells[i].replaceChildren(statusLabel(i, cells[i]))
   const seats = Number(cells[5])
   const hasDolby = isDolby(cells[4])
   if (hasDolby)el.dataset.dolby = ''
@@ -868,7 +868,18 @@ function isIncomplete (index, value) {
   return index >= 6 && index <= audioIndex && requestStatuses.has(value)
 }
 const sourceIcon = document.querySelector('.source-legend svg'); const requestIcon = document.querySelector('.request-legend svg')
-for (const r of rows) {
+/**
+ * 出典や図形はその行を初めて表示するときに組み立てる。
+ * @param {object} r - スクリーンの行
+ */
+function prepareRow (r) {
+  if (r.prepared) return
+  r.prepared = true
+  const { el, cells } = r
+  el.cells[groupIndex].dataset.group = cells[groupIndex]
+  el.cells[groupIndex].replaceChildren(groupButton(cells[groupIndex]))
+  el.cells[prefIndex].replaceChildren(prefectureBadge(cells[prefIndex]))
+  for (let i = 8; i < audioIndex; i++)el.cells[i].replaceChildren(statusLabel(i, cells[i]))
   for (let i = 3; i < headers.length; i++) {
     const cell = r.el.cells[i]; const v = r.cells[i]
     if (i === formatIndex || v === '-' || (i === notesIndex && v === '—') || cell.querySelector('a')) continue
@@ -882,22 +893,13 @@ for (const r of rows) {
       }))
     }
     describe(value, i, v)
-    const b = document.createElement('button'); const isPending = isIncomplete(i, v)
-    b.type = 'button'; b.className = isPending ? 'proof needsInfo' : 'proof'
-    const info = Object.hasOwn(cell.dataset, 'excluded') ? '上映方式による判定と出典' : '出典・確認日'
-    b.title = isPending ? '出典・確認日を確認して情報を提供する' : info + 'を見る'
-    b.setAttribute('aria-controls', 'proof-box'); b.setAttribute('aria-haspopup', 'dialog')
-    b.setAttribute('aria-label', r.cells[venueIndex] + '（' + r.cells[3] + '）' + headers[i] + 'の' + info + (isPending ? '・情報提供' : ''))
-    if (value.dataset.brief)b.setAttribute('aria-describedby', value.dataset.brief)
-    b.append((isPending ? requestIcon : sourceIcon).cloneNode(true))
-    b.addEventListener('click', () => showProof(r, i))
-    fact.append(value, b); cell.append(fact)
+    addProofButton({ r, i, cell, value, fact, v })
   }
-}
-$('contribute').hidden = !viewGrid.querySelector('.needsInfo')
-for (const { el, cells } of rows) {
+  if (r.compatibility)renderCompatibility(r)
+  const ratio = el.cells[6].querySelector('.cell-value')
+  if (ratio)ratio.replaceChildren(ratioFigures(cells[6]))
   if (cells[3].length > 7)el.cells[3].querySelector('.screen-link').classList.add('long-room')
-  if (!el.dataset.cinefav) continue
+  if (!el.dataset.cinefav) return
   const a = document.createElement('a')
   a.href = el.dataset.cinefav; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.className = 'review-link'
   a.title = 'シネファボで' + cells[venueIndex] + '（' + cells[3] + '）の座席口コミページを開く（別タブ）'
@@ -907,6 +909,25 @@ for (const { el, cells } of rows) {
   a.append(icon)
   el.cells[3].querySelector('.room-links').append(a)
 }
+
+/**
+ * 値と出典ボタンをひとまとまりにする。
+ * @param {object} parts - 行、列番号と表示要素
+ */
+function addProofButton (parts) {
+  const { r, i, cell, value, fact, v } = parts
+  const b = document.createElement('button'); const isPending = isIncomplete(i, v)
+  b.type = 'button'; b.className = isPending ? 'proof needsInfo' : 'proof'
+  const info = Object.hasOwn(cell.dataset, 'excluded') ? '上映方式による判定と出典' : '出典・確認日'
+  b.title = isPending ? '出典・確認日を確認して情報を提供する' : info + 'を見る'
+  b.setAttribute('aria-controls', 'proof-box'); b.setAttribute('aria-haspopup', 'dialog')
+  b.setAttribute('aria-label', r.cells[venueIndex] + '（' + r.cells[3] + '）' + headers[i] + 'の' + info + (isPending ? '・情報提供' : ''))
+  if (value.dataset.brief)b.setAttribute('aria-describedby', value.dataset.brief)
+  b.append((isPending ? requestIcon : sourceIcon).cloneNode(true))
+  b.addEventListener('click', () => showProof(r, i))
+  fact.append(value, b); cell.append(fact)
+}
+$('contribute').hidden = rows.every(r => r.cells.every((value, i) => !isIncomplete(i, value)))
 const reportBox = $('report-box'); const reportDraft = $('report-draft'); const reportPost = $('report-post')
 const draftByCell = new WeakMap()
 let activeCell
@@ -1077,16 +1098,53 @@ function makeCard (r) {
   }
   return card
 }
-/** 絞り込み後の表示順に合わせてカードを更新する。 */
-function syncCards () {
-  if (viewGrid.dataset.layout !== 'cards') return
-  const visible = []
-  for (const r of displayRows) {
-    if (r.el.hidden) continue
-    r.card ??= makeCard(r)
-    visible.push(r.card)
+// 単体版は全行を維持し、Nuxt版だけ表示件数を段階的に増やす。
+const pageSize = Number(viewGrid.dataset.pageSize) || Infinity
+const paging = { limit: pageSize, observer: undefined }
+
+/** レイアウトに合わせて末尾を監視し、次のまとまりを表示する。 */
+function observeEnd () {
+  const isCards = viewGrid.dataset.layout === 'cards'
+  const last = (isCards ? $('cards') : body).lastElementChild
+  if (!last || last.hidden) return
+  const next = new globalThis.IntersectionObserver(entries => {
+    if (paging.observer !== next || entries.every(entry => !entry.isIntersecting)) return
+    const start = paging.limit
+    paging.limit += pageSize
+    syncRows(start)
+  }, { root: isCards ? undefined : viewGrid, rootMargin: '0px 0px 480px' })
+  paging.observer = next
+  next.observe(last)
+}
+lifetime.signal.addEventListener('abort', () => {
+  paging.observer?.disconnect()
+  hideTip()
+  for (const el of tips.values())el.remove()
+})
+
+/**
+ * 絞り込み、並び順、表示形式を共通の行データから反映する。
+ * @param {number} [start] - 既に描画している件数。追加時は既存の行とフォーカスを維持する。
+ */
+function syncRows (start = 0) {
+  paging.observer?.disconnect()
+  paging.observer = undefined
+  const matches = displayRows.filter(r => !r.el.hidden)
+  const visible = matches.slice(start, paging.limit)
+  for (const r of visible)prepareRow(r)
+  const isCards = viewGrid.dataset.layout === 'cards'
+  const cards = $('cards')
+  if (!start) {
+    cards.replaceChildren()
+    if (deferred)body.replaceChildren()
   }
-  $('cards').replaceChildren(...visible)
+  for (const r of visible) {
+    if (isCards) {
+      r.card ??= makeCard(r)
+      cards.append(r.card)
+    } else if (deferred)body.append(r.el)
+  }
+  if (matches.length > paging.limit)observeEnd()
 }
 /**
  * 画面幅とユーザーの選択からリストとカードを切り替える。
@@ -1102,8 +1160,7 @@ function applyLayout (isInitial = false) {
     b.classList.toggle('active', isOn); b.setAttribute('aria-pressed', String(isOn))
   }
   if (isInitial) return
-  if (layout === 'cards')syncCards()
-  else $('cards').replaceChildren()
+  syncRows()
 }
 for (const b of document.querySelectorAll('#layout-switch button')) {
   b.addEventListener('click', () => {
@@ -1112,7 +1169,7 @@ for (const b of document.querySelectorAll('#layout-switch button')) {
     applyLayout()
   })
 }
-compactScreen.addEventListener('change', () => { if (!savedLayout)applyLayout() })
+compactScreen.addEventListener('change', () => { if (!savedLayout)applyLayout() }, { signal: lifetime.signal })
 const state = new Map(); const buttons = new Map(); const options = new Map()
 let current; let draft; let panelOptions; let initialDraft
 /**
@@ -1174,6 +1231,8 @@ function updateEffectColumns () {
 }
 /** 現在の条件に合う行を表示し、館数とスクリーン数を集計する。 */
 function update () {
+  paging.limit = pageSize
+  if (deferred)viewGrid.scrollTop = 0
   if (viewGrid.dataset.mode === 'fx')updateEffectColumns()
   const sites = new Set(); const screens = new Set(); let visibleRows = 0
   for (const r of rows) {
@@ -1186,7 +1245,7 @@ function update () {
   }
   const n = screens.size
   $('count').hidden = visibleRows === rows.length
-  $('count').textContent = sites.size + '館・' + n + 'スクリーン'; $('empty').hidden = n !== 0; syncCards()
+  $('count').textContent = sites.size + '館・' + n + 'スクリーン'; $('empty').hidden = n !== 0; syncRows()
   const ratios = state.get(6)
   const unknownCount = ratios?.size ? rows.filter(r => r.cells[6] === '未確認' && isMatch(r, 6)).length : 0
   const included = ratios?.has('未確認')
@@ -1256,10 +1315,6 @@ function ratioFigures (value) {
   })
   return figures
 }
-for (const r of rows) {
-  const value = r.el.cells[6].querySelector('.cell-value')
-  if (value)value.replaceChildren(ratioFigures(r.cells[6]))
-}
 const compareFilm = $('compareFilm'); const closestFirst = $('closestFirst')
 for (const opt of $('filmRatio').options)compareFilm.add(opt.cloneNode(true))
 compareFilm.value = ''
@@ -1303,6 +1358,18 @@ function projectionStats (screen, film) {
     return '<div class="compat-item">' + label + line(false) + line(true) + '</div>'
   }).join('')
 }
+/**
+ * 遅れて表示される行にも、現在選択中の作品比率を反映する。
+ * @param {object} r - 比較結果を持つ行
+ */
+function renderCompatibility (r) {
+  const cell = r.el.cells[6]
+  let detail = cell.querySelector('.compat')
+  if (!detail) { detail = document.createElement('div'); detail.className = 'compat'; cell.append(detail) }
+  detail.innerHTML = r.compatibility
+  if (r.card)r.card.querySelector('.compat').innerHTML = r.compatibility
+}
+
 /** 選択した作品との相性を計算し、一覧とカードの順序を更新する。 */
 function updateCompatibility () {
   const f = Number(compareFilm.value)
@@ -1325,16 +1392,13 @@ function updateCompatibility () {
     }
     const result = resultByRatio.get(key)
     r.difference = result.diff
-    const cell = r.el.cells[6]
-    let detail = cell.querySelector('.compat')
-    if (!detail) { detail = document.createElement('div'); detail.className = 'compat'; cell.append(detail) }
-    detail.innerHTML = result.markup
-    if (r.card)r.card.querySelector('.compat').innerHTML = result.markup
+    r.compatibility = result.markup
+    if (r.prepared)renderCompatibility(r)
   }
   const sorted = closestFirst.checked ? rows.toSorted((a, b) => a.difference === b.difference ? 0 : a.difference - b.difference) : rows
-  if (sorted.some((r, i) => displayRows[i] !== r))viewGrid.querySelector('tbody').replaceChildren(...sorted.map(r => r.el))
+  if (!deferred && sorted.some((r, i) => displayRows[i] !== r))viewGrid.querySelector('tbody').replaceChildren(...sorted.map(r => r.el))
   displayRows = sorted
-  syncCards()
+  syncRows()
   viewGrid.scrollTop = 0
 }
 compareFilm.addEventListener('change', () => {
@@ -1526,9 +1590,9 @@ window.addEventListener('scroll', () => {
   if (current === undefined) return
   const r = panelTrigger.getBoundingClientRect()
   if (r.bottom < 0 || r.top > globalThis.innerHeight)closePanel(false); else position()
-}, { passive: true })
-window.visualViewport?.addEventListener('resize', position)
-window.visualViewport?.addEventListener('scroll', position)
+}, { passive: true, signal: lifetime.signal })
+window.visualViewport?.addEventListener('resize', position, { signal: lifetime.signal })
+window.visualViewport?.addEventListener('scroll', position, { signal: lifetime.signal })
 $('all').addEventListener('click', () => { visible().forEach(v => draft.add(v)); render() })
 $('clear').addEventListener('click', () => { visible().forEach(v => draft.delete(v)); render() })
 $('apply').addEventListener('click', () => {
@@ -1567,9 +1631,9 @@ document.addEventListener('keydown', e => {
   }
 
   e.preventDefault(); closePanel()
-})
+}, { signal: lifetime.signal })
 panel.addEventListener('focusout', e => {
   if (current !== undefined && e.relatedTarget && !panel.contains(e.relatedTarget) && !e.relatedTarget.closest('.filter'))closePanel(false)
 })
-document.addEventListener('click', e => { if (!panel.contains(e.target) && !e.target.closest('.filter'))closePanel(false) })
-window.addEventListener('resize', position); applyLayout(true); setView('base')
+document.addEventListener('click', e => { if (!panel.contains(e.target) && !e.target.closest('.filter'))closePanel(false) }, { signal: lifetime.signal })
+window.addEventListener('resize', position, { signal: lifetime.signal }); applyLayout(true); setView('base')
