@@ -39,17 +39,24 @@ function section (start, end) {
   return template.slice(from, to)
 }
 
+const footer = section('<footer class="site-footer"', '</html>')
+const ratios = section('<details id="ratios">', '<div id="views"')
+write('ratios.html', section('</summary>', '</details>')
+  .replace('</summary>', '')
+  .replace('<h3>アスペクト比を図で比較</h3>', '')
+  .replace('data:image/jpeg;base64,STILLDATA', '/comparison/landscape.jpg'))
+const dialogs = section('<dialog id="guide"', '<dialog id="glossary"')
+write('site.html', renderTemplate(dialogs + footer, values)
+  .replace('data:image/png;base64,CINEFAVICON', '/comparison/cinefav.png'))
+
 const content = section('<svg id="groupInkFilters"', '<header>') +
-  section('<main id="content"', '<script>\nAPP_JS') +
-  section('<footer class="site-footer"', '</html>')
+  section('<main id="content"', '<script>\nAPP_JS').replace(ratios, '').replace(dialogs, '')
 const requestFields = headers.slice(headers.indexOf('正面スクリーン比率'), headers.indexOf('音響') + 1)
 const hasRequests = screens.some(row => requestFields.some(field => unresolved.has(row[field])))
 const html = renderTemplate(content
-  .replace('href="data:image/jpeg;base64,STILLDATA"', 'data-src="/comparison/landscape.jpg"')
   .replace('aria-labelledby="requestTitle" hidden', () => hasRequests
     ? 'aria-labelledby="requestTitle"'
     : 'aria-labelledby="requestTitle" hidden')
-  .replace('data:image/png;base64,CINEFAVICON', '/comparison/cinefav.png')
   .replace('id="grid"', () => `id="grid" data-page-size="${pageSize}"`), {
   ...values,
   ROWSHERE: rows.slice(0, pageSize).join('\n'),
@@ -59,9 +66,17 @@ write('comparison.html', html +
   `<template id="deferred-rows"><table><tbody>${rows.slice(pageSize).join('\n')}</tbody></table></template>`)
 write('counts.json', JSON.stringify({ theaters: values.VENUECOUNT, screens: values.SCREENCOUNT }))
 write('comparison.css', source('style.css').replace('data:image/x-icon;base64,EIGA_FAVICON', '/comparison/eiga.ico'))
-// 単体HTMLで使うスクリプトに、Vueのマウントと解除に対応する入口を付ける。
-write('comparison.mjs', `export function mountComparison () {
-${source('app.js')}
-return () => lifetime.abort()
+// 単体版の初期化処理を境に、比較図と一覧を別々のページから呼び出す。
+const app = source('app.js')
+const [helpers, list] = app.split('\nmountRatios()\nmountSiteDialogs()\n', 2)
+assert.ok(helpers && list)
+write('shared.mjs', helpers + 'export { addRatioOptions, enableBackdropClose, mountRatios, mountSiteDialogs, ratioBox, ratioPercent, unusedArea }\n')
+write('comparison.mjs', `import { addRatioOptions, enableBackdropClose, ratioBox, ratioPercent, unusedArea } from './shared.mjs'
+export function mountComparison () {
+${list}
+return {
+  dispose: () => lifetime.abort(),
+  resume: () => applyLayout()
+}
 }
 `)

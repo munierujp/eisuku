@@ -15,3 +15,91 @@
     all: revert-layer;
   }
 }
+
+.page-tabs {
+  display: flex;
+  gap: 12px;
+  margin: 6px 0 14px;
+  border-bottom: 1px solid #cad7de;
+}
+
+.page-tabs a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  margin-bottom: -1px;
+  padding: 0 14px;
+  border-bottom: 3px solid transparent;
+  font-size: 15px;
+  font-weight: 600;
+  color: #465b70;
+  text-decoration: none;
+}
+
+.page-tabs a[aria-current="page"] {
+  border-color: currentcolor;
+  font-weight: 700;
+  color: #00695f;
+}
+
+.page-tabs a:hover {
+  background: #083e6010;
+}
+
+.page-tabs svg {
+  width: 18px;
+  height: 18px;
+}
+
+:root[data-theme="dark"] .page-tabs {
+  border-color: #444;
+}
+
+:root[data-theme="dark"] .page-tabs a[aria-current="page"] {
+  color: #a9cff7;
+}
+
+:root[data-theme="dark"] .page-tabs a:hover {
+  background: #ffffff0d;
+}
+
+.comparison-page #ratios {
+  padding: 10px 16px 16px;
+}
+
+@media (width <= 520px) {
+  .page-tabs {
+    gap: 0;
+    margin: 0 0 10px;
+  }
+
+  .page-tabs a {
+    flex: 1 0 auto;
+    gap: 5px;
+    padding: 0 4px;
+    font-size: 13px;
+  }
+
+  .page-tabs svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .comparison-page #ratios {
+    padding: 6px 10px 12px;
+  }
+}
+
+@media (width < 340px) {
+  .page-tabs svg {
+    display: none;
+  }
+}
+
+@media print {
+  .page-tabs {
+    display: none;
+  }
+}
