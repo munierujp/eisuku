@@ -1,13 +1,3 @@
-Scope
-
-The MIT License below applies only to the original software code in
-build.mjs, src/*.mjs, src/*.js, src/style.css, the HTML markup in
-src/template.html, test/, checks/ and eslint.config.ts.
-
-It does not cover theater data, prose, artwork, images, logos, trademarks,
-or third-party materials, even when embedded in source or generated files.
-Third-party materials remain subject to their respective terms.
-
 MIT License
 
 Copyright (c) 2026 Munieru

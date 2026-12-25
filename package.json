@@ -1,7 +1,7 @@
 {
   "name": "eisuku",
   "private": true,
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "MIT",
   "type": "module",
   "description": "えいすく 〜映画館のスクリーン比べてみた〜",
   "repository": "github:munierujp/eisuku",
