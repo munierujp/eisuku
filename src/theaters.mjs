@@ -60,7 +60,7 @@ function validateFact (key, fact) {
   if (fact.description !== undefined) assert.ok(typeof fact.description === 'string' && fact.description.trim(), label)
   if (effects.includes(key)) assert.ok(['あり', 'なし', '未確認', '共通', '休止情報'].includes(fact.value), `${label} の演出が不正です`)
   if (side.has(key)) {
-    const allowed = { sideType: ['旧型', '新型'], sideShape: ['長方形', '台形'], sideAngle: ['平行', '外開き'] }
+    const allowed = { sideType: ['旧型', '新型'], sideShape: ['長方形', '台形'], sideAngle: ['直角', '鈍角', '鋭角'] }
     assert.ok(fact.value === '未確認' || allowed[key].includes(fact.value), label + ' の値が不正です')
   }
   if (key === 'ratio') assert.ok(/^(シネスコ|ビスタ（FLAT）|未確認|[1-9]\d*(?:\.\d+)?:1)$/.test(fact.value), '正面スクリーン比率が不正です')

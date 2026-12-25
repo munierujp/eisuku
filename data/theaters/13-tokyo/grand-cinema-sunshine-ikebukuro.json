@@ -76,7 +76,7 @@
         "method": "公開資料を調査"
       },
       "sideAngle": {
-        "value": "平行",
+        "value": "直角",
         "sources": ["側面の角度・現地の記録"],
         "description": "ULTRA 4DXの鑑賞記に、左右の面が正面に対して直角との記述があります。",
         "checkedAt": "2026-12-25",

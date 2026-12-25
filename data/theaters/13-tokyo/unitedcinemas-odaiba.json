@@ -67,7 +67,7 @@
         "method": "公開資料を調査"
       },
       "sideAngle": {
-        "value": "平行",
+        "value": "直角",
         "sources": ["側面の角度・現地の記録"],
         "description": "現地での鑑賞記が3面の配置をコの字と表現しています。",
         "checkedAt": "2026-12-25",
