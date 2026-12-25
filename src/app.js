@@ -13,9 +13,13 @@ function unusedArea (screen, film) { return 1 - Math.min(film / screen, screen /
 /**
  * 割合を小数第1位までのパーセントで表示する。
  * @param {number} x - 0から1までの割合
+ * @param {boolean} [isComplement] - 丸めた値を100%から引いて相性を表示する
  * @returns {string} 末尾のゼロを省いた表示
  */
-function ratioPercent (x) { return (x * 100).toFixed(1).replace(/\.0$/, '') + '%' }
+function ratioPercent (x, isComplement = false) {
+  const tenths = Math.round(x * 1000)
+  return (isComplement ? 1000 - tenths : tenths) / 10 + '%'
+}
 
 /**
  * 図と一覧で同じ比率を選べるようにする。
@@ -120,21 +124,18 @@ function enableBackdropClose (dialog) {
   })
 }
 
-/** 各ページで共通のヘルプと内訳を開く。 */
-function mountSiteDialogs () {
-  for (const id of ['coverage-button', 'help-button']) {
-    const button = el(id)
-    const dialog = el(button.getAttribute('aria-controls'))
-    enableBackdropClose(dialog)
-    button.addEventListener('click', () => {
-      dialog.showModal()
-      dialog.scrollTop = 0
-    })
-  }
+/** 各ページで共通のヘルプを開く。 */
+function mountGuide () {
+  const guide = el('guide')
+  enableBackdropClose(guide)
+  el('help-button').addEventListener('click', () => {
+    guide.showModal()
+    guide.scrollTop = 0
+  })
 }
 
 mountRatios()
-mountSiteDialogs()
+mountGuide()
 
 const $ = id => document.getElementById(id); const panel = $('panel'); const find = $('find'); const q = $('q')
 const norm = x => x.normalize('NFKC').replaceAll('✅', 'あり').replaceAll('❌', 'なし').toLowerCase().trim()
@@ -398,39 +399,6 @@ function prefectureBadge (name) {
   badge.style.setProperty('--tone', palette[1] + '%')
   return badge
 }
-// グループごとに、公式サイトから採った帯の色、明るい背景用の文字色、暗い背景用の文字色の順。
-const chainColors = new Map([
-  // ロゴ https://www.tohotheater.jp/responsive/images/module/logo-tohocinemas-01.png
-  ['TOHOシネマズ', [['#cf001b', '#727171'], '#bc0019', '#ff909f']],
-  // ロゴ https://img.unitedcinemas.jp/image/home/logo4.gif
-  ['ユナイテッド・シネマ', [['#1f2c5c', '#f39938', '#1eade5', '#b863a4', '#31b370', '#eb6d8e'], '#1f2c5c', '#abbdf7']],
-  // ロゴのSVG https://www.aeoncinema.com/
-  ['イオンシネマ', [['#b50080'], '#a70076', '#ff91df']],
-  // 公式アイコンの4色と文字色 https://109cinemas.net/icon.svg
-  ['109シネマズ', [['#e83817', '#ffe000', '#0074be', '#ec75a2'], '#231815', '#ffede7']],
-  // ヘッダーとロゴ https://movieon.jp/test/wp-content/themes/wp-theme-movieon-renewal/assets/css/header-area.css
-  ['MOVIE ON', [['#c41230', '#231815'], '#b0112b', '#ff93a5']],
-  // ロゴ https://uscinemas.jp/wp-content/themes/cinemax_bootstrap/images/footer_logo.png
-  ['USシネマ', [['#000000', '#ffffff'], '#111111', '#f6f6f6']],
-  // 公式アプリアイコン https://portal.cinemasunshine.smart-spoke.com/uploads/appli_logo_53acec3e8f.png
-  ['シネマサンシャイン', [['#002448', '#000b1d'], '#002448', '#9eceff']],
-  // ロゴ https://www.forum-movie.net/images/common/portal/header-logo.svg
-  ['フォーラム', [['#007737'], '#006c31', '#75d9a4']],
-  // ロゴ https://www.smt-cinema.com/assets/img/img_sidelogo.png
-  ['松竹マルチプレックスシアターズ', [['#46529d', '#d74622', '#46a196', '#efbe62'], '#414c94', '#b8c0ff']],
-  // https://tjoy.jp/img/common/fav/130_favicon.ico と tjoy.jp の theme-color
-  ['T・ジョイ', [['#e60070', '#fdbf00', '#547bb7'], '#ba000e', '#ff978d']],
-  // primary / secondary https://humax-cinema.co.jp/wp-content/themes/original/assets/css/common.css
-  ['HUMAXシネマズ', [['#163a64', '#cba373'], '#163a64', '#aacbf1']],
-  // 公式アイコン https://cinema.korona.co.jp/uploads/favicon_e9ae7a91c5.png
-  ['コロナシネマワールド', [['#c30e23', '#132b88'], '#b00c20', '#ff929f']],
-  // 見出しと白抜きロゴ https://www.nakanihonkogyo.co.jp/css/style.css
-  ['中日本興業', [['#001e34', '#ffffff'], '#001e34', '#a8d4f4']],
-  // ロゴ https://earthcinemas.co.jp/wp-content/uploads/2019/10/EarthCinemas_logo.png
-  ['アースシネマズ', [['#0054a6'], '#0054a6', '#90c6ff']],
-  // ロゴ https://www.furec.jp/_asset2019/img/logo.png
-  ['フューレック', [['#4c413c', '#abcd03'], '#4c413c', '#ddcfc8']],
-])
 const groupIcons = JSON.parse($('groupIcons').textContent)
 const groupInks = new Map([
   ['TOHOシネマズ', 'paper'], ['イオンシネマ', 'paper'], ['フューレック', 'paper'],
@@ -466,24 +434,6 @@ function groupButton (group) {
   return btn
 }
 /**
- * グループの配色を使って名前を表示する。
- * @param {string} group - グループ名
- * @returns {globalThis.Node} バッジまたはグループ名
- */
-function groupBadge (group) {
-  const colors = chainColors.get(group)
-  if (!colors) return document.createTextNode(group)
-  const [mark, light, dark] = colors
-  const badge = document.createElement('span')
-  badge.className = 'chain-badge'
-  badge.textContent = group
-  badge.style.setProperty('--chain-light', light)
-  badge.style.setProperty('--chain-dark', dark)
-  const stops = mark.map((color, i) => color + ' ' + (100 * i / mark.length) + '% ' + (100 * (i + 1) / mark.length) + '%')
-  badge.style.setProperty('--chain-mark', mark.length === 1 ? mark[0] : 'linear-gradient(to bottom,' + stops.join(',') + ')')
-  return badge
-}
-/**
  * 項目に応じて比率図、バッジ、テキストを選ぶ。
  * @param {number} i - 列番号
  * @param {string} value - 項目の値
@@ -502,8 +452,9 @@ function statusLabel (i, value) {
   }
   if (i === formatIndex && formatBadges.has(value)) return formatBadges.get(value).cloneNode(true)
   if (i === groupIndex) {
-    const label = document.createElement('span'); label.className = 'group-choice'
-    label.append(groupIcon(value), groupBadge(value)); return label
+    const choice = document.createDocumentFragment()
+    choice.append(groupIcon(value), value)
+    return choice
   }
   if (i === prefIndex) return prefectureBadge(value)
   const key = value
@@ -1262,17 +1213,16 @@ function update () {
   paging.limit = pageSize
   if (deferred)viewGrid.scrollTop = 0
   if (viewGrid.dataset.mode === 'fx')updateEffectColumns()
-  const sites = new Set(); const screens = new Set(); let visibleRows = 0
+  const sites = new Set(); const screens = new Set()
   for (const r of rows) {
     r.el.hidden = !isMatch(r)
     if (r.el.hidden) {
       continue
     }
 
-    visibleRows++; sites.add(r.cells[venueIndex]); screens.add(r.screenId)
+    sites.add(r.cells[venueIndex]); screens.add(r.screenId)
   }
   const n = screens.size
-  $('count').hidden = visibleRows === rows.length
   $('count').textContent = sites.size + '館・' + n + 'スクリーン'; $('empty').hidden = n !== 0; syncRows()
   const ratios = state.get(6)
   const unknownCount = ratios?.size ? rows.filter(r => r.cells[6] === '未確認' && isMatch(r, 6)).length : 0
@@ -1364,7 +1314,7 @@ function projectionIcon (f, s, isFill) {
   return '<svg viewBox="0 0 28 22" aria-hidden="true"><g transform="translate(14 11) scale(' + scale + ') translate(-14 -11)">' + (isFill ? film + full : full + film) + '</g></svg>'
 }
 /**
- * 上映時の余白率とカット率を比率別に示す。
+ * 正面スクリーンとの相性、余白率、カット率を比率別に示す。
  * @param {number[]} screen - 正面スクリーンの各比率
  * @param {number} film - 作品の比率
  * @returns {string} 相性欄のHTML
@@ -1375,7 +1325,9 @@ function projectionStats (screen, film) {
   return screen.map(s => {
     const label = screen.length > 1 ? '<span class="ratio-name">' + s.toFixed(2) + ':1 の場合</span>' : ''
     const diff = unusedArea(s, film)
-    if (!diff) return '<div class="compat-item exact">' + label + '<span class="projection-stat">比率一致<b>黒帯・カット 0%</b></span></div>'
+    const match = ratioPercent(diff, true)
+    const score = `<div class="compat-score">相性 <span class="compat-bar" aria-hidden="true" style="--match:${match}"></span><span class="compat-value">${match}</span></div>`
+    if (!diff) return '<div class="compat-item exact">' + label + score + '<span class="projection-stat">比率一致<b>黒帯・カット 0%</b></span></div>'
     const pct = ratioPercent(diff)
     const line = fill => {
       const isNarrower = film < s
@@ -1383,7 +1335,7 @@ function projectionStats (screen, film) {
       const title = axis + (fill ? 'カット' : 'に黒帯')
       return '<span class="projection-stat" title="' + (fill ? '正面いっぱいに映した場合のカット率' : '作品全体を映した場合の黒帯率') + '">' + projectionIcon(film, s, fill) + title + '<b>' + pct + '</b></span>'
     }
-    return '<div class="compat-item">' + label + line(false) + line(true) + '</div>'
+    return '<div class="compat-item">' + label + score + line(false) + line(true) + '</div>'
   }).join('')
 }
 /**
@@ -1598,13 +1550,16 @@ function openPanel (i, name, trigger = buttons.get(i)) {
   (globalThis.matchMedia('(pointer:coarse)').matches ? panel : find).focus({ preventScroll: true })
 }
 for (const [i, name] of fields) {
-  const opts = [...new Set(rows.flatMap(r => choices(r, i)))]
-  if (isEffect(i) && opts.includes('-'))opts.push(...opts.splice(opts.indexOf('-'), 1))
+  const values = new Set(rows.flatMap(r => choices(r, i)))
+  const hasUnknown = values.delete('未確認')
+  if (isEffect(i) && values.delete('-'))values.add('-')
+  const opts = [...values]
   if (i === venueIndex || i === groupIndex)opts.sort((a, b) => a.localeCompare(b, 'ja'))
   if (i === videoIndex) {
     const order = definitions[videoIndex][1].map(([label]) => label).concat('-')
     opts.sort((a, b) => order.indexOf(a) - order.indexOf(b))
   }
+  if (hasUnknown)opts.push('未確認')
   options.set(i, opts); addFilters(i, name)
 }
 $('remove-filter').addEventListener('click', () => { state.delete(current); closePanel(); update() })

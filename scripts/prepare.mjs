@@ -45,12 +45,12 @@ write('ratios.html', section('</summary>', '</details>')
   .replace('</summary>', '')
   .replace('<h3>アスペクト比を図で比較</h3>', '')
   .replace('data:image/jpeg;base64,STILLDATA', '/comparison/landscape.jpg'))
-const dialogs = section('<dialog id="guide"', '<dialog id="glossary"')
-write('site.html', renderTemplate(dialogs + footer, values)
+const guide = section('<dialog id="guide"', '<dialog id="glossary"')
+write('site.html', renderTemplate(guide + footer, values)
   .replace('data:image/png;base64,CINEFAVICON', '/comparison/cinefav.png'))
 
 const content = section('<svg id="groupInkFilters"', '<header>') +
-  section('<main id="content"', '<script>\nAPP_JS').replace(ratios, '').replace(dialogs, '')
+  section('<main id="content"', '<script>\nAPP_JS').replace(ratios, '').replace(guide, '')
 const requestFields = headers.slice(headers.indexOf('正面スクリーン比率'), headers.indexOf('音響') + 1)
 const hasRequests = screens.some(row => requestFields.some(field => unresolved.has(row[field])))
 const html = renderTemplate(content
@@ -64,13 +64,12 @@ const html = renderTemplate(content
 // template内の行は全件検索に使い、選択された行だけ実際の表に移す。
 write('comparison.html', html +
   `<template id="deferred-rows"><table><tbody>${rows.slice(pageSize).join('\n')}</tbody></table></template>`)
-write('counts.json', JSON.stringify({ theaters: values.VENUECOUNT, screens: values.SCREENCOUNT }))
 write('comparison.css', source('style.css').replace('data:image/x-icon;base64,EIGA_FAVICON', '/comparison/eiga.ico'))
 // 単体版の初期化処理を境に、比較図と一覧を別々のページから呼び出す。
 const app = source('app.js')
-const [helpers, list] = app.split('\nmountRatios()\nmountSiteDialogs()\n', 2)
+const [helpers, list] = app.split('\nmountRatios()\nmountGuide()\n', 2)
 assert.ok(helpers && list)
-write('shared.mjs', helpers + 'export { addRatioOptions, enableBackdropClose, mountRatios, mountSiteDialogs, ratioBox, ratioPercent, unusedArea }\n')
+write('shared.mjs', helpers + 'export { addRatioOptions, enableBackdropClose, mountRatios, mountGuide, ratioBox, ratioPercent, unusedArea }\n')
 write('comparison.mjs', `import { addRatioOptions, enableBackdropClose, ratioBox, ratioPercent, unusedArea } from './shared.mjs'
 export function mountComparison () {
 ${list}

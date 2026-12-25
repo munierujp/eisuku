@@ -3,10 +3,21 @@ const check = (condition, message) => {
   if (!condition) throw new Error(message)
 }
 
+const checkCounts = () => {
+  const total = get('#count')
+  const coverage = get('#guide #coverage')
+  const screens = Array.from(coverage.querySelectorAll('dd'), el => Number(el.textContent))
+  check(!get('header').textContent.includes(total.textContent), 'ヘッダーに掲載件数を表示しない')
+  check(total.offsetWidth > 0 && coverage.querySelector('.coverage-summary').textContent.includes(total.textContent), '一覧の初期件数とヘルプの合計が一致')
+  check(screens.reduce((sum, n) => sum + n, 0) === get('tbody').rows.length, '上映方式別の内訳が掲載スクリーン数と一致')
+  check(coverage.querySelector('time[datetime]').textContent.includes('最終確認日'), '内訳に最終確認日を表示')
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   try {
     const layout = value => get(`#layout-switch [data-layout="${value}"]`).click()
     const query = get('#q')
+    checkCounts()
     get('#theme-toggle').click()
     check(!get('#theme-menu').hidden, 'テーマメニューを開く')
     get('#theme-menu button[value="dark"]').click()
@@ -26,16 +37,28 @@ document.addEventListener('DOMContentLoaded', () => {
     compare.value = '2.39'
     compare.dispatchEvent(new Event('change'))
     check(get('#filmRatio').value === '2.39', '一覧から比率比較へ反映')
+    compare.value = '2.08'
+    compare.dispatchEvent(new Event('change'))
+    const statsFor = ratio => Array.from(document.querySelectorAll('tbody .ratio-line')).find(line => line.textContent === ratio).closest('td').querySelector('.compat-item')
+    const stats = statsFor('1.43:1')
+    check(stats.querySelector('b').textContent === '31.3%', '黒帯率を小数第1位に丸める')
+    check(stats.querySelector('.compat-value').textContent === '68.7%', '丸めた黒帯率と相性の合計は100%')
     get('#filmRatio').value = '1.85'
     get('#filmRatio').dispatchEvent(new Event('change'))
     check(compare.value === '1.85', '比率比較から一覧へ反映')
     layout('table')
+    check(statsFor('シネスコ').querySelector('.compat-value').textContent === '77.4%', 'ビスタ作品とシネスコの相性')
+    check(get('tbody .exact .compat-value').textContent === '100%', '比率が一致する場合の相性')
     const footerBottom = get('.site-footer').getBoundingClientRect().bottom + globalThis.scrollY
     const bottomPadding = Number(globalThis.getComputedStyle(document.body).paddingBottom.replace('px', ''))
     check(document.documentElement.scrollHeight <= Math.ceil(footerBottom + bottomPadding), 'フッターの下に余分なスクロール領域がない')
     const hasColumn = name => Array.from(get('thead tr').cells).some(cell =>
       cell.textContent.includes(name) && cell.getClientRects().length > 0)
     check(hasColumn('備考') && !hasColumn('熱風'), 'すべての基本列')
+    get('thead th:nth-child(7) .column-filter').click()
+    const choices = Array.from(document.querySelectorAll('#list label'), label => label.textContent)
+    check(choices.every((value, i) => !value.startsWith('未確認') || i === choices.length - 1), '未確認はフィルターの末尾')
+    get('#cancel').click()
     get('button[data-view="fx"]').click()
     check(hasColumn('熱風') && hasColumn('背中'), '4D演出の列')
     get('button[data-view="imax"]').click()
@@ -46,6 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
     query.dispatchEvent(new Event('input', { bubbles: true }))
     const rows = document.querySelectorAll('tbody tr:not([hidden])')
     check(rows.length === 1 && rows[0].textContent.includes('ADMIX'), 'ScreenXでの劇場検索')
+    check(get('#count').textContent === '1館・1スクリーン', '劇場検索後の件数')
     const room = rows[0].cells[3].querySelector('.screen-link')
     check(room.querySelector('.room-name').textContent === 'ADMIX' && room.textContent === room.title, '施設案内の表示名と読み上げ用の説明')
     rows[0].cells[6].querySelector('.proof').click()
@@ -58,7 +82,7 @@ document.addEventListener('DOMContentLoaded', () => {
     get('#proof-close').click()
     layout('cards')
     check(document.querySelectorAll('#cards article').length === 1 && get('#cards').textContent.includes('ADMIX'), 'カードへの切り替え')
-    check(get('#cards .compat').textContent.trim(), 'カードに作品との相性を表示')
+    check(get('#cards .compat-value').textContent.endsWith('%'), 'カードに作品との相性をパーセントで表示')
     get('#help-button').click()
     check(get('#guide').open && get('#guide').textContent.includes('最終確認日'), 'ヘルプの本文')
     check(get('#guide').scrollWidth === get('#guide').clientWidth, 'ヘルプの横幅')
