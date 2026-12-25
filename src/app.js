@@ -195,7 +195,7 @@ const definitions = {
     ['長方形', '後方までほぼ同じ高さが続きます。', 'M10 12H102V54H10Z'],
     ['台形', '後方ほど高さが小さくなり、後端にも高さが残ります。下辺が途中から上がる形も含みます。', 'M10 12H102V29L41 54H10Z'],
     ['三角形', '後方に向かって細くなり、上下の辺がほぼ一点で合わさります。', 'M10 12H102L10 54Z'],
-    ['下辺に傾斜', '下辺の傾きは分かりますが、後端まで確認できず、台形か三角形かを絞れません。破線は形状が未確認の部分です。', 'M67 35L22 54H10V12H67']
+    ['未確認', '公開資料から投影面全体の形を判別できません。部分的に分かっていることは各館の情報アイコンから確認できます。']
   ], '場内写真や取材記事をもとにした概形です。扉などによる局所的な欠けは分類に含めません。'],
   10: ['劇場を上から見た図です。上が正面スクリーン、下が客席後方です。左右の投影面の間隔を比べます。', [
     ['平行', '正面から後ろまで、左右の間隔がほぼ一定です。', 'M24 55V11H88V55'],
@@ -247,19 +247,17 @@ function hintKey (i) {
 /**
  * 側面の形状や角度を表す図を作る。
  * @param {number} i - 列番号
- * @param {string} name - 表示名
  * @param {string} d - SVGのパス
  * @param {boolean} [isCompact] - 小さな図を使うか
  * @returns {string} SVGのマークアップ
  */
-function diagramSvg (i, name, d, isCompact = false) {
+function diagramSvg (i, d, isCompact = false) {
   const isPlan = i === 10
   const normalStroke = isPlan ? 3.2 : 2
   const compactStroke = isPlan ? 5 : 3
   const stroke = isCompact ? compactStroke : normalStroke
   let extra = ''
   if (isPlan)extra = '<path d="M56 49V26m-8 8 8-8 8 8" stroke-width="' + (isCompact ? 3.6 : 2) + '" fill="none"/>'
-  if (name === '下辺に傾斜')extra = '<path d="M68 12H102M68 35L102 21" fill="none" stroke-dasharray="5 6"/>'
   return '<svg viewBox="0 0 112 66" aria-hidden="true" stroke="currentColor" stroke-width="' + stroke + '" stroke-linejoin="round" stroke-linecap="round"><path d="' + d + '" fill="currentColor" fill-opacity="' + (isPlan ? 0 : 0.2) + '"/>' + extra + '</svg>'
 }
 /**
@@ -271,7 +269,7 @@ function openDefinition (i) {
   const [lead, items, foot] = definitions[i]
   $('glossTitle').textContent = (isEffect(i) ? '4D演出\u{3000}' : '') + headers[i]
   const html = items.map(([name, desc, d]) => {
-    const diagram = d ? diagramSvg(i, name, d) : ''
+    const diagram = d ? diagramSvg(i, d) : ''
     return '<div class="def' + (d ? ' illustrated' : '') + '"><dt>' + diagram + '<span>' + name + '</span></dt><dd>' + desc + '</dd></div>'
   }).join('')
   $('explain').innerHTML = '<p>' + lead + '</p><dl>' + html + '</dl>' + (foot ? '<p class="foot">' + foot + '</p>' : '')
@@ -446,7 +444,7 @@ function statusLabel (i, value) {
     if (!path) return document.createTextNode(value)
     const label = document.createElement('span')
     label.className = 'side-diagram'
-    label.innerHTML = diagramSvg(i, value, path, true)
+    label.innerHTML = diagramSvg(i, path, true)
     label.append(value)
     return label
   }
