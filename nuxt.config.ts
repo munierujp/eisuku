@@ -1,4 +1,4 @@
-import { icons, tags, title } from './src/metadata.mjs'
+import { icons, tags, title, PUBLIC_BASE } from './src/metadata.mjs'
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-11-12',
@@ -16,17 +16,19 @@ export default defineNuxtConfig({
   },
   css: ['~~/assets/style/main.css'],
   image: { provider: 'ipx', quality: 100 },
-  nitro: { preset: 'static' },
+  nitro: { preset: 'github_pages' },
   app: {
     head: {
       htmlAttrs: { lang: 'ja' },
       title,
-      link: icons.map(([rel, type, sizes, file]) => ({ rel, type, sizes, href: '/' + file })),
+      link: [
+        { rel: 'canonical', href: PUBLIC_BASE },
+        ...icons.map(([rel, type, sizes, file]) => ({ rel, type, sizes, href: '/' + file })),
+      ],
       meta: [
         ...Object.entries(tags).map(([key, content]) => key.startsWith('og:')
           ? { property: key, content }
           : { name: key, content }),
-        { name: 'robots', content: 'noindex' },
         { name: 'color-scheme', content: 'light dark' },
       ],
     },
