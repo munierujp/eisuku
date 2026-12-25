@@ -1,0 +1,13 @@
+{
+  "src/app.js": {
+    "sonarjs/cognitive-complexity": {
+      "count": 9
+    },
+    "unicorn/no-top-level-assignment-in-function": {
+      "count": 19
+    },
+    "unicorn/prefer-observer-apis": {
+      "count": 3
+    }
+  }
+}
