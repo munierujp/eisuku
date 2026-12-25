@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import nodePath from 'node:path'
 import { encodeCsv } from './src/data.mjs'
-import { loadTheaters, csvColumns, effects, headers } from './src/theaters.mjs'
+import { loadTheaters, csvColumns, comparisonEffects, headers } from './src/theaters.mjs'
 import { escapeHtml, formats, inlineJson, standalonePage, renderRow, seatIcon } from './src/render.mjs'
 
 const root = import.meta.dirname
@@ -62,7 +62,7 @@ export function comparisonData (saveIcon) {
     CINEFAVICON: asset('cinefav.png').toString('base64'),
     STILLDATA: asset('landscape.jpg').toString('base64'),
     EIGA_FAVICON: asset('eiga.ico').toString('base64'),
-    FXHEAD: effects.map(name => `<th>${escapeHtml(name)}</th>`).join(''),
+    FXHEAD: comparisonEffects.map(name => `<th>${escapeHtml(name === '泡' ? 'バブル' : name)}</th>`).join(''),
     ROWSHERE: rows.join('\n'),
     FORMAT_TOTALS: formats.keys().filter(name => counts.has(name))
       .map(name => `<div><dt>${name}</dt><dd>${counts.get(name)}</dd></div>`).toArray().join('\n'),

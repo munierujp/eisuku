@@ -148,7 +148,7 @@ const formatBadges = new Map()
 const groupIndex = headers.indexOf('グループ')
 const notesIndex = headers.indexOf('備考')
 const audioIndex = headers.indexOf('音響'); const videoIndex = headers.indexOf('映像方式')
-const firstEffect = headers.indexOf('雨'); const firstSeat = headers.indexOf('顔への噴射')
+const firstEffect = headers.indexOf('雨')
 const isEffect = i => i >= firstEffect && i < audioIndex
 const effectColumns = headers.slice(firstEffect, audioIndex).map((name, k) => [firstEffect + k, name])
 const fields = [groupIndex, venueIndex, prefIndex, 4, 6, 8, 9, 10, audioIndex, videoIndex].map(i => [i, headers[i]]).concat(effectColumns)
@@ -156,15 +156,12 @@ const is4D = format => ['4DX', 'ULTRA 4DX', 'MX4D'].includes(format)
 const mxNames = { 風: 'ウインド', 煙: 'フォグ', ミスト: 'ウォーターブラスト', フラッシュ: 'ストロボ', 香り: 'セント', 顔への噴射: 'エアーブラスト', 座面: 'シートポッパー', 振動: 'ランブラー', 耳・首元: 'ネックティクラー', 足元: 'レッグティクラー', 背中: 'バックポーカー' }
 // Keep format exclusions distinct from venue records, even though both filter as なし.
 const isExcludedByFormat = (format, i) => format === 'MX4D' && isEffect(i) && !Object.hasOwn(mxNames, headers[i])
-const isSeatEffect = i => i >= firstSeat && i < audioIndex
 const seatEffects = {
-  顔への噴射: ['顔に向けて空気を吹き付けます。場内のファンによる「風」とは別の演出です。', 'フェイスエアーなどで顔に風を送ります。', 'エアーブラストで顔に突風を送ります。'],
-  座面: ['座面からお尻に直接伝わる刺激です。座席全体の上下動は含めません。', 'ボトムシェイカーやボトムティックラーで座面に振動や刺激を伝えます。', 'シートポッパーで下から突き上げる感覚を出します。'],
-  振動: ['車の走行や地響きなどを座席の細かな揺れで表します。座面や背中の装置が振動を兼ねる場合があります。', 'シェイカーなどが座席を振動させます。', 'ランブラーで地響きを再現します。'],
   耳・首元: ['頭の横や首の近くに空気を送ります。熱を伴う演出は「熱風」で比較できます。', 'サイドエアー（エアーショット）が頬や耳元をかすめます。', 'ネックティクラーが首元に風を当てます。'],
   足元: ['脚の周りで何かが動いたり、触れたりする感覚です。', 'レッグティックラーが足元に刺激を与えます。', 'レッグティクラーが脚に何かが触れる感覚を作ります。'],
   背中: ['背もたれから背中に直接伝わる刺激です。', 'バックシェイカーによる振動や、バックティックラーなどによる打撃を含みます。', 'バックポーカーが背中をつつきます。']
 }
+const isSeatEffect = i => Object.hasOwn(seatEffects, headers[i])
 const glossary = $('glossary'); const tip = $('brief-tip')
 /**
  * 幅をそろえてスクリーンの形を描く。
@@ -219,14 +216,13 @@ const effects = {
   ...Object.fromEntries(Object.entries(seatEffects).map(([name, lines]) => [name, lines[0]])),
   雨: '上から水滴が降り、雨に打たれる感覚を再現します。',
   嵐: '強い風と水を組み合わせて、暴風雨を表現します。',
-  風: '送風機で風を起こし、移動の速さや風の強さを伝えます。',
   煙: 'スクリーン付近などに煙を出し、霧や爆発を表現します。',
   雪: '雪のような粒が客席に舞い降ります。',
   ミスト: '顔や体に細かな水しぶきがかかります。',
   熱風: '温かい風で炎や爆発の熱を表現します。',
   フラッシュ: '強い光を瞬間的に点滅させ、雷や閃光を表現します。',
   香り: '場面に合わせて香りを放ちます。',
-  泡: '客席にシャボン玉を飛ばします。'
+  バブル: '客席にシャボン玉を飛ばします。'
 }
 const meanings = { あり: '対応', なし: '非対応', 未確認: 'この館での対応は未確認です。', 休止情報: '休止の報告があり、再開を確認できていません。', 共通: '方式または系列の案内に掲載されていますが、館別の対応は未確認です。' }
 for (let i = firstEffect; i < audioIndex; i++) {
@@ -351,6 +347,7 @@ document.addEventListener('pointerdown', hideTip, { capture: true, signal: lifet
 for (const [i, th] of Array.from(document.querySelector('thead tr').cells).entries()) {
   if (!Object.hasOwn(definitions, i)) continue
   if (i >= 8 && i <= 10)th.innerHTML = '<span class="head-term"><span class="prefix">側面スクリーン</span>' + headers[i].slice(7) + '</span>'
+  if (isExcludedByFormat('MX4D', i))th.dataset.excluded = ''
   th.append(hintKey(i))
 }
 
@@ -495,6 +492,7 @@ const rows = rowElements.map(el => {
   if (cells[4] === 'MX4D') {
     terms.push(...Object.values(mxNames), '水しぶき 突き上げ 地響き')
   } else if (is4D(cells[4])) {
+    terms.push('フェイスエアー ボトムシェイカー ボトムティックラー シェイカー')
     for (const [name, effect] of Object.entries(seatEffects)) {
       if (['あり', '共通'].includes(cells[headers.indexOf(name)])) terms.push(effect[1])
     }
@@ -818,8 +816,8 @@ function showProof (r, i) {
   }
   const official = refs.slice(0, Number(r.el.dataset.common)).filter(s => ['劇場公式', '系列公式', '公式発表', '施設公式'].includes(s.kind))
   const rest = chosen.length > 0 ? official.filter(s => chosen.every(c => c.href !== s.href)) : []
-  if (i === 17 && chosen.some(s => s.label === '更新情報'))$('proofContext').textContent = '対応館一覧に掲載がないことから「なし」としています。劇場による非対応の明記は確認できていません。'
-  if (i === 17 && v === 'あり' && chosen.some(s => s.label.includes('熱風の導入発表'))) {
+  if (headers[i] === '熱風' && chosen.some(s => s.label === '更新情報'))$('proofContext').textContent = '対応館一覧に掲載がないことから「なし」としています。劇場による非対応の明記は確認できていません。'
+  if (v === 'あり' && headers[i] === '熱風' && chosen.some(s => s.label.includes('熱風の導入発表'))) {
     $('proofContext').textContent = '2017年の導入発表に基づく情報です。現在の稼働状況は未確認です。'
   }
   const isSurvey = i === 9 || i === 10 || ['Dolby Cinema', 'IMAX', 'MX4D'].includes(r.cells[4]) || isSeatEffect(i)

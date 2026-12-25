@@ -5,6 +5,9 @@ import { host } from './data.mjs'
 import { formats } from './render.mjs'
 
 export const effects = '雨 嵐 風 煙 雪 ミスト 熱風 フラッシュ 香り 泡 顔への噴射 座面 振動 耳・首元 足元 背中'.split(' ')
+// 共通演出は館別の記録とCSVに残し、比較画面ではヘルプで説明する。
+const commonEffects = new Set(['風', '顔への噴射', '座面', '振動'])
+export const comparisonEffects = effects.filter(name => !commonEffects.has(name))
 const mxExcluded = new Set(['雨', '嵐', '雪', '熱風', '泡'])
 const side = new Set(['sideType', 'sideShape', 'sideAngle'])
 const labels = {
@@ -21,9 +24,10 @@ const labels = {
   projection: '映像方式',
   notes: '備考',
 }
-export const headers = ['グループ', '劇場', '都道府県', ...Object.values(labels)]
+const allHeaders = ['グループ', '劇場', '都道府県', ...Object.values(labels)]
+export const headers = allHeaders.filter(name => !commonEffects.has(name))
 export const csvColumns = ['都道府県', '劇場', '公式サイト', 'グループ', 'スクリーン', '上映方式', '座席数',
-  '座席表URL', '座席表出典', ...headers.slice(6)]
+  '座席表URL', '座席表出典', ...allHeaders.slice(6)]
 const dateFields = {
   checkedAt: ['checked', '最終確認日'], researchedAt: ['research', '最終調査日'], recordedAt: ['record', '掲載記録日'],
 }
@@ -150,14 +154,18 @@ function screenSources (theater, screen) {
 }
 
 /**
- * 項目別の出典、補足、資料間の相違を記録する。
- * @param {object} meta - 出典と補足情報の格納先
- * @param {number} index - 列番号
- * @param {object} fact - 掲載値と根拠
- * @param {(id: string) => number} register - 出典の登録関数
+ * 項目別の出典、日付、補足、資料間の相違を記録する。
+ * @param {object} entry - 表示列の番号と掲載値、出典・日付の登録先
  */
-function addEvidence (meta, index, fact, register) {
+function addEvidence (entry) {
+  const { meta, index, fact, register, stamps, stamp } = entry
+  if (index === -1) {
+    // 比較表に出さない演出も出典を検証する。
+    for (const id of fact.sources)register(id)
+    return
+  }
   meta.citations[index] = fact.sources.map(id => register(id))
+  stamps[index] = stamp
   if (fact.description) { meta.descriptions ??= {}; meta.descriptions[index] = fact.description }
   if (!fact.conflicting) {
     return
@@ -192,8 +200,7 @@ function collectFacts (screen, row, meta, register) {
     const [kind, dateLabel] = dateFields[dateKey]
     const iso = fact[dateKey]
     row[label] = String(fact.value)
-    stamps[index] = [kind, iso]
-    addEvidence(meta, index, fact, register)
+    addEvidence({ meta, index, fact, register, stamps, stamp: [kind, iso] })
     dates.push({
       劇場: row.劇場,
       スクリーン: screen.name.value,
