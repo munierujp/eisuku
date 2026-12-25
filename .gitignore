@@ -1,7 +1,28 @@
-/build/
-__pycache__/
-*.py[cod]
-.venv/
-.DS_Store
+# Based on https://github.com/github/gitignore/blob/main/Node.gitignore
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Diagnostic reports (https://nodejs.org/api/report.html)
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# Coverage directory used by tools like istanbul
+coverage
+*.lcov
+
+# Dependency directories
+node_modules/
+
+# Optional caches
+.npm
+.eslintcache
+.stylelintcache
+
+# dotenv environment variable files
 .env
 .env.*
+
+# Generated site and local files
+/build/
+.DS_Store
