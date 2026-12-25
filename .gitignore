@@ -30,9 +30,9 @@ node_modules/
 # Lighthouse CI temporary reports
 /.lighthouseci/
 
-# Nuxt prototype
-/prototype/.nuxt/
-/prototype/.output/
-/prototype/generated/
-/prototype/public/comparison/
-/prototype/dist
+# Nuxt
+/.nuxt/
+/.output/
+/generated/
+/public/comparison/
+/dist

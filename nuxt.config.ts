@@ -1,3 +1,5 @@
+import { icons, tags, title } from './src/metadata.mjs'
+
 export default defineNuxtConfig({
   compatibilityDate: '2026-11-12',
   ssr: true,
@@ -18,8 +20,12 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'ja' },
-      title: 'えいすく 〜映画館のスクリーン比べてみた〜（Nuxt検証版）',
+      title,
+      link: icons.map(([rel, type, sizes, file]) => ({ rel, type, sizes, href: '/' + file })),
       meta: [
+        ...Object.entries(tags).map(([key, content]) => key.startsWith('og:')
+          ? { property: key, content }
+          : { name: key, content }),
         { name: 'robots', content: 'noindex' },
         { name: 'color-scheme', content: 'light dark' },
       ],

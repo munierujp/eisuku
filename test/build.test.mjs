@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict'
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import nodePath from 'node:path'
 import test from 'node:test'
 import { crc32, inflateRawSync } from 'node:zlib'
 import { loadTheaters, screenRecord, headers } from '../src/theaters.mjs'
+import { packageSite } from '../scripts/package.mjs'
 import { build } from '../build.mjs'
 import { encodeCsv, host, parseCsv } from '../src/data.mjs'
 import { escapeHtml, inlineJson, renderRow } from '../src/render.mjs'
@@ -90,28 +91,32 @@ test('非公式の座席表や施設案内を拒否する', () => {
   assert.throws(() => render(row, { ...meta, facility: 'https://example.org/' }), /施設案内/)
 })
 
-test('公開用 HTML、単体 HTML と ZIP の各ファイルを照合する', t => {
+test('単体 HTML と CSV を劇場データと照合する', t => {
   const dir = mkdtempSync(nodePath.join(tmpdir(), 'eisuku-'))
   t.after(() => rmSync(dir, { recursive: true, force: true }))
   build(dir)
   const read = name => readFileSync(nodePath.join(dir, name))
-  const site = read('site/index.html').toString()
   const preview = read('screenx.html').toString()
   const license = readFileSync(nodePath.join(import.meta.dirname, '../LICENSE'), 'utf8').trim()
-  for (const page of [site, preview]) assert.ok(page.includes(license))
+  assert.ok(preview.includes(license))
   const entries = loadTheaters(nodePath.join(import.meta.dirname, '../data/theaters'))
   const screens = parseCsv(read('screens.csv').toString())
   assert.deepEqual(screens, entries.map(item => item.row))
   assert.deepEqual(parseCsv(read('dates.csv').toString()), entries.flatMap(item => item.dates))
-  assert.equal(site.match(/<tr data-refs=/g).length, screens.length)
+  assert.equal(preview.match(/<tr data-refs=/g).length, screens.length)
   assert.match(preview, /href="data:image\/x-icon;base64,/)
-  assert.match(site, /href="favicon.ico"/)
-  assert.equal(site.slice(site.indexOf('<header>')), preview.slice(preview.indexOf('<header>')))
+})
 
-  const zip = read('eisuku-site.zip')
+test('公開用 ZIP を展開するとフォルダー構成と内容が一致する', t => {
+  const dir = mkdtempSync(nodePath.join(tmpdir(), 'eisuku-site-'))
+  t.after(() => rmSync(dir, { recursive: true, force: true }))
+  mkdirSync(nodePath.join(dir, '_nuxt'))
+  writeFileSync(nodePath.join(dir, 'index.html'), '<title>えいすく</title>')
+  writeFileSync(nodePath.join(dir, '_nuxt', 'app.js'), 'const ok = true')
+  const zip = packageSite(dir)
   const end = zip.length - 22
   assert.equal(zip.readUInt32LE(end), 0x06054B50)
-  const names = new Set(['index.html', 'eisuku-ogp.png', 'favicon.ico', 'favicon.svg', 'icon-32.png', 'apple-touch-icon.png'])
+  const names = new Set(['index.html', '_nuxt/app.js'])
   assert.equal(zip.readUInt16LE(end + 10), names.size)
   let pos = zip.readUInt32LE(end + 16)
   while (pos < end) {
@@ -124,7 +129,8 @@ test('公開用 HTML、単体 HTML と ZIP の各ファイルを照合する', t
     const start = offset + 30 + length
     const data = inflateRawSync(zip.subarray(start, start + zip.readUInt32LE(pos + 20)))
     assert.equal(crc32(data), zip.readUInt32LE(pos + 16))
-    assert.ok(data.equals(read('site/' + name)), name)
+    const original = readFileSync(nodePath.join(dir, name))
+    assert.ok(data.equals(original), name)
     pos += 46 + length
   }
   assert.equal(names.size, 0)

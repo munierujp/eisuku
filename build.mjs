@@ -3,8 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import nodePath from 'node:path'
 import { encodeCsv } from './src/data.mjs'
 import { loadTheaters, csvColumns, effects, headers } from './src/theaters.mjs'
-import { escapeHtml, formats, inlineJson, publishFiles, renderRow, seatIcon } from './src/render.mjs'
-import { siteZip } from './src/zip.mjs'
+import { escapeHtml, formats, inlineJson, standalonePage, renderRow, seatIcon } from './src/render.mjs'
 
 const root = import.meta.dirname
 const read = name => readFileSync(nodePath.join(root, name), 'utf8')
@@ -36,7 +35,7 @@ function groupIcons (saveIcon) {
 }
 
 /**
- * 公開版とNuxt検証版で同じデータ検証とHTML生成を使う。
+ * Nuxtと単体HTMLで同じデータ検証とHTML生成を使う。
  * @param {(image: object) => string} [saveIcon] - グループ画像の保存処理
  * @returns {object} 表示用の値、行ごとのHTML、CSVの元データ
  */
@@ -86,9 +85,9 @@ export function renderTemplate (template, values) {
 }
 
 /**
- * 公開用のサイト・ZIPと確認用のHTML・CSVを生成する。
+ * 単体HTMLとCSVを生成する。
  * @param {string} [output] - 出力先ディレクトリ
- * @returns {string} 劇場数、スクリーン数と公開用HTMLのパス
+ * @returns {string} 劇場数、スクリーン数と単体HTMLのパス
  */
 export function build (output = nodePath.join(root, 'build')) {
   const { values, rows, screens, dates } = comparisonData()
@@ -98,15 +97,12 @@ export function build (output = nodePath.join(root, 'build')) {
     .replace('APP_JS', () => read('src/app.js'))
   for (const key of Object.keys(values)) assert.ok(template.includes(key), `テンプレートに ${key} がありません`)
   const page = renderTemplate(template, values)
-  const { files, preview } = publishFiles(page, asset)
-  const site = nodePath.join(output, 'site')
-  mkdirSync(site, { recursive: true })
-  for (const [name, data] of files) writeFileSync(nodePath.join(site, name), data)
+  const preview = standalonePage(page, name => readFileSync(nodePath.join(root, 'public', name)))
+  mkdirSync(output, { recursive: true })
   writeFileSync(nodePath.join(output, 'screenx.html'), preview)
   writeFileSync(nodePath.join(output, 'screens.csv'), encodeCsv(screens, csvColumns))
   writeFileSync(nodePath.join(output, 'dates.csv'), encodeCsv(dates))
-  writeFileSync(nodePath.join(output, 'eisuku-site.zip'), siteZip(files))
-  return `${values.VENUECOUNT}館・${rows.length}スクリーン  ${nodePath.join(site, 'index.html')}`
+  return `${values.VENUECOUNT}館・${rows.length}スクリーン  ${nodePath.join(output, 'screenx.html')}`
 }
 
 if (import.meta.main) console.log(build())

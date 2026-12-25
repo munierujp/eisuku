@@ -3,12 +3,13 @@ import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { comparisonData, renderTemplate } from '../build.mjs'
 import { headers, unresolved } from '../src/theaters.mjs'
 
-const generated = new URL('generated/', import.meta.url)
-const assets = new URL('public/comparison/', import.meta.url)
+const generated = new URL('../generated/', import.meta.url)
+const assets = new URL('../public/comparison/', import.meta.url)
 const source = name => readFileSync(new URL('../src/' + name, import.meta.url), 'utf8')
 const write = (name, text) => writeFileSync(new URL(name, generated), text)
 mkdirSync(generated, { recursive: true })
 mkdirSync(assets, { recursive: true })
+copyFileSync(new URL('../LICENSE', import.meta.url), new URL('LICENSE.txt', assets))
 
 const template = source('template.html')
 const pageSize = 24
@@ -34,7 +35,7 @@ const { values, rows, screens } = comparisonData(({ key, type, data }) => {
 function section (start, end) {
   const from = template.indexOf(start)
   const to = template.indexOf(end, from)
-  assert.ok(from >= 0 && to > from, start)
+  assert.ok(from !== -1 && to > from, start)
   return template.slice(from, to)
 }
 
@@ -45,11 +46,11 @@ const requestFields = headers.slice(headers.indexOf('正面スクリーン比率
 const hasRequests = screens.some(row => requestFields.some(field => unresolved.has(row[field])))
 const html = renderTemplate(content
   .replace('href="data:image/jpeg;base64,STILLDATA"', 'data-src="/comparison/landscape.jpg"')
-  .replace('aria-labelledby="requestTitle" hidden', hasRequests
+  .replace('aria-labelledby="requestTitle" hidden', () => hasRequests
     ? 'aria-labelledby="requestTitle"'
     : 'aria-labelledby="requestTitle" hidden')
   .replace('data:image/png;base64,CINEFAVICON', '/comparison/cinefav.png')
-  .replace('id="grid"', `id="grid" data-page-size="${pageSize}"`), {
+  .replace('id="grid"', () => `id="grid" data-page-size="${pageSize}"`), {
   ...values,
   ROWSHERE: rows.slice(0, pageSize).join('\n'),
 })

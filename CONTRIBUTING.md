@@ -25,7 +25,7 @@ npm ci
 npm run check
 ```
 
-4. 画面を変更した場合は `build/screenx.html` を開き、スマホ幅と PC 幅でライト・ダーク両テーマを確認します。性能に関わる変更では [Lighthouse の計測方法](README.md#lighthouse-で計測する) も参照してください。
+4. 画面を変更した場合は `npm run preview` で静的サイトを開き、単体 HTML にも影響する場合は `build/screenx.html` も開いて、スマホ幅と PC 幅でライト・ダーク両テーマを確認します。性能に関わる変更では [Lighthouse の計測方法](README.md#lighthouse-で計測する) も参照してください。
 
 ## PR を提出する
 
@@ -33,7 +33,7 @@ npm run check
 
 - データの変更には劇場名、スクリーン、対象項目、確認日または調査日と出典 URL を添えます。
 - コードの変更には変更前後の動作、実行したテスト、関連する Issue があれば番号を添えます。表示変更には画面の例があると確認しやすくなります。
-- `build/` や `node_modules/` は含めません。依存関係を変更した場合は `package-lock.json` も更新します。
+- `build/`、`.nuxt/`、`.output/`、`generated/`、`public/comparison/` や `node_modules/` は含めません。依存関係を変更した場合は `package-lock.json` も更新します。
 
 [MIT License](LICENSE) のもとで公開できる内容をお送りください。第三者の権利を侵害しないようご注意ください。
 
@@ -47,7 +47,7 @@ npm exec -- eslint --prune-suppressions
 ```
 
 - ESLint は共有設定を使い、内部関数を含めて JSDoc を検査します。共有設定に含まれないブラウザー固有の API や型は `globalThis` を使って明示します。
-- TypeScript の型検査は `eslint.config.ts` が対象です。ブラウザー用の CSS と JavaScript は埋め込み前のソースを検査します。
+- 型検査は Nuxt アプリと `eslint.config.ts` が対象です。ブラウザー用の CSS と JavaScript は埋め込み前のソースを検査します。
 - Stylelint は `stylelint-config-standard` を使います。詳細度が異なるセレクターを同じ要素に適用する場合は、詳細度の低いものから順に記述します。
-- Markuplint は `markuplint:recommended` を使い、生成後の HTML を検査します。
+- Markuplint は `markuplint:recommended` を使い、生成後の HTML を検査します。Nuxt のスクリプト先読みリンクでは `as`、アイコンの SVG では `xmlns:xlink` を許可しています。
 - `eslint-plugin-tsdoc` の間接依存を `overrides` で他の ESLint プラグインと同じ系列にそろえています。更新時はこの指定を外せるか、`npm ci`、`npm audit`、`npm run check` で確認してください。

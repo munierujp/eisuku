@@ -1,10 +1,8 @@
 <script setup lang="ts">
-import logo from '../../../assets/site/favicon.svg'
 import counts from '../../generated/counts.json'
 import { mountComparison } from '../../generated/comparison.mjs'
 import '../../generated/comparison.css'
 
-useHead({ link: [{ rel: 'icon', href: logo }] })
 // 初回は生成済みのHTMLをそのまま使い、一覧全体をJSでも転送しない。
 const initial = import.meta.client && useNuxtApp().isHydrating
   ? document.getElementById('comparison')?.innerHTML
@@ -56,7 +54,7 @@ onBeforeUnmount(() => dispose?.())
         <ThemeMenu />
       </div>
     </header>
-    <!-- 劇場名やリンクを現行版と同じ処理で検証・エスケープしたビルド時のHTMLだけを使用する。 -->
+    <!-- 劇場名やリンクを単体HTMLと同じ処理で検証・エスケープしたビルド時のHTMLだけを使用する。 -->
     <!-- eslint-disable vue/no-v-html -->
     <div
       v-once

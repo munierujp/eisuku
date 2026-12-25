@@ -1,10 +1,8 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { host } from './data.mjs'
+import { icons, PUBLIC_BASE, tags } from './metadata.mjs'
 
-const PUBLIC_BASE = 'https://eisuku.munieru.app/'
-const description = '全国のScreenX・4DX・ULTRA 4DX・MX4D・Dolby Cinema・Dolby Vision+Atmos・IMAXを、スクリーンの比率やサイズ、座席数、音響、演出で比較できます。'
-const alt = 'えいすく 〜映画館のスクリーン比べてみた〜。赤い客席が並ぶ映画館の正面スクリーンに、夕暮れの湖と山並みが映る。'
 const mapIcon = readFileSync(new URL('map.svg', import.meta.url), 'utf8').trim()
 export const seatIcon = readFileSync(new URL('seat.svg', import.meta.url), 'utf8').trim()
 
@@ -112,73 +110,32 @@ export function renderRow (row, meta, stamps, headers) {
   return `<tr ${data}>${cells.join('')}</tr>`
 }
 
-const icons = [
-  ['icon', 'image/x-icon', '16x16 32x32 48x48', 'favicon.ico'],
-  ['icon', 'image/png', '32x32', 'icon-32.png'],
-  ['icon', 'image/svg+xml', 'any', 'favicon.svg'],
-  ['apple-touch-icon', 'image/png', '180x180', 'apple-touch-icon.png'],
-]
-
 /**
- * 公開用と単体表示用で画像の参照方法を切り替える。
+ * 単体HTMLにアイコンと共有用のメタデータを埋め込む。
  * @param {string} page - データを埋め込んだHTML
  * @param {(name: string) => Buffer} asset - 素材を読み込む関数
- * @returns {object} 公開用ファイル一式と単体表示用のHTML
+ * @returns {Buffer} 単体表示用のHTML
  */
-export function publishFiles (page, asset) {
-  const title = /<title>(.*?)<\/title>/.exec(page)[1]
+export function standalonePage (page, asset) {
   const marker = '<!--SITE_METADATA-->'
   assert.equal(page.split(marker).length, 2)
   assert.ok(PUBLIC_BASE.endsWith('/') && host(PUBLIC_BASE))
   const image = 'eisuku-ogp.png'
-  const pic = asset('site/' + image)
+  const pic = asset(image)
   assert.equal(pic.readUInt32BE(16), 1200)
   assert.equal(pic.readUInt32BE(20), 630)
-  const share = PUBLIC_BASE + image
-  const tags = {
-    'og:type': 'website',
-    'og:locale': 'ja_JP',
-    'og:site_name': 'えいすく',
-    'og:title': title,
-    'og:description': description,
-    'og:url': PUBLIC_BASE,
-    'og:image': share,
-    'og:image:type': 'image/png',
-    'og:image:width': '1200',
-    'og:image:height': '630',
-    'og:image:alt': alt,
-    description,
-    'twitter:card': 'summary_large_image',
-    'twitter:description': description,
-    'twitter:image': share,
-    'twitter:image:alt': alt,
-    'twitter:title': title,
+  const head = Object.entries(tags).map(([key, value]) => {
+    const attr = key.startsWith('og:') ? 'property' : 'name'
+    return `<meta ${attr}="${key}" content="${escapeHtml(value)}">`
+  })
+  for (const [rel, mime, sizes, name] of icons) {
+    const href = `data:${mime};base64,${asset(name).toString('base64')}`
+    head.push(`<link rel="${rel}" type="${mime}" sizes="${sizes}" href="${href}">`)
   }
-  /**
-   * 画像を参照または埋め込んだHTMLを生成する。
-   * @param {boolean} isOffline - 画像を埋め込むか
-   * @returns {Buffer} HTMLファイルの内容
-   */
-  function render (isOffline) {
-    const head = Object.entries(tags).map(([key, value]) => {
-      const attr = key.startsWith('og:') ? 'property' : 'name'
-      return `<meta ${attr}="${key}" content="${escapeHtml(value)}">`
-    })
-    for (const [rel, mime, sizes, name] of icons) {
-      const href = isOffline ? `data:${mime};base64,${asset('site/' + name).toString('base64')}` : name
-      head.push(`<link rel="${rel}" type="${mime}" sizes="${sizes}" href="${href}">`)
-    }
-    const result = page.replace(marker, () => head.join('\n'))
-    for (const domain of ['www.tripadvisor.jp', 'map.yahoo.co.jp', 'press.moviewalker.jp']) {
-      assert.ok(!result.includes(domain), domain)
-    }
-    assert.doesNotMatch(result, /\b(?:fetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket)|(?:src|poster|data-src)="https?:\/\/|<link[^>]*rel="(?:preconnect|prefetch|prerender)/i)
-    return Buffer.from(result)
+  const result = page.replace(marker, () => head.join('\n'))
+  for (const domain of ['www.tripadvisor.jp', 'map.yahoo.co.jp', 'press.moviewalker.jp']) {
+    assert.ok(!result.includes(domain), domain)
   }
-  const files = new Map([['index.html', render(false)], [image, pic]])
-  for (const icon of icons) {
-    const name = icon[3]
-    files.set(name, asset('site/' + name))
-  }
-  return { files, preview: render(true) }
+  assert.doesNotMatch(result, /\b(?:fetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket)|(?:src|poster|data-src)="https?:\/\/|<link[^>]*rel="(?:preconnect|prefetch|prerender)/i)
+  return Buffer.from(result)
 }
