@@ -20,8 +20,8 @@ function ratioPercent (x) { return (x * 100).toFixed(1).replace(/\.0$/, '') + '%
   const film = el('filmRatio'); const screen = el('screenRatio')
   const ratios = [[4 / 3, '4:3'], [1.43, '1.43:1\u{3000}IMAX GT'], [1.66, '1.66:1'], [16 / 9, '16:9'], [1.85, '1.85:1\u{3000}ビスタ（FLAT）'], [1.9, '1.90:1\u{3000}IMAX'], [2, '2:1'], [2.08, '2.08:1'], [2.1, '2.10:1'], [2.12, '2.12:1'], [2.13, '2.13:1'], [2.2, '2.20:1'], [2.35, '2.35:1'], [2.39, '2.39:1\u{3000}シネスコ'], [2.4, '2.40:1'], [2.59, '2.59:1']]
   for (const [v, name] of ratios) {
-    film.add(new Option(name, v))
-    screen.add(new Option(name, v))
+    film.add(new globalThis.Option(name, v))
+    screen.add(new globalThis.Option(name, v))
   }
   film.value = '1.85'; screen.value = '2.39'
   const original = el('sx-original')
@@ -192,7 +192,7 @@ for (let i = firstEffect; i < audioIndex; i++) {
 /**
  * 列の用語説明を開くボタンを作る。
  * @param {number} i - 列番号
- * @returns {HTMLButtonElement} 説明ボタン
+ * @returns {globalThis.HTMLButtonElement} 説明ボタン
  */
 function hintKey (i) {
   const b = document.createElement('button'); b.type = 'button'; b.className = 'hint-key'
@@ -271,7 +271,7 @@ function brief (i, v) {
 const tips = new Map()
 /**
  * 同じ説明を共有する要素とボタンを関連付ける。
- * @param {HTMLElement} btn - ヒントの対象
+ * @param {globalThis.HTMLElement} btn - ヒントの対象
  * @param {number} i - 列番号
  * @param {string} v - 候補の値
  */
@@ -290,7 +290,7 @@ let pointing; let delay
 function hideTip () { clearTimeout(delay); tip.hidden = true; pointing = undefined }
 /**
  * ボタンの位置を確認してヒントの表示を予約する。
- * @param {HTMLElement} btn - ヒントの対象
+ * @param {globalThis.HTMLElement} btn - ヒントの対象
  * @param {number} [wait] - 表示までのミリ秒
  */
 function scheduleTip (btn, wait = 300) {
@@ -300,7 +300,7 @@ function scheduleTip (btn, wait = 300) {
     if (!btn.isConnected || btn.getClientRects().length === 0 || document.querySelector('dialog[open]')) return hideTip()
     const r = btn.getBoundingClientRect()
     tip.textContent = btn.dataset.group || $(btn.dataset.brief).textContent; tip.hidden = false
-    tip.style.left = Math.max(6, Math.min(innerWidth - tip.offsetWidth - 6, (r.left + r.right - tip.offsetWidth) / 2)) + 'px'
+    tip.style.left = Math.max(6, Math.min(globalThis.innerWidth - tip.offsetWidth - 6, (r.left + r.right - tip.offsetWidth) / 2)) + 'px'
     tip.style.top = (r.top >= tip.offsetHeight + 9 ? r.top - tip.offsetHeight - 5 : r.bottom + 5) + 'px'
   }, wait)
 }
@@ -358,7 +358,7 @@ const prefColors = new Map([
 /**
  * 都道府県に対応する配色を使う。
  * @param {string} name - 表示名
- * @returns {Node} バッジまたは地名のテキスト
+ * @returns {globalThis.Node} バッジまたは地名のテキスト
  */
 function prefectureBadge (name) {
   const palette = prefColors.get(name)
@@ -412,7 +412,7 @@ const groupInks = new Map([
 /**
  * グループ名を代替テキストにしたロゴを作る。
  * @param {string} group - グループ名
- * @returns {HTMLImageElement} ロゴ画像
+ * @returns {globalThis.HTMLImageElement} ロゴ画像
  */
 function groupIcon (group) {
   const img = document.createElement('img')
@@ -427,7 +427,7 @@ function groupIcon (group) {
 /**
  * グループ名を確認できるボタンを作る。
  * @param {string} group - グループ名
- * @returns {HTMLButtonElement} ロゴのボタン
+ * @returns {globalThis.HTMLButtonElement} ロゴのボタン
  */
 function groupButton (group) {
   const btn = document.createElement('button')
@@ -440,7 +440,7 @@ function groupButton (group) {
 /**
  * グループの配色を使って名前を表示する。
  * @param {string} group - グループ名
- * @returns {Node} バッジまたはグループ名
+ * @returns {globalThis.Node} バッジまたはグループ名
  */
 function groupBadge (group) {
   const colors = chainColors.get(group)
@@ -459,7 +459,7 @@ function groupBadge (group) {
  * 項目に応じて比率図、バッジ、テキストを選ぶ。
  * @param {number} i - 列番号
  * @param {string} value - 項目の値
- * @returns {Node} 一覧とフィルターの表示要素
+ * @returns {globalThis.Node} 一覧とフィルターの表示要素
  */
 function statusLabel (i, value) {
   if (i === 6) return ratioFigures(value)
@@ -721,7 +721,7 @@ function sourceInfo (source) {
 /**
  * 資料の種類と発信元を示すリンクを作る。
  * @param {object} s - 資料の表示情報
- * @returns {HTMLAnchorElement} 出典へのリンク
+ * @returns {globalThis.HTMLAnchorElement} 出典へのリンク
  */
 function sourceLink (s) {
   const a = document.createElement('a')
@@ -882,14 +882,14 @@ for (const r of rows) {
       }))
     }
     describe(value, i, v)
-    const b = document.createElement('button'); const pending = isIncomplete(i, v)
-    b.type = 'button'; b.className = pending ? 'proof needsInfo' : 'proof'
+    const b = document.createElement('button'); const isPending = isIncomplete(i, v)
+    b.type = 'button'; b.className = isPending ? 'proof needsInfo' : 'proof'
     const info = Object.hasOwn(cell.dataset, 'excluded') ? '上映方式による判定と出典' : '出典・確認日'
-    b.title = pending ? '出典・確認日を確認して情報を提供する' : info + 'を見る'
+    b.title = isPending ? '出典・確認日を確認して情報を提供する' : info + 'を見る'
     b.setAttribute('aria-controls', 'proof-box'); b.setAttribute('aria-haspopup', 'dialog')
-    b.setAttribute('aria-label', r.cells[venueIndex] + '（' + r.cells[3] + '）' + headers[i] + 'の' + info + (pending ? '・情報提供' : ''))
+    b.setAttribute('aria-label', r.cells[venueIndex] + '（' + r.cells[3] + '）' + headers[i] + 'の' + info + (isPending ? '・情報提供' : ''))
     if (value.dataset.brief)b.setAttribute('aria-describedby', value.dataset.brief)
-    b.append((pending ? requestIcon : sourceIcon).cloneNode(true))
+    b.append((isPending ? requestIcon : sourceIcon).cloneNode(true))
     b.addEventListener('click', () => showProof(r, i))
     fact.append(value, b); cell.append(fact)
   }
@@ -954,7 +954,7 @@ function reportDetails (cells, index) {
 }
 /**
  * セルに応じた下書きで情報提供のダイアログを開く。
- * @param {HTMLElement} cell - 情報提供の対象セル
+ * @param {globalThis.HTMLElement} cell - 情報提供の対象セル
  * @param {string[]} cells - 掲載値の一覧
  * @param {number} index - 列番号
  * @param {boolean} isCorrection - 訂正として開くか
@@ -984,24 +984,24 @@ function openReport (cell, cells, index, isCorrection) {
   const pos = reportDraft.value.indexOf('：\n') + 1
   reportDraft.setSelectionRange(pos || reportDraft.value.length, pos || reportDraft.value.length)
 }
-const compactScreen = matchMedia('(max-width: 700px)')
+const compactScreen = globalThis.matchMedia('(max-width: 700px)')
 let savedLayout
 try { savedLayout = localStorage.getItem('screenx-layout') } catch {}
 if (!['table', 'cards'].includes(savedLayout))savedLayout = undefined
 /**
  * リストの値やリンクを利用してカードを組み立てる。
  * @param {object} r - 表示するスクリーンの行
- * @returns {HTMLElement} 1スクリーンのカード
+ * @returns {globalThis.HTMLElement} 1スクリーンのカード
  */
 function makeCard (r) {
   const card = document.createElement('article')
   /**
    * カードに要素を追加する。
-   * @param {HTMLElement} parent - 追加先
+   * @param {globalThis.HTMLElement} parent - 追加先
    * @param {string} tag - タグ名
    * @param {string} [className] - CSSクラス
    * @param {string} [text] - 表示テキスト
-   * @returns {HTMLElement} 追加した要素
+   * @returns {globalThis.HTMLElement} 追加した要素
    */
   function part (parent, tag, className, text) {
     const node = document.createElement(tag)
@@ -1013,7 +1013,7 @@ function makeCard (r) {
   // Reuse the table's links, status symbols, and source information.
   /**
    * リストのリンクや出典ボタンをカードの項目に引き継ぐ。
-   * @param {HTMLElement} parent - 追加先
+   * @param {globalThis.HTMLElement} parent - 追加先
    * @param {number} i - 列番号
    * @param {string} label - 表示名
    * @param {string} [extra] - 追加するCSSクラス
@@ -1118,8 +1118,8 @@ let current; let draft; let panelOptions; let initialDraft
 /**
  * フィルターを操作するボタンを作る。
  * @param {string} [text] - 表示テキスト
- * @param {(event: MouseEvent) => void} run - クリック時の処理
- * @returns {HTMLButtonElement} 操作ボタン
+ * @param {(event: globalThis.MouseEvent) => void} run - クリック時の処理
+ * @returns {globalThis.HTMLButtonElement} 操作ボタン
  */
 function button (text, run) { const b = document.createElement('button'); b.textContent = text; b.addEventListener('click', run); return b }
 /**
@@ -1235,7 +1235,7 @@ function screenRatio (v) {
 /**
  * 比率ごとにラベルと縮尺図を作る。
  * @param {string} value - 項目の値
- * @returns {Node} 比率図または元のテキスト
+ * @returns {globalThis.Node} 比率図または元のテキスト
  */
 function ratioFigures (value) {
   const parts = value.split('／')
@@ -1465,12 +1465,12 @@ function closePanel (shouldRestore = true) {
 function position () {
   if (current === undefined) return
   const viewport = window.visualViewport; const top = viewport?.offsetTop || 0; const left = viewport?.offsetLeft || 0
-  const width = viewport?.width || document.documentElement.clientWidth; const height = viewport?.height || innerHeight
+  const width = viewport?.width || document.documentElement.clientWidth; const height = viewport?.height || globalThis.innerHeight
   const r = panelTrigger.getBoundingClientRect()
   const pad = 8; const gap = 6
   panel.style.maxWidth = Math.max(0, width - 2 * pad) + 'px'
   panel.style.maxHeight = ''
-  const maxHeight = Math.min(Number(getComputedStyle(panel).maxHeight.replace(/px$/, '')) || height, height - pad * 2)
+  const maxHeight = Math.min(Number(globalThis.getComputedStyle(panel).maxHeight.replace(/px$/, '')) || height, height - pad * 2)
   const below = top + height - r.bottom - gap - pad; const above = r.top - top - pad - gap
   if (panelAbove === undefined || (panelAbove ? above : below) < Math.min(260, panel.offsetHeight)) {
     panelAbove = below < Math.min(maxHeight, panel.offsetHeight) && above > below
@@ -1490,7 +1490,7 @@ function position () {
  * 現在の選択をコピーしてフィルターを開く。
  * @param {number} i - 列番号
  * @param {string} name - 表示名
- * @param {HTMLElement} [trigger] - 操作元のボタン
+ * @param {globalThis.HTMLElement} [trigger] - 操作元のボタン
  */
 function openPanel (i, name, trigger = buttons.get(i)) {
   const isSame = panelTrigger === trigger; closePanel(false); hideTip(); if (isSame) return
@@ -1503,7 +1503,7 @@ function openPanel (i, name, trigger = buttons.get(i)) {
   $('remove-filter').hidden = !state.has(i)
   $('ratio-help').textContent = '作品の比率に合わせて一括選択できます。' + (panelOptions.includes('2.10:1') ? '中間の比率は余白が少ないほうに含めます。未確認は手動で追加できます。' : 'ビスタは1.85:1、シネスコは2.39:1が目安です。')
   $('title').textContent = name; find.value = ''; panel.hidden = false; render(); panel.scrollTop = 0; $('list').scrollTop = 0; position();
-  (matchMedia('(pointer:coarse)').matches ? panel : find).focus({ preventScroll: true })
+  (globalThis.matchMedia('(pointer:coarse)').matches ? panel : find).focus({ preventScroll: true })
 }
 for (const [i, name] of fields) {
   const opts = [...new Set(rows.flatMap(r => choices(r, i)))]
@@ -1525,7 +1525,7 @@ viewGrid.addEventListener('scroll', () => {
 window.addEventListener('scroll', () => {
   if (current === undefined) return
   const r = panelTrigger.getBoundingClientRect()
-  if (r.bottom < 0 || r.top > innerHeight)closePanel(false); else position()
+  if (r.bottom < 0 || r.top > globalThis.innerHeight)closePanel(false); else position()
 }, { passive: true })
 window.visualViewport?.addEventListener('resize', position)
 window.visualViewport?.addEventListener('scroll', position)

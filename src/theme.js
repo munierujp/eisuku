@@ -1,4 +1,4 @@
-const scheme = matchMedia('(prefers-color-scheme: dark)')
+const scheme = globalThis.matchMedia('(prefers-color-scheme: dark)')
 const themeState = { preference: 'auto' }
 try { const saved = localStorage.getItem('screenx-theme'); if (['light', 'dark'].includes(saved))themeState.preference = saved } catch {}
 /** 自動設定の場合は端末の配色を反映する。 */
@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   /**
    * テーマメニューを開き、選択肢にフォーカスを移す。
-   * @param {HTMLElement} target - フォーカス先
+   * @param {globalThis.HTMLElement} target - フォーカス先
    */
   function open (target) {
     menu.hidden = false
