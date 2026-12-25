@@ -37,8 +37,7 @@
   },
   "devDependencies": {
     "@munierujp/eslint-config": "33.1.0",
-    "@tsconfig/node26": "26.0.2",
-    "@tsconfig/strictest": "2.0.9",
+    "@tsconfig/bases": "1.0.31",
     "@types/node": "26.6.12",
     "chrome-launcher": "1.2.3",
     "eslint": "10.17.0",
