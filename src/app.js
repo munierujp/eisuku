@@ -13,9 +13,13 @@ function unusedArea (screen, film) { return 1 - Math.min(film / screen, screen /
 /**
  * 割合を小数第1位までのパーセントで表示する。
  * @param {number} x - 0から1までの割合
+ * @param {boolean} [isComplement] - 丸めた値を100%から引いて相性を表示する
  * @returns {string} 末尾のゼロを省いた表示
  */
-function ratioPercent (x) { return (x * 100).toFixed(1).replace(/\.0$/, '') + '%' }
+function ratioPercent (x, isComplement = false) {
+  const tenths = Math.round(x * 1000)
+  return (isComplement ? 1000 - tenths : tenths) / 10 + '%'
+}
 
 /**
  * 図と一覧で同じ比率を選べるようにする。
@@ -1325,7 +1329,7 @@ function projectionStats (screen, film) {
   return screen.map(s => {
     const label = screen.length > 1 ? '<span class="ratio-name">' + s.toFixed(2) + ':1 の場合</span>' : ''
     const diff = unusedArea(s, film)
-    const match = ratioPercent(1 - diff)
+    const match = ratioPercent(diff, true)
     const score = `<div class="compat-score">相性 <span class="compat-bar" aria-hidden="true" style="--match:${match}"></span><span class="compat-value">${match}</span></div>`
     if (!diff) return '<div class="compat-item exact">' + label + score + '<span class="projection-stat">比率一致<b>黒帯・カット 0%</b></span></div>'
     const pct = ratioPercent(diff)

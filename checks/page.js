@@ -26,12 +26,17 @@ document.addEventListener('DOMContentLoaded', () => {
     compare.value = '2.39'
     compare.dispatchEvent(new Event('change'))
     check(get('#filmRatio').value === '2.39', '一覧から比率比較へ反映')
+    compare.value = '2.08'
+    compare.dispatchEvent(new Event('change'))
+    const statsFor = ratio => Array.from(document.querySelectorAll('tbody .ratio-line')).find(line => line.textContent === ratio).closest('td').querySelector('.compat-item')
+    const stats = statsFor('1.43:1')
+    check(stats.querySelector('b').textContent === '31.3%', '黒帯率を小数第1位に丸める')
+    check(stats.querySelector('.compat-value').textContent === '68.7%', '丸めた黒帯率と相性の合計は100%')
     get('#filmRatio').value = '1.85'
     get('#filmRatio').dispatchEvent(new Event('change'))
     check(compare.value === '1.85', '比率比較から一覧へ反映')
     layout('table')
-    const scope = Array.from(document.querySelectorAll('tbody .ratio-line')).find(line => line.textContent === 'シネスコ')
-    check(scope.closest('td').querySelector('.compat-value').textContent === '77.4%', 'ビスタ作品とシネスコの相性')
+    check(statsFor('シネスコ').querySelector('.compat-value').textContent === '77.4%', 'ビスタ作品とシネスコの相性')
     check(get('tbody .exact .compat-value').textContent === '100%', '比率が一致する場合の相性')
     const footerBottom = get('.site-footer').getBoundingClientRect().bottom + globalThis.scrollY
     const bottomPadding = Number(globalThis.getComputedStyle(document.body).paddingBottom.replace('px', ''))
