@@ -38,7 +38,7 @@
     "check": "npm run lint && npm run typecheck && npm test && npm run test:e2e"
   },
   "devDependencies": {
-    "@lhci/cli": "0.16.1",
+    "@lhci/cli": "0.18.0",
     "@munierujp/eslint-config": "33.1.0",
     "@tsconfig/bases": "1.0.31",
     "@types/node": "26.6.12",
