@@ -54,7 +54,7 @@ var e=`<svg id="groupInkFilters" width="0" height="0" class="svg-definitions" ar
 <h3 id="wingTitle">ScreenX・ULTRA 4DX での見え方</h3>
 <svg width="0" height="0" class="svg-definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
-<image id="sxLandscape" x="-300" y="0" width="600" height="200" data-src="/eisuku/comparison/landscape.jpg"/>
+<image id="sxLandscape" x="-300" y="0" width="600" height="200" data-src="/comparison/landscape.jpg"/>
 <pattern id="cutStripes" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
 <rect width="12" height="12" fill="#bd390c" opacity=".38"/><rect width="3" height="12" fill="#ffb56f" opacity=".85"/></pattern>
 </defs></svg>
@@ -167,7 +167,7 @@ var e=`<svg id="groupInkFilters" width="0" height="0" class="svg-definitions" ar
 <li><svg class="map-pin" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M12 1.8a8.6 8.6 0 0 0-8.6 8.6c0 5.3 6.1 10.4 7.9 11.8a1.15 1.15 0 0 0 1.4 0c1.8-1.4 7.9-6.5 7.9-11.8A8.6 8.6 0 0 0 12 1.8Zm0 5.1a3.45 3.45 0 1 0 0 6.9 3.45 3.45 0 0 0 0-6.9Z"/></svg><span>Google マップで劇場を表示</span></li>
 <li><span class="eiga-mark" aria-hidden="true"></span><span>映画.comで上映スケジュールを確認</span></li>
 <li><span class="seat-official"><svg class="seatIcon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12V6a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v6M5 19v2m14-2v2"/><path d="M6 14v-2a2 2 0 0 0-4 0v4a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-4a2 2 0 0 0-4 0v2Z"/></svg></span><span>劇場公式の座席表を表示</span></li>
-<li><a class="review-legend" href="https://cinefav.com/public_cinema_search" target="_blank" rel="noopener noreferrer"><img class="review-mark" src="/eisuku/comparison/cinefav.png" width="19" height="19" alt="シネファボを開く"></a><span>シネファボで座席の口コミを確認</span></li>
+<li><a class="review-legend" href="https://cinefav.com/public_cinema_search" target="_blank" rel="noopener noreferrer"><img class="review-mark" src="/comparison/cinefav.png" width="19" height="19" alt="シネファボを開く"></a><span>シネファボで座席の口コミを確認</span></li>
 <li><span class="source-legend"><svg class="source-icon" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M10 1a9 9 0 1 1 0 18 9 9 0 1 1 0-18Zm0 3.5a1.16 1.16 0 1 0 0 2.32 1.16 1.16 0 1 0 0-2.32ZM8 8.5v1.55h1.05v3.63H8v1.55h4v-1.55h-1.05V8.5Z"/></svg></span><span>出典と確認日を表示、訂正を連絡</span></li>
 <li><span class="request-legend"> <svg class="request-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a3.5 3.5 0 0 1 3.5 3.5v8A3.5 3.5 0 0 1 18 18h-8l-5.5 4v-4.34a3.5 3.5 0 0 1-2-3.16v-8A3.5 3.5 0 0 1 6 3Z" fill="currentColor" fill-opacity=".09"/><path d="M12 7v7m-3.5-3.5h7" stroke-width="2.2"/></svg></span><span>未確認の項目に情報を提供</span></li>
 </ul>
@@ -285,7 +285,7 @@ var e=`<svg id="groupInkFilters" width="0" height="0" class="svg-definitions" ar
 <section id="proofMain"><h3 id="proofHeading">出典</h3><div class="refs" id="proofLinks"></div></section>
 <details id="proofMore"><summary>この劇場のその他の公式資料</summary><div class="refs" id="moreLinks"></div></details>
 </dialog>
-<script type="application/json" id="groupIcons">{"TOHOシネマズ": "/eisuku/comparison/toho.png", "ユナイテッド・シネマ": "/eisuku/comparison/uc.ico", "イオンシネマ": "/eisuku/comparison/aeon.ico", "109シネマズ": "/eisuku/comparison/nine.svg", "MOVIE ON": "/eisuku/comparison/movie.png", "USシネマ": "/eisuku/comparison/us.ico", "シネマサンシャイン": "/eisuku/comparison/cs.png", "フォーラム": "/eisuku/comparison/forum.ico", "松竹マルチプレックスシアターズ": "/eisuku/comparison/smt.ico", "T・ジョイ": "/eisuku/comparison/tjoy.ico", "HUMAXシネマズ": "/eisuku/comparison/humax.jpg", "コロナシネマワールド": "/eisuku/comparison/korona.png", "中日本興業": "/eisuku/comparison/nk.png", "アースシネマズ": "/eisuku/comparison/earth.png", "フューレック": "/eisuku/comparison/furec.png"}<\/script>
+<script type="application/json" id="groupIcons">{"TOHOシネマズ": "/comparison/toho.png", "ユナイテッド・シネマ": "/comparison/uc.ico", "イオンシネマ": "/comparison/aeon.ico", "109シネマズ": "/comparison/nine.svg", "MOVIE ON": "/comparison/movie.png", "USシネマ": "/comparison/us.ico", "シネマサンシャイン": "/comparison/cs.png", "フォーラム": "/comparison/forum.ico", "松竹マルチプレックスシアターズ": "/comparison/smt.ico", "T・ジョイ": "/comparison/tjoy.ico", "HUMAXシネマズ": "/comparison/humax.jpg", "コロナシネマワールド": "/comparison/korona.png", "中日本興業": "/comparison/nk.png", "アースシネマズ": "/comparison/earth.png", "フューレック": "/comparison/furec.png"}<\/script>
 <footer class="site-footer">
 <!-- Simple Icons v13 -->
 <nav aria-label="関連リンク"><a href="https://x.com/munieru_jp" target="_blank" rel="noopener noreferrer" title="X（@munieru_jp）" aria-label="X（@munieru_jp）（新しいタブで開く）"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
