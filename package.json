@@ -63,7 +63,7 @@
     "puppeteer-core": "26.3.0",
     "secretlint": "14.1.0",
     "serve": "14.2.8",
-    "serve-handler": "6.1.7",
+    "serve-handler": "6.1.8",
     "stylelint": "18.2.0",
     "stylelint-config-standard": "41.1.0",
     "tailwindcss": "4.3.5",
