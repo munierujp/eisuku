@@ -43,10 +43,8 @@ write('ratios.html', section('</summary>', '</details>')
   .replace('<h3>アスペクト比を図で比較</h3>', '')
   .replace('data:image/jpeg;base64,STILLDATA', '/comparison/landscape.jpg'))
 const guide = section('<dialog id="guide"', '<dialog id="glossary"')
-write('site.html', renderTemplate(guide + footer, {
-  ...values,
-  LICENSE_VIEW: '<p><a href="/comparison/LICENSE.txt">ライセンス</a></p>',
-})
+const license = '<!-- ライセンス /comparison/LICENSE.txt -->\n'
+write('site.html', license + renderTemplate(guide + footer, values)
   .replace('data:image/png;base64,CINEFAVICON', '/comparison/cinefav.png'))
 
 const content = section('<main id="content"', '<script>\nAPP_JS').replace(ratios, '').replace(guide, '')
