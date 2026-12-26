@@ -839,8 +839,8 @@ function showProof (r, i) {
   const cell = r.el.cells[i]
   const isMissing = v === '未確認'
   const isPartial = !isMissing && isIncomplete(i, v)
-  const correctionLabel = isPartial ? '情報を追加・訂正する' : '訂正を知らせる'
-  $('proofReportText').textContent = isMissing ? '情報を提供する' : correctionLabel
+  const correctionLabel = isPartial ? '情報提供・訂正' : '誤りを報告'
+  $('proofReportText').textContent = isMissing ? '情報提供' : correctionLabel
   proofTarget.row = r
   proofTarget.index = i
   $('proofPlace').textContent = place
@@ -964,7 +964,7 @@ function addProofButton (parts) {
   const b = document.createElement('button'); const isPending = isIncomplete(i, v)
   b.type = 'button'; b.className = isPending ? 'proof needsInfo' : 'proof'
   const info = Object.hasOwn(cell.dataset, 'excluded') ? '上映方式による判定と出典' : '出典・確認日'
-  b.title = isPending ? '出典・確認日を確認して情報を提供する' : info + 'を見る'
+  b.title = isPending ? '出典・確認日と情報提供' : info + 'を見る'
   b.setAttribute('aria-controls', 'proof-box'); b.setAttribute('aria-haspopup', 'dialog')
   b.setAttribute('aria-label', r.cells[venueIndex] + '（' + r.cells[3] + '）' + headers[i] + 'の' + info + (isPending ? '・情報提供' : ''))
   if (value.dataset.brief)b.setAttribute('aria-describedby', value.dataset.brief)
