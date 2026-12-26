@@ -36,7 +36,7 @@ npm run dev
 
 ターミナルに表示された URL を開きます。一覧は `/`、アスペクト比比較は `/aspect-ratio` です。タブで行き来すると、一覧の検索条件を維持できます。単体 HTML では同じページで比較できます。
 
-開発サーバーの起動時に [scripts/prepare.mjs](scripts/prepare.mjs) が劇場データ、比較画面の HTML、CSS、JavaScript と画像を準備します。`src/`、`data/` や劇場画像を変更したときは開発サーバーを再起動してください。`generated/` と `public/comparison/` は自動生成されます。
+開発サーバーの起動時に [scripts/prepare.mjs](scripts/prepare.mjs) が劇場データ、比較画面の HTML、CSS、JavaScript と画像を準備します。`src/`、`data/` や `assets/`を変更したときは開発サーバーを再起動してください。`generated/` と `public/comparison/` は自動生成されます。
 
 ## ビルドと配布
 
@@ -135,7 +135,7 @@ Nuxt 移行前の参考値は macOS、Node.js 26.6.0、ヘッドレス Chrome 15
 
 [編集方法とPRの手順](data/README.md) に沿って変更し、ビルドとテストを実行します。
 
-新しいグループのアイコンは `assets/groups/` に置き、[data/groups.json](data/groups.json) に登録します。
+新しいグループは [data/groups.json](data/groups.json) にグループ名とIDを登録します。
 
 ## 画面と公開設定
 
