@@ -90,11 +90,13 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       const rows = '#grid tbody tr:not([hidden])'
       assert.equal(await page.$$eval(rows, items => items.length), 1)
       assert.match(await page.$eval(rows, row => row.textContent), /ADMIX/)
+      assert.equal(await page.$eval(rows + ' td:first-child', cell => cell.textContent), 'USシネマ')
       await page.click(rows + ' td:nth-child(7) .proof')
       await page.waitForSelector('#proof-box[open] #proof-date time')
       await page.click('#proof-close')
       await page.click('#layout-switch [data-layout="cards"]')
       assert.match(await page.$eval('#cards article', card => card.textContent), /ADMIX/)
+      assert.match(await page.$eval('#cards article .card-location', el => el.textContent), /USシネマ/)
       await page.click('#help-button')
       await page.waitForSelector('#guide[open]')
       const summary = await page.$eval('meta[name="description"]', el => el.content)

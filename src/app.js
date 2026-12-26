@@ -352,18 +352,17 @@ function hideTip () { clearTimeout(delay); tip.hidden = true; pointing = undefin
 /**
  * ボタンの位置を確認してヒントの表示を予約する。
  * @param {globalThis.HTMLElement} btn - ヒントの対象
- * @param {number} [wait] - 表示までのミリ秒
  */
-function scheduleTip (btn, wait = 300) {
+function scheduleTip (btn) {
   if (pointing === btn && !tip.hidden) { clearTimeout(delay); return }
   hideTip(); pointing = btn
   delay = setTimeout(() => {
     if (!btn.isConnected || btn.getClientRects().length === 0 || document.querySelector('dialog[open]')) return hideTip()
     const r = btn.getBoundingClientRect()
-    tip.textContent = btn.dataset.group || $(btn.dataset.brief).textContent; tip.hidden = false
+    tip.textContent = $(btn.dataset.brief).textContent; tip.hidden = false
     tip.style.left = Math.max(6, Math.min(globalThis.innerWidth - tip.offsetWidth - 6, (r.left + r.right - tip.offsetWidth) / 2)) + 'px'
     tip.style.top = (r.top >= tip.offsetHeight + 9 ? r.top - tip.offsetHeight - 5 : r.bottom + 5) + 'px'
-  }, wait)
+  }, 300)
 }
 /**
  * ボタンからヒントへの移動中は表示を維持する。
@@ -433,40 +432,6 @@ function prefectureBadge (name) {
   badge.style.setProperty('--tone', palette[1] + '%')
   return badge
 }
-const groupIcons = JSON.parse($('groupIcons').textContent)
-const groupInks = new Map([
-  ['TOHOシネマズ', 'paper'], ['イオンシネマ', 'paper'], ['フューレック', 'paper'],
-  ['HUMAXシネマズ', 'humax'], ['MOVIE ON', 'movie'], ['中日本興業', 'nakanihon'],
-  ['シネマサンシャイン', 'sunshine'], ['フォーラム', 'forum']
-])
-/**
- * グループ名を代替テキストにしたロゴを作る。
- * @param {string} group - グループ名
- * @returns {globalThis.HTMLImageElement} ロゴ画像
- */
-function groupIcon (group) {
-  const img = document.createElement('img')
-  img.className = 'group-icon'; img.alt = ''; img.src = groupIcons[group]
-  const ink = groupInks.get(group)
-  if (ink) {
-    img.dataset.ink = ink
-    img.style.setProperty('--ink-filter', 'url(#group-' + ink + ')')
-  }
-  return img
-}
-/**
- * グループ名を確認できるボタンを作る。
- * @param {string} group - グループ名
- * @returns {globalThis.HTMLButtonElement} ロゴのボタン
- */
-function groupButton (group) {
-  const btn = document.createElement('button')
-  btn.type = 'button'; btn.className = 'group-button'; btn.dataset.brief = ''; btn.dataset.group = group
-  btn.setAttribute('aria-label', 'グループ名を表示\u{3000}' + group)
-  btn.append(groupIcon(group))
-  btn.addEventListener('click', () => scheduleTip(btn, 0))
-  return btn
-}
 /**
  * 項目に応じて比率図、バッジ、テキストを選ぶ。
  * @param {number} i - 列番号
@@ -485,11 +450,6 @@ function statusLabel (i, value) {
     return label
   }
   if (i === formatIndex && formatBadges.has(value)) return formatBadges.get(value).cloneNode(true)
-  if (i === groupIndex) {
-    const choice = document.createDocumentFragment()
-    choice.append(groupIcon(value), value)
-    return choice
-  }
   if (i === prefIndex) return prefectureBadge(value)
   const key = value
   let style
@@ -899,8 +859,6 @@ function prepareRow (r) {
   if (r.prepared) return
   r.prepared = true
   const { el, cells } = r
-  el.cells[groupIndex].dataset.group = cells[groupIndex]
-  el.cells[groupIndex].replaceChildren(groupButton(cells[groupIndex]))
   el.cells[prefIndex].replaceChildren(prefectureBadge(cells[prefIndex]))
   for (let i = sideTypeIndex; i < audioIndex; i++)el.cells[i].replaceChildren(statusLabel(i, cells[i]))
   for (let i = 3; i < headers.length; i++) {
@@ -1090,7 +1048,7 @@ function makeCard (r) {
   }
   const top = part(card, 'div', 'card-top')
   const location = part(top, 'span', 'card-location')
-  location.append(groupButton(r.cells[groupIndex]), prefectureBadge(r.cells[prefIndex]))
+  location.append(r.cells[groupIndex], prefectureBadge(r.cells[prefIndex]))
   field(top, 4)
   const venue = r.el.cells[venueIndex].querySelector('.venue-links').cloneNode(true)
   venue.querySelector('.theater').classList.replace('theater', 'card-theater')

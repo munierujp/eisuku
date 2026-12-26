@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { comparisonData, renderTemplate } from '../build.mjs'
 import { headers, unresolved } from '../src/theaters.mjs'
 
@@ -8,6 +8,8 @@ const assets = new URL('../public/comparison/', import.meta.url)
 const source = name => readFileSync(new URL('../src/' + name, import.meta.url), 'utf8')
 const write = (name, text) => writeFileSync(new URL(name, generated), text)
 mkdirSync(generated, { recursive: true })
+// 古い生成画像を次の公開サイトやZIPに残さない。
+rmSync(assets, { recursive: true, force: true })
 mkdirSync(assets, { recursive: true })
 copyFileSync(new URL('../LICENSE', import.meta.url), new URL('LICENSE.txt', assets))
 
@@ -18,13 +20,7 @@ const pageSize = 24
 for (const name of ['landscape.jpg', 'cinefav.png', 'eiga.ico']) {
   copyFileSync(new URL('../assets/' + name, import.meta.url), new URL(name, assets))
 }
-const { values, rows, screens } = comparisonData(({ key, type, data }) => {
-  const ext = { 'x-icon': 'ico', 'svg+xml': 'svg', jpeg: 'jpg', png: 'png' }[type]
-  assert.ok(ext, type)
-  const file = `${key}.${ext}`
-  writeFileSync(new URL(file, assets), data)
-  return '/comparison/' + file
-})
+const { values, rows, screens } = comparisonData()
 
 /**
  * Vueで描画するヘッダーと、両版で共有する比較画面の境界を確認する。
@@ -49,8 +45,7 @@ const guide = section('<dialog id="guide"', '<dialog id="glossary"')
 write('site.html', renderTemplate(guide + footer, values)
   .replace('data:image/png;base64,CINEFAVICON', '/comparison/cinefav.png'))
 
-const content = section('<svg id="groupInkFilters"', '<header>') +
-  section('<main id="content"', '<script>\nAPP_JS').replace(ratios, '').replace(guide, '')
+const content = section('<main id="content"', '<script>\nAPP_JS').replace(ratios, '').replace(guide, '')
 const requestFields = headers.slice(headers.indexOf('正面スクリーン比率'), headers.indexOf('音響') + 1)
 const hasRequests = screens.some(row => requestFields.some(field => unresolved.has(row[field])))
 const html = renderTemplate(content

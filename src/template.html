@@ -7,25 +7,6 @@ CODE_LICENSE
 SITE_CSS</style>
 <script>
 THEME_JS</script>
-<svg id="groupInkFilters" width="0" height="0" class="svg-definitions" aria-hidden="true">
- <defs color-interpolation-filters="sRGB">
-  <filter id="group-paper">
-   <!-- 白地が混ざる輪郭では共通の白成分を引き、ロゴの色を残す。 -->
-   <feColorMatrix in="SourceGraphic" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 1 0" result="r"/>
-   <feColorMatrix in="SourceGraphic" values="0 1 0 0 0  0 1 0 0 0  0 1 0 0 0  0 0 0 1 0" result="g"/>
-   <feColorMatrix in="SourceGraphic" values="0 0 1 0 0  0 0 1 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
-   <feBlend in="r" in2="g" mode="darken"/>
-   <feBlend in2="b" mode="darken"/>
-   <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1 0 0 0 0"/><feComponentTransfer result="white"><feFuncA type="linear" slope="1.1" intercept="-.1"/></feComponentTransfer>
-   <feComposite in="SourceGraphic" in2="white" operator="arithmetic" k2="1" k3="-1"/>
-  </filter>
-  <filter id="group-movie"><feColorMatrix values="0 0 0 0 0.94  0 0 0 0 .35  0 0 0 0 0  1 0 0 0 0"/><feComponentTransfer><feFuncA type="linear" slope="1.12" intercept="-.03"/></feComponentTransfer></filter>
-  <filter id="group-humax"><feColorMatrix values="0 0 0 0 .086  0 0 0 0 .227  0 0 0 0 .392  1 0 0 0 0"/><feComponentTransfer><feFuncA type="linear" slope="1.22" intercept="-.17"/></feComponentTransfer></filter>
-  <filter id="group-sunshine"><feColorMatrix values="0 0 0 0 0  0 0 0 0 .141  0 0 0 0 .282  1 0 0 0 0"/><feComponentTransfer><feFuncA type="linear" slope="1.12" intercept="-.03"/></feComponentTransfer></filter>
-  <filter id="group-forum"><feColorMatrix values="0 0 0 0 0  0 0 0 0 .467  0 0 0 0 .216  1 0 0 0 0"/><feComponentTransfer><feFuncA type="linear" slope="1.85" intercept="-.02"/></feComponentTransfer></filter>
-  <filter id="group-nakanihon"><feColorMatrix values="0 0 0 0 0  0 0 0 0 .118  0 0 0 0 .204  1 0 0 0 0"/><feComponentTransfer><feFuncA type="linear" slope="1.05" intercept="-.02"/></feComponentTransfer></filter>
- </defs>
-</svg>
 <header>
 <h1>スクエラ</h1>
 <div class="header-actions">
@@ -173,7 +154,7 @@ FORMAT_TOTALS
 <p>「正面スクリーン比率」で「ビスタ作品向け」か「シネスコ作品向け」を選べます。中間の比率は、作品全体を映したときに余白が少ないほうに含めます。</p>
 </div>
 <h3>リンクとアイコン</h3><div class="help-body">
-<p>劇場名から公式サイト、スクリーン名・番号から公式の施設案内を開けます。グループのロゴにカーソルを合わせるか、タップするとグループ名が分かります。</p>
+<p>劇場名から公式サイト、スクリーン名・番号から公式の施設案内を開けます。</p>
 <ul class="mapnote">
 <li><svg class="map-pin" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M12 1.8a8.6 8.6 0 0 0-8.6 8.6c0 5.3 6.1 10.4 7.9 11.8a1.15 1.15 0 0 0 1.4 0c1.8-1.4 7.9-6.5 7.9-11.8A8.6 8.6 0 0 0 12 1.8Zm0 5.1a3.45 3.45 0 1 0 0 6.9 3.45 3.45 0 0 0 0-6.9Z"/></svg><span>Google マップで劇場を表示</span></li>
 <li><span class="eiga-mark" aria-hidden="true"></span><span>映画.comで上映スケジュールを確認</span></li>
@@ -299,7 +280,6 @@ FORMAT_TOTALS
 </section>
 <details id="proofMore"><summary>この劇場のその他の公式資料</summary><div class="refs" id="moreLinks"></div></details>
 </dialog>
-<script type="application/json" id="groupIcons">GROUP_ICON_DATA</script>
 <script>
 APP_JS</script>
 <footer class="site-footer">

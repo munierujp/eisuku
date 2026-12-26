@@ -4,7 +4,7 @@ import nodePath from 'node:path'
 import { description } from './src/metadata.mjs'
 import { encodeCsv } from './src/data.mjs'
 import { loadTheaters, csvColumns, comparisonEffects, headers } from './src/theaters.mjs'
-import { escapeHtml, formats, inlineJson, standalonePage, renderRow, seatIcon } from './src/render.mjs'
+import { escapeHtml, formats, standalonePage, renderRow, seatIcon } from './src/render.mjs'
 
 const effectLabels = new Map([
   ['ミスト', '水'], ['泡', 'バブル'],
@@ -17,34 +17,10 @@ const asset = name => readFileSync(nodePath.join(root, 'assets', name))
 const json = name => JSON.parse(read('data/' + name))
 
 /**
- * グループごとの画像形式を検証し、表示に使うURLを決める。
- * @param {(image: object) => string} [saveIcon] - 画像を別ファイルに出力する場合の処理
- * @returns {Record<string, string>} グループ名ごとの画像URL
- */
-function groupIcons (saveIcon) {
-  const signatures = [
-    ['\u{0}\u{0}\u{1}\u{0}', 'x-icon'], ['\u{89}PNG', 'png'], ['\u{FF}\u{D8}', 'jpeg'],
-    ['<?xml', 'svg+xml'], ['<svg', 'svg+xml'],
-  ]
-  const icons = {}
-  const groups = Object.entries(json('groups.json'))
-  for (const [name, key] of groups) {
-    assert.ok(/^[a-z0-9_-]+$/i.test(key), name)
-    const data = asset(`groups/${key}.icon`)
-    const start = data.toString('latin1', 0, 5)
-    const match = signatures.find(([prefix]) => start.startsWith(prefix))
-    assert.ok(match, `ロゴの形式が不明です ${name}`)
-    icons[name] = saveIcon ? saveIcon({ key, type: match[1], data }) : `data:image/${match[1]};base64,${data.toString('base64')}`
-  }
-  return icons
-}
-
-/**
  * Nuxtと単体HTMLで同じデータ検証とHTML生成を使う。
- * @param {(image: object) => string} [saveIcon] - グループ画像の保存処理
  * @returns {object} 表示用の値、行ごとのHTML、CSVの元データ
  */
-export function comparisonData (saveIcon) {
+export function comparisonData () {
   const entries = loadTheaters(nodePath.join(root, 'data/theaters'))
   const screens = entries.map(entry => entry.row)
   const dates = entries.flatMap(entry => entry.dates)
@@ -52,10 +28,10 @@ export function comparisonData (saveIcon) {
   for (const row of dates) if (row.最終確認日 > latest) latest = row.最終確認日
   assert.ok(latest, '最終確認日がありません')
   const [year, month, day] = latest.split('-').map(Number)
-  const icons = groupIcons(saveIcon)
+  const groups = json('groups.json')
   const counts = new Map()
   const rows = entries.map(({ row, meta, stamps }) => {
-    assert.ok(Object.hasOwn(icons, row.グループ), 'グループが未登録です ' + row.劇場)
+    assert.ok(Object.hasOwn(groups, row.グループ), 'グループが未登録です ' + row.劇場)
     counts.set(row.上映方式, (counts.get(row.上映方式) ?? 0) + 1)
     return renderRow(row, meta, stamps, headers)
   })
@@ -63,7 +39,6 @@ export function comparisonData (saveIcon) {
   const values = {
     SITE_DESCRIPTION: escapeHtml(description),
     CODE_LICENSE: read('LICENSE').trim(),
-    GROUP_ICON_DATA: inlineJson(icons).replaceAll('<', String.raw`\u003c`),
     SEAT_OFFICIAL_ICON: seatIcon,
     CINEFAVICON: asset('cinefav.png').toString('base64'),
     STILLDATA: asset('landscape.jpg').toString('base64'),

@@ -141,28 +141,6 @@ header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
 #grid[data-mode="dolby"] tr>:nth-child(n+3){padding-inline:5px}
 #cards .card-location{display:flex;align-items:center;flex-wrap:wrap;gap:3px 7px;min-width:0}
 
-#grid .group-button{
- display:inline-grid;place-items:center;vertical-align:middle;flex:none;width:36px;height:36px;
- padding:0;border:0;border-radius:8px;cursor:help;background:transparent
-}
-
-.group-icon{
- display:block;flex:none;width:26px;height:26px;object-fit:contain;background:transparent
-}
-
-/* 元のアイコンに地色が含まれる系列だけ、描画時に背景を透過する。 */
-.group-icon[data-ink]{filter:var(--ink-filter)}
-:root[data-theme="dark"] .group-icon[data-ink="paper"]{filter:var(--ink-filter) contrast(.56) brightness(2.1)}
-
-:root[data-theme="dark"] .group-icon:is([data-ink="humax"],[data-ink="sunshine"],[data-ink="forum"],[data-ink="nakanihon"]){
- filter:var(--ink-filter) brightness(0) invert(1)
-}
-#cards .group-button{margin:-2px -1px -2px -4px}
-#grid .group-button:is(:hover,:focus-visible){outline:2px solid currentcolor;outline-offset:-1px}
-#panel .group-icon{width:22px;height:22px}
-
-@media print{#grid .group-button{display:none}#grid td:first-child::after{content:attr(data-group);white-space:normal}}
-
 span.pref-badge{
  display:inline-block;white-space:nowrap;margin:0;padding:2px 7px;border-radius:5px;
  font-size:12px;line-height:1.55;font-weight:600;
@@ -211,6 +189,9 @@ span.pref-badge{
 :root[data-theme="dark"] #seat-access{background:#343434;color:#e6e6e6}
 i.status.symbol{background:transparent;font-size:16px;line-height:1.25;padding:2px 0}
 tbody td:nth-child(n+11):nth-last-child(n+4){text-align:center}
+#grid table{--group-width:clamp(126px,10.5vw,152px)}
+#grid tr>:first-child{width:var(--group-width);min-width:var(--group-width);max-width:var(--group-width)}
+#grid td:first-child{white-space:normal;text-wrap:balance;overflow-wrap:anywhere}
 #grid td:nth-child(2){position:sticky;left:0;background:white;z-index:1}
 
 @media print{#views,#fx-filters{display:none}#grid td:nth-child(2){position:static;background:white!important}}
@@ -656,13 +637,10 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 
 @media(height <=490px){#panel{padding-block:8px}#panel:not([hidden]){gap:4px}#panel #find{padding-block:4px}}
 #grid th.filterable .column-filter{scroll-margin-inline-start:150px}
-#grid tr>:first-child{padding-inline:3px;text-align:center;width:84px;min-width:84px;max-width:84px}
-#grid th:first-child .column-filter{font-size:12px;padding-inline:4px;gap:3px}
 #grid th:nth-child(n+11):nth-last-child(n+4) .column-filter{justify-content:center;gap:4px}
 #grid th.filterable:nth-child(-n+2) .column-filter{scroll-margin-inline-start:0}
 :root[data-theme="dark"] #grid th .column-filter:not(.is-filtered){background:transparent}
 :root[data-theme="dark"] #grid th .column-filter:not(.is-filtered):is(:hover,:focus-visible,[aria-expanded="true"]){background:#ffffff1b}
-#grid th:first-child .funnel{width:15px}
 #grid .column-filter[aria-expanded="true"] .funnel,#grid .column-filter:hover .funnel{opacity:1}
 #grid .column-filter.is-filtered .funnel{fill:currentcolor;opacity:1}
 
@@ -672,8 +650,8 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
  #grid tr:hover td:first-child{background:#f0f8f7}
  :root[data-theme="dark"] #grid td:first-child{background:#1e1e1e}
  :root[data-theme="dark"] #grid tr:hover td:first-child{background:#303030}
- #grid tr>:nth-child(2){left:84px}
- #grid th.filterable:nth-child(n+3) .column-filter{scroll-margin-inline-start:280px}
+ #grid tr>:nth-child(2){left:var(--group-width)}
+ #grid th.filterable:nth-child(n+3) .column-filter{scroll-margin-inline-start:calc(var(--group-width) + 196px)}
 }
 #guide section:last-child{padding-bottom:10px}
 #guide .help-body+h3{border-top:1px solid var(--edge)}
