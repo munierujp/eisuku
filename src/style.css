@@ -306,25 +306,29 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 @media(width <=480px){#contribute{padding:10px 12px 6px}.request-actions{gap:4px 12px}}
 
 @media print{#contribute{display:none}}
-#report-box{color:inherit;background:white;width:min(460px,94vw);max-height:90dvh;padding:20px;border:1px solid var(--control-border);border-radius:14px;box-shadow:0 14px 54px #0003;overflow-wrap:anywhere}
+#report-box{color:inherit;background:white;width:min(560px,94vw);max-height:90dvh;padding:20px;border:1px solid var(--control-border);border-radius:14px;box-shadow:0 14px 54px #0003;overflow-wrap:anywhere;overscroll-behavior:contain}
 #report-box::backdrop{background:#08121d80}
 #report-box h2{font-size:18px;margin:0}
 .report-top{display:flex;gap:10px;align-items:center;justify-content:space-between}
 #report-close{font-size:22px;line-height:1;width:36px;height:36px;padding:0;flex:none}
 #report-box p{font-size:13px;margin:8px 0}
-#report-context{margin:12px 0;padding:9px 12px;border-left:3px solid currentcolor;background:var(--subtle-bg)}
-#report-context p{margin:0}
-#report-place{font-weight:650}
-#report-options{display:grid;gap:8px;margin-top:16px}
-#report-options a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;padding:10px 14px;border:1px solid var(--control-border);border-radius:9px;text-decoration:none}
-#report-options a::after{content:"↗";font-size:18px;grid-column:2;grid-row:1/3}
-#report-options span,#report-box .report-note{color:var(--secondary-ink);font-size:13px}
-#report-options a:where(:hover,:focus-visible){background:var(--hover-bg);border-color:currentcolor}
-#report-box .report-note{margin:12px 0 0}
+#report-options,.report-actions{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+#report-options button{font-size:13px;font-weight:600;padding:7px 9px}
+#report-box form:where(:not([hidden])){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#report-box label{display:block;grid-column:1/-1;min-width:0;padding:0;cursor:auto;background:none;font-size:13px}
+#report-box label:where(:has([name="screen"],[name="screening_format"],[name="source"],[name="checked_at"])){grid-column:auto}
+#report-box :is(input,textarea,select){display:block;width:100%;font:inherit;font-size:15px;margin-top:4px;padding:7px 9px;color:inherit;border:1px solid var(--control-border);border-radius:7px;background:transparent}
+#report-box textarea{resize:vertical}
+#report-box button[type="submit"]{grid-column:1/-1}
+#report-box :is([aria-pressed="true"],button[type="submit"],#report-send){background:var(--control-ink);color:white;border:1px solid transparent;font-weight:650}
+#report-send{display:inline-flex;align-items:center;text-decoration:none;border-radius:7px;padding:7px 11px}
+#report-subject{font-weight:700}
+#report-body{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:var(--subtle-bg);padding:12px;border-radius:8px;user-select:text}
+:root[data-theme="dark"] #report-box :is([aria-pressed="true"],button[type="submit"],#report-send){background:#e4e4e4;color:#191919}
 #guide-report{font-weight:600}
 :root[data-theme="dark"] #report-box{background:#242424;border-color:#555;--subtle-bg:#333;--control-border:#595959;--hover-bg:#353535;--secondary-ink:#ccc}
 
-@media(width <=480px){#report-box{padding:14px}}
+@media(width <=480px){#report-box{padding:14px}#report-box :is(input,textarea,select){font-size:16px}#report-options button{flex:auto;padding-inline:5px}}
 
 @media print{#report-box,.request-icon,.request-legend{display:none}}
 #result-bar{gap:8px 18px;flex-wrap:wrap;margin:8px 0}

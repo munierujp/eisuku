@@ -50,26 +50,30 @@ const checkFixedColumn = () => {
   grid.scrollLeft = 0
 }
 
-const issueParams = kind => {
-  const url = new URL(get('#report-' + kind).href)
-  check(url.origin + url.pathname === 'https://github.com/munierujp/sukuera/issues/new', 'GitHubの新規Issue画面')
-  check(!url.searchParams.has('format'), 'GitHubで406になるformatパラメーターを使わない')
-  return url.searchParams
-}
-
 const checkReport = row => {
   get('#proof-report').click()
-  check(get('#report-box').open && get('#report-status').textContent.includes('座席数'), '開き直した項目への情報提供')
-  const correction = issueParams('correction')
-  check(correction.get('template') === '01-correction.yml' && correction.get('field') === '座席数', '訂正フォームの選択')
-  check(correction.get('theater') === 'USシネマつくば' && correction.get('screen') === 'ADMIX' && correction.get('screening_format') === 'ScreenX', '劇場とスクリーンの引き継ぎ')
-  check(correction.get('current') === row.cells[5].querySelector('.cell-value').textContent + '席', '訂正前の座席数')
-  check(!issueParams('information').has('current'), '情報提供に訂正前の値を渡さない')
+  const form = get('#report-correction')
+  const entries = new FormData(form)
+  check(get('#report-box').open && !form.hidden && entries.get('field') === '座席数', '座席数の訂正フォームを表示')
+  check(entries.get('theater') === 'USシネマつくば' && entries.get('screen') === 'ADMIX' && entries.get('screening_format') === 'ScreenX', '劇場とスクリーンの引き継ぎ')
+  check(entries.get('current') === row.cells[5].querySelector('.cell-value').textContent + '席', '訂正前の座席数')
+  check(!form.checkValidity(), '訂正内容・確認方法・時期は必須')
+  form.elements.correction.value = '100席 & 車いすスペース'
+  form.elements.source.value = '劇場での現地確認'
+  form.elements.checked_at.value = '2026年12月'
+  form.requestSubmit()
+  const url = new URL(get('#report-send').href)
+  check(!get('#report-preview').hidden && url.origin + url.pathname === 'https://github.com/munierujp/sukuera/issues/new', '下書きからGitHubへ')
+  check(url.searchParams.get('body') === get('#report-body').textContent && url.searchParams.get('body').includes('100席 & 車いすスペース'), '本文の引き継ぎ')
+  check(url.searchParams.get('body').includes('### 上映方式\n\nScreenX'), '選んだ上映方式を本文に表示')
+  check(!url.searchParams.has('format') && !url.searchParams.has('template'), 'プルダウンのURL指定を使わない')
+  get('#report-edit').click()
+  check(!form.hidden && form.elements.correction.value === '100席 & 車いすスペース', '編集に戻っても入力を保持')
   get('#report-close').click()
   get('#proof-close').click()
   get('#request-post').click()
-  check(get('#report-context').hidden && !issueParams('correction').has('theater'), '一覧上部からは前の劇場を引き継がない')
-  check(issueParams('bug').get('page') === '単体HTML', '単体HTMLの不具合報告')
+  check(!form.elements.theater.value && !form.elements.correction.value, '別の報告に入力内容を残さない')
+  check(get('#report-bug').elements.page.value === '単体HTML', '単体HTMLの不具合報告')
   get('#report-close').click()
 }
 

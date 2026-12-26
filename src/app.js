@@ -135,51 +135,116 @@ function reportPage () {
 }
 
 /**
- * GitHubの入力画面に公開済みの掲載情報だけを引き継ぐ。
- * @param {globalThis.HTMLAnchorElement} link - Issueフォームへのリンク
- * @param {object} fields - フォームの項目IDと初期値
+ * 報告する内容を切り替える。別の種類に移っても、入力途中の内容は残す。
+ * @param {string} id - 表示するフォームのID
  */
-function setIssueFields (link, fields) {
-  // 前に開いた項目の値を残さず、フォームの指定だけを引き継ぐ。
-  const template = new URL(link.href).searchParams.get('template')
-  link.search = new URLSearchParams({ template, ...fields }).toString()
+function selectReport (id) {
+  for (const button of el('report-options').children) {
+    const target = button.getAttribute('aria-controls')
+    button.setAttribute('aria-pressed', String(target === id))
+    el(target).hidden = target !== id
+  }
 }
 
 /**
- * 一覧上部、ヘルプ、出典から報告フォームを選ぶ。
+ * 出典を開いた項目に合わせて入力欄と報告の種類を初期化する。
  * @param {object} [item] - 出典から引き継ぐスクリーンの掲載情報
  */
 function openReport (item) {
   const box = el('report-box')
-  const information = el('report-information')
-  const correction = el('report-correction')
-  const fields = {}
-  el('report-context').hidden = !item
-  if (item) {
-    const { theater, screen, format, field, current } = item
-    const room = /^\d+$/.test(screen) ? 'スクリーン' + screen : screen
-    const place = theater + ' ' + room + (room === format ? '' : '（' + format + '）')
-    el('report-place').textContent = place
-    el('report-status').textContent = field + ' ／ ' + current
-    // GitHubはクエリの format を応答形式として扱うため、上映方式には専用のIDを使う。
-    Object.assign(fields, { theater, screen, screening_format: format, field, title: place + 'の' + field })
+  const values = { page: reportPage(), ...item }
+  for (const form of box.querySelectorAll('form')) {
+    form.reset()
+    for (const control of form.elements) {
+      control.setCustomValidity('')
+      if (Object.hasOwn(values, control.name))control.value = values[control.name]
+    }
   }
-  setIssueFields(information, fields)
-  setIssueFields(correction, item ? { ...fields, current: item.current } : fields)
-  setIssueFields(el('report-bug'), { page: reportPage() })
-  el('report-options').prepend(item?.confirmed ? correction : information)
+  selectReport(item?.confirmed ? 'report-correction' : 'report-information')
+  el('report-editor').hidden = false
+  el('report-preview').hidden = true
   box.showModal()
   box.scrollTop = 0
+}
+
+/**
+ * 選択した値も含めてGitHubで編集可能なタイトルと本文を作る。
+ * @param {globalThis.HTMLFormElement} form - 入力済みの報告フォーム
+ * @returns {object} Issueのタイトルと本文
+ */
+function reportDraft (form) {
+  const fields = Object.fromEntries(new FormData(form))
+  const target = fields.page ?? [fields.theater, fields.screen, fields.screening_format, fields.field].filter(Boolean).join(' ')
+  const title = '【' + form.getAttribute('aria-label') + '】' + Array.from(target).slice(0, 160).join('')
+  const body = Object.entries(fields).filter(([, value]) => value.trim()).map(([name, value]) => {
+    const label = form.elements.namedItem(name).labels[0].querySelector('b').textContent
+    return '### ' + label + '\n\n' + value.trim()
+  }).join('\n\n')
+  return { title, body }
+}
+
+/**
+ * GitHubに移る前に投稿予定の内容を表示する。長いURLは本文をコピーして渡す。
+ * @param {globalThis.HTMLFormElement} form - 選択中の報告フォーム
+ */
+function previewReport (form) {
+  const draft = reportDraft(form)
+  const link = el('report-send')
+  link.search = new URLSearchParams(draft).toString()
+  const isCopy = link.href.length > 6000
+  if (isCopy)link.search = new URLSearchParams({ title: draft.title }).toString()
+  el('report-subject').textContent = draft.title
+  el('report-body').textContent = draft.body
+  el('report-copy').hidden = !isCopy
+  el('report-feedback').textContent = ''
+  el('report-notice').textContent = isCopy
+    ? '本文が長いため、コピーしてGitHubの本文欄に貼り付けてください。タイトルはURLに含まれます。'
+    : '「GitHubで確認」を押すと、タイトルと本文をURLに含めて新しいタブを開きます。GitHubで投稿するまで公開されません。'
+  el('report-editor').hidden = true
+  el('report-preview').hidden = false
+  el('report-preview').querySelector('h3').focus()
+  el('report-box').scrollTop = 0
+}
+
+/** 報告画面の切り替えと必須項目の検査を設定する。 */
+function mountReports () {
+  const box = el('report-box')
+  enableBackdropClose(box)
+  el('report-close').addEventListener('click', () => box.close())
+  el('guide-report').addEventListener('click', () => openReport())
+  for (const button of el('report-options').children) {
+    button.addEventListener('click', () => selectReport(button.getAttribute('aria-controls')))
+  }
+  box.addEventListener('input', event => event.target.setCustomValidity(''))
+  box.addEventListener('submit', event => {
+    event.preventDefault()
+    const form = event.target
+    for (const control of form.elements) {
+      if (control.required && !control.value.trim())control.setCustomValidity('内容を入力してください。')
+    }
+    if (form.reportValidity())previewReport(form)
+  })
+  el('report-edit').addEventListener('click', () => {
+    el('report-preview').hidden = true
+    el('report-editor').hidden = false
+    box.querySelector('[aria-pressed="true"]').focus()
+    box.scrollTop = 0
+  })
+  el('report-copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(el('report-body').textContent)
+      el('report-feedback').textContent = '本文をコピーしました。'
+    } catch {
+      el('report-feedback').textContent = '本文を選択してコピーしてください。'
+    }
+  })
 }
 
 /** 各ページで共通のヘルプを開く。 */
 function mountGuide () {
   const guide = el('guide')
   enableBackdropClose(guide)
-  const report = el('report-box')
-  enableBackdropClose(report)
-  el('report-close').addEventListener('click', () => report.close())
-  el('guide-report').addEventListener('click', () => openReport())
+  mountReports()
   el('help-button').addEventListener('click', () => {
     guide.showModal()
     guide.scrollTop = 0
@@ -572,7 +637,7 @@ $('proof-report').addEventListener('click', () => {
   openReport({
     theater: cells[venueIndex],
     screen: cells[3],
-    format: cells[formatIndex],
+    screening_format: cells[formatIndex],
     field: headers[index],
     current,
     confirmed: !isIncomplete(index, value),

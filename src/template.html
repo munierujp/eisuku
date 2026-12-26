@@ -250,18 +250,27 @@ FORMAT_TOTALS
 </dialog>
 <dialog id="report-box" aria-labelledby="reportTitle" aria-describedby="report-help" closedby="any">
 <div class="report-top"><h2 id="reportTitle">情報提供・訂正・不具合報告</h2><button type="button" id="report-close" aria-label="閉じる" autofocus><svg viewBox="0 0 16 16" width="14" height="14"><path d="m3 3 10 10M3 13 13 3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
-<div id="report-context" hidden>
-<p id="report-place"></p>
-<p id="report-status"></p>
+<p id="report-help">投稿にはGitHubへのログインが必要です。<b>投稿内容は公開されます。</b>個人情報や予約番号は入力しないでください。スクエラはメールアドレスを収集しません。</p>
+<div id="report-editor">
+<div id="report-options" role="group" aria-label="報告の種類">
+<button type="button" aria-controls="report-information">情報提供</button>
+<button type="button" aria-controls="report-correction">掲載情報の訂正</button>
+<button type="button" aria-controls="report-bug">不具合報告</button>
 </div>
-<p id="report-help">GitHubへのログインが必要です。<b>投稿内容は公開されます。</b>スクエラはメールアドレスを収集しません。</p>
-<p>個人情報や予約番号を含めず、投稿前に内容をご確認ください。</p>
-<div id="report-options">
-<a id="report-information" href="https://github.com/munierujp/sukuera/issues/new?template=02-information.yml" target="_blank" rel="noopener noreferrer"><b>情報提供</b><span>未確認の項目や新しい設備を知らせる</span></a>
-<a id="report-correction" href="https://github.com/munierujp/sukuera/issues/new?template=01-correction.yml" target="_blank" rel="noopener noreferrer"><b>掲載情報の訂正</b><span>座席数や寸法などの誤りを知らせる</span></a>
-<a id="report-bug" href="https://github.com/munierujp/sukuera/issues/new?template=03-bug.yml" target="_blank" rel="noopener noreferrer"><b>不具合報告</b><span>表示の崩れや操作の問題を知らせる</span></a>
+REPORT_FORMS
 </div>
-<p class="report-note">GitHubの入力フォームが新しいタブで開きます。</p>
+<div id="report-preview" hidden>
+<h3 tabindex="-1">下書きの確認</h3>
+<p id="report-subject"></p>
+<pre id="report-body"></pre>
+<p id="report-notice"></p>
+<div class="report-actions">
+<button type="button" id="report-edit">編集に戻る</button>
+<button type="button" id="report-copy" hidden>本文をコピー</button>
+<a id="report-send" href="https://github.com/munierujp/sukuera/issues/new" target="_blank" rel="noopener noreferrer">GitHubで確認 ↗</a>
+</div>
+<p id="report-feedback" role="status"></p>
+</div>
 </dialog>
 <dialog id="glossary" aria-labelledby="glossTitle" closedby="any">
 <form method="dialog"><h2 id="glossTitle">用語の説明</h2><button type="submit" autofocus aria-label="閉じる"><svg viewBox="0 0 16 16" width="14" height="14"><path d="m3 3 10 10M3 13 13 3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></form>
