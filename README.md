@@ -18,6 +18,8 @@ Dolby Vision+Atmosのスクリーンも掲載しています。劇場や上映�
 
 [スクリーン一覧](https://sukuera.munieru.app/) · [アスペクト比を図で比較](https://sukuera.munieru.app/aspect-ratio/)
 
+比較図の[風景画像](assets/landscape.jpg)は、スクエラ用に ChatGPT で生成したものです。正面と左右のスクリーンには、同じ画像の異なる範囲を表示しています。[生成元と利用条件の確認記録](https://github.com/munierujp/sukuera/issues/88)
+
 ### ScreenXで絞り込んだ例
 
 <img src="docs/screenshots/list.png" width="660" alt="PCのリスト表示で複数の劇場の正面スクリーン比率や側面スクリーン方式を比較する画面">
