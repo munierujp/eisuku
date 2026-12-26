@@ -1,6 +1,12 @@
 export const PUBLIC_BASE = 'https://eisuku.munieru.app/'
-const description = '全国のScreenX・4DX・ULTRA 4DX・MX4D・Dolby Cinema・Dolby Vision+Atmos・IMAXを、スクリーンの比率やサイズ、座席数、音響、演出で比較できます。'
-const alt = 'えいすく 〜映画館のスクリーン比べてみた〜。赤い客席が並ぶ映画館の正面スクリーンに、夕暮れの湖と山並みが映る。'
+export const siteName = 'スクエラ'
+export const shareImage = 'sukuera-ogp.png'
+const formats = 'IMAX・Dolby Cinema・ScreenX・4DX・ULTRA 4DX・MX4DなどのPLF'
+const purpose = 'を中心に、全国の映画館のスクリーンを比較できるウェブサービス'
+export const shortDescription = formats + purpose
+export const description = formats + '（プレミアム・ラージ・フォーマット）' + purpose +
+  'です。スクリーンのサイズやアスペクト比、座席数、音響、特殊演出などを比較できます。'
+const alt = '赤い客席が並ぶ映画館のスクリーンに、夕暮れの湖と山並みを背景に「スクエラ」の文字が映る。'
 export const icons = [
   ['icon', 'image/x-icon', '16x16 32x32 48x48', 'favicon.ico'],
   ['icon', 'image/png', '32x32', 'icon-32.png'],
@@ -8,13 +14,12 @@ export const icons = [
   ['apple-touch-icon', 'image/png', '180x180', 'apple-touch-icon.png'],
 ]
 
-export const title = 'えいすく 〜映画館のスクリーン比べてみた〜'
-const share = PUBLIC_BASE + 'eisuku-ogp.png'
+const share = PUBLIC_BASE + shareImage
 export const tags = {
   'og:type': 'website',
   'og:locale': 'ja_JP',
-  'og:site_name': 'えいすく',
-  'og:title': title,
+  'og:site_name': siteName,
+  'og:title': siteName,
   'og:description': description,
   'og:url': PUBLIC_BASE,
   'og:image': share,
@@ -27,5 +32,5 @@ export const tags = {
   'twitter:description': description,
   'twitter:image': share,
   'twitter:image:alt': alt,
-  'twitter:title': title,
+  'twitter:title': siteName,
 }

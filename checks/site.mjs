@@ -4,7 +4,7 @@ import test from 'node:test'
 import { once } from 'node:events'
 import { launch } from 'puppeteer-core'
 import serve from 'serve-handler'
-import { PUBLIC_BASE } from '../src/metadata.mjs'
+import { PUBLIC_BASE, shareImage } from '../src/metadata.mjs'
 
 test('Nuxtの静的出力をChromeで操作する', async t => {
   const server = createServer((req, res) => serve(req, res, { public: '.output/public' }))
@@ -34,11 +34,29 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
         const expected = new URL(path, PUBLIC_BASE).href
         await page.waitForSelector(`link[rel="canonical"][href="${expected}"]`)
         assert.deepEqual(await page.$$eval('link[rel="canonical"]', links => links.map(el => el.href)), [expected])
-        assert.equal(await page.$eval('meta[property="og:url"]', el => el.content), expected)
-        assert.equal(await page.$eval('meta[property="og:title"]', el => el.content), await page.title())
+        const title = await page.title()
+        const description = await page.$eval('meta[name="description"]', el => el.content)
+        assert.equal(title, path ? 'アスペクト比を図で比較｜スクエラ' : 'スクエラ')
+        assert.equal(await page.$eval('header h1', el => el.textContent.trim()), 'スクエラ')
+        assert.match(description, path ? /黒帯/ : /IMAX.*PLF/)
+        const checkMeta = async (selector, value) => {
+          assert.deepEqual(await page.$$eval(selector, els => els.map(el => el.content)), [value])
+        }
+        await checkMeta('meta[property="og:url"]', expected)
+        await checkMeta('meta[property="og:site_name"]', 'スクエラ')
+        await checkMeta('meta[property="og:title"]', title)
+        await checkMeta('meta[name="twitter:title"]', title)
+        await checkMeta('meta[property="og:description"]', description)
+        await checkMeta('meta[name="twitter:description"]', description)
+        const schemas = await page.$$eval('script[type="application/ld+json"]', els => els.map(el => JSON.parse(el.textContent)))
+        assert.deepEqual(schemas, path
+          ? []
+          : [{
+              '@context': 'https://schema.org', '@type': 'WebSite', name: 'スクエラ', description, url: PUBLIC_BASE,
+            }])
       }
       await checkUrl('')
-      assert.equal(await page.$eval('meta[property="og:image"]', el => el.content), PUBLIC_BASE + 'eisuku-ogp.png')
+      assert.equal(await page.$eval('meta[property="og:image"]', el => el.content), PUBLIC_BASE + shareImage)
       assert.ok(!await page.$('meta[name="robots"][content*="noindex"]'))
       await page.click('#theme-toggle')
       await page.click('#theme-menu button[value="dark"]')
@@ -56,6 +74,8 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       assert.match(await page.$eval('#cards article', card => card.textContent), /ADMIX/)
       await page.click('#help-button')
       await page.waitForSelector('#guide[open]')
+      const summary = await page.$eval('meta[name="description"]', el => el.content)
+      assert.equal(await page.$eval('#guide section:first-of-type p', el => el.textContent), summary)
       await page.keyboard.press('Escape')
       await page.click('nav a[href="/aspect-ratio"]')
       await page.waitForSelector('#sxLandscape[href]')

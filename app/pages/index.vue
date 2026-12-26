@@ -1,7 +1,20 @@
 <script setup lang="ts">
+import { description, PUBLIC_BASE, siteName } from '../../src/metadata.mjs'
 import { mountComparison } from '../../generated/comparison.mjs'
 
 defineOptions({ name: 'ScreenList' })
+useHead({
+  script: [{
+    type: 'application/ld+json',
+    textContent: JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: siteName,
+      description,
+      url: PUBLIC_BASE,
+    }),
+  }],
+})
 const selectedFilm = useState<string>('selected-film')
 const applyFilm = useState<string>('apply-film')
 

@@ -10,11 +10,11 @@
 [![actionlint](https://github.com/munierujp/eisuku/actions/workflows/actionlint.yml/badge.svg)](https://github.com/munierujp/eisuku/actions/workflows/actionlint.yml)
 [![lighthouse](https://github.com/munierujp/eisuku/actions/workflows/lighthouse.yml/badge.svg)](https://github.com/munierujp/eisuku/actions/workflows/lighthouse.yml)
 
-# えいすく 〜映画館のスクリーン比べてみた〜
+# スクエラ
 
-全国の映画館をスクリーン単位で比較できる静的サイトです。ScreenX、4DX、ULTRA 4DX、MX4D、Dolby Cinema、Dolby Vision+Atmos、IMAXを掲載しています。
+IMAX・Dolby Cinema・ScreenX・4DX・ULTRA 4DX・MX4DなどのPLF（プレミアム・ラージ・フォーマット）を中心に、全国の映画館のスクリーンを比較できるウェブサービスです。スクリーンのサイズやアスペクト比、座席数、音響、特殊演出などを比較できます。
 
-劇場や上映方式で絞り込み、座席数、スクリーンの比率・サイズ、音響、側面スクリーン、4Dの演出を比較できます。作品の縦横比を指定すると、正面スクリーンに映したときの黒帯とカットの割合を試算できます。
+Dolby Vision+Atmosのスクリーンも掲載しています。劇場や上映方式で絞り込めるほか、作品の縦横比を指定すると、正面スクリーンに映したときの黒帯とカットの割合を試算できます。
 
 [劇場データを訂正する](data/README.md) · [都道府県別の劇場ファイル](data/theaters)
 

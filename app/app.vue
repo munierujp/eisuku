@@ -11,7 +11,7 @@ onMounted(mountGuide)
     <NuxtRouteAnnouncer />
     <div class="comparison-page">
       <header>
-        <h1>えいすく<span>〜映画館のスクリーン比べてみた〜</span></h1>
+        <h1>スクエラ</h1>
         <div class="header-actions">
           <button
             id="help-button"
