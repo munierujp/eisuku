@@ -1,0 +1,50 @@
+name: 不具合報告
+description: スマホでフィルターが開かない、画面が崩れるなど、サイトの表示や操作に問題がある場合
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        座席数などの誤りは「掲載情報の訂正」、未掲載の設備については「情報提供」をお選びください。
+
+        **投稿は誰でも閲覧できます。** 本文や画像に個人情報・予約番号が含まれないようにしてください。
+  - type: input
+    id: page
+    attributes:
+      label: 問題が起きたページ
+      description: ページ名またはURLをご記入ください。
+      placeholder: スクリーン一覧（カード表示）
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 再現手順
+      placeholder: |
+        1. スマホでスクリーン一覧を開く
+        2. 「4D」を選ぶ
+        3. 「都道府県」をタップする
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期待した動作
+      placeholder: 都道府県の選択肢が開く。
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 実際の動作
+      placeholder: タップしても何も表示されず、都道府県を選べない。
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 確認環境
+      description: 端末、OS、ブラウザーを分かる範囲でご記入ください。
+      placeholder: iPhone、iOS 18、Safari
+    validations:
+      required: true

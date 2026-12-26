@@ -1,0 +1,53 @@
+name: 掲載情報の訂正
+description: 座席数が違う、掲載中のスクリーン比率が誤っているなど、掲載済みの情報に誤りがある場合
+body:
+  - type: markdown
+    attributes:
+      value: |
+        「未確認」の項目や設備の更新については「情報提供」をお選びください。
+
+        **投稿は誰でも閲覧できます。** 本文や画像に個人情報・予約番号を含めず、写真や資料の無断転載はお控えください。
+  - type: input
+    id: theater
+    attributes:
+      label: 劇場名
+      placeholder: スクエラシアター 新宿
+    validations:
+      required: true
+  - type: input
+    id: screen
+    attributes:
+      label: スクリーン
+      description: 番号が分からない場合は上映方式などをご記入ください。
+      placeholder: スクリーン3（IMAX）
+    validations:
+      required: true
+  - type: input
+    id: field
+    attributes:
+      label: 訂正する項目
+      placeholder: 座席数
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: 現在の掲載内容
+      placeholder: 200席
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: 正しい内容
+      placeholder: 198席
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: 確認方法・確認時期
+      description: 参考URLがあればお知らせください。現地での確認だけでも投稿できます。
+      placeholder: 2026年12月に劇場ロビーの座席表で確認しました。
+    validations:
+      required: true
