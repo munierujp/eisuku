@@ -21,4 +21,4 @@ export function packageSite (root) {
   return siteZip(files)
 }
 
-if (import.meta.main) writeFileSync('build/eisuku-site.zip', packageSite('.output/public'))
+if (import.meta.main) writeFileSync('build/sukuera-site.zip', packageSite('.output/public'))

@@ -100,7 +100,7 @@ test('パッケージと README の説明がサイトの短文・長文と一致
 })
 
 test('単体 HTML と CSV を劇場データと照合する', t => {
-  const dir = mkdtempSync(nodePath.join(tmpdir(), 'eisuku-'))
+  const dir = mkdtempSync(nodePath.join(tmpdir(), 'sukuera-'))
   t.after(() => rmSync(dir, { recursive: true, force: true }))
   build(dir)
   const read = name => readFileSync(nodePath.join(dir, name))
@@ -121,7 +121,7 @@ test('単体 HTML と CSV を劇場データと照合する', t => {
 })
 
 test('公開用 ZIP を展開するとフォルダー構成と内容が一致する', t => {
-  const dir = mkdtempSync(nodePath.join(tmpdir(), 'eisuku-site-'))
+  const dir = mkdtempSync(nodePath.join(tmpdir(), 'sukuera-site-'))
   t.after(() => rmSync(dir, { recursive: true, force: true }))
   mkdirSync(nodePath.join(dir, '_nuxt'))
   writeFileSync(nodePath.join(dir, 'index.html'), '<title>スクエラ</title>')

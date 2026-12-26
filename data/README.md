@@ -4,7 +4,7 @@
 
 ## 劇場を探す
 
-都道府県別のフォルダから選ぶか、[GitHubのコード検索](https://github.com/search?q=repo%3Amunierujp%2Feisuku+path%3Adata%2Ftheaters%2F&type=code)で劇場名を検索します。例えば [USシネマつくば](theaters/08-ibaraki/us-cinemas-tsukuba.json) の場合、`screens` の中に `ADMIX` と `4` が並んでいます。対象の `name.value` と `format.value` を確認してから編集してください。
+都道府県別のフォルダから選ぶか、[GitHubのコード検索](https://github.com/search?q=repo%3Amunierujp%2Fsukuera+path%3Adata%2Ftheaters%2F&type=code)で劇場名を検索します。例えば [USシネマつくば](theaters/08-ibaraki/us-cinemas-tsukuba.json) の場合、`screens` の中に `ADMIX` と `4` が並んでいます。対象の `name.value` と `format.value` を確認してから編集してください。
 
 ## 1項目を訂正する
 
@@ -62,7 +62,7 @@ node --test
 
 `build/screenx.html` で劇場を検索し、対象の値と情報アイコンから開ける出典・日付を確認します。CSVはビルド時に作られます。
 
-GitHubで直接編集する場合は対象ファイルの鉛筆アイコンから変更し、変更を提案するブランチを作成します。PRには劇場名、スクリーン、変更理由、確認日、根拠のURLを記載してください。動作確認をしていない場合はその旨を添えてください。訂正内容を報告するだけの場合は [Issues](https://github.com/munierujp/eisuku/issues) も利用できます。
+GitHubで直接編集する場合は対象ファイルの鉛筆アイコンから変更し、変更を提案するブランチを作成します。PRには劇場名、スクリーン、変更理由、確認日、根拠のURLを記載してください。動作確認をしていない場合はその旨を添えてください。訂正内容を報告するだけの場合は [Issues](https://github.com/munierujp/sukuera/issues) も利用できます。
 
 ## 劇場を追加する
 

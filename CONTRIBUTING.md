@@ -1,6 +1,6 @@
 # スクエラへの参加方法
 
-劇場情報の修正とコードの改善をプルリクエスト（PR）で受け付けています。変更を提案するだけの場合は [Issues](https://github.com/munierujp/eisuku/issues) も使えます。公開の場に予約番号や個人情報を記載しないでください。
+劇場情報の修正とコードの改善をプルリクエスト（PR）で受け付けています。変更を提案するだけの場合は [Issues](https://github.com/munierujp/sukuera/issues) も使えます。公開の場に予約番号や個人情報を記載しないでください。
 
 ## 劇場情報を訂正する
 
@@ -29,7 +29,7 @@ npm run check
 
 ## PR を提出する
 
-作業ブランチをフォーク先にプッシュし、[munierujp/eisuku の main 向けに PR を作成](https://github.com/munierujp/eisuku/compare)します。タイトルと本文は日本語で、変更理由と確認した内容を書いてください。
+作業ブランチをフォーク先にプッシュし、[munierujp/sukuera の main 向けに PR を作成](https://github.com/munierujp/sukuera/compare)します。タイトルと本文は日本語で、変更理由と確認した内容を書いてください。
 
 - データの変更には劇場名、スクリーン、対象項目、確認日または調査日と出典 URL を添えます。
 - コードの変更には変更前後の動作、実行したテスト、関連する Issue があれば番号を添えます。表示変更には画面の例があると確認しやすくなります。

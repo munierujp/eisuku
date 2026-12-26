@@ -14,7 +14,8 @@ concurrency:
 
 jobs:
   build-pages:
-    if: github.repository == 'munierujp/eisuku' && github.ref == 'refs/heads/main'
+    # リポジトリ名を変更しても、元のリポジトリだけから公開する。
+    if: github.repository_id == '1511106364' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:

@@ -1,10 +1,10 @@
 {
-  "name": "eisuku",
+  "name": "sukuera",
   "private": true,
   "license": "MIT",
   "type": "module",
   "description": "IMAX・Dolby Cinema・ScreenX・4DX・ULTRA 4DX・MX4DなどのPLFを中心に、全国の映画館のスクリーンを比較できるウェブサービス",
-  "repository": "github:munierujp/eisuku",
+  "repository": "github:munierujp/sukuera",
   "engines": {
     "node": "26.x",
     "npm": ">=11.10.0 <13"

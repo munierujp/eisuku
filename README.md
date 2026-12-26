@@ -1,20 +1,27 @@
-[![build](https://github.com/munierujp/eisuku/actions/workflows/build.yml/badge.svg)](https://github.com/munierujp/eisuku/actions/workflows/build.yml)
-[![test](https://github.com/munierujp/eisuku/actions/workflows/test.yml/badge.svg)](https://github.com/munierujp/eisuku/actions/workflows/test.yml)
-[![test-e2e](https://github.com/munierujp/eisuku/actions/workflows/test-e2e.yml/badge.svg)](https://github.com/munierujp/eisuku/actions/workflows/test-e2e.yml)
-[![typecheck](https://github.com/munierujp/eisuku/actions/workflows/typecheck.yml/badge.svg)](https://github.com/munierujp/eisuku/actions/workflows/typecheck.yml)
-[![eslint](https://github.com/munierujp/eisuku/actions/workflows/eslint.yml/badge.svg)](https://github.com/munierujp/eisuku/actions/workflows/eslint.yml)
-[![secretlint](https://github.com/munierujp/eisuku/actions/workflows/secretlint.yml/badge.svg)](https://github.com/munierujp/eisuku/actions/workflows/secretlint.yml)
-[![stylelint](https://github.com/munierujp/eisuku/actions/workflows/stylelint.yml/badge.svg)](https://github.com/munierujp/eisuku/actions/workflows/stylelint.yml)
-[![markuplint](https://github.com/munierujp/eisuku/actions/workflows/markuplint.yml/badge.svg)](https://github.com/munierujp/eisuku/actions/workflows/markuplint.yml)
-[![lockfile-lint](https://github.com/munierujp/eisuku/actions/workflows/lockfile-lint.yml/badge.svg)](https://github.com/munierujp/eisuku/actions/workflows/lockfile-lint.yml)
-[![actionlint](https://github.com/munierujp/eisuku/actions/workflows/actionlint.yml/badge.svg)](https://github.com/munierujp/eisuku/actions/workflows/actionlint.yml)
-[![lighthouse](https://github.com/munierujp/eisuku/actions/workflows/lighthouse.yml/badge.svg)](https://github.com/munierujp/eisuku/actions/workflows/lighthouse.yml)
+[![build](https://github.com/munierujp/sukuera/actions/workflows/build.yml/badge.svg)](https://github.com/munierujp/sukuera/actions/workflows/build.yml)
+[![test](https://github.com/munierujp/sukuera/actions/workflows/test.yml/badge.svg)](https://github.com/munierujp/sukuera/actions/workflows/test.yml)
+[![test-e2e](https://github.com/munierujp/sukuera/actions/workflows/test-e2e.yml/badge.svg)](https://github.com/munierujp/sukuera/actions/workflows/test-e2e.yml)
+[![typecheck](https://github.com/munierujp/sukuera/actions/workflows/typecheck.yml/badge.svg)](https://github.com/munierujp/sukuera/actions/workflows/typecheck.yml)
+[![eslint](https://github.com/munierujp/sukuera/actions/workflows/eslint.yml/badge.svg)](https://github.com/munierujp/sukuera/actions/workflows/eslint.yml)
+[![secretlint](https://github.com/munierujp/sukuera/actions/workflows/secretlint.yml/badge.svg)](https://github.com/munierujp/sukuera/actions/workflows/secretlint.yml)
+[![stylelint](https://github.com/munierujp/sukuera/actions/workflows/stylelint.yml/badge.svg)](https://github.com/munierujp/sukuera/actions/workflows/stylelint.yml)
+[![markuplint](https://github.com/munierujp/sukuera/actions/workflows/markuplint.yml/badge.svg)](https://github.com/munierujp/sukuera/actions/workflows/markuplint.yml)
+[![lockfile-lint](https://github.com/munierujp/sukuera/actions/workflows/lockfile-lint.yml/badge.svg)](https://github.com/munierujp/sukuera/actions/workflows/lockfile-lint.yml)
+[![actionlint](https://github.com/munierujp/sukuera/actions/workflows/actionlint.yml/badge.svg)](https://github.com/munierujp/sukuera/actions/workflows/actionlint.yml)
+[![lighthouse](https://github.com/munierujp/sukuera/actions/workflows/lighthouse.yml/badge.svg)](https://github.com/munierujp/sukuera/actions/workflows/lighthouse.yml)
 
 # スクエラ
 
 IMAX・Dolby Cinema・ScreenX・4DX・ULTRA 4DX・MX4DなどのPLF（プレミアム・ラージ・フォーマット）を中心に、全国の映画館のスクリーンを比較できるウェブサービスです。スクリーンのサイズやアスペクト比、座席数、音響、特殊演出などを比較できます。
 
 Dolby Vision+Atmosのスクリーンも掲載しています。劇場や上映方式で絞り込めるほか、作品の縦横比を指定すると、正面スクリーンに映したときの黒帯とカットの割合を試算できます。
+
+[スクリーン一覧](https://sukuera.munieru.app/) · [アスペクト比を図で比較](https://sukuera.munieru.app/aspect-ratio/)
+
+### ScreenXで絞り込んだ例
+
+<img src="docs/screenshots/list.png" width="660" alt="PCのリスト表示で複数の劇場の正面スクリーン比率や側面スクリーン方式を比較する画面">
+<img src="docs/screenshots/cards.png" width="200" alt="スマホのカード表示で劇場ごとに座席数や正面スクリーン比率を確認する画面">
 
 [劇場データを訂正する](data/README.md) · [都道府県別の劇場ファイル](data/theaters)
 
@@ -43,7 +50,7 @@ npm run preview
 | 生成物 | 用途 |
 | --- | --- |
 | `.output/public/` | Nuxt が静的生成した公開用ファイル一式 |
-| `build/eisuku-site.zip` | `.output/public/` の中身。展開先を静的サーバーのルートに指定 |
+| `build/sukuera-site.zip` | `.output/public/` の中身。展開先を静的サーバーのルートに指定 |
 | `build/screenx.html` | ブラウザーで直接開ける単体 HTML |
 | `build/screens.csv` | 一覧を表計算ソフトで開くための CSV |
 | `build/dates.csv` | 項目ごとの掲載内容・確認日・調査日の CSV |
@@ -52,15 +59,15 @@ npm run preview
 
 ### GitHub Pages への公開
 
-[公開サイト](https://eisuku.munieru.app/) は独自ドメインのルートで配信します。[公開ワークフロー](.github/workflows/pages.yml) は `munierujp/eisuku` の `main` へのプッシュ、または `main` を選んだ手動実行で動きます。PR の作成・更新では公開しません。
+[公開サイト](https://sukuera.munieru.app/) は独自ドメインのルートで配信します。[公開ワークフロー](.github/workflows/pages.yml) は `munierujp/sukuera` の `main` へのプッシュ、または `main` を選んだ手動実行で動きます。PR の作成・更新では公開しません。
 
 1. `npm ci` と `npm run generate` を実行します。
 2. `node --test checks/site.mjs` で生成したサイトをスマホ幅と PC 幅で検査します。
 3. 検査が通ったら `.output/public/` だけを GitHub Pages に配信します。ソースや CSV、単体 HTML を含む `build/` は配信対象外です。
 
-初回の切り替えでは、リポジトリの Settings → Environments → github-pages でデプロイ元のブランチに `main` を追加します。Settings → Pages の Source は GitHub Actions を選び、独自ドメイン `eisuku.munieru.app` と Enforce HTTPS を維持します。初回公開後に動作を確認し、環境の許可ブランチから `gh-pages` を外します。
+Settings → Pages では GitHub Actions を選び、独自ドメイン `sukuera.munieru.app` と Enforce HTTPS を維持します。公開ジョブはリポジトリIDとブランチで制限しています。再公開する場合は Actions → GitHub Pages に公開 → Run workflow で `main` を選択します。
 
-再公開する場合は Actions → GitHub Pages に公開 → Run workflow で `main` を選択します。公開内容を戻す場合は、原因の変更を取り消す PR を作成し、検査後に `main` にマージします。切り替え直後に配信自体が失敗した場合は、従来の `gh-pages` ブランチを許可し、Pages の Source を Deploy from a branch、ブランチを `gh-pages`、フォルダーを `/ (root)` に戻します。
+[リポジトリ名と独自ドメインの移行手順](docs/migration.md)に、旧URLの廃止と切り戻し方法をまとめています。
 
 ## テスト
 
@@ -132,7 +139,7 @@ Nuxt 移行前の参考値は macOS、Node.js 26.6.0、ヘッドレス Chrome 15
 
 ## 情報提供・訂正
 
-一覧の情報アイコンまたは吹き出しから情報提供できます。[GitHub Issues](https://github.com/munierujp/eisuku/issues) を利用する場合は、劇場名、スクリーン、該当項目、確認時期、参考URLをお知らせください。Issueは公開されます。予約番号などの個人情報は含めないでください。
+一覧の情報アイコンまたは吹き出しから情報提供できます。[GitHub Issues](https://github.com/munierujp/sukuera/issues) を利用する場合は、劇場名、スクリーン、該当項目、確認時期、参考URLをお知らせください。Issueは公開されます。予約番号などの個人情報は含めないでください。
 
 掲載データの訂正とコードの改善はプルリクエストでも受け付けています。[参加方法](CONTRIBUTING.md) をご覧ください。
 
