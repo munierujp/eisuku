@@ -406,6 +406,7 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 #grid .venue-actions a{display:inline-flex;align-items:center;justify-content:center;width:32px;height:34px;flex:none;border-radius:8px;color:#00695f}
 
 @media(width <=640px){
+ #grid table{--venue-width:118px}
  #grid table .venue-links{flex-direction:column;align-items:flex-start;gap:2px}
 }
 #seat-access a.secondary-map{font-weight:400;font-size:13px;border-top:1px solid #869caf55}
@@ -635,9 +636,8 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 }
 
 @media(height <=490px){#panel{padding-block:8px}#panel:not([hidden]){gap:4px}#panel #find{padding-block:4px}}
-#grid th.filterable .column-filter{scroll-margin-inline-start:150px}
+#grid th.filterable:not(:first-child) .column-filter{scroll-margin-inline-start:var(--venue-width)}
 #grid th:nth-child(n+11):nth-last-child(n+4) .column-filter{justify-content:center;gap:4px}
-#grid th.filterable:first-child .column-filter{scroll-margin-inline-start:0}
 :root[data-theme="dark"] #grid th .column-filter:not(.is-filtered){background:transparent}
 :root[data-theme="dark"] #grid th .column-filter:not(.is-filtered):is(:hover,:focus-visible,[aria-expanded="true"]){background:#ffffff1b}
 #grid .column-filter[aria-expanded="true"] .funnel,#grid .column-filter:hover .funnel{opacity:1}
@@ -645,13 +645,6 @@ footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top
 
 @media screen and (width >=760px){
  #grid tr>:first-child{width:var(--venue-width);min-width:var(--venue-width);max-width:var(--venue-width)}
- #grid td:nth-child(2){position:sticky;left:var(--venue-width);z-index:1;background:#fff}
- #grid th:nth-child(2){left:var(--venue-width);z-index:3}
- #grid tr:hover td:nth-child(2){background:#f0f8f7}
- :root[data-theme="dark"] #grid td:nth-child(2){background:#1e1e1e}
- :root[data-theme="dark"] #grid tr:hover td:nth-child(2){background:#303030}
- #grid th.filterable:nth-child(2) .column-filter{scroll-margin-inline-start:0}
- #grid th.filterable:nth-child(n+3) .column-filter{scroll-margin-inline-start:calc(var(--venue-width) + var(--group-width))}
 }
 #guide section:last-child{padding-bottom:10px}
 #guide .help-body+h3{border-top:1px solid var(--edge)}

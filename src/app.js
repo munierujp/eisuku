@@ -1570,8 +1570,7 @@ $('remove-filter').addEventListener('click', () => { state.delete(current); clos
 viewGrid.addEventListener('scroll', () => {
   if (current === undefined || !panelTrigger.classList.contains('column-filter')) return
   const r = panelTrigger.getBoundingClientRect(); const box = viewGrid.getBoundingClientRect()
-  const lastFixed = globalThis.matchMedia('(min-width: 760px)').matches ? groupIndex : venueIndex
-  const start = current > lastFixed ? document.querySelector('thead tr').cells[lastFixed].getBoundingClientRect().right : box.left
+  const start = current > venueIndex ? document.querySelector('thead tr').cells[venueIndex].getBoundingClientRect().right : box.left
   if (r.right <= start || r.left >= box.right)closePanel(false); else position()
 }, { passive: true })
 window.addEventListener('scroll', () => {
