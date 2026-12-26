@@ -135,7 +135,7 @@ Nuxt 移行前の参考値は macOS、Node.js 26.6.0、ヘッドレス Chrome 15
 
 [編集方法とPRの手順](data/README.md) に沿って変更し、ビルドとテストを実行します。
 
-新しいグループのアイコンは `assets/groups/` に置き、[data/groups.json](data/groups.json) に登録します。
+グループのアイコンを追加・差し替えするときは、[ロゴ・アイコン台帳](docs/service-icons.md) の手順に沿って、取得元と利用条件も更新します。
 
 ## 画面と公開設定
 
@@ -155,3 +155,5 @@ Nuxt 移行前の参考値は macOS、Node.js 26.6.0、ヘッドレス Chrome 15
 [MIT License](LICENSE)
 
 第三者の著作物、商標等に関する権利は、それぞれの権利者に帰属します。
+
+第三者の素材やデータを利用する際は、[掲載情報と配布物の権利・利用条件](docs/rights.md) と [ロゴ・アイコン台帳](docs/service-icons.md) を確認してください。
