@@ -50,6 +50,28 @@ const checkFixedColumn = () => {
   grid.scrollLeft = 0
 }
 
+const issueParams = kind => {
+  const url = new URL(get('#report-' + kind).href)
+  check(url.origin + url.pathname === 'https://github.com/munierujp/sukuera/issues/new', 'GitHubの新規Issue画面')
+  return url.searchParams
+}
+
+const checkReport = row => {
+  get('#proof-report').click()
+  check(get('#report-box').open && get('#report-status').textContent.includes('座席数'), '開き直した項目への情報提供')
+  const correction = issueParams('correction')
+  check(correction.get('template') === '01-correction.yml' && correction.get('field') === '座席数', '訂正フォームの選択')
+  check(correction.get('theater') === 'USシネマつくば' && correction.get('screen') === 'ADMIX' && correction.get('format') === 'ScreenX', '劇場とスクリーンの引き継ぎ')
+  check(correction.get('current') === row.cells[5].querySelector('.cell-value').textContent + '席', '訂正前の座席数')
+  check(!issueParams('information').has('current'), '情報提供に訂正前の値を渡さない')
+  get('#report-close').click()
+  get('#proof-close').click()
+  get('#request-post').click()
+  check(get('#report-context').hidden && !issueParams('correction').has('theater'), '一覧上部からは前の劇場を引き継がない')
+  check(issueParams('bug').get('page') === '単体HTML', '単体HTMLの不具合報告')
+  get('#report-close').click()
+}
+
 const checkCounts = () => {
   const total = get('#count')
   const coverage = get('#guide #coverage')
@@ -140,10 +162,7 @@ document.addEventListener('DOMContentLoaded', () => {
     checkProof(rows[0], columns)
     rows[0].cells[5].querySelector('.proof').click()
     check(get('#proofContext').textContent.includes('車いす'), '車いすスペースは座席数の補足に表示')
-    get('#proof-report').click()
-    check(get('#report-box').open && get('#report-status').textContent.includes('座席数'), '開き直した項目への情報提供')
-    get('#report-close').click()
-    get('#proof-close').click()
+    checkReport(rows[0])
     layout('cards')
     check(document.querySelectorAll('#cards article').length === 1 && get('#cards').textContent.includes('ADMIX'), 'カードへの切り替え')
     check(get('#cards').querySelectorAll('.card-side').length === 2, '側面のカード項目は2つ')

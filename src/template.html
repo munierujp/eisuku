@@ -23,12 +23,12 @@ THEME_JS</script>
 </div></div></header>
 
 <main id="content" aria-label="スクリーン比較">
-<aside id="contribute" aria-labelledby="requestTitle" hidden>
+<aside id="contribute" aria-labelledby="requestTitle">
 <div class="request-bar">
 <h2 id="requestTitle"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 8h5l10-5v16L8 14H3a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1ZM8 8v6m-4 0 2 7h4l-2-7m13-5q2 2 0 4"/></svg>情報提供募集中</h2>
 <p>スクリーンの比率・寸法、側面の方式・角度、4Dの演出、音響などの情報をお寄せください。</p>
 <div class="request-actions">
-<a id="request-post" href="https://x.com/intent/post?text=%40munieru_jp%20スクエラへの情報提供%0A劇場名・スクリーン番号%EF%BC%9A%0A項目・内容%EF%BC%9A%0A参考URL・確認時期など%EF%BC%9A" target="_blank" rel="noopener noreferrer" aria-label="Xで情報提供（新しいタブで公開投稿の作成画面を開く）">Xで情報提供 <span aria-hidden="true">↗</span></a>
+<button type="button" id="request-post" aria-haspopup="dialog" aria-controls="report-box">情報提供・訂正・不具合報告</button>
 </div></div>
 </aside>
 <details id="ratios">
@@ -135,6 +135,7 @@ THEME_JS</script>
 <form method="dialog"><h2 id="helpTitle">ヘルプ</h2><button type="submit" autofocus aria-label="閉じる"><svg viewBox="0 0 16 16" width="14" height="14"><path d="m3 3 10 10M3 13 13 3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></form>
 <section><h2>スクエラとは</h2>
 <p>SITE_DESCRIPTION</p>
+<button type="button" id="guide-report" aria-haspopup="dialog" aria-controls="report-box">情報提供・訂正・不具合報告</button>
 </section>
 <section id="coverage">
 <h2>上映方式別のスクリーン数</h2>
@@ -247,20 +248,25 @@ FORMAT_TOTALS
 </div>
 </section>
 </dialog>
+<dialog id="report-box" aria-labelledby="reportTitle" aria-describedby="report-help" closedby="any">
+<div class="report-top"><h2 id="reportTitle">情報提供・訂正・不具合報告</h2><button type="button" id="report-close" aria-label="閉じる" autofocus><svg viewBox="0 0 16 16" width="14" height="14"><path d="m3 3 10 10M3 13 13 3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
+<div id="report-context" hidden>
+<p id="report-place"></p>
+<p id="report-status"></p>
+</div>
+<p id="report-help">GitHubへのログインが必要です。<b>投稿内容は公開されます。</b>スクエラはメールアドレスを収集しません。</p>
+<p>個人情報や予約番号を含めず、投稿前に内容をご確認ください。</p>
+<div id="report-options">
+<a id="report-information" href="https://github.com/munierujp/sukuera/issues/new?template=02-information.yml" target="_blank" rel="noopener noreferrer"><b>情報提供</b><span>未確認の項目や新しい設備を知らせる</span></a>
+<a id="report-correction" href="https://github.com/munierujp/sukuera/issues/new?template=01-correction.yml" target="_blank" rel="noopener noreferrer"><b>掲載情報の訂正</b><span>座席数や寸法などの誤りを知らせる</span></a>
+<a id="report-bug" href="https://github.com/munierujp/sukuera/issues/new?template=03-bug.yml" target="_blank" rel="noopener noreferrer"><b>不具合報告</b><span>表示の崩れや操作の問題を知らせる</span></a>
+</div>
+<p class="report-note">GitHubの入力フォームが新しいタブで開きます。</p>
+</dialog>
 <dialog id="glossary" aria-labelledby="glossTitle" closedby="any">
 <form method="dialog"><h2 id="glossTitle">用語の説明</h2><button type="submit" autofocus aria-label="閉じる"><svg viewBox="0 0 16 16" width="14" height="14"><path d="m3 3 10 10M3 13 13 3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></form>
 <dl class="effect-names" aria-label="方式別の呼び名" hidden><dt>4DX・ULTRA 4DX</dt><dd></dd><dt>MX4D</dt><dd></dd></dl>
 <div id="explain"></div></dialog><div id="brief-tip" hidden></div>
-<dialog id="report-box" aria-labelledby="reportTitle" aria-describedby="report-place report-status report-help">
-<div class="report-top"><h2 id="reportTitle">情報提供</h2><button type="button" id="report-close" aria-label="閉じる" autofocus><svg viewBox="0 0 16 16" width="14" height="14"><path d="m3 3 10 10M3 13 13 3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
-<p id="report-place"></p>
-<p id="report-status"></p>
-<label for="report-draft">投稿文</label>
-<textarea id="report-draft" rows="6" spellcheck="false"></textarea>
-<p id="report-help">分かる範囲で内容や確認時期、参考URLをご記入ください。Xの投稿画面で公開するまでは投稿されません。</p>
-<div class="report-actions"><button type="button" id="reportCopy">投稿文をコピー</button><a id="report-post" href="https://x.com/intent/post" target="_blank" rel="noopener noreferrer">Xで投稿を作成 ↗</a></div>
-<div role="status" id="report-feedback"></div>
-</dialog>
 <dialog id="proof-box" aria-labelledby="proofTitle" aria-describedby="proofPlace proof-date">
 <div class="proof-top"><small id="proofPlace"></small><button id="proof-close" type="button" aria-label="閉じる" autofocus><svg viewBox="0 0 16 16" width="14" height="14"><path d="m3 3 10 10M3 13 13 3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
 <h2 id="proofTitle">掲載内容</h2>
