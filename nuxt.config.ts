@@ -1,11 +1,20 @@
-import { icons, tags, siteName, PUBLIC_BASE } from './src/metadata.mjs'
+import { description, icons, tags, siteName, PUBLIC_BASE } from './src/metadata.mjs'
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-11-12',
   ssr: true,
   telemetry: false,
   devtools: { enabled: false },
-  modules: ['@nuxt/image', '@nuxt/ui', '@nuxt/eslint'],
+  modules: ['@nuxt/image', '@nuxtjs/robots', '@nuxtjs/sitemap', 'nuxt-schema-org', '@nuxt/ui', '@nuxt/eslint'],
+  site: {
+    url: PUBLIC_BASE,
+    name: siteName,
+    description,
+    defaultLocale: 'ja',
+    trailingSlash: true,
+  },
+  sitemap: { autoLastmod: false, discoverImages: false, xsl: false },
+  schemaOrg: { reactive: true },
   ui: { fonts: false, eslint: true },
   colorMode: { preference: 'system', fallback: 'light', dataValue: 'theme', storageKey: 'screenx-theme' },
   icon: {
