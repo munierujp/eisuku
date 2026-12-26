@@ -1,0 +1,110 @@
+name: 情報提供
+description: 「未確認」の側面スクリーン方式が分かった、設備が更新された、未掲載のスクリーンがある場合
+body:
+  - type: markdown
+    attributes:
+      value: |
+        掲載中の座席数などに誤りがある場合は「掲載情報の訂正」をお選びください。
+
+        「その他」を選んだ場合は「新しい情報」欄に詳細もご記入ください。
+
+        **投稿は誰でも閲覧できます。** 本文や画像に個人情報・予約番号を含めず、写真や資料の無断転載はお控えください。
+  - type: input
+    id: theater
+    attributes:
+      label: 劇場名
+      placeholder: スクエラシアター 新宿
+    validations:
+      required: true
+  - type: input
+    id: screen
+    attributes:
+      label: スクリーン番号
+      description: 番号が分からない場合は空欄で構いません。
+      placeholder: スクリーン3
+  - type: dropdown
+    id: format
+    attributes:
+      label: 上映方式
+      options:
+        - IMAX
+        - Dolby Cinema
+        - Dolby Vision+Atmos
+        - ScreenX
+        - 4DX
+        - ULTRA 4DX
+        - MX4D
+        - その他
+        - 不明
+    validations:
+      required: true
+  - type: dropdown
+    id: field
+    attributes:
+      label: 情報を提供する項目
+      options:
+        - 未掲載の劇場・スクリーン
+        - 座席数
+        - 正面スクリーン比率
+        - 正面スクリーンサイズ
+        - 側面スクリーン方式
+        - 側面スクリーン角度
+        - 音響
+        - 映像方式
+        - 雨
+        - 嵐
+        - 煙
+        - 雪
+        - 水
+        - 熱風
+        - フラッシュ
+        - 香り
+        - バブル
+        - 耳・首元への風
+        - 足元への刺激
+        - 背中への刺激
+        - 劇場
+        - グループ
+        - 都道府県
+        - スクリーン
+        - 上映方式
+        - 備考
+        - リンク・出典
+        - その他
+    validations:
+      required: true
+  - type: textarea
+    id: information
+    attributes:
+      label: 新しい情報
+      description: 設備の変更時期が分かれば、あわせてお知らせください。
+      placeholder: 上映前に左右のスクリーンを確認しました。どちらも新型です。
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: 確認方法
+      description: 複数ある場合は、主な確認方法を選んでください。
+      options:
+        - 劇場・運営会社の公式情報
+        - 劇場での現地確認
+        - 劇場への問い合わせ
+        - 記事・SNS
+        - その他
+    validations:
+      required: true
+  - type: input
+    id: checked_at
+    attributes:
+      label: 確認時期
+      description: 正確な日付が分からない場合は、おおよその時期で構いません。
+      placeholder: 2026年12月ごろ
+    validations:
+      required: true
+  - type: input
+    id: reference_url
+    attributes:
+      label: 参考URL
+      description: 公式ページなどがあればお知らせください。現地での確認だけでも投稿できます。
+      placeholder: https://example.com/theater
