@@ -42,7 +42,7 @@
     "export": "node build.mjs"
   },
   "devDependencies": {
-    "@iconify-json/lucide": "1.2.166",
+    "@iconify-json/lucide": "1.2.168",
     "@lhci/cli": "0.18.0",
     "@munierujp/eslint-config": "33.1.0",
     "@nuxt/eslint": "1.17.0",
