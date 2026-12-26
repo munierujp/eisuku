@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import nodePath from 'node:path'
+import { sharedNotices } from './scripts/licenses.mjs'
 import { description } from './src/metadata.mjs'
 import { encodeCsv } from './src/data.mjs'
 import { loadTheaters, csvColumns, comparisonEffects, headers } from './src/theaters.mjs'
@@ -38,7 +39,7 @@ export function comparisonData () {
 
   const values = {
     SITE_DESCRIPTION: escapeHtml(description),
-    CODE_LICENSE: read('LICENSE').trim(),
+    CODE_LICENSE: sharedNotices,
     SEAT_OFFICIAL_ICON: seatIcon,
     CINEFAVICON: asset('cinefav.png').toString('base64'),
     STILLDATA: asset('landscape.jpg').toString('base64'),

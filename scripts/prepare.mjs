@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { sharedNotices } from './licenses.mjs'
 import { comparisonData, renderTemplate } from '../build.mjs'
 import { headers, unresolved } from '../src/theaters.mjs'
 
@@ -8,10 +9,10 @@ const assets = new URL('../public/comparison/', import.meta.url)
 const source = name => readFileSync(new URL('../src/' + name, import.meta.url), 'utf8')
 const write = (name, text) => writeFileSync(new URL(name, generated), text)
 mkdirSync(generated, { recursive: true })
-// 古い生成画像を次の公開サイトやZIPに残さない。
+// 古い生成画像を次の公開サイトに残さない。
 rmSync(assets, { recursive: true, force: true })
 mkdirSync(assets, { recursive: true })
-copyFileSync(new URL('../LICENSE', import.meta.url), new URL('LICENSE.txt', assets))
+writeFileSync(new URL('LICENSE.txt', assets), sharedNotices + '\n')
 
 const template = source('template.html')
 const pageSize = 24
@@ -42,7 +43,8 @@ write('ratios.html', section('</summary>', '</details>')
   .replace('<h3>アスペクト比を図で比較</h3>', '')
   .replace('data:image/jpeg;base64,STILLDATA', '/comparison/landscape.jpg'))
 const guide = section('<dialog id="guide"', '<dialog id="glossary"')
-write('site.html', renderTemplate(guide + footer, values)
+const license = '<!-- ライセンス /comparison/LICENSE.txt -->\n'
+write('site.html', license + renderTemplate(guide + footer, values)
   .replace('data:image/png;base64,CINEFAVICON', '/comparison/cinefav.png'))
 
 const content = section('<main id="content"', '<script>\nAPP_JS').replace(ratios, '').replace(guide, '')

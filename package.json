@@ -26,7 +26,7 @@
     "dev": "node scripts/prepare.mjs && nuxt dev",
     "generate": "node scripts/prepare.mjs && nuxt generate",
     "preview": "serve .output/public -l tcp://127.0.0.1:3827",
-    "build": "npm run generate && npm run export && node scripts/package.mjs",
+    "build": "npm run generate && npm run export",
     "test": "node --test",
     "test:e2e": "npm run build && node --test checks/browser.mjs checks/site.mjs",
     "typecheck": "tsc -p tsconfig.tools.json && node scripts/prepare.mjs && nuxt typecheck",

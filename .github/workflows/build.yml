@@ -31,5 +31,5 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
-      - name: Generate static site, ZIP, HTML and CSV
+      - name: Generate static site, HTML and CSV
         run: npm run build
