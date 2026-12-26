@@ -5,6 +5,7 @@ import nodePath from 'node:path'
 import test from 'node:test'
 import { crc32, inflateRawSync } from 'node:zlib'
 import { loadTheaters, screenRecord, headers } from '../src/theaters.mjs'
+import { packageNotices } from '../scripts/licenses.mjs'
 import { packageSite } from '../scripts/package.mjs'
 import { build } from '../build.mjs'
 import { description, shortDescription } from '../src/metadata.mjs'
@@ -106,7 +107,9 @@ test('単体 HTML と CSV を劇場データと照合する', t => {
   const read = name => readFileSync(nodePath.join(dir, name))
   const preview = read('screenx.html').toString()
   const license = readFileSync(nodePath.join(import.meta.dirname, '../LICENSE'), 'utf8').trim()
-  assert.ok(preview.includes(license))
+  assert.ok(preview.includes('<summary>ライセンス</summary><pre>スクエラ\n\n' + escapeHtml(license)))
+  assert.ok(preview.includes('Simple Icons v13'))
+  assert.ok(!preview.includes('/comparison/LICENSE.txt'))
   assert.ok(preview.includes('<p>' + description + '</p>'))
   assert.match(preview, /<title>スクエラ<\/title>/)
   assert.match(preview, /<meta property="og:title" content="スクエラ">/)
@@ -120,16 +123,24 @@ test('単体 HTML と CSV を劇場データと照合する', t => {
   assert.match(preview, /href="data:image\/x-icon;base64,/)
 })
 
+test('ライセンス一覧や許諾文が欠けていると生成を中止する', () => {
+  assert.throws(() => packageNotices([]), /一覧が空/)
+  assert.throws(() => packageNotices([{ name: 'example', version: '1.0.0', text: ' ' }]), /example@1\.0\.0/)
+})
+
 test('公開用 ZIP を展開するとフォルダー構成と内容が一致する', t => {
   const dir = mkdtempSync(nodePath.join(tmpdir(), 'sukuera-site-'))
   t.after(() => rmSync(dir, { recursive: true, force: true }))
   mkdirSync(nodePath.join(dir, '_nuxt'))
   writeFileSync(nodePath.join(dir, 'index.html'), '<title>スクエラ</title>')
   writeFileSync(nodePath.join(dir, '_nuxt', 'app.js'), 'const ok = true')
+  assert.throws(() => packageSite(dir), /ライセンス/)
+  mkdirSync(nodePath.join(dir, 'comparison'))
+  writeFileSync(nodePath.join(dir, 'comparison/LICENSE.txt'), 'ライセンス本文')
   const zip = packageSite(dir)
   const end = zip.length - 22
   assert.equal(zip.readUInt32LE(end), 0x06054B50)
-  const names = new Set(['index.html', '_nuxt/app.js'])
+  const names = new Set(['index.html', '_nuxt/app.js', 'comparison/LICENSE.txt'])
   assert.equal(zip.readUInt16LE(end + 10), names.size)
   let pos = zip.readUInt32LE(end + 16)
   while (pos < end) {

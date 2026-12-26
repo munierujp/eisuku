@@ -7,6 +7,25 @@ import { launch } from 'puppeteer-core'
 import serve from 'serve-handler'
 import { PUBLIC_BASE, shareImage, description as siteDescription } from '../src/metadata.mjs'
 
+test('公開用ライセンスにクライアントの各バージョンと許諾文、アイコンの表記が揃う', () => {
+  const text = readFileSync('.output/public/comparison/LICENSE.txt', 'utf8')
+  for (const name of ['nuxt', '@nuxt/ui', '@vue/runtime-dom', 'tailwindcss']) {
+    const dir = 'node_modules/' + name + '/'
+    const { version } = JSON.parse(readFileSync(dir + 'package.json', 'utf8'))
+    const license = readFileSync(dir + (name === '@nuxt/ui' ? 'LICENSE.md' : 'LICENSE'), 'utf8')
+    assert.ok(text.includes(name + '@' + version), name)
+    assert.ok(text.includes(license.trim()), name)
+  }
+  const icons = JSON.parse(readFileSync('node_modules/@iconify-json/lucide/package.json', 'utf8'))
+  assert.ok(text.includes('@iconify-json/lucide@' + icons.version))
+  assert.ok(text.includes('Lucide Icons and Contributors'))
+  assert.ok(text.includes('Cole Bemis'))
+  for (const file of ['LICENSE', 'licenses/Lucide.txt']) {
+    assert.ok(text.includes(readFileSync(file, 'utf8').trim()))
+  }
+  assert.doesNotMatch(text, /eslint@|markuplint@|puppeteer-core@/)
+})
+
 test('検索向けの案内に公開する2ページの正規URLだけを含める', () => {
   const robots = readFileSync('.output/public/robots.txt', 'utf8')
   assert.ok(robots.includes('Sitemap: ' + PUBLIC_BASE + 'sitemap.xml'))
@@ -78,6 +97,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
         assert.equal(current.isPartOf['@id'], site['@id'])
       }
       await checkUrl('')
+      assert.equal(await page.$eval('.site-footer a[href="/comparison/LICENSE.txt"]', el => el.textContent), 'ライセンス')
       assert.equal(await page.$eval('.site-footer a[href^="https://github.com/"]', el => el.href), 'https://github.com/munierujp/sukuera')
       assert.equal(await page.$eval('meta[name="twitter:image"]', el => el.content), PUBLIC_BASE + shareImage)
       assert.equal(await page.$eval('meta[property="og:image"]', el => el.content), PUBLIC_BASE + shareImage)

@@ -18,6 +18,7 @@ export function packageSite (root) {
     files.set(name, readFileSync(file))
   }
   assert.ok(files.has('index.html'), '公開用のindex.htmlがありません')
+  assert.ok(files.has('comparison/LICENSE.txt'), '公開用のライセンスがありません')
   return siteZip(files)
 }
 

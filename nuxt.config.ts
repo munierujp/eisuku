@@ -1,3 +1,4 @@
+import { writeSiteLicenses } from './scripts/licenses.mjs'
 import { description, icons, tags, siteName, PUBLIC_BASE } from './src/metadata.mjs'
 
 export default defineNuxtConfig({
@@ -26,6 +27,12 @@ export default defineNuxtConfig({
   css: ['~~/assets/style/main.css'],
   image: { provider: 'ipx', quality: 100 },
   nitro: { preset: 'github_pages' },
+  vite: { $client: { build: { license: { fileName: '_nuxt/licenses.json' } } } },
+  hooks: {
+    'nitro:build:public-assets' (nitro) {
+      writeSiteLicenses(nitro.options.output.publicDir)
+    },
+  },
   app: {
     head: {
       htmlAttrs: { lang: 'ja' },
