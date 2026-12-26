@@ -8,12 +8,18 @@ body:
         座席数などの誤りは「掲載情報の訂正」、未掲載の設備については「情報提供」をお選びください。
 
         **投稿は誰でも閲覧できます。** 本文や画像に個人情報・予約番号が含まれないようにしてください。
-  - type: input
+  - type: dropdown
     id: page
     attributes:
       label: 問題が起きたページ
-      description: ページ名またはURLをご記入ください。
-      placeholder: スクリーン一覧（カード表示）
+      description: 「その他」を選んだ場合は、再現手順にページ名やURLもご記入ください。
+      options:
+        - スクリーン一覧（リスト表示）
+        - スクリーン一覧（カード表示）
+        - アスペクト比を図で比較
+        - サイト全体
+        - 単体HTML
+        - その他
     validations:
       required: true
   - type: textarea
