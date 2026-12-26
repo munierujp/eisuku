@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import nodePath from 'node:path'
+import { reportForms } from './scripts/report-forms.mjs'
 import { sharedNotices } from './scripts/licenses.mjs'
 import { description } from './src/metadata.mjs'
 import { encodeCsv } from './src/data.mjs'
@@ -38,6 +39,7 @@ export function comparisonData () {
   })
 
   const values = {
+    REPORT_FORMS: reportForms(),
     SITE_DESCRIPTION: escapeHtml(description),
     CODE_LICENSE: sharedNotices,
     SEAT_OFFICIAL_ICON: seatIcon,

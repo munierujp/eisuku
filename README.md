@@ -145,9 +145,11 @@ Nuxt 移行前の参考値は macOS、Node.js 26.6.0、ヘッドレス Chrome 15
 - [public/](public) にファビコンと共有用画像があります。正規 URL と共有画像の URL は [src/metadata.mjs](src/metadata.mjs) の `PUBLIC_BASE` を参照します。
 - `npm run generate` は同じ公開 URL から `robots.txt` と `sitemap.xml` を生成します。サイトマップには一覧とアスペクト比比較の正規 URL を掲載します。ドメイン切り替え後に両ファイルを本番で確認し、Google Search Console で新しいサイトマップを送信します。
 
-## 情報提供・訂正
+## 情報提供・訂正・不具合報告
 
-一覧の情報アイコンまたは吹き出しから情報提供できます。[GitHub Issues](https://github.com/munierujp/sukuera/issues) を利用する場合は、劇場名、スクリーン、該当項目、確認時期、参考URLをお知らせください。Issueは公開されます。予約番号などの個人情報は含めないでください。
+一覧上部またはヘルプから報告の種類を選びます。情報アイコンや吹き出しから開くと、劇場名・スクリーン・上映方式・対象項目が入力されます。[GitHubから直接報告](https://github.com/munierujp/sukuera/issues/new/choose)することもできます。
+
+「下書きを確認」までは端末内で処理します。「GitHubで確認」を押すと、タイトルと本文がURLに含まれます。長い本文はコピーして貼り付けてください。投稿にはGitHubへのログインが必要です。投稿内容は公開されるため、個人情報や予約番号を含めないでください。スクエラはメールアドレスを収集しません。
 
 掲載データの訂正とコードの改善はプルリクエストでも受け付けています。[参加方法](CONTRIBUTING.md) をご覧ください。
 

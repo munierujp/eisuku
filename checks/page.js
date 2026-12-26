@@ -50,6 +50,33 @@ const checkFixedColumn = () => {
   grid.scrollLeft = 0
 }
 
+const checkReport = row => {
+  get('#proof-report').click()
+  const form = get('#report-correction')
+  const entries = new FormData(form)
+  check(get('#report-box').open && !form.hidden && entries.get('field') === '座席数', '座席数の訂正フォームを表示')
+  check(entries.get('theater') === 'USシネマつくば' && entries.get('screen') === 'ADMIX' && entries.get('screening_format') === 'ScreenX', '劇場とスクリーンの引き継ぎ')
+  check(entries.get('current') === row.cells[5].querySelector('.cell-value').textContent + '席', '訂正前の座席数')
+  check(!form.checkValidity(), '訂正内容・確認方法・時期は必須')
+  form.elements.correction.value = '100席 & 車いすスペース'
+  form.elements.source.value = '劇場での現地確認'
+  form.elements.checked_at.value = '2026年12月'
+  form.requestSubmit()
+  const url = new URL(get('#report-send').href)
+  check(!get('#report-preview').hidden && url.origin + url.pathname === 'https://github.com/munierujp/sukuera/issues/new', '下書きからGitHubへ')
+  check(url.searchParams.get('body') === get('#report-body').textContent && url.searchParams.get('body').includes('100席 & 車いすスペース'), '本文の引き継ぎ')
+  check(url.searchParams.get('body').includes('### 上映方式\n\nScreenX'), '選んだ上映方式を本文に表示')
+  check(!url.searchParams.has('format') && !url.searchParams.has('template'), 'プルダウンのURL指定を使わない')
+  get('#report-edit').click()
+  check(!form.hidden && form.elements.correction.value === '100席 & 車いすスペース', '編集に戻っても入力を保持')
+  get('#report-close').click()
+  get('#proof-close').click()
+  get('#request-post').click()
+  check(!form.elements.theater.value && !form.elements.correction.value, '別の報告に入力内容を残さない')
+  check(get('#report-bug').elements.page.value === '単体HTML', '単体HTMLの不具合報告')
+  get('#report-close').click()
+}
+
 const checkCounts = () => {
   const total = get('#count')
   const coverage = get('#guide #coverage')
@@ -140,10 +167,7 @@ document.addEventListener('DOMContentLoaded', () => {
     checkProof(rows[0], columns)
     rows[0].cells[5].querySelector('.proof').click()
     check(get('#proofContext').textContent.includes('車いす'), '車いすスペースは座席数の補足に表示')
-    get('#proof-report').click()
-    check(get('#report-box').open && get('#report-status').textContent.includes('座席数'), '開き直した項目への情報提供')
-    get('#report-close').click()
-    get('#proof-close').click()
+    checkReport(rows[0])
     layout('cards')
     check(document.querySelectorAll('#cards article').length === 1 && get('#cards').textContent.includes('ADMIX'), 'カードへの切り替え')
     check(get('#cards').querySelectorAll('.card-side').length === 2, '側面のカード項目は2つ')

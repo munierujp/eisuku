@@ -23,7 +23,7 @@ body:
       description: 番号が分からない場合は空欄で構いません。
       placeholder: スクリーン3
   - type: dropdown
-    id: format
+    id: screening_format
     attributes:
       label: 上映方式
       options:

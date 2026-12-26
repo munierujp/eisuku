@@ -124,10 +124,127 @@ function enableBackdropClose (dialog) {
   })
 }
 
+/**
+ * 報告を始めた画面に合わせて不具合報告の対象を選ぶ。
+ * @returns {string} 不具合報告フォームのページ名
+ */
+function reportPage () {
+  if (el('ratios') && el('grid')) return '単体HTML'
+  if (!el('grid')) return 'アスペクト比を図で比較'
+  return el('grid').dataset.layout === 'cards' ? 'スクリーン一覧（カード表示）' : 'スクリーン一覧（リスト表示）'
+}
+
+/**
+ * 報告する内容を切り替える。別の種類に移っても、入力途中の内容は残す。
+ * @param {string} id - 表示するフォームのID
+ */
+function selectReport (id) {
+  for (const button of el('report-options').children) {
+    const target = button.getAttribute('aria-controls')
+    button.setAttribute('aria-pressed', String(target === id))
+    el(target).hidden = target !== id
+  }
+}
+
+/**
+ * 出典を開いた項目に合わせて入力欄と報告の種類を初期化する。
+ * @param {object} [item] - 出典から引き継ぐスクリーンの掲載情報
+ */
+function openReport (item) {
+  const box = el('report-box')
+  const values = { page: reportPage(), ...item }
+  for (const form of box.querySelectorAll('form')) {
+    form.reset()
+    for (const control of form.elements) {
+      control.setCustomValidity('')
+      if (Object.hasOwn(values, control.name))control.value = values[control.name]
+    }
+  }
+  selectReport(item?.confirmed ? 'report-correction' : 'report-information')
+  el('report-editor').hidden = false
+  el('report-preview').hidden = true
+  box.showModal()
+  box.scrollTop = 0
+}
+
+/**
+ * 選択した値も含めてGitHubで編集可能なタイトルと本文を作る。
+ * @param {globalThis.HTMLFormElement} form - 入力済みの報告フォーム
+ * @returns {object} Issueのタイトルと本文
+ */
+function reportDraft (form) {
+  const fields = Object.fromEntries(new FormData(form))
+  const target = fields.page ?? [fields.theater, fields.screen, fields.screening_format, fields.field].filter(Boolean).join(' ')
+  const title = '【' + form.getAttribute('aria-label') + '】' + Array.from(target).slice(0, 160).join('')
+  const body = Object.entries(fields).filter(([, value]) => value.trim()).map(([name, value]) => {
+    const label = form.elements.namedItem(name).labels[0].querySelector('b').textContent
+    return '### ' + label + '\n\n' + value.trim()
+  }).join('\n\n')
+  return { title, body }
+}
+
+/**
+ * GitHubに移る前に投稿予定の内容を表示する。長いURLは本文をコピーして渡す。
+ * @param {globalThis.HTMLFormElement} form - 選択中の報告フォーム
+ */
+function previewReport (form) {
+  const draft = reportDraft(form)
+  const link = el('report-send')
+  link.search = new URLSearchParams(draft).toString()
+  const isCopy = link.href.length > 6000
+  if (isCopy)link.search = new URLSearchParams({ title: draft.title }).toString()
+  el('report-subject').textContent = draft.title
+  el('report-body').textContent = draft.body
+  el('report-copy').hidden = !isCopy
+  el('report-feedback').textContent = ''
+  el('report-notice').textContent = isCopy
+    ? '本文が長いため、コピーしてGitHubの本文欄に貼り付けてください。タイトルはURLに含まれます。'
+    : '「GitHubで確認」を押すと、タイトルと本文をURLに含めて新しいタブを開きます。GitHubで投稿するまで公開されません。'
+  el('report-editor').hidden = true
+  el('report-preview').hidden = false
+  el('report-preview').querySelector('h3').focus()
+  el('report-box').scrollTop = 0
+}
+
+/** 報告画面の切り替えと必須項目の検査を設定する。 */
+function mountReports () {
+  const box = el('report-box')
+  enableBackdropClose(box)
+  el('report-close').addEventListener('click', () => box.close())
+  el('guide-report').addEventListener('click', () => openReport())
+  for (const button of el('report-options').children) {
+    button.addEventListener('click', () => selectReport(button.getAttribute('aria-controls')))
+  }
+  box.addEventListener('input', event => event.target.setCustomValidity(''))
+  box.addEventListener('submit', event => {
+    event.preventDefault()
+    const form = event.target
+    for (const control of form.elements) {
+      if (control.required && !control.value.trim())control.setCustomValidity('内容を入力してください。')
+    }
+    if (form.reportValidity())previewReport(form)
+  })
+  el('report-edit').addEventListener('click', () => {
+    el('report-preview').hidden = true
+    el('report-editor').hidden = false
+    box.querySelector('[aria-pressed="true"]').focus()
+    box.scrollTop = 0
+  })
+  el('report-copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(el('report-body').textContent)
+      el('report-feedback').textContent = '本文をコピーしました。'
+    } catch {
+      el('report-feedback').textContent = '本文を選択してコピーしてください。'
+    }
+  })
+}
+
 /** 各ページで共通のヘルプを開く。 */
 function mountGuide () {
   const guide = el('guide')
   enableBackdropClose(guide)
+  mountReports()
   el('help-button').addEventListener('click', () => {
     guide.showModal()
     guide.scrollTop = 0
@@ -512,7 +629,19 @@ const proof = $('proof-box')
 const proofTarget = {}
 $('proof-report').addEventListener('click', () => {
   const { row, index } = proofTarget
-  openReport(row.el.cells[index], row.cells, index, row.cells[index] !== '未確認')
+  const { cells } = row
+  const value = cells[index]
+  let current = value
+  if (index === 5)current += '席'
+  if (index === 7 && value.includes('×'))current += ' m'
+  openReport({
+    theater: cells[venueIndex],
+    screen: cells[3],
+    screening_format: cells[formatIndex],
+    field: headers[index],
+    current,
+    confirmed: !isIncomplete(index, value),
+  })
 })
 $('proof-close').addEventListener('click', () => proof.close())
 proof.addEventListener('click', e => {
@@ -775,8 +904,8 @@ function showProof (r, i) {
   const cell = r.el.cells[i]
   const isMissing = v === '未確認'
   const isPartial = !isMissing && isIncomplete(i, v)
-  const correctionLabel = isPartial ? '情報を追加・訂正する' : '訂正を知らせる'
-  $('proofReportText').textContent = isMissing ? '情報を提供する' : correctionLabel
+  const correctionLabel = isPartial ? '情報提供・訂正' : '誤りを報告'
+  $('proofReportText').textContent = isMissing ? '情報提供' : correctionLabel
   proofTarget.row = r
   proofTarget.index = i
   $('proofPlace').textContent = place
@@ -900,7 +1029,7 @@ function addProofButton (parts) {
   const b = document.createElement('button'); const isPending = isIncomplete(i, v)
   b.type = 'button'; b.className = isPending ? 'proof needsInfo' : 'proof'
   const info = Object.hasOwn(cell.dataset, 'excluded') ? '上映方式による判定と出典' : '出典・確認日'
-  b.title = isPending ? '出典・確認日を確認して情報を提供する' : info + 'を見る'
+  b.title = isPending ? '出典・確認日と情報提供' : info + 'を見る'
   b.setAttribute('aria-controls', 'proof-box'); b.setAttribute('aria-haspopup', 'dialog')
   b.setAttribute('aria-label', r.cells[venueIndex] + '（' + r.cells[3] + '）' + headers[i] + 'の' + info + (isPending ? '・情報提供' : ''))
   if (value.dataset.brief)b.setAttribute('aria-describedby', value.dataset.brief)
@@ -908,84 +1037,10 @@ function addProofButton (parts) {
   b.addEventListener('click', () => showProof(r, i))
   fact.append(value, b); cell.append(fact)
 }
-$('contribute').hidden = rows.every(r => r.cells.every((value, i) => !isIncomplete(i, value)))
-const reportBox = $('report-box'); const reportDraft = $('report-draft'); const reportPost = $('report-post')
-const draftByCell = new WeakMap()
-let activeCell
-/** 入力中の文面をセルごとに保存し、投稿用リンクを更新する。 */
-function updateReport () {
-  const text = reportDraft.value
-  draftByCell.set(activeCell, text)
-  $('report-feedback').textContent = ''
-  if (!text.trim()) {
-    reportPost.removeAttribute('href')
-    reportPost.setAttribute('aria-disabled', 'true')
-    return
-  }
-  const post = new URL($('request-post').href)
-  post.searchParams.set('text', text)
-  reportPost.href = post.href
-  reportPost.removeAttribute('aria-disabled')
-}
-reportDraft.addEventListener('input', updateReport)
-$('report-close').addEventListener('click', () => reportBox.close())
-$('reportCopy').addEventListener('click', async () => {
-  const cell = activeCell; const text = reportDraft.value
-  if (!text.trim()) { reportDraft.focus(); return }
-  try {
-    await navigator.clipboard.writeText(text)
-    if (activeCell === cell && reportDraft.value === text)$('report-feedback').textContent = '投稿文をコピーしました。'
-  } catch {
-    if (activeCell !== cell || !reportBox.open) return
-    reportDraft.select()
-    $('report-feedback').textContent = '選択した投稿文を端末のコピー機能でコピーしてください。'
-  }
-})
-/**
- * 情報提供の対象を特定できるよう劇場名と項目名を組み立てる。
- * @param {string[]} cells - 掲載値の一覧
- * @param {number} index - 列番号
- * @returns {object} 掲載場所と項目名
- */
-function reportDetails (cells, index) {
-  const room = /^\d+$/.test(cells[3]) ? 'スクリーン' + cells[3] : cells[3]
-  const place = cells[venueIndex] + '\u{3000}' + room + (room === cells[4] ? '' : '（' + cells[4] + '）')
-  const field = index === 5 ? '座席数' : document.querySelector('thead tr').cells[index].textContent
-  const topic = isEffect(index) ? cells[4] + 'の演出「' + field + '」' : field
-  return { place, topic }
-}
-/**
- * セルに応じた下書きで情報提供のダイアログを開く。
- * @param {globalThis.HTMLElement} cell - 情報提供の対象セル
- * @param {string[]} cells - 掲載値の一覧
- * @param {number} index - 列番号
- * @param {boolean} isCorrection - 訂正として開くか
- */
-function openReport (cell, cells, index, isCorrection) {
+$('request-post').addEventListener('click', () => {
   closePanel(false)
-  const { place, topic } = reportDetails(cells, index)
-  const value = cells[index]
-  let status = value
-  if (value === '共通') status = '方式・系列の共通案内のみ'
-  else if (index === 5) status += '席'
-  else if (index === 7 && value.includes('×')) status += ' m'
-  const prompt = index === 7 ? '正面スクリーンサイズ（幅×高さ、m）' : topic
-  const excerpt = status.length > 35 ? status.slice(0, 34) + '…' : status
-  const isPartial = isCorrection && isIncomplete(index, value)
-  const correctionField = isPartial ? '追加・訂正内容' : '訂正内容'
-  const draft = (isCorrection ? '@munieru_jp スクエラの掲載内容について\n' + place + '\n' + topic + '（掲載中）：' + excerpt + '\n' + correctionField : '@munieru_jp スクエラへの情報提供\n' + place + '\n' + prompt) + '：\n確認時期・参考URL：'
-  activeCell = cell
-  const reportTitle = isCorrection ? '掲載内容の訂正を知らせる' : '情報提供'
-  $('reportTitle').textContent = isPartial ? '情報の追加・訂正' : reportTitle
-  $('report-place').textContent = place
-  $('report-status').textContent = topic + ' ／ ' + status
-  $('report-help').textContent = (isCorrection && !isPartial ? '正しい内容と、分かれば確認時期や参考URLをご記入ください。' : '分かる範囲で内容や確認時期、参考URLをご記入ください。') + 'Xの投稿画面で公開するまでは投稿されません。'
-  reportDraft.value = draftByCell.get(cell) ?? draft
-  updateReport()
-  reportBox.showModal(); reportBox.scrollTop = 0
-  const pos = reportDraft.value.indexOf('：\n') + 1
-  reportDraft.setSelectionRange(pos || reportDraft.value.length, pos || reportDraft.value.length)
-}
+  openReport()
+})
 const compactScreen = globalThis.matchMedia('(max-width: 700px)')
 let savedLayout
 try { savedLayout = localStorage.getItem('screenx-layout') } catch {}
