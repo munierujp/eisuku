@@ -100,7 +100,7 @@ export function renderRow (row, meta, stamps, headers) {
     return `data-${name}="${escapeHtml(text)}"`
   }).join(' ')
   const values = headers.map(column => escapeHtml(row[column]))
-  values[1] = theaterLinks(row, meta.eiga)
+  values[headers.indexOf('劇場')] = theaterLinks(row, meta.eiga)
   values[3] = screenLink(row, meta.facility)
   values[4] = `<strong class="f${formats.get(row.上映方式)}">${values[4]}</strong>`
   const cells = values.map(value => {

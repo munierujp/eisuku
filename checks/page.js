@@ -36,6 +36,20 @@ const checkProof = (row, columns) => {
   get('#proof-close').click()
 }
 
+const cellLeft = cell => cell.getBoundingClientRect().left
+
+const checkFixedColumn = () => {
+  const grid = get('#grid')
+  const row = Array.from(get('tbody').rows).find(tr => tr.offsetWidth)
+  const [venue, group] = row.cells
+  const start = cellLeft(venue)
+  const groupStart = cellLeft(group)
+  grid.scrollLeft = 80
+  check(grid.scrollLeft > 0 && cellLeft(venue) === start, '横スクロールしても劇場列を固定')
+  check(cellLeft(group) < groupStart && cellLeft(group) === cellLeft(get('thead th:nth-child(2)')), 'グループ列は見出しと一緒にスクロール')
+  grid.scrollLeft = 0
+}
+
 const checkCounts = () => {
   const total = get('#count')
   const coverage = get('#guide #coverage')
@@ -88,11 +102,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const hasColumn = name => Array.from(get('thead tr').cells).some(cell =>
       cell.textContent.includes(name) && cell.getClientRects().length > 0)
     check(hasColumn('備考') && !hasColumn('熱風'), 'すべての基本列')
+    check(get('thead th:first-child').textContent === '劇場', '先頭列は劇場')
+    get('thead th:nth-child(2) .column-filter').click()
+    check(get('#list').textContent.includes('USシネマ'), 'グループ名を選択肢に表示')
+    check(!get('#list img'), 'グループの選択肢に画像を表示しない')
+    get('#cancel').click()
     get('thead th:nth-child(7) .column-filter').click()
     const choices = Array.from(document.querySelectorAll('#list label'), label => label.textContent)
     check(choices.every((value, i) => !value.startsWith('未確認') || i === choices.length - 1), '未確認はフィルターの末尾')
     get('#cancel').click()
     get('button[data-view="fx"]').click()
+    checkFixedColumn()
     const effects = '雨 嵐 煙 雪 水 熱風 フラッシュ 香り バブル 耳・首元への風 足元への刺激 背中への刺激'
     const columns = Array.from(get('thead tr').cells, cell => cell.textContent)
     check(columns.slice(columns.indexOf('雨'), columns.indexOf('音響')).join(' ') === effects, '4D演出の12列')
