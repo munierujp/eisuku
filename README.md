@@ -67,7 +67,7 @@ npm run preview
 
 Settings → Pages では GitHub Actions を選び、独自ドメイン `sukuera.munieru.app` と Enforce HTTPS を維持します。公開ジョブはリポジトリIDとブランチで制限しています。再公開する場合は Actions → GitHub Pages に公開 → Run workflow で `main` を選択します。
 
-[リポジトリ名と独自ドメインの移行手順](docs/migration.md)に、旧URLからの転送と切り戻し方法をまとめています。
+[リポジトリ名と独自ドメインの移行手順](docs/migration.md)に、旧URLの廃止と切り戻し方法をまとめています。
 
 ## テスト
 
