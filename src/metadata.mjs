@@ -1,4 +1,4 @@
-export const PUBLIC_BASE = 'https://eisuku.munieru.app/'
+export const PUBLIC_BASE = 'https://sukuera.munieru.app/'
 export const siteName = 'スクエラ'
 export const shareImage = 'sukuera-ogp.png'
 const formats = 'IMAX・Dolby Cinema・ScreenX・4DX・ULTRA 4DX・MX4DなどのPLF'

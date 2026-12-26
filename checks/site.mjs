@@ -56,6 +56,8 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
             }])
       }
       await checkUrl('')
+      assert.equal(await page.$eval('.site-footer a[href^="https://github.com/"]', el => el.href), 'https://github.com/munierujp/sukuera')
+      assert.equal(await page.$eval('meta[name="twitter:image"]', el => el.content), PUBLIC_BASE + shareImage)
       assert.equal(await page.$eval('meta[property="og:image"]', el => el.content), PUBLIC_BASE + shareImage)
       assert.ok(!await page.$('meta[name="robots"][content*="noindex"]'))
       await page.click('#theme-toggle')

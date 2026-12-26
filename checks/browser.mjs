@@ -15,7 +15,7 @@ const browserTest = readFileSync(new URL('page.js', import.meta.url), 'utf8')
 
 for (const width of [390, 1440]) {
   test(`単体HTMLで劇場の検索、出典、カード、ヘルプ（${width}px）`, t => {
-    const dir = mkdtempSync(nodePath.join(tmpdir(), 'eisuku-chrome-'))
+    const dir = mkdtempSync(nodePath.join(tmpdir(), 'sukuera-chrome-'))
     t.after(() => rmSync(dir, { recursive: true, force: true, maxRetries: 3 }))
     build(dir)
     const page = nodePath.join(dir, 'screenx.html')
