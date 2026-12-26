@@ -97,7 +97,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
         assert.equal(current.isPartOf['@id'], site['@id'])
       }
       await checkUrl('')
-      assert.equal(await page.$eval('.site-footer a[href="/comparison/LICENSE.txt"]', el => el.textContent), 'ライセンス')
+      assert.ok(!await page.$('.site-footer a[href="/comparison/LICENSE.txt"]'))
       assert.equal(await page.$eval('.site-footer a[href^="https://github.com/"]', el => el.href), 'https://github.com/munierujp/sukuera')
       assert.equal(await page.$eval('meta[name="twitter:image"]', el => el.content), PUBLIC_BASE + shareImage)
       assert.equal(await page.$eval('meta[property="og:image"]', el => el.content), PUBLIC_BASE + shareImage)
@@ -120,6 +120,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       assert.match(await page.$eval('#cards article .card-location', el => el.textContent), /USシネマ/)
       await page.click('#help-button')
       await page.waitForSelector('#guide[open]')
+      assert.equal(await page.$eval('#guide a[href="/comparison/LICENSE.txt"]', el => el.textContent), 'ライセンス')
       const summary = await page.$eval('meta[name="description"]', el => el.content)
       assert.equal(await page.$eval('#guide section:first-of-type p', el => el.textContent), summary)
       await page.keyboard.press('Escape')

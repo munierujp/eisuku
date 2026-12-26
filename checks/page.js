@@ -96,11 +96,6 @@ document.addEventListener('DOMContentLoaded', () => {
     layout('table')
     check(statsFor('シネスコ').querySelector('.compat-value').textContent === '77.4%', 'ビスタ作品とシネスコの相性')
     check(get('tbody .exact .compat-value').textContent === '100%', '比率が一致する場合の相性')
-    get('.site-footer summary').click()
-    const notices = get('.site-footer pre')
-    check(notices.getClientRects().length > 0, '単体HTML内のライセンスを開ける')
-    check(notices.textContent.includes('Simple Icons v13'), 'フッターのアイコンの出典を読める')
-    get('.site-footer summary').click()
     const footerBottom = get('.site-footer').getBoundingClientRect().bottom + globalThis.scrollY
     const bottomPadding = Number(globalThis.getComputedStyle(document.body).paddingBottom.replace('px', ''))
     check(document.documentElement.scrollHeight <= Math.ceil(footerBottom + bottomPadding), 'フッターの下に余分なスクロール領域がない')

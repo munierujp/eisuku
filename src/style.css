@@ -226,7 +226,6 @@ tbody td:nth-child(n+11):nth-last-child(n+4){text-align:center}
 #proof-close{font-size:22px;width:34px;height:34px;flex:none;line-height:1;padding:0}
 #proof-box .refs .topic{grid-area:1/2;font-size:14px;font-weight:600;line-height:1.45}
 #proof-box .refs a:hover .topic,#proof-box .refs a:focus-visible .topic{text-decoration:underline;text-underline-offset:3px}
-.site-footer details{margin:4px auto 0}
 #proof-box details{font-size:13px;margin-top:14px}
 
 @media print{#proof-box{display:none}}
@@ -267,7 +266,6 @@ tbody td:nth-child(n+11):nth-last-child(n+4){text-align:center}
 @media(width <=639px){.sx-pair{grid-template-columns:1fr}}
 footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top:1px solid #dae3e8;font-size:13px}
 
-.site-footer pre{max-width:80ch;margin:1em auto 0;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}
 .site-footer nav{display:flex;justify-content:center;gap:4px;margin-bottom:4px}
 .site-footer nav a{display:grid;place-items:center;color:inherit;width:44px;height:44px;border-radius:50%}
 .site-footer nav a:is(:hover,:focus-visible){background:color-mix(in srgb,currentcolor 10%,transparent)}

@@ -45,7 +45,7 @@ write('ratios.html', section('</summary>', '</details>')
 const guide = section('<dialog id="guide"', '<dialog id="glossary"')
 write('site.html', renderTemplate(guide + footer, {
   ...values,
-  LICENSE_VIEW: '<a href="/comparison/LICENSE.txt">ライセンス</a>',
+  LICENSE_VIEW: '<p><a href="/comparison/LICENSE.txt">ライセンス</a></p>',
 })
   .replace('data:image/png;base64,CINEFAVICON', '/comparison/cinefav.png'))
 

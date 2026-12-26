@@ -39,7 +39,7 @@ export function comparisonData () {
 
   const values = {
     SITE_DESCRIPTION: escapeHtml(description),
-    LICENSE_VIEW: '<details><summary>ライセンス</summary><pre>' + escapeHtml(sharedNotices) + '</pre></details>',
+    LICENSE_VIEW: '<!--\n' + sharedNotices + '\n-->',
     SEAT_OFFICIAL_ICON: seatIcon,
     CINEFAVICON: asset('cinefav.png').toString('base64'),
     STILLDATA: asset('landscape.jpg').toString('base64'),
