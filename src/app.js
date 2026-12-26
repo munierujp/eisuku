@@ -154,7 +154,7 @@ const sideColumns = [sideTypeIndex, sideAngleIndex]
 const firstEffect = headers.indexOf('雨')
 const isEffect = i => i >= firstEffect && i < audioIndex
 const effectColumns = headers.slice(firstEffect, audioIndex).map((name, k) => [firstEffect + k, name])
-const fields = [groupIndex, venueIndex, prefIndex, 4, 6, ...sideColumns, audioIndex, videoIndex].map(i => [i, headers[i]]).concat(effectColumns)
+const fields = [venueIndex, groupIndex, prefIndex, 4, 6, ...sideColumns, audioIndex, videoIndex].map(i => [i, headers[i]]).concat(effectColumns)
 const is4D = format => ['4DX', 'ULTRA 4DX', 'MX4D'].includes(format)
 const mxNames = { 風: 'ウインド', 煙: 'フォグ', 水: 'ウォーターブラスト', フラッシュ: 'ストロボ', 香り: 'セント', 顔への風: 'エアーブラスト', 座面への刺激: 'シートポッパー', 振動: 'ランブラー', 耳・首元への風: 'ネックティクラー', 足元への刺激: 'レッグティクラー', 背中への刺激: 'バックポーカー' }
 // Keep format exclusions distinct from venue records, even though both filter as なし.
@@ -1570,7 +1570,8 @@ $('remove-filter').addEventListener('click', () => { state.delete(current); clos
 viewGrid.addEventListener('scroll', () => {
   if (current === undefined || !panelTrigger.classList.contains('column-filter')) return
   const r = panelTrigger.getBoundingClientRect(); const box = viewGrid.getBoundingClientRect()
-  const start = current > venueIndex ? document.querySelector('thead tr').cells[venueIndex].getBoundingClientRect().right : box.left
+  const lastFixed = globalThis.matchMedia('(min-width: 760px)').matches ? groupIndex : venueIndex
+  const start = current > lastFixed ? document.querySelector('thead tr').cells[lastFixed].getBoundingClientRect().right : box.left
   if (r.right <= start || r.left >= box.right)closePanel(false); else position()
 }, { passive: true })
 window.addEventListener('scroll', () => {

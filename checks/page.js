@@ -88,7 +88,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const hasColumn = name => Array.from(get('thead tr').cells).some(cell =>
       cell.textContent.includes(name) && cell.getClientRects().length > 0)
     check(hasColumn('備考') && !hasColumn('熱風'), 'すべての基本列')
-    get('thead th:first-child .column-filter').click()
+    check(get('thead th:first-child').textContent === '劇場', '先頭列は劇場')
+    get('thead th:nth-child(2) .column-filter').click()
     check(get('#list').textContent.includes('USシネマ'), 'グループ名を選択肢に表示')
     check(!get('#list img'), 'グループの選択肢に画像を表示しない')
     get('#cancel').click()

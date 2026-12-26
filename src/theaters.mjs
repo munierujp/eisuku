@@ -24,7 +24,7 @@ const labels = {
   projection: '映像方式',
   notes: '備考',
 }
-const allHeaders = ['グループ', '劇場', '都道府県', ...Object.values(labels)]
+const allHeaders = ['劇場', 'グループ', '都道府県', ...Object.values(labels)]
 export const headers = allHeaders.filter(name => name !== labels.sideShape && !commonEffects.has(name))
 export const csvColumns = ['都道府県', '劇場', '公式サイト', 'グループ', 'スクリーン', '上映方式', '座席数',
   '座席表URL', '座席表出典', ...allHeaders.slice(6)]

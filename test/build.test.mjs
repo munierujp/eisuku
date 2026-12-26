@@ -72,7 +72,7 @@ test('出典の JSON と HTML の特殊文字を正しく扱う', () => {
   assert.throws(() => host('https://user@example.org/'))
 })
 
-const render = (r, m) => renderRow(r, m, {}, ['グループ', '劇場', '都道府県', 'スクリーン', '上映方式'])
+const render = (r, m) => renderRow(r, m, {}, headers.slice(0, 5))
 
 test('非公式の座席表や施設案内を拒否する', () => {
   const row = {
