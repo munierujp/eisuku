@@ -1,10 +1,22 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import test from 'node:test'
 import { once } from 'node:events'
 import { launch } from 'puppeteer-core'
 import serve from 'serve-handler'
-import { PUBLIC_BASE, shareImage } from '../src/metadata.mjs'
+import { PUBLIC_BASE, shareImage, description as siteDescription } from '../src/metadata.mjs'
+
+test('検索向けの案内に公開する2ページの正規URLだけを含める', () => {
+  const robots = readFileSync('.output/public/robots.txt', 'utf8')
+  assert.ok(robots.includes('Sitemap: ' + PUBLIC_BASE + 'sitemap.xml'))
+  assert.doesNotMatch(robots, /^Disallow:[ \t]*\//im)
+  const sitemap = readFileSync('.output/public/sitemap.xml', 'utf8')
+  const urls = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), match => match[1])
+  assert.equal(urls.length, 2)
+  assert.ok(urls.includes(PUBLIC_BASE))
+  assert.ok(urls.includes(PUBLIC_BASE + 'aspect-ratio/'))
+})
 
 test('Nuxtの静的出力をChromeで操作する', async t => {
   const server = createServer((req, res) => serve(req, res, { public: '.output/public' }))
@@ -48,18 +60,27 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
         await checkMeta('meta[name="twitter:title"]', title)
         await checkMeta('meta[property="og:description"]', description)
         await checkMeta('meta[name="twitter:description"]', description)
+        await checkMeta('meta[name="author"]', 'ムニエル')
+        await checkMeta('meta[name="twitter:site"]', '@munieru_jp')
+        await checkMeta('meta[name="twitter:creator"]', '@munieru_jp')
+        await checkMeta('meta[name="robots"]', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1')
         const schemas = await page.$$eval('script[type="application/ld+json"]', els => els.map(el => JSON.parse(el.textContent)))
-        assert.deepEqual(schemas, path
-          ? []
-          : [{
-              '@context': 'https://schema.org', '@type': 'WebSite', name: 'スクエラ', description, url: PUBLIC_BASE,
-            }])
+        assert.equal(schemas.length, 1)
+        const graph = schemas[0]['@graph']
+        const site = graph.find(node => node['@type'] === 'WebSite')
+        const current = graph.find(node => node['@type'] === 'WebPage')
+        assert.equal(site.name, 'スクエラ')
+        assert.equal(site.url, PUBLIC_BASE)
+        assert.equal(site.description, siteDescription)
+        assert.equal(current.name, title)
+        assert.equal(current.description, description)
+        assert.equal(current.url, expected)
+        assert.equal(current.isPartOf['@id'], site['@id'])
       }
       await checkUrl('')
       assert.equal(await page.$eval('.site-footer a[href^="https://github.com/"]', el => el.href), 'https://github.com/munierujp/sukuera')
       assert.equal(await page.$eval('meta[name="twitter:image"]', el => el.content), PUBLIC_BASE + shareImage)
       assert.equal(await page.$eval('meta[property="og:image"]', el => el.content), PUBLIC_BASE + shareImage)
-      assert.ok(!await page.$('meta[name="robots"][content*="noindex"]'))
       await page.click('#theme-toggle')
       await page.click('#theme-menu button[value="dark"]')
       await page.waitForSelector('html[data-theme="dark"]')
