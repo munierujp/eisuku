@@ -20,7 +20,7 @@
   display: flex;
   gap: 12px;
   margin: 6px 0 14px;
-  border-bottom: 1px solid #cad7de;
+  border-bottom: 1px solid var(--control-border);
 }
 
 .page-tabs a {
@@ -34,18 +34,18 @@
   border-bottom: 3px solid transparent;
   font-size: 15px;
   font-weight: 600;
-  color: #465b70;
+  color: var(--secondary-ink);
   text-decoration: none;
 }
 
 .page-tabs a[aria-current="page"] {
   border-color: currentcolor;
   font-weight: 700;
-  color: #00695f;
+  color: var(--control-ink);
 }
 
 .page-tabs a:hover {
-  background: #083e6010;
+  background: #0000000d;
 }
 
 .page-tabs svg {
