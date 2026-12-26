@@ -58,7 +58,7 @@
     "eslint-plugin-vue": "10.13.0",
     "jiti": "2.7.0",
     "lockfile-lint": "5.1.1",
-    "markuplint": "5.10.0",
+    "markuplint": "5.11.0",
     "nuxt": "4.7.1",
     "nuxt-schema-org": "7.2.0",
     "puppeteer-core": "26.3.0",
