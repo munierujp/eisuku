@@ -135,7 +135,7 @@ Nuxt 移行前の参考値は macOS、Node.js 26.6.0、ヘッドレス Chrome 15
 
 [編集方法とPRの手順](data/README.md) に沿って変更し、ビルドとテストを実行します。
 
-グループのアイコンを追加・差し替えするときは、[ロゴ・アイコン台帳](docs/service-icons.md) の手順に沿って、取得元と利用条件も更新します。
+新しいグループのアイコンは `assets/groups/` に置き、[data/groups.json](data/groups.json) に登録します。
 
 ## 画面と公開設定
 
@@ -143,6 +143,7 @@ Nuxt 移行前の参考値は macOS、Node.js 26.6.0、ヘッドレス Chrome 15
 - 比較機能は単体 HTML と [テンプレート](src/template.html)、[スタイル](src/style.css)、[操作処理](src/app.js) を共有します。最初に24件を表示し、末尾に近づくと24件ずつ追加します。検索と絞り込みは初めから全件が対象です。
 - [public/](public) にファビコンと共有用画像があります。正規 URL と共有画像の URL は [src/metadata.mjs](src/metadata.mjs) の `PUBLIC_BASE` を参照します。
 - `npm run generate` は同じ公開 URL から `robots.txt` と `sitemap.xml` を生成します。サイトマップには一覧とアスペクト比比較の正規 URL を掲載します。ドメイン切り替え後に両ファイルを本番で確認し、Google Search Console で新しいサイトマップを送信します。
+- アイコンの追加・差し替え時は [ロゴ・アイコン台帳](docs/service-icons.md) の取得元と利用条件も更新します。
 
 ## 情報提供・訂正
 

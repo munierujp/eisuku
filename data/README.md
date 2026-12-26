@@ -2,8 +2,6 @@
 
 既存の劇場の訂正は、[theaters](theaters) にあるその劇場の JSON ファイルだけで完結します。スクリーンが複数ある劇場も1ファイルです。
 
-グループのアイコンを追加・差し替えする場合は [ロゴ・アイコン台帳](../docs/service-icons.md) も更新します。
-
 ## 劇場を探す
 
 都道府県別のフォルダから選ぶか、[GitHubのコード検索](https://github.com/search?q=repo%3Amunierujp%2Fsukuera+path%3Adata%2Ftheaters%2F&type=code)で劇場名を検索します。例えば [USシネマつくば](theaters/08-ibaraki/us-cinemas-tsukuba.json) の場合、`screens` の中に `ADMIX` と `4` が並んでいます。対象の `name.value` と `format.value` を確認してから編集してください。
