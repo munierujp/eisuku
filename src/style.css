@@ -166,15 +166,11 @@ span.pref-badge{
 #grid .venue-links{display:flex;align-items:center;gap:4px;justify-content:space-between}
 #grid .venue-links .theater,#cards .venue-links .card-theater{min-width:0;overflow-wrap:anywhere}
 #grid .venue-actions{display:inline-flex;flex:none;align-items:center}
-.eiga-mark{display:inline-block;width:19px;height:19px;flex:none;background:url('data:image/x-icon;base64,EIGA_FAVICON') center/contain no-repeat;vertical-align:middle}
 .mapnote .map-pin{width:16px;height:16px;vertical-align:-3px}
 #cards .map-pin{width:21px;height:21px}
-.mapnote .eiga-mark{width:16px;height:16px;margin:0 4px;vertical-align:-3px}
-#cards .eiga-mark{width:21px;height:21px}
+#cards :is(.eiga-mark,.review-mark){width:21px;height:21px}
 
 @media print{#grid .venue-actions{display:none}}
-.review-mark{display:block;flex:none;width:19px;height:19px;border-radius:4px;box-shadow:0 0 0 1px #8996a560}
-.review-legend{display:inline-flex;align-items:center;gap:6px;vertical-align:middle;margin:3px 4px 3px 0}
 #grid .room-links{display:inline-flex;align-items:center;gap:2px;vertical-align:middle;white-space:nowrap}
 #grid .review-link{display:inline-flex;align-items:center;gap:5px;justify-content:center;min-width:32px;min-height:32px;text-decoration:none;border-radius:6px;line-height:1.5}
 #grid .review-link:hover,#grid .review-link:focus-visible{background:var(--hover);outline:2px solid #638eba;outline-offset:1px}
@@ -267,7 +263,7 @@ tbody td:nth-child(n+11):nth-last-child(n+4){text-align:center}
 footer.site-footer{text-align:center;margin-top:22px;padding-top:14px;border-top:1px solid #dae3e8;font-size:13px}
 
 .site-footer nav{display:flex;justify-content:center;gap:4px;margin-bottom:4px}
-.site-footer nav a{display:grid;place-items:center;color:inherit;width:44px;height:44px;border-radius:50%}
+.site-footer nav a{display:grid;place-items:center;color:inherit;min-width:44px;min-height:44px;padding:0 8px;border-radius:6px;text-underline-offset:3px}
 .site-footer nav a:is(:hover,:focus-visible){background:color-mix(in srgb,currentcolor 10%,transparent)}
 .site-footer nav a:focus-visible{outline:2px solid currentcolor}
 #dolby-help a{display:inline-block;font-weight:600}

@@ -9,8 +9,6 @@ export const sharedNotices = [
   'スクエラ',
   read('LICENSE'),
   '第三者の画像・商標等の権利は、それぞれの権利者に帰属します。',
-  '外部サービスのアイコン：映画.com、シネファボ、X、GitHub',
-  'X・GitHub の SVG：Simple Icons v13（CC0 1.0）\nhttps://github.com/simple-icons/simple-icons/tree/13.21.0',
 ].join('\n\n')
 
 /**

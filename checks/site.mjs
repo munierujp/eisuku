@@ -102,6 +102,13 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
         assert.equal(current.isPartOf['@id'], site['@id'])
       }
       await checkUrl('')
+      const layout = width === 390 ? 'cards' : 'table'
+      await page.click('#layout-switch [data-layout="' + layout + '"]')
+      const list = layout === 'cards' ? '#cards' : '#grid tbody'
+      await page.waitForSelector(list + ' .review-link svg', { visible: true })
+      assert.equal(await page.$eval(list + ' .review-link', el => el.hostname), 'cinefav.com')
+      assert.equal(await page.$eval(list + ' .eigaLink', el => el.hostname), 'eiga.com')
+      assert.equal(await page.$eval('.site-footer a[href^="https://x.com/"]', el => el.href), 'https://x.com/munieru_jp')
       assert.equal(await page.$eval('.site-footer a[href^="https://github.com/"]', el => el.href), 'https://github.com/munierujp/sukuera')
       assert.equal(await page.$eval('meta[name="twitter:image"]', el => el.content), PUBLIC_BASE + shareImage)
       assert.equal(await page.$eval('meta[property="og:image"]', el => el.content), PUBLIC_BASE + shareImage)

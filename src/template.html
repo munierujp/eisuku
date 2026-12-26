@@ -157,16 +157,16 @@ FORMAT_TOTALS
 <p>劇場名から公式サイト、スクリーン名・番号から公式の施設案内を開けます。</p>
 <ul class="mapnote">
 <li><svg class="map-pin" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M12 1.8a8.6 8.6 0 0 0-8.6 8.6c0 5.3 6.1 10.4 7.9 11.8a1.15 1.15 0 0 0 1.4 0c1.8-1.4 7.9-6.5 7.9-11.8A8.6 8.6 0 0 0 12 1.8Zm0 5.1a3.45 3.45 0 1 0 0 6.9 3.45 3.45 0 0 0 0-6.9Z"/></svg><span>Google マップで劇場を表示</span></li>
-<li><span class="eiga-mark" aria-hidden="true"></span><span>映画.comで上映スケジュールを確認</span></li>
+<li>SCHEDULE_ICON<span>映画.comで上映スケジュールを確認</span></li>
 <li><span class="seat-official">SEAT_OFFICIAL_ICON</span><span>劇場公式の座席表を表示</span></li>
-<li><a class="review-legend" href="https://cinefav.com/public_cinema_search" target="_blank" rel="noopener noreferrer"><img class="review-mark" src="data:image/png;base64,CINEFAVICON" width="19" height="19" alt="シネファボを開く"></a><span>シネファボで座席の口コミを確認</span></li>
+<li><a class="review-legend" aria-label="シネファボの座席口コミ検索を開く（別タブ）" href="https://cinefav.com/public_cinema_search" target="_blank" rel="noopener noreferrer"><svg class="review-mark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-7l-5 4v-4a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Z"/><path stroke="none" fill="currentColor" d="m12 5.1 1.6 3.4 3.7.5-2.7 2.6.7 3.7-3.3-1.8-3.3 1.8.7-3.7L6.7 9l3.7-.5Z"/></svg></a><span>シネファボで座席の口コミを確認</span></li>
 <li><span class="source-legend"><svg class="source-icon" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M10 1a9 9 0 1 1 0 18 9 9 0 1 1 0-18Zm0 3.5a1.16 1.16 0 1 0 0 2.32 1.16 1.16 0 1 0 0-2.32ZM8 8.5v1.55h1.05v3.63H8v1.55h4v-1.55h-1.05V8.5Z"/></svg></span><span>出典と確認日を表示、訂正を連絡</span></li>
 <li><span class="request-legend"> <svg class="request-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a3.5 3.5 0 0 1 3.5 3.5v8A3.5 3.5 0 0 1 18 18h-8l-5.5 4v-4.34a3.5 3.5 0 0 1-2-3.16v-8A3.5 3.5 0 0 1 6 3Z" fill="currentColor" fill-opacity=".09"/><path d="M12 7v7m-3.5-3.5h7" stroke-width="2.2"/></svg></span><span>未確認の項目に情報を提供</span></li>
 </ul>
 <p>項目名の横の「？」を押すと用語の説明が開きます。値にカーソルを合わせると短い説明が出ます。</p>
 <h4>座席表がないとき</h4>
 <p>座席アイコンは公式座席表を直接開ける場合だけ表示します。アイコンがない場合は座席数の横の情報アイコンから公式の上映スケジュールを開き、販売中の上映回を選ぶと座席を確認できることがあります。</p>
-<p>シネファボのアイコンはスクリーン別のページがある場合に表示します。改装前の口コミも含まれることがあります。</p>
+<p>星付きの吹き出しはスクリーン別のページがある場合に表示します。改装前の口コミも含まれることがあります。</p>
 </div>
 <h3>作品との相性・黒帯率とカット率</h3><div class="help-body">
 <p>「作品との相性」で作品の比率を選ぶと、各スクリーンに次の3つの数値を表示します。</p>
@@ -283,8 +283,9 @@ FORMAT_TOTALS
 <script>
 APP_JS</script>
 <footer class="site-footer">
-<!-- Simple Icons v13 -->
-<nav aria-label="関連リンク"><a href="https://x.com/munieru_jp" target="_blank" rel="noopener noreferrer" title="X（@munieru_jp）" aria-label="X（@munieru_jp）（新しいタブで開く）"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
-<a href="https://github.com/munierujp/sukuera" target="_blank" rel="noopener noreferrer" title="GitHub（スクエラ）" aria-label="GitHub（スクエラ）（新しいタブで開く）"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></nav>
+<nav aria-label="関連リンク">
+<a href="https://x.com/munieru_jp" target="_blank" rel="noopener noreferrer">X<span class="visually-hidden">（@munieru_jp、新しいタブで開く）</span></a>
+<a href="https://github.com/munierujp/sukuera" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden">（スクエラ、新しいタブで開く）</span></a>
+</nav>
 © ムニエル</footer>
 </html>

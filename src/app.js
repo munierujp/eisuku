@@ -885,9 +885,7 @@ function prepareRow (r) {
   a.href = el.dataset.cinefav; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.className = 'review-link'
   a.title = 'シネファボで' + cells[venueIndex] + '（' + cells[3] + '）の座席口コミページを開く（別タブ）'
   a.setAttribute('aria-label', a.title)
-  const icon = document.querySelector('.review-legend .review-mark').cloneNode(true)
-  icon.alt = 'シネファボ'
-  a.append(icon)
+  a.append(document.querySelector('.review-legend .review-mark').cloneNode(true))
   el.cells[3].querySelector('.room-links').append(a)
 }
 

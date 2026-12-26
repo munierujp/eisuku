@@ -5,7 +5,7 @@ import { sharedNotices } from './scripts/licenses.mjs'
 import { description } from './src/metadata.mjs'
 import { encodeCsv } from './src/data.mjs'
 import { loadTheaters, csvColumns, comparisonEffects, headers } from './src/theaters.mjs'
-import { escapeHtml, formats, standalonePage, renderRow, seatIcon } from './src/render.mjs'
+import { escapeHtml, formats, standalonePage, renderRow, scheduleIcon, seatIcon } from './src/render.mjs'
 
 const effectLabels = new Map([
   ['ミスト', '水'], ['泡', 'バブル'],
@@ -41,9 +41,8 @@ export function comparisonData () {
     SITE_DESCRIPTION: escapeHtml(description),
     CODE_LICENSE: sharedNotices,
     SEAT_OFFICIAL_ICON: seatIcon,
-    CINEFAVICON: asset('cinefav.png').toString('base64'),
+    SCHEDULE_ICON: scheduleIcon,
     STILLDATA: asset('landscape.jpg').toString('base64'),
-    EIGA_FAVICON: asset('eiga.ico').toString('base64'),
     FXHEAD: comparisonEffects.map(name => `<th>${escapeHtml(effectLabels.get(name) ?? name)}</th>`).join(''),
     ROWSHERE: rows.join('\n'),
     FORMAT_TOTALS: formats.keys().filter(name => counts.has(name))

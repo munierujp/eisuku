@@ -17,10 +17,8 @@ writeFileSync(new URL('LICENSE.txt', assets), sharedNotices + '\n')
 const template = source('template.html')
 const pageSize = 24
 
-// 画像は静的ファイルで配信し、一覧のHTMLやクライアントJSに重複して埋め込まない。
-for (const name of ['landscape.jpg', 'cinefav.png', 'eiga.ico']) {
-  copyFileSync(new URL('../assets/' + name, import.meta.url), new URL(name, assets))
-}
+// 比較用の風景は静的ファイルで配信する。
+copyFileSync(new URL('../assets/landscape.jpg', import.meta.url), new URL('landscape.jpg', assets))
 const { values, rows, screens } = comparisonData()
 
 /**
@@ -44,8 +42,7 @@ write('ratios.html', section('</summary>', '</details>')
   .replace('data:image/jpeg;base64,STILLDATA', '/comparison/landscape.jpg'))
 const guide = section('<dialog id="guide"', '<dialog id="glossary"')
 const license = '<!-- ライセンス /comparison/LICENSE.txt -->\n'
-write('site.html', license + renderTemplate(guide + footer, values)
-  .replace('data:image/png;base64,CINEFAVICON', '/comparison/cinefav.png'))
+write('site.html', license + renderTemplate(guide + footer, values))
 
 const content = section('<main id="content"', '<script>\nAPP_JS').replace(ratios, '').replace(guide, '')
 const requestFields = headers.slice(headers.indexOf('正面スクリーン比率'), headers.indexOf('音響') + 1)
@@ -61,7 +58,7 @@ const html = renderTemplate(content
 // template内の行は全件検索に使い、選択された行だけ実際の表に移す。
 write('comparison.html', html +
   `<template id="deferred-rows"><table><tbody>${rows.slice(pageSize).join('\n')}</tbody></table></template>`)
-write('comparison.css', source('style.css').replace('data:image/x-icon;base64,EIGA_FAVICON', '/comparison/eiga.ico'))
+write('comparison.css', source('style.css'))
 // 単体版の初期化処理を境に、比較図と一覧を別々のページから呼び出す。
 const app = source('app.js')
 const [helpers, list] = app.split('\nmountRatios()\nmountGuide()\n', 2)

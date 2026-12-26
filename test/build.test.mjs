@@ -107,7 +107,7 @@ test('単体 HTML と CSV を劇場データと照合する', t => {
   const license = readFileSync(nodePath.join(import.meta.dirname, '../LICENSE'), 'utf8').trim()
   const notices = preview.match(/<!--\nスクエラ\n\n([\s\S]*?)-->/)?.[1]
   assert.ok(notices?.includes(license))
-  assert.ok(notices.includes('Simple Icons v13'))
+  assert.doesNotMatch(preview, /Simple Icons|cinefav\.png|eiga\.ico/)
   assert.ok(!preview.includes('/comparison/LICENSE.txt'))
   assert.ok(preview.includes('<p>' + description + '</p>'))
   assert.match(preview, /<title>スクエラ<\/title>/)

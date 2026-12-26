@@ -4,6 +4,7 @@ import { host } from './data.mjs'
 import { icons, PUBLIC_BASE, shareImage, siteName, tags } from './metadata.mjs'
 
 const mapIcon = readFileSync(new URL('map.svg', import.meta.url), 'utf8').trim()
+export const scheduleIcon = readFileSync(new URL('schedule.svg', import.meta.url), 'utf8').trim()
 export const seatIcon = readFileSync(new URL('seat.svg', import.meta.url), 'utf8').trim()
 
 // 値はテンプレートの上映方式別 CSS クラスに対応する。
@@ -46,7 +47,7 @@ function theaterLinks (row, schedule) {
   const label = name + 'をGoogle マップで開く（別タブ）'
   const location = `<a href="https://www.google.com/maps/search/?${escapeHtml(query.toString())}" target="_blank" rel="noopener noreferrer" class="mapLink" title="${label}" aria-label="${label}">${mapIcon}</a>`
   const movieLabel = name + 'の上映スケジュールを映画.comで開く（別タブ）'
-  const movie = `<a href="${escapeHtml(schedule)}" target="_blank" rel="noopener noreferrer" class="eigaLink" title="${movieLabel}" aria-label="${movieLabel}"><span class="eiga-mark" aria-hidden="true"></span></a>`
+  const movie = `<a href="${escapeHtml(schedule)}" target="_blank" rel="noopener noreferrer" class="eigaLink" title="${movieLabel}" aria-label="${movieLabel}">${scheduleIcon}</a>`
   return `<span class="venue-links">${official}<span class="venue-actions">${location}${movie}</span></span>`
 }
 
