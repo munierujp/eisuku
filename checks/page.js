@@ -53,6 +53,7 @@ const checkFixedColumn = () => {
 const issueParams = kind => {
   const url = new URL(get('#report-' + kind).href)
   check(url.origin + url.pathname === 'https://github.com/munierujp/sukuera/issues/new', 'GitHubの新規Issue画面')
+  check(!url.searchParams.has('format'), 'GitHubで406になるformatパラメーターを使わない')
   return url.searchParams
 }
 
@@ -61,7 +62,7 @@ const checkReport = row => {
   check(get('#report-box').open && get('#report-status').textContent.includes('座席数'), '開き直した項目への情報提供')
   const correction = issueParams('correction')
   check(correction.get('template') === '01-correction.yml' && correction.get('field') === '座席数', '訂正フォームの選択')
-  check(correction.get('theater') === 'USシネマつくば' && correction.get('screen') === 'ADMIX' && correction.get('format') === 'ScreenX', '劇場とスクリーンの引き継ぎ')
+  check(correction.get('theater') === 'USシネマつくば' && correction.get('screen') === 'ADMIX' && correction.get('screening_format') === 'ScreenX', '劇場とスクリーンの引き継ぎ')
   check(correction.get('current') === row.cells[5].querySelector('.cell-value').textContent + '席', '訂正前の座席数')
   check(!issueParams('information').has('current'), '情報提供に訂正前の値を渡さない')
   get('#report-close').click()

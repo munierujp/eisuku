@@ -161,7 +161,8 @@ function openReport (item) {
     const place = theater + ' ' + room + (room === format ? '' : '（' + format + '）')
     el('report-place').textContent = place
     el('report-status').textContent = field + ' ／ ' + current
-    Object.assign(fields, { theater, screen, format, field, title: place + 'の' + field })
+    // GitHubはクエリの format を応答形式として扱うため、上映方式には専用のIDを使う。
+    Object.assign(fields, { theater, screen, screening_format: format, field, title: place + 'の' + field })
   }
   setIssueFields(information, fields)
   setIssueFields(correction, item ? { ...fields, current: item.current } : fields)

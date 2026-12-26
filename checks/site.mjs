@@ -110,7 +110,9 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       await page.waitForSelector('html[data-theme="dark"]')
       const reportParams = async kind => {
         const href = await page.$eval('#report-' + kind, link => link.href)
-        return Object.fromEntries(new URL(href).searchParams)
+        const params = new URL(href).searchParams
+        assert.equal(params.has('format'), false)
+        return Object.fromEntries(params)
       }
       await page.click('#layout-switch [data-layout="table"]')
       await page.click('#request-post')
@@ -123,7 +125,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       await page.click('#proof-report')
       const information = await reportParams('information')
       assert.equal(information.template, '02-information.yml')
-      assert.ok(information.theater && information.format && information.field && information.screen)
+      assert.ok(information.theater && information.screening_format && information.field && information.screen)
       assert.equal(await page.$eval('#report-options a', link => link.id), 'report-information')
       await page.keyboard.press('Escape')
       await page.click('#proof-close')
@@ -147,6 +149,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       assert.deepEqual(await reportParams('bug'), { template: '03-bug.yml', page: 'スクリーン一覧（カード表示）' })
       const correction = await reportParams('correction')
       assert.equal(correction.theater, 'USシネマつくば')
+      assert.equal(correction.screening_format, 'ScreenX')
       assert.equal(correction.field, '座席数')
       assert.match(correction.current, /^\d+席$/)
       await page.click('#report-close')
