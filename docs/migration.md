@@ -6,7 +6,6 @@
 | --- | --- | --- |
 | GitHub | `munierujp/eisuku` | `munierujp/sukuera` |
 | サイト | `https://eisuku.munieru.app/` | `https://sukuera.munieru.app/` |
-| 次回配布する ZIP | `eisuku-site.zip` | `sukuera-site.zip` |
 
 ## 切り替え前
 

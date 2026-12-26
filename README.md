@@ -50,7 +50,6 @@ npm run preview
 | 生成物 | 用途 |
 | --- | --- |
 | `.output/public/` | Nuxt が静的生成した公開用ファイル一式 |
-| `build/sukuera-site.zip` | `.output/public/` の中身。展開先を静的サーバーのルートに指定 |
 | `build/screenx.html` | ブラウザーで直接開ける単体 HTML |
 | `build/screens.csv` | 一覧を表計算ソフトで開くための CSV |
 | `build/dates.csv` | 項目ごとの掲載内容・確認日・調査日の CSV |
@@ -73,11 +72,11 @@ Settings → Pages では GitHub Actions を選び、独自ドメイン `sukuera
 
 1. リリース前に `npm version <バージョン> --no-git-tag-version` を実行します。たとえば `npm version 0.6.0 --no-git-tag-version` で、コミットやタグを作らずに `package.json` と `package-lock.json` を更新できます。
 2. 両ファイルの変更を同じ PR に含めてマージし、リリース対象の `main` のコミットで CI と公開が成功したことを確認します。
-3. そのコミットのバージョンに `v` を付けた文字列（例 `v0.6.0`）をタグ名とリリースタイトルに使います。同じコミットから生成した `screenx.html` と `sukuera-site.zip` を添付します。
+3. そのコミットのバージョンに `v` を付けた文字列（例 `v0.6.0`）をタグ名とリリースタイトルに使います。同じコミットから生成した `build/screenx.html` だけを添付します。
 
 ## テスト
 
-`npm test` で劇場データ、出典リンク、CSV、単体 HTML、ZIP の検査を実行します。
+`npm test` で劇場データ、出典リンク、CSV、単体 HTML の検査を実行します。
 
 `npm run test:e2e` はビルド後、Nuxt の静的サイトと単体 HTML を Chrome で開き、スマホ幅と PC 幅で検索、カード表示、出典、ヘルプ、テーマとアスペクト比比較を検査します。Chrome または Chromium の実行ファイルは環境変数 `CHROME_BIN` で指定できます。
 
@@ -154,6 +153,6 @@ Nuxt 移行前の参考値は macOS、Node.js 26.6.0、ヘッドレス Chrome 15
 
 [MIT License](LICENSE)
 
-第三者の著作物、商標等に関する権利は、それぞれの権利者に帰属します。公開サイトと ZIP では `comparison/LICENSE.txt` に表記を収録しています。HTML コメントには、公開サイトではこのファイルの参照先を、単体 HTML では該当するライセンスの本文を記載しています。
+第三者の著作物、商標等に関する権利は、それぞれの権利者に帰属します。公開サイトでは `comparison/LICENSE.txt` に表記を収録し、HTML コメントに参照先を記載しています。単体 HTML では HTML コメントに該当するライセンスの本文を収録しています。
 
 公開用ビルドでは Vite がクライアントに含まれるパッケージのバージョンと許諾文を収集します。アイコンは別途 [scripts/licenses.mjs](scripts/licenses.mjs) で補っています。Lucide の更新時は [収録した原文](https://github.com/lucide-icons/lucide/blob/d12716834ef2abe45c351e72f023ab69b6738fe2/LICENSE) と更新先を比較し、変更があれば [licenses/Lucide.txt](licenses/Lucide.txt) と参照先を更新してください。素材を追加したときは単体 HTML にも含まれるか確認し、該当する表記を追加して `npm run test:e2e` を実行します。

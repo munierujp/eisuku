@@ -9,7 +9,7 @@ const assets = new URL('../public/comparison/', import.meta.url)
 const source = name => readFileSync(new URL('../src/' + name, import.meta.url), 'utf8')
 const write = (name, text) => writeFileSync(new URL(name, generated), text)
 mkdirSync(generated, { recursive: true })
-// 古い生成画像を次の公開サイトやZIPに残さない。
+// 古い生成画像を次の公開サイトに残さない。
 rmSync(assets, { recursive: true, force: true })
 mkdirSync(assets, { recursive: true })
 writeFileSync(new URL('LICENSE.txt', assets), sharedNotices + '\n')
