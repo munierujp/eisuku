@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PUBLIC_BASE, siteName } from '../../src/metadata.mjs'
+import { description, PUBLIC_BASE, siteName } from '../../src/metadata.mjs'
 import { mountComparison } from '../../generated/comparison.mjs'
 
 defineOptions({ name: 'ScreenList' })
@@ -10,6 +10,7 @@ useHead({
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       name: siteName,
+      description,
       url: PUBLIC_BASE,
     }),
   }],

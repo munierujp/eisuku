@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import nodePath from 'node:path'
+import { description } from './src/metadata.mjs'
 import { encodeCsv } from './src/data.mjs'
 import { loadTheaters, csvColumns, comparisonEffects, headers } from './src/theaters.mjs'
 import { escapeHtml, formats, inlineJson, standalonePage, renderRow, seatIcon } from './src/render.mjs'
@@ -60,6 +61,7 @@ export function comparisonData (saveIcon) {
   })
 
   const values = {
+    SITE_DESCRIPTION: escapeHtml(description),
     CODE_LICENSE: read('LICENSE').trim(),
     GROUP_ICON_DATA: inlineJson(icons).replaceAll('<', String.raw`\u003c`),
     SEAT_OFFICIAL_ICON: seatIcon,

@@ -52,7 +52,7 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
         assert.deepEqual(schemas, path
           ? []
           : [{
-              '@context': 'https://schema.org', '@type': 'WebSite', name: 'スクエラ', url: PUBLIC_BASE,
+              '@context': 'https://schema.org', '@type': 'WebSite', name: 'スクエラ', description, url: PUBLIC_BASE,
             }])
       }
       await checkUrl('')
@@ -74,6 +74,8 @@ test('Nuxtの静的出力をChromeで操作する', async t => {
       assert.match(await page.$eval('#cards article', card => card.textContent), /ADMIX/)
       await page.click('#help-button')
       await page.waitForSelector('#guide[open]')
+      const summary = await page.$eval('meta[name="description"]', el => el.content)
+      assert.equal(await page.$eval('#guide section:first-of-type p', el => el.textContent), summary)
       await page.keyboard.press('Escape')
       await page.click('nav a[href="/aspect-ratio"]')
       await page.waitForSelector('#sxLandscape[href]')

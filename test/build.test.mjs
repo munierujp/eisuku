@@ -7,6 +7,7 @@ import { crc32, inflateRawSync } from 'node:zlib'
 import { loadTheaters, screenRecord, headers } from '../src/theaters.mjs'
 import { packageSite } from '../scripts/package.mjs'
 import { build } from '../build.mjs'
+import { description, shortDescription } from '../src/metadata.mjs'
 import { encodeCsv, host, parseCsv } from '../src/data.mjs'
 import { escapeHtml, inlineJson, renderRow } from '../src/render.mjs'
 
@@ -91,6 +92,13 @@ test('非公式の座席表や施設案内を拒否する', () => {
   assert.throws(() => render(row, { ...meta, facility: 'https://example.org/' }), /施設案内/)
 })
 
+test('パッケージと README の説明がサイトの短文・長文と一致する', () => {
+  const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
+  const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8')
+  assert.equal(manifest.description, shortDescription)
+  assert.ok(readme.includes(description))
+})
+
 test('単体 HTML と CSV を劇場データと照合する', t => {
   const dir = mkdtempSync(nodePath.join(tmpdir(), 'eisuku-'))
   t.after(() => rmSync(dir, { recursive: true, force: true }))
@@ -99,6 +107,7 @@ test('単体 HTML と CSV を劇場データと照合する', t => {
   const preview = read('screenx.html').toString()
   const license = readFileSync(nodePath.join(import.meta.dirname, '../LICENSE'), 'utf8').trim()
   assert.ok(preview.includes(license))
+  assert.ok(preview.includes('<p>' + description + '</p>'))
   assert.match(preview, /<title>スクエラ<\/title>/)
   assert.match(preview, /<meta property="og:title" content="スクエラ">/)
   assert.match(preview, /<meta name="twitter:title" content="スクエラ">/)

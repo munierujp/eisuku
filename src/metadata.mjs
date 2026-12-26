@@ -1,7 +1,11 @@
 export const PUBLIC_BASE = 'https://eisuku.munieru.app/'
 export const siteName = 'スクエラ'
 export const shareImage = 'sukuera-ogp.png'
-const description = 'IMAXやDolby CinemaなどのPLFを中心に、全国の映画館のスクリーンを比較。画面の大きさや縦横比、音響から、観たい映画に合う劇場を探せます。ScreenXの側面スクリーンや4DX・MX4Dの演出も比べられます。'
+const formats = 'IMAX・Dolby Cinema・ScreenX・4DX・ULTRA 4DX・MX4DなどのPLF'
+const purpose = 'を中心に、全国の映画館のスクリーンを比較できるウェブサービス'
+export const shortDescription = formats + purpose
+export const description = formats + '（プレミアム・ラージ・フォーマット）' + purpose +
+  'です。スクリーンのサイズやアスペクト比、座席数、音響、特殊演出などを比較できます。'
 const alt = '赤い客席が並ぶ映画館のスクリーンに、夕暮れの湖と山並みを背景に「スクエラ」の文字が映る。'
 export const icons = [
   ['icon', 'image/x-icon', '16x16 32x32 48x48', 'favicon.ico'],
